@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-01",
+  "user_reported_loaded_ic2_version": "local.17",
+  "package_sha256": "ca15964c7d7bb94ef40d166a52f09f29648d4c311edc3a4ee46b648fbc2d9c1d",
+  "ic2": {
+    "file": "mods/ic2-neoforge-26.3.0-local.21.jar",
+    "bytes": 8870518,
+    "sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913"
+  },
+  "download_url": "http://192.168.1.5:8767/ic2-neoforge-26.3.0-local.21.jar",
+  "http_download_bytes": 8870518,
+  "http_download_sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913",
+  "runtime": "NeoForge 26.3.0.83 GameTestServer; IC2 JAR extracted from actual LAN HTTP download; no exploded project classes/resources; MOD_CLASSES unset",
+  "ic2_tests": 630,
+  "failures": 0,
+  "target_suites": {
+    "mineralmacerationgametests": 15,
+    "modernplantgametests": 8,
+    "wirelessrelaygametests": 10
+  },
+  "compiled_class_comparison": {
+    "classes": 1387,
+    "differences": 0
+  },
+  "full_eight_mod_client_test": false
+}
