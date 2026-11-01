@@ -1,0 +1,10 @@
+{
+  "verified_at": "2026-11-01T02:20:54.703317-08:00",
+  "url": "http://192.168.1.5:8767/Minecraft26.3-NeoForge-TF-local5-IC2R-local21-TeaCraft1.4.19-JEI-Xaero-IPN.zip",
+  "status": 200,
+  "bytes": 48582128,
+  "sha256": "ca15964c7d7bb94ef40d166a52f09f29648d4c311edc3a4ee46b648fbc2d9c1d",
+  "matches_release_lock": true,
+  "method": "Full HTTP GET via current LAN IP, proxy bypassed, streamed SHA-256; request originated on hosting computer.",
+  "pid": 28806
+}
