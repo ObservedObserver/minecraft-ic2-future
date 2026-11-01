@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-NeoForge-TF-local5-IC2R-local17-TeaCraft1.4.19-JEI-Xaero-IPN.zip",
+  "package": "Minecraft26.3-NeoForge-TF-local5-IC2R-local21-TeaCraft1.4.19-JEI-Xaero-IPN.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.17.jar",
-      "bytes": 8304025,
-      "sha256": "6f6a64f822f53150b59dff36d88680ea533b38193168102513fde46013fee08f"
+      "file": "mods/ic2-neoforge-26.3.0-local.21.jar",
+      "bytes": 8870518,
+      "sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913"
     },
     {
       "file": "mods/jei-26.3-neoforge-31.16.0.90.jar",
@@ -264,9 +264,11 @@
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.17",
+    "ic2": "26.3.0-local.21",
     "twilightforest": "4.9-local.5"
   },
-  "package_sha256": "914877e2e8b1ff423e3d37b272b5c86ad0aa8f7270411eec6b3cd289ddaa8506",
-  "scope": "Historical delivered client pack; no binary files are tracked in this repository."
+  "scope": "Local client trial pack, 2026-11-01; IC2 built from current source, seven unchanged JARs verified against local17 delivery.",
+  "source_commit": "b4bc6d6e",
+  "release_date": "2026-11-01",
+  "package_sha256": "ca15964c7d7bb94ef40d166a52f09f29648d4c311edc3a4ee46b648fbc2d9c1d"
 }

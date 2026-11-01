@@ -10,6 +10,8 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
+2026-11-01 已交付 local21 八模组客户端试用包，当前 `pack/mods.lock.json` 对应 IC2 local21 / 暮色 local5；此前 local17 清单保留于 `pack/history/mods-local17.lock.json`。本轮打包验证见 [记录](docs/verification/pack-local21/README.md)，尚未执行本轮完整八模组人工游玩。
+
 ## 已完成的定制与修复
 
 这些是需要保留的累计工作，不要因为上游默认行为不同就删除。完整文件差异可用 `git diff upstream-baselines -- mods/ic2` 或对应暮色目录查看。`upstream-baselines` 保存的是上游源码快照，未导入完整上游提交图，也没有虚构早期逐版本提交。

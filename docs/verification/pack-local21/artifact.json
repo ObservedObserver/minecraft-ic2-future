@@ -1,0 +1,120 @@
+{
+  "package": ".local/releases/Minecraft26.3-NeoForge-TF-local5-IC2R-local21-TeaCraft1.4.19-JEI-Xaero-IPN.zip",
+  "bytes": 48582128,
+  "sha256": "ca15964c7d7bb94ef40d166a52f09f29648d4c311edc3a4ee46b648fbc2d9c1d",
+  "mods": [
+    {
+      "file": "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+      "bytes": 1444212,
+      "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
+    },
+    {
+      "file": "mods/ic2-neoforge-26.3.0-local.21.jar",
+      "bytes": 8870518,
+      "sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913"
+    },
+    {
+      "file": "mods/jei-26.3-neoforge-31.16.0.90.jar",
+      "bytes": 4738735,
+      "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133"
+    },
+    {
+      "file": "mods/libIPN-neoforge-26.3-6.9.0.jar",
+      "bytes": 7774399,
+      "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c"
+    },
+    {
+      "file": "mods/tea-craft-neoforge-26.3-1.4.19.jar",
+      "bytes": 761391,
+      "sha256": "7f1cf5386b9244d9c75771aa20ae3f0a584c36a4d32b615917bc59854a231ee4"
+    },
+    {
+      "file": "mods/twilightforest-26.3-4.9-local.5.jar",
+      "bytes": 26377115,
+      "sha256": "329d3ccf6477163e5cdc3a18f899e46555c9d3767fb69c74e5894f7e844f20d9"
+    },
+    {
+      "file": "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+      "bytes": 2179362,
+      "sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112"
+    },
+    {
+      "file": "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar",
+      "bytes": 1453922,
+      "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    }
+  ],
+  "entries": [
+    "SHA256SUMS.txt",
+    "TeaCraft整合/TeaCraft-LICENSE",
+    "TeaCraft整合/TeaCraft-README.md",
+    "TeaCraft整合/茶工艺-使用说明-详细-CN.txt",
+    "TeaCraft整合/茶工艺-使用说明.txt",
+    "Xaero-Modrinth-来源.json",
+    "licenses/EMBEDDED_COMPONENTS.txt",
+    "licenses/IC2R-LICENSE.txt",
+    "licenses/IC2R-UPSTREAM_README.md",
+    "licenses/IPN-libIPN-AGPL-3.0.txt",
+    "licenses/IPN-libIPN-SOURCES.txt",
+    "licenses/JEI-LICENSE.txt",
+    "licenses/JEI-NOTICE.txt",
+    "licenses/TwilightForest-ASSET_LICENSE.txt",
+    "licenses/TwilightForest-LICENSE.txt",
+    "licenses/TwilightForest-UPSTREAM_README.md",
+    "mods-manifest.json",
+    "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+    "mods/ic2-neoforge-26.3.0-local.21.jar",
+    "mods/jei-26.3-neoforge-31.16.0.90.jar",
+    "mods/libIPN-neoforge-26.3-6.9.0.jar",
+    "mods/tea-craft-neoforge-26.3-1.4.19.jar",
+    "mods/twilightforest-26.3-4.9-local.5.jar",
+    "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+    "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar",
+    "先读我-安装说明.md"
+  ],
+  "checks": {
+    "zip_crc": true,
+    "jar_crc": true,
+    "exactly_eight_jars": true,
+    "seven_unchanged_jars_match_historical_lock": true,
+    "ic2_macerator_resources_match_source": true,
+    "no_external_test_probe": true,
+    "no_world_config_or_cache": true,
+    "unique_top_level_mod_ids": true
+  },
+  "client_playtest_this_session": false,
+  "mod_metadata": {
+    "inventoryprofilesnext": {
+      "file": "InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+      "version": "2.3.8"
+    },
+    "ic2": {
+      "file": "ic2-neoforge-26.3.0-local.21.jar",
+      "version": "26.3.0-local.21"
+    },
+    "jei": {
+      "file": "jei-26.3-neoforge-31.16.0.90.jar",
+      "version": "31.16.0.90"
+    },
+    "libipn": {
+      "file": "libIPN-neoforge-26.3-6.9.0.jar",
+      "version": "6.9.0"
+    },
+    "teacraft": {
+      "file": "tea-craft-neoforge-26.3-1.4.19.jar",
+      "version": "1.4.19"
+    },
+    "twilightforest": {
+      "file": "twilightforest-26.3-4.9-local.5.jar",
+      "version": "4.9"
+    },
+    "xaerominimap": {
+      "file": "xaerominimap-neoforge-26.3-26.6.1.jar",
+      "version": "26.6.1"
+    },
+    "xaeroworldmap": {
+      "file": "xaeroworldmap-neoforge-26.3-1.47.1.jar",
+      "version": "1.47.1"
+    }
+  }
+}
