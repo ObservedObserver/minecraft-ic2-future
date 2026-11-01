@@ -1,6 +1,6 @@
 # 特斯拉远程输电线圈美术资源
 
-当前为 `art-v5-copper`，本轮只打磨铜款与评审空机座，其他三级保留 art-v3。用户认可概念图，并要求初版尽量还原其中的材质。资源采用单格机座、三道方形绕组、可拆内核、米白绝缘件与顶部谐振帽。铜、金、复合、兰波顿四种内核沿用概念配色。
+当前为 `art-v6-copper`，本轮只打磨铜款与评审空机座，其他三级保留 art-v3。用户认可概念图，并要求初版尽量还原其中的材质。资源采用单格机座、三道方形绕组、可拆内核、米白绝缘件与顶部谐振帽。铜、金、复合、兰波顿四种内核沿用概念配色。
 
 [打开交互预览](../../../../docs/design/wireless-power-art/preview/index.html)，可查看四级总览、单台装置、拆装和独立内核，并切换发送／接收、工作／停机，拖动旋转和滚轮缩放。[概念图](../../../../docs/design/wireless-power-art/v1/README.md)保留作造型参考。
 
@@ -15,7 +15,7 @@
 
 所有装配几何位于 `[0,16]` 坐标内。铜款机座宽深 12.8/16 格，顶面高 6.5/16 格，内核最高约 15.736/16 格。每道铜带由内外两层组成：内层宽 5.9/16 格、高约 1.468/16 格，外层宽 6.2/16 格、高约 1.127/16 格，上下各留一道台阶。磁芯中柱宽 4.5/16 格，上下端四角各有一块米白陶瓷夹块，每个可见面都呈“陶瓷—凹入黑芯—陶瓷”。顶盖与机座插槽有实际凹陷，立柱为实心方柱并带深色束带。前面板箭头区分发送与接收，指示灯位于正面观察者右侧。
 
-材质由可编辑代码绘制，未把概念图裁剪或投影成贴图。三道铜带改用偏红的铜橙色和长短不一的水平拉丝像素，自上而下由亮转暗，中间一道暗缝表示两圈绕带；每道的长反光位置不同，顶面以同心方环表示缠绕层次。铁灰机座、顶盖、立柱和磁芯也使用独立贴图。用户提供的铜款截图原样保存在预览 reference 目录，仅作并排参考。当前还原程度仍待用户评议。
+材质由可编辑代码绘制，未把概念图裁剪或投影成贴图。三道铜带改用橙铜色大块像素明暗，保留窄高光与深色底边，移除密集横纹、中缝和顶面同心细线。铁灰机座、顶盖、立柱和磁芯也使用独立贴图。用户提供的铜款截图原样保存在预览 reference 目录，仅作并排参考。当前还原程度仍待用户评议。
 
 ## 重建与校验
 
@@ -28,7 +28,7 @@ node --check docs/design/wireless-power-art/preview/viewer.js
 ./dev check
 ```
 
-修改 [生成器](../../../../tools/wireless_power_assets.py)后重建。`resources` 和预览页的 `assets.js` 是导出文件，直接修改会被覆盖。生成器只写本目录的资源、独立预览数据、验证记录和 `mods/ic2/build/wireless-power-art-v5-copper.zip`。依赖 Python 标准库，不需要图片处理库。
+修改 [生成器](../../../../tools/wireless_power_assets.py)后重建。`resources` 和预览页的 `assets.js` 是导出文件，直接修改会被覆盖。生成器只写本目录的资源、独立预览数据、验证记录和 `mods/ic2/build/wireless-power-art-v6-copper.zip`。依赖 Python 标准库，不需要图片处理库。
 
 [manifest.json](manifest.json)记录当前资源包 SHA-256。ZIP 与 manifest 均标记当前美术版本；不提交 ZIP、客户端或测试世界。包仅含 IC2 命名空间下的新资源，不替换原有特斯拉线圈。
 
@@ -51,4 +51,6 @@ give @s minecraft:paper[minecraft:item_model="ic2:wireless_power_empty"]
 
 网页直接渲染交付 JSON 与 PNG；预览环境采用正交相机，另有接触阴影和简化面光照，不表示游戏里存在同样的投影。默认显示铜款与参考特写的并排对照，窄屏上下排列；仍可切换旧三级与总览。脚本 URL 使用内容哈希，避免刷新后混用旧渲染脚本。拆装抬升只用于查看结构，没有实现内核装卸动画。状态灯是普通贴图动画，不承诺夜间全亮；端点电弧和声音尚未制作。
 
-[本轮静态记录](../../../../docs/verification/wireless-power-art-v5-copper/README.md)记录铜带、陶瓷夹块和立柱的对照修订，仅经网页评审；[art-v4-copper 记录](../../../../docs/verification/wireless-power-art-v4-copper/README.md)保留上一轮游戏实拍，[art-v3 记录](../../../../docs/verification/wireless-power-art-v3/README.md)保留原截图。后续接入 Java 时仍须验证实际方块朝向、状态同步、碰撞、区块保存与资源重载。电压、距离、损耗和配方继续以[玩法草案](../../../../docs/design/wireless-power.md)中的待定事项为准。
+[本轮静态记录](../../../../docs/verification/wireless-power-art-v6-copper/README.md)记录顶盖缩小、铜带简化和橙铜配色修订，仅经网页评审；[art-v4-copper 记录](../../../../docs/verification/wireless-power-art-v4-copper/README.md)保留上一轮游戏实拍，[art-v3 记录](../../../../docs/verification/wireless-power-art-v3/README.md)保留原截图。后续接入 Java 时仍须验证实际方块朝向、状态同步、碰撞、区块保存与资源重载。电压、距离、损耗和配方继续以[玩法草案](../../../../docs/design/wireless-power.md)中的待定事项为准。
+
+本轮按用户要求将铜款顶盖宽深缩小 10%，由 8.8 改为 7.92/16 格，开口同步缩放。保留 art-v5 内核结构，铜色改回橙铜色，以大块像素明暗替代密集拉丝。仅通过 Dev Server 评审，尚未定稿。

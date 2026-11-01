@@ -18,8 +18,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v5-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v5-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v6-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v6-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -337,51 +337,38 @@ def copper_textures():
         points += [(37+d,y) for d in range(9) for y in range(8+d,25-d)]
         for x,y in points:panel[y][x if role=='tx' else 63-x]=rgb('#a9adae' if y<17 else '#8f9598')
         save_texture('copper/panel_'+role,[panel])
-    # Brushed copper tape, less saturated than the old flat orange. Each band face
-    # reads light-to-dark from top to bottom: a bright upper lip, two wound turns
-    # split by a dark seam, then a shadowed lower edge. Horizontal runs of uneven
-    # length replace the 4px checker blocks.
-    cu={'shadow':'#4e1d0c','deep':'#7c3016','dark':'#a2421d','body':'#c45627',
-        'mid':'#d66a31','light':'#e8834a','high':'#f4a065','glint':'#ffc48c'}
-    def hashed(x,y,k):
-        n=(x*73856093^y*19349663^k*83492791)&0xffffffff
-        return ((n^(n>>13))*1274126177&0xffffffff)>>8
-    # Per-row palettes: the upper turn catches light, the lower turn falls off.
-    row_sets=[['light','high','light'],['high','light','glint','high'],
-              ['mid','light','mid','body'],['body','mid','light','mid'],
-              ['body','mid','body','dark'],['mid','body','mid','light'],
-              ['dark','body','dark'],['deep','dark','deep'],
-              ['mid','light','mid'],['body','mid','body','light'],
-              ['body','dark','body','mid'],['dark','body','dark'],
-              ['dark','body','dark','deep'],['deep','dark','deep'],
-              ['deep','shadow','deep'],['shadow']]
+    # Broad orange copper planes from the concept: a few stepped pixel patches,
+    # one narrow upper glint and a dark lower edge, without brushed hairlines.
+    cu={'shadow':'#783008','deep':'#a43c05','dark':'#c34a06','body':'#ec5c03',
+        'mid':'#fa7105','light':'#ff8614','high':'#ff9c2b','glint':'#ffb750'}
+    patches=[
+        [(3,3,12,8,'mid'),(15,4,11,7,'body'),(26,3,9,5,'light'),
+         (35,5,12,7,'mid'),(47,3,10,6,'body'),(8,10,14,4,'dark'),(28,10,12,4,'mid')],
+        [(4,3,10,8,'body'),(14,3,14,5,'mid'),(28,5,10,8,'body'),
+         (38,3,12,6,'light'),(50,6,10,7,'mid'),(10,11,14,3,'dark')],
+        [(3,3,16,6,'mid'),(19,5,10,8,'body'),(29,3,10,6,'light'),
+         (39,5,15,7,'mid'),(8,10,10,4,'body'),(48,11,12,3,'dark')],
+    ]
     for i in range(3):
         face=pixels(cu['body'],64)
-        for y,choices in enumerate(row_sets):
-            x=-int(hashed(i,y,3)%9)
-            while x<64:
-                run=5+hashed(x+40,y,i)%13
-                color=cu[choices[hashed(x,y,i+11)%len(choices)]]
-                rect(face,max(0,x),y,min(64,x+run),y+1,color)
-                x+=run
-        # Rounded tape corners catch a little light at both ends of every face.
-        rect(face,0,1,1,13,cu['high']);rect(face,63,1,64,13,cu['light'])
-        # One long reflection per band, placed differently so the stack never repeats.
-        gx=(9,30,46)[i]
-        rect(face,gx,2,gx+11,3,cu['glint']);rect(face,gx+4,3,gx+9,4,cu['high'])
-        # Rows 16..31 are the inner-step strip: visible only as a thin lit top lip
-        # and a dark bottom lip around the wider outer turn.
-        rect(face,0,16,64,20,cu['high']);rect(face,0,16,64,17,cu['glint'])
-        rect(face,0,20,64,28,cu['dark']);rect(face,0,28,64,32,cu['shadow'])
+        rect(face,0,0,64,1,cu['dark'])
+        rect(face,0,1,64,3,cu['light'])
+        rect(face,0,12,64,15,cu['dark'])
+        rect(face,0,15,64,16,cu['deep'])
+        for x,y,w,h,tone in patches[i]:rect(face,x,y,x+w,y+h,cu[tone])
+        gx=(23,36,27)[i]
+        rect(face,gx,1,gx+12,2,cu['glint'])
+        rect(face,gx+2,3,gx+5,7,cu['high'])
+        rect(face,0,3,2,14,cu['mid']);rect(face,61,3,64,15,cu['dark'])
+        # Keep the stepped geometry's upper and lower lips, but no extra seam
+        # painted through the main face: each band reads as one wide copper tape.
+        rect(face,0,16,64,20,cu['mid']);rect(face,0,16,64,17,cu['light'])
+        rect(face,0,20,64,28,cu['dark']);rect(face,0,28,64,32,cu['deep'])
         save_texture(f'copper/band_{i+1}',[face])
-    # Top view shows the wound turns as concentric square rings.
-    turn=pixels(cu['mid'],32)
-    for y in range(32):
-        for x in range(32):
-            d=min(x,y,31-x,31-y)
-            color=cu['high'] if d==0 else cu['light'] if d%3==1 else cu['dark'] if d%3==0 else cu['mid']
-            if d%3==2 and hashed(x,y,7)%5==0:color=cu['light']
-            turn[y][x]=rgb(color)
+    turn=pixels('#c75007',32)
+    for x,y,w,h,c in [(0,0,32,2,'#f68a25'),(3,3,12,8,'#de600b'),
+                      (17,3,12,10,'#c44b05'),(4,16,10,12,'#d85808'),
+                      (17,17,12,12,'#e3690d')]:rect(turn,x,y,x+w,y+h,c)
     save_texture('copper/band_top',[turn])
 
 
@@ -439,6 +426,11 @@ def copper_core():
         e.append(part)
     e+=ring('cap_inner_rim',15.65,'dark',.1,5.6,5.85)
     e.append(box('cap_socket',[5.75,14.5,5.75],[10.25,15.05,10.25],'dark'))
+    # Reduce the complete cap footprint by 10%, including its recessed opening.
+    for part in e:
+        if part['name'].startswith(('resonator_cap','cap_inner_rim','cap_socket')):
+            for key in ('from','to'):
+                for axis in (0,2):part[key][axis]=8+(part[key][axis]-8)*.9
     # Badge fills the rear recess between the lower clamps instead of floating.
     e.append(box('tier_badge',[6.8,6.15,10.25],[9.2,6.75,10.75],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
     for part in e:
@@ -491,7 +483,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v5 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v6 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -514,7 +506,7 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v5-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v6-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 
