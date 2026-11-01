@@ -18,7 +18,9 @@ import ic2.core.crop.cropcard.CropEating;
 import ic2.core.crop.cropcard.CropFlax;
 import ic2.core.crop.cropcard.CropHops;
 import ic2.core.crop.cropcard.CropMelon;
+import ic2.core.crop.cropcard.CropNetherFungus;
 import ic2.core.crop.cropcard.CropNetherWart;
+import ic2.core.crop.cropcard.CropPlant;
 import ic2.core.crop.cropcard.CropPotato;
 import ic2.core.crop.cropcard.CropPumpkin;
 import ic2.core.crop.cropcard.CropRedWheat;
@@ -67,13 +69,15 @@ public class Ic2Crops extends Crops {
           Ic2CropType.dandelion,
           Ic2Blocks.DANDELION_CROP,
           new String[] {"Yellow", "Flower"},
-          DyeColor.YELLOW);
+          DyeColor.YELLOW,
+          Items.DANDELION);
   public static CropCard cropRedFlower =
       new CropColorFlower(
           Ic2CropType.poppy,
           Ic2Blocks.POPPY_CROP,
           new String[] {"Red", "Flower", "Rose"},
-          DyeColor.RED);
+          DyeColor.RED,
+          Items.POPPY);
   public static CropCard cropBlackFlower =
       new CropColorFlower(
           Ic2CropType.blackthorn,
@@ -401,67 +405,225 @@ public class Ic2Crops extends Crops {
           Ic2CropType.cornflower,
           Ic2Blocks.CORNFLOWER_CROP,
           new String[] {"Blue", "Flower"},
-          DyeColor.BLUE);
+          DyeColor.BLUE,
+          Items.CORNFLOWER);
   public static CropCard cropLilyOfTheValley =
       new CropColorFlower(
           Ic2CropType.lilyOfTheValley,
           Ic2Blocks.LILY_OF_THE_VALLEY_CROP,
           new String[] {"White", "Flower", "Toxic"},
-          DyeColor.WHITE);
+          DyeColor.WHITE,
+          Items.LILY_OF_THE_VALLEY);
   public static CropCard cropWitherRose =
       new CropColorFlower(
           Ic2CropType.witherRose,
           Ic2Blocks.WITHER_ROSE_CROP,
           new String[] {"Black", "Flower", "Wither", "Undead"},
-          DyeColor.BLACK);
+          DyeColor.BLACK,
+          Items.WITHER_ROSE);
   public static CropCard cropBlueOrchid =
       new CropColorFlower(
           Ic2CropType.blueOrchid,
           Ic2Blocks.BLUE_ORCHID_CROP,
           new String[] {"Blue", "Flower"},
-          DyeColor.LIGHT_BLUE);
+          DyeColor.LIGHT_BLUE,
+          Items.BLUE_ORCHID);
   public static CropCard cropAllium =
       new CropColorFlower(
           Ic2CropType.allium,
           Ic2Blocks.ALLIUM_CROP,
           new String[] {"Purple", "Flower"},
-          DyeColor.MAGENTA);
+          DyeColor.MAGENTA,
+          Items.ALLIUM);
   public static CropCard cropAzureBluet =
       new CropColorFlower(
           Ic2CropType.azureBluet,
           Ic2Blocks.AZURE_BLUET_CROP,
           new String[] {"White", "Flower"},
-          DyeColor.LIGHT_GRAY);
+          DyeColor.LIGHT_GRAY,
+          Items.AZURE_BLUET);
   public static CropCard cropOxeyeDaisy =
       new CropColorFlower(
           Ic2CropType.oxeyeDaisy,
           Ic2Blocks.OXEYE_DAISY_CROP,
           new String[] {"White", "Flower"},
-          DyeColor.LIGHT_GRAY);
+          DyeColor.LIGHT_GRAY,
+          Items.OXEYE_DAISY);
   public static CropCard cropRedTulip =
       new CropColorFlower(
           Ic2CropType.redTulip,
           Ic2Blocks.RED_TULIP_CROP,
           new String[] {"Red", "Flower", "Tulip"},
-          DyeColor.RED);
+          DyeColor.RED,
+          Items.RED_TULIP);
   public static CropCard cropOrangeTulip =
       new CropColorFlower(
           Ic2CropType.orangeTulip,
           Ic2Blocks.ORANGE_TULIP_CROP,
           new String[] {"Orange", "Flower", "Tulip"},
-          DyeColor.ORANGE);
+          DyeColor.ORANGE,
+          Items.ORANGE_TULIP);
   public static CropCard cropWhiteTulip =
       new CropColorFlower(
           Ic2CropType.whiteTulip,
           Ic2Blocks.WHITE_TULIP_CROP,
           new String[] {"White", "Flower", "Tulip"},
-          DyeColor.LIGHT_GRAY);
+          DyeColor.LIGHT_GRAY,
+          Items.WHITE_TULIP);
   public static CropCard cropPinkTulip =
       new CropColorFlower(
           Ic2CropType.pinkTulip,
           Ic2Blocks.PINK_TULIP_CROP,
           new String[] {"Pink", "Flower", "Tulip"},
-          DyeColor.PINK);
+          DyeColor.PINK,
+          Items.PINK_TULIP);
+  public static CropCard cropPoplarSapling =
+      new CropBaseSapling(
+          Ic2CropType.poplarSapling,
+          Ic2Blocks.POPLAR_SAPLING_CROP,
+          "seedling",
+          new ItemStack(Items.POPLAR_LOG),
+          new ItemStack(Items.POPLAR_SAPLING));
+  public static CropCard cropMangrovePropagule =
+      new CropBaseSapling(
+          Ic2CropType.mangrovePropagule,
+          Ic2Blocks.MANGROVE_PROPAGULE_CROP,
+          "seedling",
+          new ItemStack(Items.MANGROVE_LOG),
+          new ItemStack(Items.MANGROVE_PROPAGULE));
+  public static CropCard cropAzalea =
+      new CropBaseSapling(
+          Ic2CropType.azalea,
+          Ic2Blocks.AZALEA_CROP,
+          "seedling",
+          new ItemStack(Items.OAK_LOG),
+          new ItemStack(Items.AZALEA));
+  public static CropCard cropFloweringAzalea =
+      new CropBaseSapling(
+          Ic2CropType.floweringAzalea,
+          Ic2Blocks.FLOWERING_AZALEA_CROP,
+          "seedling",
+          new ItemStack(Items.OAK_LOG),
+          new ItemStack(Items.FLOWERING_AZALEA));
+  public static CropCard cropBamboo =
+      new CropPlant(
+          Ic2CropType.bamboo,
+          Ic2Blocks.BAMBOO_CROP,
+          new ItemStack(Items.BAMBOO),
+          9,
+          "Green",
+          "Reed",
+          "Wood");
+  public static CropCard cropSweetBerries =
+      new CropPlant(
+          Ic2CropType.sweetBerries,
+          Ic2Blocks.SWEET_BERRIES_CROP,
+          new ItemStack(Items.SWEET_BERRIES),
+          9,
+          "Red",
+          "Food",
+          "Berry");
+  public static CropCard cropGlowBerries =
+      new CropPlant(
+          Ic2CropType.glowBerries,
+          Ic2Blocks.GLOW_BERRIES_CROP,
+          new ItemStack(Items.GLOW_BERRIES),
+          0,
+          "Orange",
+          "Food",
+          "Vine");
+  public static CropCard cropCrimsonFungus =
+      new CropNetherFungus(
+          Ic2CropType.crimsonFungus,
+          Ic2Blocks.CRIMSON_FUNGUS_CROP,
+          new ItemStack(Items.CRIMSON_STEM),
+          new ItemStack(Items.CRIMSON_FUNGUS));
+  public static CropCard cropWarpedFungus =
+      new CropNetherFungus(
+          Ic2CropType.warpedFungus,
+          Ic2Blocks.WARPED_FUNGUS_CROP,
+          new ItemStack(Items.WARPED_STEM),
+          new ItemStack(Items.WARPED_FUNGUS));
+  public static CropCard cropOpenEyeblossom =
+      new CropPlant(
+          Ic2CropType.openEyeblossom,
+          Ic2Blocks.OPEN_EYEBLOSSOM_CROP,
+          new ItemStack(Items.OPEN_EYEBLOSSOM),
+          12,
+          "Orange",
+          "Flower");
+  public static CropCard cropClosedEyeblossom =
+      new CropPlant(
+          Ic2CropType.closedEyeblossom,
+          Ic2Blocks.CLOSED_EYEBLOSSOM_CROP,
+          new ItemStack(Items.CLOSED_EYEBLOSSOM),
+          12,
+          "Gray",
+          "Flower");
+  public static CropCard cropGoldenDandelion =
+      new CropPlant(
+          Ic2CropType.goldenDandelion,
+          Ic2Blocks.GOLDEN_DANDELION_CROP,
+          new ItemStack(Items.GOLDEN_DANDELION),
+          12,
+          "Yellow",
+          "Flower");
+  public static CropCard cropSunflower =
+      new CropPlant(
+          Ic2CropType.sunflower,
+          Ic2Blocks.SUNFLOWER_CROP,
+          new ItemStack(Items.SUNFLOWER),
+          12,
+          "Yellow",
+          "Flower");
+  public static CropCard cropLilac =
+      new CropPlant(
+          Ic2CropType.lilac,
+          Ic2Blocks.LILAC_CROP,
+          new ItemStack(Items.LILAC),
+          12,
+          "Purple",
+          "Flower");
+  public static CropCard cropPeony =
+      new CropPlant(
+          Ic2CropType.peony,
+          Ic2Blocks.PEONY_CROP,
+          new ItemStack(Items.PEONY),
+          12,
+          "Pink",
+          "Flower");
+  public static CropCard cropRoseBush =
+      new CropPlant(
+          Ic2CropType.roseBush,
+          Ic2Blocks.ROSE_BUSH_CROP,
+          new ItemStack(Items.ROSE_BUSH),
+          12,
+          "Red",
+          "Flower");
+  public static CropCard cropPinkPetals =
+      new CropPlant(
+          Ic2CropType.pinkPetals,
+          Ic2Blocks.PINK_PETALS_CROP,
+          new ItemStack(Items.PINK_PETALS),
+          12,
+          "Pink",
+          "Flower");
+  public static CropCard cropWildflowers =
+      new CropPlant(
+          Ic2CropType.wildflowers,
+          Ic2Blocks.WILDFLOWERS_CROP,
+          new ItemStack(Items.WILDFLOWERS),
+          12,
+          "Yellow",
+          "Flower");
+  public static CropCard cropCactusFlower =
+      new CropPlant(
+          Ic2CropType.cactusFlower,
+          Ic2Blocks.CACTUS_FLOWER_CROP,
+          new ItemStack(Items.CACTUS_FLOWER),
+          12,
+          "Pink",
+          "Flower");
   private final Map<EnvProxy.BiomeType, Integer> humidityBiomeTypeBonus = new IdentityHashMap<>();
   private final Map<EnvProxy.BiomeType, Integer> nutrientBiomeTypeBonus = new IdentityHashMap<>();
   private final Map<ItemStack, BaseSeed> baseSeeds = new HashMap<>();
@@ -530,6 +692,26 @@ public class Ic2Crops extends Crops {
     Crops.instance.registerCrop(cropDarkOakSapling);
     Crops.instance.registerCrop(cropCherrySapling);
     Crops.instance.registerCrop(cropPaleOakSapling);
+    Crops.instance.registerCrop(cropPoplarSapling);
+    Crops.instance.registerCrop(cropMangrovePropagule);
+    Crops.instance.registerCrop(cropAzalea);
+    Crops.instance.registerCrop(cropFloweringAzalea);
+    Crops.instance.registerCrop(cropBamboo);
+    Crops.instance.registerCrop(cropSweetBerries);
+    Crops.instance.registerCrop(cropGlowBerries);
+    Crops.instance.registerCrop(cropCrimsonFungus);
+    Crops.instance.registerCrop(cropWarpedFungus);
+    Crops.instance.registerCrop(cropOpenEyeblossom);
+    Crops.instance.registerCrop(cropClosedEyeblossom);
+    Crops.instance.registerCrop(cropGoldenDandelion);
+    Crops.instance.registerCrop(cropSunflower);
+    Crops.instance.registerCrop(cropLilac);
+    Crops.instance.registerCrop(cropPeony);
+    Crops.instance.registerCrop(cropRoseBush);
+    Crops.instance.registerCrop(cropPinkPetals);
+    Crops.instance.registerCrop(cropWildflowers);
+    Crops.instance.registerCrop(cropCactusFlower);
+
     Crops.instance.registerCrop(cropBlazereed);
     Crops.instance.registerCrop(cropBobsYerUncleRanksBerries);
     Crops.instance.registerCrop(cropCorium);
@@ -595,6 +777,35 @@ public class Ic2Crops extends Crops {
         new ItemStack(Blocks.CHERRY_SAPLING), cropCherrySapling, 0, 1, 1, 1);
     Crops.instance.registerBaseSeed(
         new ItemStack(Blocks.PALE_OAK_SAPLING), cropPaleOakSapling, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.POPLAR_SAPLING), cropPoplarSapling, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.MANGROVE_PROPAGULE), cropMangrovePropagule, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.AZALEA), cropAzalea, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.FLOWERING_AZALEA), cropFloweringAzalea, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.BAMBOO), cropBamboo, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.SWEET_BERRIES), cropSweetBerries, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.GLOW_BERRIES), cropGlowBerries, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.CRIMSON_FUNGUS), cropCrimsonFungus, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.WARPED_FUNGUS), cropWarpedFungus, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.OPEN_EYEBLOSSOM), cropOpenEyeblossom, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.CLOSED_EYEBLOSSOM), cropClosedEyeblossom, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.GOLDEN_DANDELION), cropGoldenDandelion, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.SUNFLOWER), cropSunflower, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.LILAC), cropLilac, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.PEONY), cropPeony, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.ROSE_BUSH), cropRoseBush, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.PINK_PETALS), cropPinkPetals, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(new ItemStack(Items.WILDFLOWERS), cropWildflowers, 0, 1, 1, 1);
+    Crops.instance.registerBaseSeed(
+        new ItemStack(Items.CACTUS_FLOWER), cropCactusFlower, 0, 1, 1, 1);
     Crops.instance.registerBaseSeed(new ItemStack(Ic2Items.MILK_WART), cropMilkWart, 0, 1, 1, 1);
     Crops.instance.registerBaseSeed(
         new ItemStack(Items.TORCHFLOWER_SEEDS), cropTorchflower, 0, 1, 1, 1);

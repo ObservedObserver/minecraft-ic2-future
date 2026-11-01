@@ -917,6 +917,252 @@
     },
     "crop_type=pale_oak_sapling,age=7": {
       "model": "ic2:block/crop/crop"
+    },
+    "crop_type=poplar_sapling,age=0": {
+      "model": "ic2:block/crop/poplar_sapling_0"
+    },
+    "crop_type=poplar_sapling,age=1": {
+      "model": "ic2:block/crop/poplar_sapling_1"
+    },
+    "crop_type=poplar_sapling,age=2": {
+      "model": "ic2:block/crop/poplar_sapling_2"
+    },
+    "crop_type=poplar_sapling,age=3": {
+      "model": "ic2:block/crop/poplar_sapling_3"
+    },
+    "crop_type=poplar_sapling,age=4": {
+      "model": "ic2:block/crop/poplar_sapling_4"
+    },
+    "crop_type=mangrove_propagule,age=0": {
+      "model": "ic2:block/crop/mangrove_propagule_0"
+    },
+    "crop_type=mangrove_propagule,age=1": {
+      "model": "ic2:block/crop/mangrove_propagule_1"
+    },
+    "crop_type=mangrove_propagule,age=2": {
+      "model": "ic2:block/crop/mangrove_propagule_2"
+    },
+    "crop_type=mangrove_propagule,age=3": {
+      "model": "ic2:block/crop/mangrove_propagule_3"
+    },
+    "crop_type=mangrove_propagule,age=4": {
+      "model": "ic2:block/crop/mangrove_propagule_4"
+    },
+    "crop_type=azalea,age=0": {
+      "model": "ic2:block/crop/azalea_0"
+    },
+    "crop_type=azalea,age=1": {
+      "model": "ic2:block/crop/azalea_1"
+    },
+    "crop_type=azalea,age=2": {
+      "model": "ic2:block/crop/azalea_2"
+    },
+    "crop_type=azalea,age=3": {
+      "model": "ic2:block/crop/azalea_3"
+    },
+    "crop_type=azalea,age=4": {
+      "model": "ic2:block/crop/azalea_4"
+    },
+    "crop_type=flowering_azalea,age=0": {
+      "model": "ic2:block/crop/flowering_azalea_0"
+    },
+    "crop_type=flowering_azalea,age=1": {
+      "model": "ic2:block/crop/flowering_azalea_1"
+    },
+    "crop_type=flowering_azalea,age=2": {
+      "model": "ic2:block/crop/flowering_azalea_2"
+    },
+    "crop_type=flowering_azalea,age=3": {
+      "model": "ic2:block/crop/flowering_azalea_3"
+    },
+    "crop_type=flowering_azalea,age=4": {
+      "model": "ic2:block/crop/flowering_azalea_4"
+    },
+    "crop_type=bamboo,age=0": {
+      "model": "ic2:block/crop/bamboo_0"
+    },
+    "crop_type=bamboo,age=1": {
+      "model": "ic2:block/crop/bamboo_1"
+    },
+    "crop_type=bamboo,age=2": {
+      "model": "ic2:block/crop/bamboo_2"
+    },
+    "crop_type=bamboo,age=3": {
+      "model": "ic2:block/crop/bamboo_3"
+    },
+    "crop_type=sweet_berries,age=0": {
+      "model": "ic2:block/crop/sweet_berries_0"
+    },
+    "crop_type=sweet_berries,age=1": {
+      "model": "ic2:block/crop/sweet_berries_1"
+    },
+    "crop_type=sweet_berries,age=2": {
+      "model": "ic2:block/crop/sweet_berries_2"
+    },
+    "crop_type=sweet_berries,age=3": {
+      "model": "ic2:block/crop/sweet_berries_3"
+    },
+    "crop_type=glow_berries,age=0": {
+      "model": "ic2:block/crop/glow_berries_0"
+    },
+    "crop_type=glow_berries,age=1": {
+      "model": "ic2:block/crop/glow_berries_1"
+    },
+    "crop_type=glow_berries,age=2": {
+      "model": "ic2:block/crop/glow_berries_2"
+    },
+    "crop_type=glow_berries,age=3": {
+      "model": "ic2:block/crop/glow_berries_3"
+    },
+    "crop_type=crimson_fungus,age=0": {
+      "model": "ic2:block/crop/crimson_fungus_0"
+    },
+    "crop_type=crimson_fungus,age=1": {
+      "model": "ic2:block/crop/crimson_fungus_1"
+    },
+    "crop_type=crimson_fungus,age=2": {
+      "model": "ic2:block/crop/crimson_fungus_2"
+    },
+    "crop_type=crimson_fungus,age=3": {
+      "model": "ic2:block/crop/crimson_fungus_3"
+    },
+    "crop_type=crimson_fungus,age=4": {
+      "model": "ic2:block/crop/crimson_fungus_4"
+    },
+    "crop_type=warped_fungus,age=0": {
+      "model": "ic2:block/crop/warped_fungus_0"
+    },
+    "crop_type=warped_fungus,age=1": {
+      "model": "ic2:block/crop/warped_fungus_1"
+    },
+    "crop_type=warped_fungus,age=2": {
+      "model": "ic2:block/crop/warped_fungus_2"
+    },
+    "crop_type=warped_fungus,age=3": {
+      "model": "ic2:block/crop/warped_fungus_3"
+    },
+    "crop_type=warped_fungus,age=4": {
+      "model": "ic2:block/crop/warped_fungus_4"
+    },
+    "crop_type=open_eyeblossom,age=0": {
+      "model": "ic2:block/crop/open_eyeblossom_0"
+    },
+    "crop_type=open_eyeblossom,age=1": {
+      "model": "ic2:block/crop/open_eyeblossom_1"
+    },
+    "crop_type=open_eyeblossom,age=2": {
+      "model": "ic2:block/crop/open_eyeblossom_2"
+    },
+    "crop_type=open_eyeblossom,age=3": {
+      "model": "ic2:block/crop/open_eyeblossom_3"
+    },
+    "crop_type=closed_eyeblossom,age=0": {
+      "model": "ic2:block/crop/closed_eyeblossom_0"
+    },
+    "crop_type=closed_eyeblossom,age=1": {
+      "model": "ic2:block/crop/closed_eyeblossom_1"
+    },
+    "crop_type=closed_eyeblossom,age=2": {
+      "model": "ic2:block/crop/closed_eyeblossom_2"
+    },
+    "crop_type=closed_eyeblossom,age=3": {
+      "model": "ic2:block/crop/closed_eyeblossom_3"
+    },
+    "crop_type=golden_dandelion,age=0": {
+      "model": "ic2:block/crop/golden_dandelion_0"
+    },
+    "crop_type=golden_dandelion,age=1": {
+      "model": "ic2:block/crop/golden_dandelion_1"
+    },
+    "crop_type=golden_dandelion,age=2": {
+      "model": "ic2:block/crop/golden_dandelion_2"
+    },
+    "crop_type=golden_dandelion,age=3": {
+      "model": "ic2:block/crop/golden_dandelion_3"
+    },
+    "crop_type=sunflower,age=0": {
+      "model": "ic2:block/crop/sunflower_0"
+    },
+    "crop_type=sunflower,age=1": {
+      "model": "ic2:block/crop/sunflower_1"
+    },
+    "crop_type=sunflower,age=2": {
+      "model": "ic2:block/crop/sunflower_2"
+    },
+    "crop_type=sunflower,age=3": {
+      "model": "ic2:block/crop/sunflower_3"
+    },
+    "crop_type=lilac,age=0": {
+      "model": "ic2:block/crop/lilac_0"
+    },
+    "crop_type=lilac,age=1": {
+      "model": "ic2:block/crop/lilac_1"
+    },
+    "crop_type=lilac,age=2": {
+      "model": "ic2:block/crop/lilac_2"
+    },
+    "crop_type=lilac,age=3": {
+      "model": "ic2:block/crop/lilac_3"
+    },
+    "crop_type=peony,age=0": {
+      "model": "ic2:block/crop/peony_0"
+    },
+    "crop_type=peony,age=1": {
+      "model": "ic2:block/crop/peony_1"
+    },
+    "crop_type=peony,age=2": {
+      "model": "ic2:block/crop/peony_2"
+    },
+    "crop_type=peony,age=3": {
+      "model": "ic2:block/crop/peony_3"
+    },
+    "crop_type=rose_bush,age=0": {
+      "model": "ic2:block/crop/rose_bush_0"
+    },
+    "crop_type=rose_bush,age=1": {
+      "model": "ic2:block/crop/rose_bush_1"
+    },
+    "crop_type=rose_bush,age=2": {
+      "model": "ic2:block/crop/rose_bush_2"
+    },
+    "crop_type=rose_bush,age=3": {
+      "model": "ic2:block/crop/rose_bush_3"
+    },
+    "crop_type=pink_petals,age=0": {
+      "model": "ic2:block/crop/pink_petals_0"
+    },
+    "crop_type=pink_petals,age=1": {
+      "model": "ic2:block/crop/pink_petals_1"
+    },
+    "crop_type=pink_petals,age=2": {
+      "model": "ic2:block/crop/pink_petals_2"
+    },
+    "crop_type=pink_petals,age=3": {
+      "model": "ic2:block/crop/pink_petals_3"
+    },
+    "crop_type=wildflowers,age=0": {
+      "model": "ic2:block/crop/wildflowers_0"
+    },
+    "crop_type=wildflowers,age=1": {
+      "model": "ic2:block/crop/wildflowers_1"
+    },
+    "crop_type=wildflowers,age=2": {
+      "model": "ic2:block/crop/wildflowers_2"
+    },
+    "crop_type=wildflowers,age=3": {
+      "model": "ic2:block/crop/wildflowers_3"
+    },
+    "crop_type=cactus_flower,age=0": {
+      "model": "ic2:block/crop/cactus_flower_0"
+    },
+    "crop_type=cactus_flower,age=1": {
+      "model": "ic2:block/crop/cactus_flower_1"
+    },
+    "crop_type=cactus_flower,age=2": {
+      "model": "ic2:block/crop/cactus_flower_2"
+    },
+    "crop_type=cactus_flower,age=3": {
+      "model": "ic2:block/crop/cactus_flower_3"
     }
   }
 }

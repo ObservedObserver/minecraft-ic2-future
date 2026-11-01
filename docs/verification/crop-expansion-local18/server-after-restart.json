@@ -1,0 +1,90 @@
+{
+  "phase": "verify",
+  "crop_count": 19,
+  "results": [
+    {
+      "command": "tick freeze",
+      "result": "The game is frozen\n"
+    },
+    {
+      "command": "forceload add 0 0 31 15",
+      "result": "No chunks were marked for force loading\n"
+    },
+    {
+      "command": "execute if block 0 64 0 ic2:poplar_sapling_crop[age=4] if data block 0 64 0 {cropOwner:\"ic2\",cropId:\"poplar_sapling\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[0].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"poplar_sapling\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 1 64 0 ic2:mangrove_propagule_crop[age=4] if data block 1 64 0 {cropOwner:\"ic2\",cropId:\"mangrove_propagule\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[1].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"mangrove_propagule\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 2 64 0 ic2:azalea_crop[age=4] if data block 2 64 0 {cropOwner:\"ic2\",cropId:\"azalea\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[2].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"azalea\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 3 64 0 ic2:flowering_azalea_crop[age=4] if data block 3 64 0 {cropOwner:\"ic2\",cropId:\"flowering_azalea\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[3].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"flowering_azalea\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 4 64 0 ic2:bamboo_crop[age=3] if data block 4 64 0 {cropOwner:\"ic2\",cropId:\"bamboo\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[4].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"bamboo\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 5 64 0 ic2:sweet_berries_crop[age=3] if data block 5 64 0 {cropOwner:\"ic2\",cropId:\"sweet_berries\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[5].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"sweet_berries\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 6 64 0 ic2:glow_berries_crop[age=3] if data block 6 64 0 {cropOwner:\"ic2\",cropId:\"glow_berries\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[6].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"glow_berries\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 7 64 0 ic2:crimson_fungus_crop[age=4] if data block 7 64 0 {cropOwner:\"ic2\",cropId:\"crimson_fungus\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[7].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"crimson_fungus\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 8 64 0 ic2:warped_fungus_crop[age=4] if data block 8 64 0 {cropOwner:\"ic2\",cropId:\"warped_fungus\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[8].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"warped_fungus\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 9 64 0 ic2:open_eyeblossom_crop[age=3] if data block 9 64 0 {cropOwner:\"ic2\",cropId:\"open_eyeblossom\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[9].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"open_eyeblossom\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 10 64 0 ic2:closed_eyeblossom_crop[age=3] if data block 10 64 0 {cropOwner:\"ic2\",cropId:\"closed_eyeblossom\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[10].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"closed_eyeblossom\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 11 64 0 ic2:golden_dandelion_crop[age=3] if data block 11 64 0 {cropOwner:\"ic2\",cropId:\"golden_dandelion\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[11].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"golden_dandelion\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 12 64 0 ic2:sunflower_crop[age=3] if data block 12 64 0 {cropOwner:\"ic2\",cropId:\"sunflower\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[12].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"sunflower\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 13 64 0 ic2:lilac_crop[age=3] if data block 13 64 0 {cropOwner:\"ic2\",cropId:\"lilac\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[13].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"lilac\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 14 64 0 ic2:peony_crop[age=3] if data block 14 64 0 {cropOwner:\"ic2\",cropId:\"peony\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[14].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"peony\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 15 64 0 ic2:rose_bush_crop[age=3] if data block 15 64 0 {cropOwner:\"ic2\",cropId:\"rose_bush\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[15].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"rose_bush\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 16 64 0 ic2:pink_petals_crop[age=3] if data block 16 64 0 {cropOwner:\"ic2\",cropId:\"pink_petals\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[16].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"pink_petals\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 17 64 0 ic2:wildflowers_crop[age=3] if data block 17 64 0 {cropOwner:\"ic2\",cropId:\"wildflowers\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[17].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"wildflowers\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 18 64 0 ic2:cactus_flower_crop[age=3] if data block 18 64 0 {cropOwner:\"ic2\",cropId:\"cactus_flower\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[18].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"cactus_flower\", resistance: 13b, gain: 11b}\n"
+    }
+  ]
+}

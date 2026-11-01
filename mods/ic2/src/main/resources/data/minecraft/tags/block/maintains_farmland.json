@@ -68,6 +68,25 @@
     "ic2:red_tulip_crop",
     "ic2:orange_tulip_crop",
     "ic2:white_tulip_crop",
-    "ic2:pink_tulip_crop"
+    "ic2:pink_tulip_crop",
+    "ic2:poplar_sapling_crop",
+    "ic2:mangrove_propagule_crop",
+    "ic2:azalea_crop",
+    "ic2:flowering_azalea_crop",
+    "ic2:bamboo_crop",
+    "ic2:sweet_berries_crop",
+    "ic2:glow_berries_crop",
+    "ic2:crimson_fungus_crop",
+    "ic2:warped_fungus_crop",
+    "ic2:open_eyeblossom_crop",
+    "ic2:closed_eyeblossom_crop",
+    "ic2:golden_dandelion_crop",
+    "ic2:sunflower_crop",
+    "ic2:lilac_crop",
+    "ic2:peony_crop",
+    "ic2:rose_bush_crop",
+    "ic2:pink_petals_crop",
+    "ic2:wildflowers_crop",
+    "ic2:cactus_flower_crop"
   ]
 }

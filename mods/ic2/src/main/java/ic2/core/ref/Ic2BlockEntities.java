@@ -405,6 +405,44 @@ public final class Ic2BlockEntities {
       register("white_tulip_crop", TileEntityCrop::new, Ic2Blocks.WHITE_TULIP_CROP);
   public static final BlockEntityType<TileEntityCrop> PINK_TULIP_CROP =
       register("pink_tulip_crop", TileEntityCrop::new, Ic2Blocks.PINK_TULIP_CROP);
+  public static final BlockEntityType<TileEntityCrop> POPLAR_SAPLING_CROP =
+      register("poplar_sapling_crop", TileEntityCrop::new, Ic2Blocks.POPLAR_SAPLING_CROP);
+  public static final BlockEntityType<TileEntityCrop> MANGROVE_PROPAGULE_CROP =
+      register("mangrove_propagule_crop", TileEntityCrop::new, Ic2Blocks.MANGROVE_PROPAGULE_CROP);
+  public static final BlockEntityType<TileEntityCrop> AZALEA_CROP =
+      register("azalea_crop", TileEntityCrop::new, Ic2Blocks.AZALEA_CROP);
+  public static final BlockEntityType<TileEntityCrop> FLOWERING_AZALEA_CROP =
+      register("flowering_azalea_crop", TileEntityCrop::new, Ic2Blocks.FLOWERING_AZALEA_CROP);
+  public static final BlockEntityType<TileEntityCrop> BAMBOO_CROP =
+      register("bamboo_crop", TileEntityCrop::new, Ic2Blocks.BAMBOO_CROP);
+  public static final BlockEntityType<TileEntityCrop> SWEET_BERRIES_CROP =
+      register("sweet_berries_crop", TileEntityCrop::new, Ic2Blocks.SWEET_BERRIES_CROP);
+  public static final BlockEntityType<TileEntityCrop> GLOW_BERRIES_CROP =
+      register("glow_berries_crop", TileEntityCrop::new, Ic2Blocks.GLOW_BERRIES_CROP);
+  public static final BlockEntityType<TileEntityCrop> CRIMSON_FUNGUS_CROP =
+      register("crimson_fungus_crop", TileEntityCrop::new, Ic2Blocks.CRIMSON_FUNGUS_CROP);
+  public static final BlockEntityType<TileEntityCrop> WARPED_FUNGUS_CROP =
+      register("warped_fungus_crop", TileEntityCrop::new, Ic2Blocks.WARPED_FUNGUS_CROP);
+  public static final BlockEntityType<TileEntityCrop> OPEN_EYEBLOSSOM_CROP =
+      register("open_eyeblossom_crop", TileEntityCrop::new, Ic2Blocks.OPEN_EYEBLOSSOM_CROP);
+  public static final BlockEntityType<TileEntityCrop> CLOSED_EYEBLOSSOM_CROP =
+      register("closed_eyeblossom_crop", TileEntityCrop::new, Ic2Blocks.CLOSED_EYEBLOSSOM_CROP);
+  public static final BlockEntityType<TileEntityCrop> GOLDEN_DANDELION_CROP =
+      register("golden_dandelion_crop", TileEntityCrop::new, Ic2Blocks.GOLDEN_DANDELION_CROP);
+  public static final BlockEntityType<TileEntityCrop> SUNFLOWER_CROP =
+      register("sunflower_crop", TileEntityCrop::new, Ic2Blocks.SUNFLOWER_CROP);
+  public static final BlockEntityType<TileEntityCrop> LILAC_CROP =
+      register("lilac_crop", TileEntityCrop::new, Ic2Blocks.LILAC_CROP);
+  public static final BlockEntityType<TileEntityCrop> PEONY_CROP =
+      register("peony_crop", TileEntityCrop::new, Ic2Blocks.PEONY_CROP);
+  public static final BlockEntityType<TileEntityCrop> ROSE_BUSH_CROP =
+      register("rose_bush_crop", TileEntityCrop::new, Ic2Blocks.ROSE_BUSH_CROP);
+  public static final BlockEntityType<TileEntityCrop> PINK_PETALS_CROP =
+      register("pink_petals_crop", TileEntityCrop::new, Ic2Blocks.PINK_PETALS_CROP);
+  public static final BlockEntityType<TileEntityCrop> WILDFLOWERS_CROP =
+      register("wildflowers_crop", TileEntityCrop::new, Ic2Blocks.WILDFLOWERS_CROP);
+  public static final BlockEntityType<TileEntityCrop> CACTUS_FLOWER_CROP =
+      register("cactus_flower_crop", TileEntityCrop::new, Ic2Blocks.CACTUS_FLOWER_CROP);
   public static final BlockEntityType<TileEntityFermenter> FERMENTER =
       register("fermenter", TileEntityFermenter::new, Ic2Blocks.FERMENTER);
 

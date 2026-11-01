@@ -1429,10 +1429,10 @@ public class CropGameTests {
         });
   }
 
-  // every small vanilla dye flower is a base seed for its own color crop; like poppy/dandelion
+  // every existing small vanilla flower is a base seed for its own crop; like poppy/dandelion
   // they plant already mature (size 3) and consume one flower
   @GameTest(template = EMPTY)
-  public static void dyeFlowerItemsPlantMatureColorCrops(GameTestHelper helper) {
+  public static void flowerItemsPlantMatureCrops(GameTestHelper helper) {
     Object[][] flowers = {
       {Items.CORNFLOWER, Ic2Crops.cropCornflower},
       {Items.LILY_OF_THE_VALLEY, Ic2Crops.cropLilyOfTheValley},
@@ -1476,9 +1476,9 @@ public class CropGameTests {
     helper.succeed();
   }
 
-  // an immature dye flower crop (below max age) must not be harvestable
+  // an immature flower crop (below max age) must not be harvestable
   @GameTest(template = EMPTY)
-  public static void immatureDyeFlowerCannotBeHarvested(GameTestHelper helper) {
+  public static void immatureFlowerCannotBeHarvested(GameTestHelper helper) {
     TileEntityCrop crop = plant(helper, CROP_POS, Ic2Crops.cropWitherRose, 2, 0, 31, 0);
     Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
@@ -1488,18 +1488,17 @@ public class CropGameTests {
     helper.assertFalse(
         crop.rightClick(player, InteractionHand.MAIN_HAND),
         "right-clicking an immature wither rose crop must not harvest");
-    helper.assertItemEntityNotPresent(
-        Items.DYE.pick(net.minecraft.world.item.DyeColor.BLACK), CROP_POS, 2.0);
+    helper.assertItemEntityNotPresent(Items.WITHER_ROSE, CROP_POS, 2.0);
     helper.assertValueEqual(
         cropAt(helper, CROP_POS).getCurrentAge(), 2, "wither rose age after the rejected harvest");
 
     helper.succeed();
   }
 
-  // harvesting a mature dye flower crop drops its vanilla recipe dye and resets the crop to
+  // harvesting a mature flower crop drops its flower item and resets the crop to
   // age 2, below the harvest threshold, so an immediate second harvest must fail
   @GameTest(template = EMPTY)
-  public static void matureDyeFlowerHarvestDropsItsDye(GameTestHelper helper) {
+  public static void matureFlowerHarvestDropsItsFlower(GameTestHelper helper) {
     TileEntityCrop crop = plant(helper, CROP_POS, Ic2Crops.cropCornflower, 3, 0, 31, 0);
     Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
@@ -1514,9 +1513,8 @@ public class CropGameTests {
       harvested = cropAt(helper, CROP_POS).rightClick(player, InteractionHand.MAIN_HAND);
     }
 
-    helper.assertTrue(harvested, "right-clicking a mature cornflower crop should drop dye");
-    helper.assertItemEntityPresent(
-        Items.DYE.pick(net.minecraft.world.item.DyeColor.BLUE), CROP_POS, 2.0);
+    helper.assertTrue(harvested, "right-clicking a mature cornflower crop should drop flowers");
+    helper.assertItemEntityPresent(Items.CORNFLOWER, CROP_POS, 2.0);
 
     TileEntityCrop remainder = cropAt(helper, CROP_POS);
     helper.assertTrue(
@@ -1530,9 +1528,9 @@ public class CropGameTests {
     helper.succeed();
   }
 
-  // the crop harvester collects the dye gains of a mature dye flower crop
+  // the crop harvester collects the plant gains of a mature flower crop
   @GameTest(template = EMPTY, timeoutTicks = 400)
-  public static void cropHarvesterCollectsDyeFlowerGains(GameTestHelper helper) {
+  public static void cropHarvesterCollectsFlowerGains(GameTestHelper helper) {
     BlockPos machinePos = new BlockPos(1, 1, 1);
     BlockPos cropPos = new BlockPos(0, 1, 1);
     helper.setBlock(machinePos, Ic2Blocks.CROP_HARVESTER);
@@ -1559,10 +1557,8 @@ public class CropGameTests {
 
     helper.succeedWhen(
         () -> {
-          if (!slotContains(
-              te.contentSlot, Items.DYE.pick(net.minecraft.world.item.DyeColor.BLUE))) {
-            helper.assertItemEntityPresent(
-                Items.DYE.pick(net.minecraft.world.item.DyeColor.BLUE), cropPos, 3.0);
+          if (!slotContains(te.contentSlot, Items.CORNFLOWER)) {
+            helper.assertItemEntityPresent(Items.CORNFLOWER, cropPos, 3.0);
           }
         });
   }

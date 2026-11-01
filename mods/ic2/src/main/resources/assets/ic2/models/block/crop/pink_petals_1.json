@@ -1,0 +1,42 @@
+{
+  "render_type": "cutout_mipped",
+  "textures": {
+    "particle": "minecraft:block/pink_petals",
+    "flowerbed": "minecraft:block/pink_petals"
+  },
+  "elements": [
+    {
+      "from": [
+        3.667,
+        1,
+        3.667
+      ],
+      "to": [
+        12.333,
+        1,
+        12.333
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flowerbed"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flowerbed"
+        }
+      }
+    }
+  ]
+}

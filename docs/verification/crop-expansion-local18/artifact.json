@@ -1,0 +1,28 @@
+{
+  "version": "26.3.0-local.18",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "jar_bytes": 8405157,
+  "jar_sha256": "17eea23b4c25480f69aadc448c37fa2300cb7ce1d4224bef2bc3e2070ef0f329",
+  "binary_copies": {
+    "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.18.jar": "17eea23b4c25480f69aadc448c37fa2300cb7ce1d4224bef2bc3e2070ef0f329",
+    ".local/crop-expansion/server/mods/ic2-neoforge-26.3.0-local.18.jar": "17eea23b4c25480f69aadc448c37fa2300cb7ce1d4224bef2bc3e2070ef0f329",
+    ".local/crop-expansion/client/mods/ic2-neoforge-26.3.0-local.18.jar": "17eea23b4c25480f69aadc448c37fa2300cb7ce1d4224bef2bc3e2070ef0f329"
+  },
+  "exploded_entries_identical_to_jar": 8055,
+  "disposable_probe_excluded": true,
+  "source_sha256": {
+    "mods/ic2/gradle.properties": "36616a7bc744811b3f1022136b37e0f010f76bc66d49d36f9ef5d05e29a095b1",
+    "tools/crop_assets.py": "af2fb0764b0f2eeec8bde56c30e10c262d8ae1363cd860f6d631e0b7eae23675",
+    "mods/ic2/src/main/java/ic2/core/crop/Ic2CropType.java": "7b872055cf2fdaf80bb0fb503aa58caa495dc9c0d03ce5a72bd1a426f5322c90",
+    "mods/ic2/src/main/java/ic2/core/crop/Ic2Crops.java": "1163c7b7ae80032a720f6e04ebdb0bd7d9751d696fb228f6d7702a95d480d31c",
+    "mods/ic2/src/main/java/ic2/core/crop/cropcard/CropColorFlower.java": "1d4dc1a527aad8182931d014f63946e4145eae9f510f8d3003cc88cc32cdae1f",
+    "mods/ic2/src/main/java/ic2/core/crop/cropcard/CropPlant.java": "65fc2ad69ad2c09c788b11a6f17a9b775e4ec0c2e430c022392212a4b98dce19",
+    "mods/ic2/src/main/java/ic2/core/crop/cropcard/CropNetherFungus.java": "00aef86b68625975faa286b2e39275480709eac90d97e0c36c03703fd07fea8e",
+    "mods/ic2/src/main/java/ic2/core/ref/Ic2Blocks.java": "98f2dadd5d6487dc512ee0df5379566a2c1af201c7d14ced446a43b405114e3e",
+    "mods/ic2/src/main/java/ic2/core/ref/Ic2BlockEntities.java": "cb30ef7554fdfa313920d4b170c6813bbad14956684fd3c23ceb4409ab2ea167",
+    "mods/ic2/src/main/java/ic2/core/gametest/Ic2GameTests.java": "734910e7b78c961764f7216c9ab3a5358893ff6f7fe2a205c2db06831c97f602",
+    "mods/ic2/src/main/java/ic2/core/gametest/CropGameTests.java": "2476f8ccf2853f0e57b215f14051a472afb93a702a9a77f18de0d36c1eac8293",
+    "mods/ic2/src/main/java/ic2/core/gametest/ModernPlantGameTests.java": "6cb220384c579329a5f140797306d9a021f133bfd3ae9d079436339d05cc5247"
+  }
+}

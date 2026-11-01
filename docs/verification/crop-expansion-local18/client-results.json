@@ -1,0 +1,576 @@
+{
+  "planting_cases": 19,
+  "results": [
+    {
+      "command": "tick unfreeze",
+      "result": "The game is running normally\n"
+    },
+    {
+      "command": "time set noon",
+      "result": "Set minecraft:overworld to time marker minecraft:noon\n"
+    },
+    {
+      "command": "weather clear",
+      "result": "Set the weather to clear\n"
+    },
+    {
+      "command": "gamemode survival CropVerifier2",
+      "result": "Set CropVerifier2's game mode to Survival Mode\n"
+    },
+    {
+      "command": "fill -2 63 2 22 63 18 minecraft:stone",
+      "result": "No blocks were filled\n"
+    },
+    {
+      "command": "fill 0 62 4 20 62 4 minecraft:stone",
+      "result": "No blocks were filled\n"
+    },
+    {
+      "command": "fill 0 63 4 20 63 4 minecraft:farmland[moisture=7]",
+      "result": "Successfully filled 21 block(s)\n"
+    },
+    {
+      "command": "setblock 0 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 0, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 0.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 0.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:poplar_sapling 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Poplar Sapling]\n"
+    },
+    {
+      "action": "plant-poplar_sapling",
+      "response": {
+        "ok": true,
+        "block": "ic2:poplar_sapling_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 0 64 4 ic2:poplar_sapling_crop[age=0] if data block 0 64 4 {cropOwner:\"ic2\",cropId:\"poplar_sapling\"} run say verified-poplar_sapling",
+      "result": ""
+    },
+    {
+      "command": "setblock 1 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 1, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 1.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 1.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:mangrove_propagule 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Mangrove Propagule]\n"
+    },
+    {
+      "action": "plant-mangrove_propagule",
+      "response": {
+        "ok": true,
+        "block": "ic2:mangrove_propagule_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 1 64 4 ic2:mangrove_propagule_crop[age=0] if data block 1 64 4 {cropOwner:\"ic2\",cropId:\"mangrove_propagule\"} run say verified-mangrove_propagule",
+      "result": ""
+    },
+    {
+      "command": "setblock 2 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 2, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 2.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 2.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:azalea 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Azalea]\n"
+    },
+    {
+      "action": "plant-azalea",
+      "response": {
+        "ok": true,
+        "block": "ic2:azalea_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 2 64 4 ic2:azalea_crop[age=0] if data block 2 64 4 {cropOwner:\"ic2\",cropId:\"azalea\"} run say verified-azalea",
+      "result": ""
+    },
+    {
+      "command": "setblock 3 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 3, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 3.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 3.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:flowering_azalea 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Flowering Azalea]\n"
+    },
+    {
+      "action": "plant-flowering_azalea",
+      "response": {
+        "ok": true,
+        "block": "ic2:flowering_azalea_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 3 64 4 ic2:flowering_azalea_crop[age=0] if data block 3 64 4 {cropOwner:\"ic2\",cropId:\"flowering_azalea\"} run say verified-flowering_azalea",
+      "result": ""
+    },
+    {
+      "command": "setblock 4 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 4, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 4.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 4.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:bamboo 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Bamboo]\n"
+    },
+    {
+      "action": "plant-bamboo",
+      "response": {
+        "ok": true,
+        "block": "ic2:bamboo_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 4 64 4 ic2:bamboo_crop[age=0] if data block 4 64 4 {cropOwner:\"ic2\",cropId:\"bamboo\"} run say verified-bamboo",
+      "result": ""
+    },
+    {
+      "command": "setblock 5 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 5, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 5.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 5.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:sweet_berries 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Sweet Berries]\n"
+    },
+    {
+      "action": "plant-sweet_berries",
+      "response": {
+        "ok": true,
+        "block": "ic2:sweet_berries_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 5 64 4 ic2:sweet_berries_crop[age=0] if data block 5 64 4 {cropOwner:\"ic2\",cropId:\"sweet_berries\"} run say verified-sweet_berries",
+      "result": ""
+    },
+    {
+      "command": "setblock 6 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 6, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 6.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 6.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:glow_berries 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Glow Berries]\n"
+    },
+    {
+      "action": "plant-glow_berries",
+      "response": {
+        "ok": true,
+        "block": "ic2:glow_berries_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 6 64 4 ic2:glow_berries_crop[age=0] if data block 6 64 4 {cropOwner:\"ic2\",cropId:\"glow_berries\"} run say verified-glow_berries",
+      "result": ""
+    },
+    {
+      "command": "setblock 7 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 7, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 7.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 7.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:crimson_fungus 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Crimson Fungus]\n"
+    },
+    {
+      "action": "plant-crimson_fungus",
+      "response": {
+        "ok": true,
+        "block": "ic2:crimson_fungus_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 7 64 4 ic2:crimson_fungus_crop[age=0] if data block 7 64 4 {cropOwner:\"ic2\",cropId:\"crimson_fungus\"} run say verified-crimson_fungus",
+      "result": ""
+    },
+    {
+      "command": "setblock 8 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 8, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 8.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 8.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:warped_fungus 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Warped Fungus]\n"
+    },
+    {
+      "action": "plant-warped_fungus",
+      "response": {
+        "ok": true,
+        "block": "ic2:warped_fungus_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 8 64 4 ic2:warped_fungus_crop[age=0] if data block 8 64 4 {cropOwner:\"ic2\",cropId:\"warped_fungus\"} run say verified-warped_fungus",
+      "result": ""
+    },
+    {
+      "command": "setblock 9 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 9, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 9.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 9.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:open_eyeblossom 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Open Eyeblossom]\n"
+    },
+    {
+      "action": "plant-open_eyeblossom",
+      "response": {
+        "ok": true,
+        "block": "ic2:open_eyeblossom_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 9 64 4 ic2:open_eyeblossom_crop[age=0] if data block 9 64 4 {cropOwner:\"ic2\",cropId:\"open_eyeblossom\"} run say verified-open_eyeblossom",
+      "result": ""
+    },
+    {
+      "command": "setblock 10 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 10, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 10.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 10.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:closed_eyeblossom 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Closed Eyeblossom]\n"
+    },
+    {
+      "action": "plant-closed_eyeblossom",
+      "response": {
+        "ok": true,
+        "block": "ic2:closed_eyeblossom_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 10 64 4 ic2:closed_eyeblossom_crop[age=0] if data block 10 64 4 {cropOwner:\"ic2\",cropId:\"closed_eyeblossom\"} run say verified-closed_eyeblossom",
+      "result": ""
+    },
+    {
+      "command": "setblock 11 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 11, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 11.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 11.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:golden_dandelion 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Golden Dandelion]\n"
+    },
+    {
+      "action": "plant-golden_dandelion",
+      "response": {
+        "ok": true,
+        "block": "ic2:golden_dandelion_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 11 64 4 ic2:golden_dandelion_crop[age=0] if data block 11 64 4 {cropOwner:\"ic2\",cropId:\"golden_dandelion\"} run say verified-golden_dandelion",
+      "result": ""
+    },
+    {
+      "command": "setblock 12 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 12, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 12.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 12.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:sunflower 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Sunflower]\n"
+    },
+    {
+      "action": "plant-sunflower",
+      "response": {
+        "ok": true,
+        "block": "ic2:sunflower_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 12 64 4 ic2:sunflower_crop[age=0] if data block 12 64 4 {cropOwner:\"ic2\",cropId:\"sunflower\"} run say verified-sunflower",
+      "result": ""
+    },
+    {
+      "command": "setblock 13 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 13, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 13.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 13.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:lilac 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Lilac]\n"
+    },
+    {
+      "action": "plant-lilac",
+      "response": {
+        "ok": true,
+        "block": "ic2:lilac_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 13 64 4 ic2:lilac_crop[age=0] if data block 13 64 4 {cropOwner:\"ic2\",cropId:\"lilac\"} run say verified-lilac",
+      "result": ""
+    },
+    {
+      "command": "setblock 14 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 14, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 14.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 14.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:peony 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Peony]\n"
+    },
+    {
+      "action": "plant-peony",
+      "response": {
+        "ok": true,
+        "block": "ic2:peony_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 14 64 4 ic2:peony_crop[age=0] if data block 14 64 4 {cropOwner:\"ic2\",cropId:\"peony\"} run say verified-peony",
+      "result": ""
+    },
+    {
+      "command": "setblock 15 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 15, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 15.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 15.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:rose_bush 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Rose Bush]\n"
+    },
+    {
+      "action": "plant-rose_bush",
+      "response": {
+        "ok": true,
+        "block": "ic2:rose_bush_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 15 64 4 ic2:rose_bush_crop[age=0] if data block 15 64 4 {cropOwner:\"ic2\",cropId:\"rose_bush\"} run say verified-rose_bush",
+      "result": ""
+    },
+    {
+      "command": "setblock 16 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 16, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 16.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 16.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:pink_petals 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Pink Petals]\n"
+    },
+    {
+      "action": "plant-pink_petals",
+      "response": {
+        "ok": true,
+        "block": "ic2:pink_petals_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 16 64 4 ic2:pink_petals_crop[age=0] if data block 16 64 4 {cropOwner:\"ic2\",cropId:\"pink_petals\"} run say verified-pink_petals",
+      "result": ""
+    },
+    {
+      "command": "setblock 17 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 17, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 17.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 17.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:wildflowers 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Wildflowers]\n"
+    },
+    {
+      "action": "plant-wildflowers",
+      "response": {
+        "ok": true,
+        "block": "ic2:wildflowers_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 17 64 4 ic2:wildflowers_crop[age=0] if data block 17 64 4 {cropOwner:\"ic2\",cropId:\"wildflowers\"} run say verified-wildflowers",
+      "result": ""
+    },
+    {
+      "command": "setblock 18 64 4 ic2:crop_stick[crossing_base=false]",
+      "result": "Changed the block at 18, 64, 4\n"
+    },
+    {
+      "command": "tp CropVerifier2 18.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 18.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:cactus_flower 2",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Cactus Flower]\n"
+    },
+    {
+      "action": "plant-cactus_flower",
+      "response": {
+        "ok": true,
+        "block": "ic2:cactus_flower_crop",
+        "count": 1,
+        "age": 0,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute if block 18 64 4 ic2:cactus_flower_crop[age=0] if data block 18 64 4 {cropOwner:\"ic2\",cropId:\"cactus_flower\"} run say verified-cactus_flower",
+      "result": ""
+    },
+    {
+      "command": "tp CropVerifier2 11.5 65 6.5 180 50",
+      "result": "Teleported CropVerifier2 to 11.500000, 65.000000, 6.500000\n"
+    },
+    {
+      "command": "kill @e[type=minecraft:item]",
+      "result": "Killed Golden Dandelion\n"
+    },
+    {
+      "command": "item replace entity CropVerifier2 hotbar.0 with minecraft:air",
+      "result": "Replaced 1 slot(s) on CropVerifier2 with [Air]\n"
+    },
+    {
+      "command": "setblock 11 64 4 ic2:golden_dandelion_crop[age=3]",
+      "result": "Changed the block at 11, 64, 4\n"
+    },
+    {
+      "command": "data merge block 11 64 4 {statGrowth:1b,statGain:31b,statResistance:1b,currentAge:3b}",
+      "result": "Modified block data of 11, 64, 4\n"
+    },
+    {
+      "action": "harvest-golden-dandelion-0",
+      "response": {
+        "ok": true,
+        "block": "ic2:golden_dandelion_crop",
+        "count": 0,
+        "age": 2,
+        "ticks": 11
+      }
+    },
+    {
+      "command": "execute as @e[type=minecraft:item,x=11,y=64,z=4,distance=..2,nbt={Item:{id:\"minecraft:golden_dandelion\"}}] run data get entity @s Item.id",
+      "result": "Golden Dandelion has the following entity data: \"minecraft:golden_dandelion\"\n"
+    },
+    {
+      "command": "gamemode creative CropVerifier2",
+      "result": "Set CropVerifier2's game mode to Creative Mode\n"
+    },
+    {
+      "command": "tp CropVerifier2 9.5 65 16.5 180 8",
+      "result": "Teleported CropVerifier2 to 9.500000, 65.000000, 16.500000\n"
+    },
+    {
+      "action": "screenshot",
+      "response": {
+        "ok": true,
+        "screenshot": true
+      }
+    }
+  ]
+}

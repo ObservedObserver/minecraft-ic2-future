@@ -1,0 +1,629 @@
+{
+  "scope": "Static source registration and locked-release resource inventory; no runtime test",
+  "minecraft_version": {
+    "id": "26.3",
+    "name": "26.3",
+    "world_version": 5023,
+    "series_id": "main",
+    "protocol_version": 777,
+    "pack_version": {
+      "resource_major": 97,
+      "resource_minor": 1,
+      "data_major": 121,
+      "data_minor": 0
+    },
+    "build_time": "2026-09-15T11:20:48+00:00",
+    "java_component": "java-runtime-epsilon",
+    "java_version": 25,
+    "stable": true,
+    "use_editor": false
+  },
+  "minecraft_client_sha256": "4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d",
+  "source_sha256": {
+    "mods/ic2/src/main/java/ic2/core/crop/Ic2Crops.java": "1163c7b7ae80032a720f6e04ebdb0bd7d9751d696fb228f6d7702a95d480d31c",
+    "mods/twilightforest/src/generated/resources/data/minecraft/tags/item/saplings.json": "0a98e3e7f2e1d434154371bb92521fdd1b9dfd8a4267abfa0f4ba72ba9d5fd5c"
+  },
+  "base_seeds": {
+    "minecraft:wheat_seeds": {
+      "card": "cropWheat",
+      "stack_count": 1
+    },
+    "minecraft:pumpkin_seeds": {
+      "card": "cropPumpkin",
+      "stack_count": 1
+    },
+    "minecraft:melon_seeds": {
+      "card": "cropMelon",
+      "stack_count": 1
+    },
+    "minecraft:nether_wart": {
+      "card": "cropNetherWart",
+      "stack_count": 1
+    },
+    "ic2:terra_wart": {
+      "card": "cropTerraWart",
+      "stack_count": 1
+    },
+    "ic2:coffee_beans": {
+      "card": "cropCoffee",
+      "stack_count": 1
+    },
+    "minecraft:sugar_cane": {
+      "card": "cropReed",
+      "stack_count": 1
+    },
+    "minecraft:cocoa_beans": {
+      "card": "cropCocoa",
+      "stack_count": 1
+    },
+    "minecraft:poppy": {
+      "card": "cropRedFlower",
+      "stack_count": 4
+    },
+    "minecraft:dandelion": {
+      "card": "cropYellowFlower",
+      "stack_count": 4
+    },
+    "minecraft:carrot": {
+      "card": "cropCarrots",
+      "stack_count": 1
+    },
+    "minecraft:potato": {
+      "card": "cropPotato",
+      "stack_count": 1
+    },
+    "minecraft:brown_mushroom": {
+      "card": "cropBrownMushroom",
+      "stack_count": 4
+    },
+    "minecraft:red_mushroom": {
+      "card": "cropRedMushroom",
+      "stack_count": 4
+    },
+    "minecraft:cactus": {
+      "card": "cropEatingPlant",
+      "stack_count": 1
+    },
+    "minecraft:beetroot_seeds": {
+      "card": "cropBeetroots",
+      "stack_count": 1
+    },
+    "minecraft:oak_sapling": {
+      "card": "cropOakSapling",
+      "stack_count": 1
+    },
+    "minecraft:spruce_sapling": {
+      "card": "cropSpruceSapling",
+      "stack_count": 1
+    },
+    "minecraft:birch_sapling": {
+      "card": "cropBirchSapling",
+      "stack_count": 1
+    },
+    "minecraft:jungle_sapling": {
+      "card": "cropJungleSapling",
+      "stack_count": 1
+    },
+    "minecraft:acacia_sapling": {
+      "card": "cropAcaciaSapling",
+      "stack_count": 1
+    },
+    "minecraft:dark_oak_sapling": {
+      "card": "cropDarkOakSapling",
+      "stack_count": 1
+    },
+    "minecraft:cherry_sapling": {
+      "card": "cropCherrySapling",
+      "stack_count": 1
+    },
+    "minecraft:pale_oak_sapling": {
+      "card": "cropPaleOakSapling",
+      "stack_count": 1
+    },
+    "minecraft:poplar_sapling": {
+      "card": "cropPoplarSapling",
+      "stack_count": 1
+    },
+    "minecraft:mangrove_propagule": {
+      "card": "cropMangrovePropagule",
+      "stack_count": 1
+    },
+    "minecraft:azalea": {
+      "card": "cropAzalea",
+      "stack_count": 1
+    },
+    "minecraft:flowering_azalea": {
+      "card": "cropFloweringAzalea",
+      "stack_count": 1
+    },
+    "minecraft:bamboo": {
+      "card": "cropBamboo",
+      "stack_count": 1
+    },
+    "minecraft:sweet_berries": {
+      "card": "cropSweetBerries",
+      "stack_count": 1
+    },
+    "minecraft:glow_berries": {
+      "card": "cropGlowBerries",
+      "stack_count": 1
+    },
+    "minecraft:crimson_fungus": {
+      "card": "cropCrimsonFungus",
+      "stack_count": 1
+    },
+    "minecraft:warped_fungus": {
+      "card": "cropWarpedFungus",
+      "stack_count": 1
+    },
+    "minecraft:open_eyeblossom": {
+      "card": "cropOpenEyeblossom",
+      "stack_count": 1
+    },
+    "minecraft:closed_eyeblossom": {
+      "card": "cropClosedEyeblossom",
+      "stack_count": 1
+    },
+    "minecraft:golden_dandelion": {
+      "card": "cropGoldenDandelion",
+      "stack_count": 1
+    },
+    "minecraft:sunflower": {
+      "card": "cropSunflower",
+      "stack_count": 1
+    },
+    "minecraft:lilac": {
+      "card": "cropLilac",
+      "stack_count": 1
+    },
+    "minecraft:peony": {
+      "card": "cropPeony",
+      "stack_count": 1
+    },
+    "minecraft:rose_bush": {
+      "card": "cropRoseBush",
+      "stack_count": 1
+    },
+    "minecraft:pink_petals": {
+      "card": "cropPinkPetals",
+      "stack_count": 1
+    },
+    "minecraft:wildflowers": {
+      "card": "cropWildflowers",
+      "stack_count": 1
+    },
+    "minecraft:cactus_flower": {
+      "card": "cropCactusFlower",
+      "stack_count": 1
+    },
+    "ic2:milk_wart": {
+      "card": "cropMilkWart",
+      "stack_count": 1
+    },
+    "minecraft:torchflower_seeds": {
+      "card": "cropTorchflower",
+      "stack_count": 1
+    },
+    "minecraft:pitcher_pod": {
+      "card": "cropPitcherPlant",
+      "stack_count": 1
+    },
+    "minecraft:cornflower": {
+      "card": "cropCornflower",
+      "stack_count": 4
+    },
+    "minecraft:lily_of_the_valley": {
+      "card": "cropLilyOfTheValley",
+      "stack_count": 4
+    },
+    "minecraft:wither_rose": {
+      "card": "cropWitherRose",
+      "stack_count": 4
+    },
+    "minecraft:blue_orchid": {
+      "card": "cropBlueOrchid",
+      "stack_count": 4
+    },
+    "minecraft:allium": {
+      "card": "cropAllium",
+      "stack_count": 4
+    },
+    "minecraft:azure_bluet": {
+      "card": "cropAzureBluet",
+      "stack_count": 4
+    },
+    "minecraft:oxeye_daisy": {
+      "card": "cropOxeyeDaisy",
+      "stack_count": 4
+    },
+    "minecraft:red_tulip": {
+      "card": "cropRedTulip",
+      "stack_count": 4
+    },
+    "minecraft:orange_tulip": {
+      "card": "cropOrangeTulip",
+      "stack_count": 4
+    },
+    "minecraft:white_tulip": {
+      "card": "cropWhiteTulip",
+      "stack_count": 4
+    },
+    "minecraft:pink_tulip": {
+      "card": "cropPinkTulip",
+      "stack_count": 4
+    }
+  },
+  "vanilla_tags": {
+    "saplings": [
+      "minecraft:oak_sapling",
+      "minecraft:spruce_sapling",
+      "minecraft:birch_sapling",
+      "minecraft:jungle_sapling",
+      "minecraft:acacia_sapling",
+      "minecraft:dark_oak_sapling",
+      "minecraft:pale_oak_sapling",
+      "minecraft:azalea",
+      "minecraft:flowering_azalea",
+      "minecraft:mangrove_propagule",
+      "minecraft:cherry_sapling",
+      "minecraft:poplar_sapling"
+    ],
+    "small_flowers": [
+      "minecraft:dandelion",
+      "minecraft:open_eyeblossom",
+      "minecraft:poppy",
+      "minecraft:blue_orchid",
+      "minecraft:allium",
+      "minecraft:azure_bluet",
+      "minecraft:red_tulip",
+      "minecraft:orange_tulip",
+      "minecraft:white_tulip",
+      "minecraft:pink_tulip",
+      "minecraft:oxeye_daisy",
+      "minecraft:cornflower",
+      "minecraft:lily_of_the_valley",
+      "minecraft:wither_rose",
+      "minecraft:torchflower",
+      "minecraft:closed_eyeblossom",
+      "minecraft:golden_dandelion"
+    ],
+    "flowers": [
+      "#minecraft:small_flowers",
+      "minecraft:sunflower",
+      "minecraft:lilac",
+      "minecraft:peony",
+      "minecraft:rose_bush",
+      "minecraft:pitcher_plant",
+      "minecraft:flowering_azalea_leaves",
+      "minecraft:flowering_azalea",
+      "minecraft:mangrove_propagule",
+      "minecraft:cherry_leaves",
+      "minecraft:pink_petals",
+      "minecraft:wildflowers",
+      "minecraft:chorus_flower",
+      "minecraft:spore_blossom",
+      "minecraft:cactus_flower"
+    ]
+  },
+  "vanilla_saplings_missing_base_seed": [],
+  "small_flowers": [
+    {
+      "item": "minecraft:dandelion",
+      "planting_item": "minecraft:dandelion",
+      "supported": true
+    },
+    {
+      "item": "minecraft:open_eyeblossom",
+      "planting_item": "minecraft:open_eyeblossom",
+      "supported": true
+    },
+    {
+      "item": "minecraft:poppy",
+      "planting_item": "minecraft:poppy",
+      "supported": true
+    },
+    {
+      "item": "minecraft:blue_orchid",
+      "planting_item": "minecraft:blue_orchid",
+      "supported": true
+    },
+    {
+      "item": "minecraft:allium",
+      "planting_item": "minecraft:allium",
+      "supported": true
+    },
+    {
+      "item": "minecraft:azure_bluet",
+      "planting_item": "minecraft:azure_bluet",
+      "supported": true
+    },
+    {
+      "item": "minecraft:red_tulip",
+      "planting_item": "minecraft:red_tulip",
+      "supported": true
+    },
+    {
+      "item": "minecraft:orange_tulip",
+      "planting_item": "minecraft:orange_tulip",
+      "supported": true
+    },
+    {
+      "item": "minecraft:white_tulip",
+      "planting_item": "minecraft:white_tulip",
+      "supported": true
+    },
+    {
+      "item": "minecraft:pink_tulip",
+      "planting_item": "minecraft:pink_tulip",
+      "supported": true
+    },
+    {
+      "item": "minecraft:oxeye_daisy",
+      "planting_item": "minecraft:oxeye_daisy",
+      "supported": true
+    },
+    {
+      "item": "minecraft:cornflower",
+      "planting_item": "minecraft:cornflower",
+      "supported": true
+    },
+    {
+      "item": "minecraft:lily_of_the_valley",
+      "planting_item": "minecraft:lily_of_the_valley",
+      "supported": true
+    },
+    {
+      "item": "minecraft:wither_rose",
+      "planting_item": "minecraft:wither_rose",
+      "supported": true
+    },
+    {
+      "item": "minecraft:torchflower",
+      "planting_item": "minecraft:torchflower_seeds",
+      "supported": true
+    },
+    {
+      "item": "minecraft:closed_eyeblossom",
+      "planting_item": "minecraft:closed_eyeblossom",
+      "supported": true
+    },
+    {
+      "item": "minecraft:golden_dandelion",
+      "planting_item": "minecraft:golden_dandelion",
+      "supported": true
+    }
+  ],
+  "farm_crops": [
+    {
+      "block": "minecraft:beetroots",
+      "planting_item": "minecraft:beetroot_seeds",
+      "supported": true
+    },
+    {
+      "block": "minecraft:carrots",
+      "planting_item": "minecraft:carrot",
+      "supported": true
+    },
+    {
+      "block": "minecraft:potatoes",
+      "planting_item": "minecraft:potato",
+      "supported": true
+    },
+    {
+      "block": "minecraft:wheat",
+      "planting_item": "minecraft:wheat_seeds",
+      "supported": true
+    },
+    {
+      "block": "minecraft:melon_stem",
+      "planting_item": "minecraft:melon_seeds",
+      "supported": true
+    },
+    {
+      "block": "minecraft:pumpkin_stem",
+      "planting_item": "minecraft:pumpkin_seeds",
+      "supported": true
+    },
+    {
+      "block": "minecraft:torchflower_crop",
+      "planting_item": "minecraft:torchflower_seeds",
+      "supported": true
+    },
+    {
+      "block": "minecraft:pitcher_crop",
+      "planting_item": "minecraft:pitcher_pod",
+      "supported": true
+    }
+  ],
+  "other_vanilla_candidates": [
+    {
+      "item": "minecraft:bamboo",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:sweet_berries",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:crimson_fungus",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:warped_fungus",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:shelf_mushroom",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:red_shrub",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:bush",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:firefly_bush",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:open_eyeblossom",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:closed_eyeblossom",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:golden_dandelion",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:sunflower",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:lilac",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:peony",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:rose_bush",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:pink_petals",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:wildflowers",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:cactus_flower",
+      "base_seed_registered": true
+    },
+    {
+      "item": "minecraft:chorus_flower",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:vine",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:weeping_vines",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:twisting_vines",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:small_dripleaf",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:big_dripleaf",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:spore_blossom",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:kelp",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:seagrass",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:sea_pickle",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:moss_block",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:pale_moss_block",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:pale_hanging_moss",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:hanging_roots",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:crimson_roots",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:warped_roots",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:nether_sprouts",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:short_grass",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:tall_grass",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:fern",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:large_fern",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:short_dry_grass",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:tall_dry_grass",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:dead_bush",
+      "base_seed_registered": false
+    },
+    {
+      "item": "minecraft:leaf_litter",
+      "base_seed_registered": false
+    }
+  ],
+  "optional_mod_saplings_missing_base_seed": [
+    "twilightforest:twilight_oak_sapling",
+    "twilightforest:canopy_sapling",
+    "twilightforest:mangrove_sapling",
+    "twilightforest:darkwood_sapling",
+    "twilightforest:time_sapling",
+    "twilightforest:transformation_sapling",
+    "twilightforest:mining_sapling",
+    "twilightforest:sorting_sapling",
+    "twilightforest:hollow_oak_sapling",
+    "twilightforest:rainbow_oak_sapling",
+    "ic2:rubber_sapling"
+  ]
+}

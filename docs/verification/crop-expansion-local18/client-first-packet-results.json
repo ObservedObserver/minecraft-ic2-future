@@ -1,0 +1,145 @@
+{
+  "note": "First network run passed all 19 planting cases and golden flower harvest. Driver later misread RCON say output; subsequent idle test player fell from incomplete fixture platform. Final driver uses data queries and a complete platform.",
+  "results": {
+    "1793515147833761000-plant-mangrove_propagule": {
+      "ok": true,
+      "block": "ic2:mangrove_propagule_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-sunflower": {
+      "ok": true,
+      "block": "ic2:sunflower_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-peony": {
+      "ok": true,
+      "block": "ic2:peony_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-bamboo": {
+      "ok": true,
+      "block": "ic2:bamboo_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-harvest-golden-dandelion": {
+      "ok": true,
+      "block": "ic2:golden_dandelion_crop",
+      "count": 0,
+      "age": 2,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-azalea": {
+      "ok": true,
+      "block": "ic2:azalea_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-poplar_sapling": {
+      "ok": true,
+      "block": "ic2:poplar_sapling_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-wildflowers": {
+      "ok": true,
+      "block": "ic2:wildflowers_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-golden_dandelion": {
+      "ok": true,
+      "block": "ic2:golden_dandelion_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-lilac": {
+      "ok": true,
+      "block": "ic2:lilac_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-rose_bush": {
+      "ok": true,
+      "block": "ic2:rose_bush_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-closed_eyeblossom": {
+      "ok": true,
+      "block": "ic2:closed_eyeblossom_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 12
+    },
+    "1793515147833761000-plant-crimson_fungus": {
+      "ok": true,
+      "block": "ic2:crimson_fungus_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-pink_petals": {
+      "ok": true,
+      "block": "ic2:pink_petals_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-glow_berries": {
+      "ok": true,
+      "block": "ic2:glow_berries_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-open_eyeblossom": {
+      "ok": true,
+      "block": "ic2:open_eyeblossom_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-cactus_flower": {
+      "ok": true,
+      "block": "ic2:cactus_flower_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-warped_fungus": {
+      "ok": true,
+      "block": "ic2:warped_fungus_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-sweet_berries": {
+      "ok": true,
+      "block": "ic2:sweet_berries_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    },
+    "1793515147833761000-plant-flowering_azalea": {
+      "ok": true,
+      "block": "ic2:flowering_azalea_crop",
+      "count": 1,
+      "age": 0,
+      "ticks": 11
+    }
+  }
+}

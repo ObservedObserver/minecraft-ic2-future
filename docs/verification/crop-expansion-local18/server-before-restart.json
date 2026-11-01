@@ -1,0 +1,334 @@
+{
+  "phase": "setup",
+  "crop_count": 19,
+  "results": [
+    {
+      "command": "tick freeze",
+      "result": "The game is frozen\n"
+    },
+    {
+      "command": "forceload add 0 0 31 15",
+      "result": "Marked 2 chunks in Overworld from [0, 0] to [1, 0] to be force loaded\n"
+    },
+    {
+      "command": "fill 0 62 0 20 62 1 minecraft:stone",
+      "result": "Successfully filled 42 block(s)\n"
+    },
+    {
+      "command": "fill 0 63 0 20 63 1 minecraft:farmland[moisture=7]",
+      "result": "Successfully filled 42 block(s)\n"
+    },
+    {
+      "command": "setblock 0 65 3 minecraft:barrel",
+      "result": "Changed the block at 0, 65, 3\n"
+    },
+    {
+      "command": "setblock 0 64 0 ic2:poplar_sapling_crop[age=4]",
+      "result": "Changed the block at 0, 64, 0\n"
+    },
+    {
+      "command": "data merge block 0 64 0 {cropOwner:\"ic2\",cropId:\"poplar_sapling\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 0, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.0 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"poplar_sapling\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Sapling Bag]\n"
+    },
+    {
+      "command": "setblock 1 64 0 ic2:mangrove_propagule_crop[age=4]",
+      "result": "Changed the block at 1, 64, 0\n"
+    },
+    {
+      "command": "data merge block 1 64 0 {cropOwner:\"ic2\",cropId:\"mangrove_propagule\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 1, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.1 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"mangrove_propagule\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Sapling Bag]\n"
+    },
+    {
+      "command": "setblock 2 64 0 ic2:azalea_crop[age=4]",
+      "result": "Changed the block at 2, 64, 0\n"
+    },
+    {
+      "command": "data merge block 2 64 0 {cropOwner:\"ic2\",cropId:\"azalea\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 2, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.2 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"azalea\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Sapling Bag]\n"
+    },
+    {
+      "command": "setblock 3 64 0 ic2:flowering_azalea_crop[age=4]",
+      "result": "Changed the block at 3, 64, 0\n"
+    },
+    {
+      "command": "data merge block 3 64 0 {cropOwner:\"ic2\",cropId:\"flowering_azalea\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 3, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.3 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"flowering_azalea\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Sapling Bag]\n"
+    },
+    {
+      "command": "setblock 4 64 0 ic2:bamboo_crop[age=3]",
+      "result": "Changed the block at 4, 64, 0\n"
+    },
+    {
+      "command": "data merge block 4 64 0 {cropOwner:\"ic2\",cropId:\"bamboo\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 4, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.4 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"bamboo\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 5 64 0 ic2:sweet_berries_crop[age=3]",
+      "result": "Changed the block at 5, 64, 0\n"
+    },
+    {
+      "command": "data merge block 5 64 0 {cropOwner:\"ic2\",cropId:\"sweet_berries\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 5, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.5 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"sweet_berries\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 6 64 0 ic2:glow_berries_crop[age=3]",
+      "result": "Changed the block at 6, 64, 0\n"
+    },
+    {
+      "command": "data merge block 6 64 0 {cropOwner:\"ic2\",cropId:\"glow_berries\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 6, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.6 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"glow_berries\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 7 64 0 ic2:crimson_fungus_crop[age=4]",
+      "result": "Changed the block at 7, 64, 0\n"
+    },
+    {
+      "command": "data merge block 7 64 0 {cropOwner:\"ic2\",cropId:\"crimson_fungus\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 7, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.7 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"crimson_fungus\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 8 64 0 ic2:warped_fungus_crop[age=4]",
+      "result": "Changed the block at 8, 64, 0\n"
+    },
+    {
+      "command": "data merge block 8 64 0 {cropOwner:\"ic2\",cropId:\"warped_fungus\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 8, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.8 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"warped_fungus\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 9 64 0 ic2:open_eyeblossom_crop[age=3]",
+      "result": "Changed the block at 9, 64, 0\n"
+    },
+    {
+      "command": "data merge block 9 64 0 {cropOwner:\"ic2\",cropId:\"open_eyeblossom\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 9, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.9 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"open_eyeblossom\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 10 64 0 ic2:closed_eyeblossom_crop[age=3]",
+      "result": "Changed the block at 10, 64, 0\n"
+    },
+    {
+      "command": "data merge block 10 64 0 {cropOwner:\"ic2\",cropId:\"closed_eyeblossom\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 10, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.10 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"closed_eyeblossom\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 11 64 0 ic2:golden_dandelion_crop[age=3]",
+      "result": "Changed the block at 11, 64, 0\n"
+    },
+    {
+      "command": "data merge block 11 64 0 {cropOwner:\"ic2\",cropId:\"golden_dandelion\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 11, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.11 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"golden_dandelion\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 12 64 0 ic2:sunflower_crop[age=3]",
+      "result": "Changed the block at 12, 64, 0\n"
+    },
+    {
+      "command": "data merge block 12 64 0 {cropOwner:\"ic2\",cropId:\"sunflower\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 12, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.12 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"sunflower\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 13 64 0 ic2:lilac_crop[age=3]",
+      "result": "Changed the block at 13, 64, 0\n"
+    },
+    {
+      "command": "data merge block 13 64 0 {cropOwner:\"ic2\",cropId:\"lilac\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 13, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.13 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"lilac\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 14 64 0 ic2:peony_crop[age=3]",
+      "result": "Changed the block at 14, 64, 0\n"
+    },
+    {
+      "command": "data merge block 14 64 0 {cropOwner:\"ic2\",cropId:\"peony\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 14, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.14 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"peony\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 15 64 0 ic2:rose_bush_crop[age=3]",
+      "result": "Changed the block at 15, 64, 0\n"
+    },
+    {
+      "command": "data merge block 15 64 0 {cropOwner:\"ic2\",cropId:\"rose_bush\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 15, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.15 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"rose_bush\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 16 64 0 ic2:pink_petals_crop[age=3]",
+      "result": "Changed the block at 16, 64, 0\n"
+    },
+    {
+      "command": "data merge block 16 64 0 {cropOwner:\"ic2\",cropId:\"pink_petals\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 16, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.16 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"pink_petals\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 17 64 0 ic2:wildflowers_crop[age=3]",
+      "result": "Changed the block at 17, 64, 0\n"
+    },
+    {
+      "command": "data merge block 17 64 0 {cropOwner:\"ic2\",cropId:\"wildflowers\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 17, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.17 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"wildflowers\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "setblock 18 64 0 ic2:cactus_flower_crop[age=3]",
+      "result": "Changed the block at 18, 64, 0\n"
+    },
+    {
+      "command": "data merge block 18 64 0 {cropOwner:\"ic2\",cropId:\"cactus_flower\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b,scanLevel:4b}",
+      "result": "Modified block data of 18, 64, 0\n"
+    },
+    {
+      "command": "item replace block 0 65 3 container.18 with ic2:crop_seed_bag[minecraft:custom_data={owner:\"ic2\",id:\"cactus_flower\",growth:7b,gain:11b,resistance:13b,scan:4b}]",
+      "result": "Replaced 1 slot(s) at 0, 65, 3 with [Seed Bag]\n"
+    },
+    {
+      "command": "save-all flush",
+      "result": "Saving the game (this may take a moment!)\nSaved the game\n"
+    },
+    {
+      "command": "execute if block 0 64 0 ic2:poplar_sapling_crop[age=4] if data block 0 64 0 {cropOwner:\"ic2\",cropId:\"poplar_sapling\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[0].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"poplar_sapling\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 1 64 0 ic2:mangrove_propagule_crop[age=4] if data block 1 64 0 {cropOwner:\"ic2\",cropId:\"mangrove_propagule\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[1].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"mangrove_propagule\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 2 64 0 ic2:azalea_crop[age=4] if data block 2 64 0 {cropOwner:\"ic2\",cropId:\"azalea\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[2].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"azalea\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 3 64 0 ic2:flowering_azalea_crop[age=4] if data block 3 64 0 {cropOwner:\"ic2\",cropId:\"flowering_azalea\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[3].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"flowering_azalea\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 4 64 0 ic2:bamboo_crop[age=3] if data block 4 64 0 {cropOwner:\"ic2\",cropId:\"bamboo\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[4].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"bamboo\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 5 64 0 ic2:sweet_berries_crop[age=3] if data block 5 64 0 {cropOwner:\"ic2\",cropId:\"sweet_berries\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[5].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"sweet_berries\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 6 64 0 ic2:glow_berries_crop[age=3] if data block 6 64 0 {cropOwner:\"ic2\",cropId:\"glow_berries\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[6].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"glow_berries\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 7 64 0 ic2:crimson_fungus_crop[age=4] if data block 7 64 0 {cropOwner:\"ic2\",cropId:\"crimson_fungus\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[7].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"crimson_fungus\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 8 64 0 ic2:warped_fungus_crop[age=4] if data block 8 64 0 {cropOwner:\"ic2\",cropId:\"warped_fungus\",currentAge:4b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[8].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"warped_fungus\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 9 64 0 ic2:open_eyeblossom_crop[age=3] if data block 9 64 0 {cropOwner:\"ic2\",cropId:\"open_eyeblossom\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[9].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"open_eyeblossom\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 10 64 0 ic2:closed_eyeblossom_crop[age=3] if data block 10 64 0 {cropOwner:\"ic2\",cropId:\"closed_eyeblossom\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[10].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"closed_eyeblossom\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 11 64 0 ic2:golden_dandelion_crop[age=3] if data block 11 64 0 {cropOwner:\"ic2\",cropId:\"golden_dandelion\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[11].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"golden_dandelion\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 12 64 0 ic2:sunflower_crop[age=3] if data block 12 64 0 {cropOwner:\"ic2\",cropId:\"sunflower\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[12].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"sunflower\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 13 64 0 ic2:lilac_crop[age=3] if data block 13 64 0 {cropOwner:\"ic2\",cropId:\"lilac\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[13].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"lilac\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 14 64 0 ic2:peony_crop[age=3] if data block 14 64 0 {cropOwner:\"ic2\",cropId:\"peony\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[14].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"peony\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 15 64 0 ic2:rose_bush_crop[age=3] if data block 15 64 0 {cropOwner:\"ic2\",cropId:\"rose_bush\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[15].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"rose_bush\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 16 64 0 ic2:pink_petals_crop[age=3] if data block 16 64 0 {cropOwner:\"ic2\",cropId:\"pink_petals\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[16].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"pink_petals\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 17 64 0 ic2:wildflowers_crop[age=3] if data block 17 64 0 {cropOwner:\"ic2\",cropId:\"wildflowers\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[17].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"wildflowers\", resistance: 13b, gain: 11b}\n"
+    },
+    {
+      "command": "execute if block 18 64 0 ic2:cactus_flower_crop[age=3] if data block 18 64 0 {cropOwner:\"ic2\",cropId:\"cactus_flower\",currentAge:3b,statGrowth:7b,statGain:11b,statResistance:13b} run data get block 0 65 3 Items[18].components.\"minecraft:custom_data\"",
+      "result": "0, 65, 3 has the following block data: {owner: \"ic2\", scan: 4b, growth: 7b, id: \"cactus_flower\", resistance: 13b, gain: 11b}\n"
+    }
+  ]
+}

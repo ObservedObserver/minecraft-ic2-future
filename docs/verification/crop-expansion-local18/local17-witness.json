@@ -1,0 +1,19 @@
+{
+  "original_sha256": "6f6a64f822f53150b59dff36d88680ea533b38193168102513fde46013fee08f",
+  "changed_entries": [
+    "ic2/core/gametest/Ic2GameTests.class"
+  ],
+  "added_entries": [
+    "ic2/core/gametest/ModernPlantGameTests.class"
+  ],
+  "test_count": 8,
+  "expected_failures": [
+    "ic2:modernplantgametests.everyvanillasaplinghasplantingandcropidentity",
+    "ic2:modernplantgametests.alladditionsretainidentityageandstatsaftersaveload",
+    "ic2:modernplantgametests.additionsreachmaturitythroughgrowthticks",
+    "ic2:modernplantgametests.netherfungiyieldonlytheirstemfungusandshroomlight",
+    "ic2:modernplantgametests.additionsharvestexpecteditemsandregrowwithoutimmediatesecondharvest",
+    "ic2:modernplantgametests.alladditionsplantthroughblockinteractionandconsumeone",
+    "ic2:modernplantgametests.naturalflowersyieldflowersandspecialic2dyecropsstayunchanged"
+  ]
+}

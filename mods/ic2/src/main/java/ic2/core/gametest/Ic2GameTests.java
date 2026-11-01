@@ -35,6 +35,7 @@ public final class Ic2GameTests {
     CokeKilnGameTests.class,
     CraftingMachineGameTests.class,
     CropGameTests.class,
+    ModernPlantGameTests.class,
     CropGroundGameTests.class,
     DrillGameTests.class,
     ElectricHoeGameTests.class,

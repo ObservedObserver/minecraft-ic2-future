@@ -77,7 +77,26 @@ public enum Ic2CropType implements StringRepresentable, ICropType {
   orangeTulip("orange_tulip", Ic2Blocks.ORANGE_TULIP_CROP, 3),
   whiteTulip("white_tulip", Ic2Blocks.WHITE_TULIP_CROP, 3),
   pinkTulip("pink_tulip", Ic2Blocks.PINK_TULIP_CROP, 3),
-  paleOakSapling("pale_oak_sapling", Ic2Blocks.PALE_OAK_SAPLING_CROP, 4);
+  paleOakSapling("pale_oak_sapling", Ic2Blocks.PALE_OAK_SAPLING_CROP, 4),
+  poplarSapling("poplar_sapling", Ic2Blocks.POPLAR_SAPLING_CROP, 4),
+  mangrovePropagule("mangrove_propagule", Ic2Blocks.MANGROVE_PROPAGULE_CROP, 4),
+  azalea("azalea", Ic2Blocks.AZALEA_CROP, 4),
+  floweringAzalea("flowering_azalea", Ic2Blocks.FLOWERING_AZALEA_CROP, 4),
+  bamboo("bamboo", Ic2Blocks.BAMBOO_CROP, 3),
+  sweetBerries("sweet_berries", Ic2Blocks.SWEET_BERRIES_CROP, 3),
+  glowBerries("glow_berries", Ic2Blocks.GLOW_BERRIES_CROP, 3),
+  crimsonFungus("crimson_fungus", Ic2Blocks.CRIMSON_FUNGUS_CROP, 4),
+  warpedFungus("warped_fungus", Ic2Blocks.WARPED_FUNGUS_CROP, 4),
+  openEyeblossom("open_eyeblossom", Ic2Blocks.OPEN_EYEBLOSSOM_CROP, 3),
+  closedEyeblossom("closed_eyeblossom", Ic2Blocks.CLOSED_EYEBLOSSOM_CROP, 3),
+  goldenDandelion("golden_dandelion", Ic2Blocks.GOLDEN_DANDELION_CROP, 3),
+  sunflower("sunflower", Ic2Blocks.SUNFLOWER_CROP, 3),
+  lilac("lilac", Ic2Blocks.LILAC_CROP, 3),
+  peony("peony", Ic2Blocks.PEONY_CROP, 3),
+  roseBush("rose_bush", Ic2Blocks.ROSE_BUSH_CROP, 3),
+  pinkPetals("pink_petals", Ic2Blocks.PINK_PETALS_CROP, 3),
+  wildflowers("wildflowers", Ic2Blocks.WILDFLOWERS_CROP, 3),
+  cactusFlower("cactus_flower", Ic2Blocks.CACTUS_FLOWER_CROP, 3);
 
   private static final Ic2CropType[] values = values();
   private final String owner;

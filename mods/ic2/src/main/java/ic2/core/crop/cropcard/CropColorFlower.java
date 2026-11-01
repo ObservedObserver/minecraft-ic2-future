@@ -6,6 +6,7 @@ import ic2.api.crops.ICropType;
 import ic2.core.crop.Ic2CropCard;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 public class CropColorFlower extends Ic2CropCard {
@@ -13,13 +14,24 @@ public class CropColorFlower extends Ic2CropCard {
   public Block cropBlock;
   public String[] attributes;
   public DyeColor color;
+  private final ItemLike harvestItem;
 
   public CropColorFlower(ICropType cropType, Block cropBlock, String[] attributes, DyeColor color) {
+    this(cropType, cropBlock, attributes, color, null);
+  }
+
+  public CropColorFlower(
+      ICropType cropType,
+      Block cropBlock,
+      String[] attributes,
+      DyeColor color,
+      ItemLike harvestItem) {
     super(cropType);
     this.name = cropType.getName();
     this.cropBlock = cropBlock;
     this.attributes = attributes;
     this.color = color;
+    this.harvestItem = harvestItem;
   }
 
   @Override
@@ -49,7 +61,10 @@ public class CropColorFlower extends Ic2CropCard {
 
   @Override
   public ItemStack getGain(ICropTile crop) {
-    return new ItemStack(net.minecraft.world.item.Items.DYE.pick(this.color));
+    return new ItemStack(
+        this.harvestItem != null
+            ? this.harvestItem
+            : net.minecraft.world.item.Items.DYE.pick(this.color));
   }
 
   @Override

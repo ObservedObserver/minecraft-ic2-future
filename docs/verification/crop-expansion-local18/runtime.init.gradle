@@ -1,0 +1,15 @@
+import groovy.json.JsonOutput
+allprojects {
+    afterEvaluate {
+        tasks.register('cropRuntimeManifest') {
+            doLast {
+                def result = [:]
+                ['runServer', 'runClient', 'runGameTestServer'].each { taskName ->
+                    def run = tasks.getByName(taskName)
+                    result[taskName] = [classpath: run.classpath.files.collect { it.absolutePath }, mainClass: run.mainClass.get()]
+                }
+                new File(System.getProperty('crop.runtime.output')).text = JsonOutput.prettyPrint(JsonOutput.toJson(result))
+            }
+        }
+    }
+}
