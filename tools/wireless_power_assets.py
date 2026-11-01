@@ -20,8 +20,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v10-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v10-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v11-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v11-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -431,16 +431,39 @@ def copper_core():
 
     for i,y in enumerate((6.65,9.15,11.65)):
         top={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
-        # One thick middle section with short inset shoulders. These are solid
-        # profile changes, not extra broad shelves or painted horizontal lines.
-        for label,dy,h,inset,v0,v1 in [('lower_return',0,.18,.10,3.5,4),
-                                      ('body',.18,1.59,0,.5,3.5),
-                                      ('upper_shoulder',1.77,.18,.10,0,.5)]:
+        # Narrower turns leave more exposed magnetic neck between them.
+        for label,dy,h,inset,v0,v1 in [('lower_return',0,.15,.10,3.5,4),
+                                      ('body',.15,1.40,0,0,4)]:
             front={'texture':f'#band_{i+1}','uv':[0,v0,16,v1]}
             side={'texture':f'#band_{i+1}','uv':[0,4+v0,16,4+v1]}
             corner={'texture':f'#band_{i+1}','uv':[8,8+v0,8.25,8+v1]}
             octagonal_layer(f'copper_tape_{i}_{label}',y+dy,h,4.85+inset,11.15-inset,
                             .38,front,side,corner,top)
+        # The top rises towards the core. Four real 22.5-degree planes cover
+        # the straight edges; tiny inset octagons close the diagonal corners,
+        # which cannot use compound rotations in native block model elements.
+        run=.5
+        rise=run*math.tan(math.pi/8)/.947
+        crest=y+1.55
+        slopeface={'texture':'#band_top','uv':[0,0,16,16]}
+        for k in range(1,17):
+            inset=run*k/16
+            cut=.38-inset*(2-math.sqrt(2))
+            octagonal_layer(f'copper_tape_{i}_slope_fill_{k}',crest+rise*(k-1)/16,
+                            rise/16,4.85+inset,11.15-inset,cut,
+                            slopeface,slopeface,slopeface,top)
+        inner_cut=.38-run*(2-math.sqrt(2))
+        start=4.85+run+inner_cut
+        end=16-start
+        length=run/math.cos(math.pi/8)
+        for label,lo,hi,origin,axis,angle in [
+            ('north',[start,crest-.01,4.85],[end,crest,4.85+length],[8,crest,4.85],'x',-22.5),
+            ('south',[start,crest-.01,11.15-length],[end,crest,11.15],[8,crest,11.15],'x',22.5),
+            ('west',[4.85,crest-.01,start],[4.85+length,crest,end],[4.85,crest,8],'z',22.5),
+            ('east',[11.15-length,crest-.01,start],[11.15,crest,end],[11.15,crest,8],'z',-22.5)]:
+            e.append({'name':f'copper_tape_{i}_incline_{label}','from':lo,'to':hi,
+                      'faces':{'up':slopeface},
+                      'rotation':{'origin':origin,'axis':axis,'angle':angle,'rescale':False}})
         # A darker seating collar sits inside each turn; the neck between the
         # collars is narrower again, producing a nested copper / ferrite profile.
         dark={'texture':'#dark','uv':[0,5,16,7]}
@@ -510,7 +533,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v10 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v11 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -533,7 +556,7 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v10-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v11-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 

@@ -1,0 +1,66 @@
+{
+  "inclined_faces": [
+    {
+      "face": "copper_tape_0_incline_north",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_0_incline_south",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_0_incline_west",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_0_incline_east",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_1_incline_north",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_1_incline_south",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_1_incline_west",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_1_incline_east",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_2_incline_north",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_2_incline_south",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_2_incline_west",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    },
+    {
+      "face": "copper_tape_2_incline_east",
+      "angle_degrees": 22.5,
+      "inward_rise_model_units": 0.207107
+    }
+  ],
+  "all_rise_towards_axis": true,
+  "unchanged_texture_and_other_tier_files": 62
+}
