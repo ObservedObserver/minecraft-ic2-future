@@ -1,0 +1,33 @@
+{
+  "baseline": "06285b01",
+  "status": "byte-identical",
+  "files": {
+    "mods/ic2/art/wireless-power/resources/assets/ic2/models/block/wireless_power/empty.json": "0af3c56fb4c4a37d5df1356a4afb5b5b231342586dfc53796e907576c4ce8874",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/models/block/wireless_power/copper/rx_idle.json": "d8261e1503a408d273acfb0927a7bddf640e15a04ac08df81e8677b2b0e7bddb",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/models/block/wireless_power/copper/tx_idle.json": "8aab34a643dbf43d5fc70019773a6f5eaf390ec3c068e489f4a824a283cb9c2c",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/models/block/wireless_power/copper/core.json": "b926173e3156e432be0a56c0153de58481415e4b8e9ef261d4825f88565062d0",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/models/block/wireless_power/copper/rx_active.json": "11e0e5c791e95bbf1c5c347e7a230d6a4889264f3ffd6269591eb0c6df66c75e",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/models/block/wireless_power/copper/tx_active.json": "f0145a218daa8b8f501fcb718f7f6cdc9902a4fdf175ff22acf89dedb4c7ec82",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/post.png": "c2978dec1304e17e49ab4e39aa6b2644d5525628f0d47ce3b0f748047a93b83d",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/band_top.png": "3d9e4cb2de9309ec3994cbea181936006ecb27b297fd06756c266e7387b122b9",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/lamp_idle.png": "e0521cd6686db283cdf11b5b65629160e7b6d61d0344ba0071a6530e61806416",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/ceramic.png": "5ef1f34dcc9eef502ec8cb9760128f4e5f7823b44c3591c19cc0f3bd8784468f",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/side.png": "5927359b9b94c4f8df0369d6153b5e2aacfdde3ba668a7a3aaba0b8aa3c20750",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/lamp_active.png": "93a807010c75b469a418b509acd9613518909e02107236870987887366d9928f",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/armor.png": "be3613f219f64898066344f0cbd1a4c59575d9db4512dd1770afbaf404747255",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/crystal.png": "a2a48f3899016b08dd03d80469d0883ddddeac1ffa022d62ec1007f69c622db9",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/panel_rx.png": "250a462ec2f76f2a5ac86e03773d4501eed8fd6f0b822aaed1eef577cf077e71",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/cap.png": "b5829172a5bd5c0f4a8d9eed4cf30e0b17a8858fbbb4880ad0b83b0a0197b2a0",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/housing.png": "7623fb97a92253b95288ff2b38e7de067615b944504c42dae3b039f0172a831a",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/ferrite.png": "e939f7cdf47bb8225618a2d5e5aae8a8f29a519b3fa205c5dec9f3a0facda566",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/band_3.png": "b89b84c36c1946f3d1a10519d98e7fd0975474b1a094377d55d94485f186a90d",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/winding.png": "d425086076b780fa9a8bbc2b75573b42fd2ad42b444aa217683ad38546c3b9e5",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/badge.png": "c68fb06471ac7e3a469956ead4d3cd22177a90ac4bb729069a1c134aea8b44c0",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/band_2.png": "e7279573919626e3cafe1c6834489f323ebaa76d1b36021ad03ec55c991749c5",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/lamp_active.png.mcmeta": "91c36790e37e76db2a1b13c3cba564b564b8b067a31f9c8dde237169b9f2f2ce",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/panel_tx.png": "38f2546120373abd823ad925ae695d3c0f27174a1365e58620692078084431ab",
+    "mods/ic2/art/wireless-power/resources/assets/ic2/textures/block/wireless_power/copper/band_1.png": "6816960d75381f5cba6ec4bd5caa1d0e384bc39b69c5f69d24ba558e63564e87"
+  },
+  "variant_incline_faces_per_core": 12,
+  "standalone_and_assembled_cores_match": true
+}

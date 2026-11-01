@@ -32,12 +32,23 @@ return meshCache[name]=Object.entries(groups).map(([ref,data])=>{const buffer=gl
 function drawMesh(name,world,vp,time){gl.uniformMatrix4fv(loc.matrix,false,multiply(vp,world));for(const g of mesh(name)){const t=textureMap[g.ref];gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform1f(loc.frames,t.frames);gl.uniform1f(loc.frame,Math.floor(time*20/t.ticks)%t.frames);gl.bindBuffer(gl.ARRAY_BUFFER,g.buffer);for(const [n,size,offset]of [['position',3,0],['uv',2,12],['shade',1,20]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,24,offset);}gl.drawArrays(gl.TRIANGLES,0,g.count);}}
 let yaw=-2.60,pitch=.30,distance=3,playing=true,time=0,last=performance.now(),drag=null,scene='overview';
 const select=id=>document.querySelector('#'+id).value;
-function setCamera(){scene=select('scene');yaw=-2.56;pitch=select('tier')==='copper'?.17:.30;distance=scene==='coil'?.68:scene==='overview'?3:scene==='exploded'?3.6:scene==='detail'?1.65:2.3;document.querySelector('#legend').textContent={coil:'铜圈近景 · 实际模型',overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];document.querySelector('.comparison').classList.toggle('coil-closeup',scene==='coil');document.querySelector('.reference img').src=scene==='coil'?'../reference/copper-winding-detail.png':'../reference/copper-detail.png';}
+function setCamera(){
+ scene=select('scene');const tier=select('tier'),index=A.tiers.findIndex(t=>t.id===tier);
+ yaw=-2.56;pitch=.17;distance=scene==='coil'?.68:scene==='overview'?3:scene==='exploded'?3.6:scene==='detail'?1.65:2.3;
+ document.querySelector('#legend').textContent={coil:'绕组近景 · 实际模型',overview:'四款共用定稿结构 · 拖动旋转',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];
+ const layout=document.querySelector('.comparison'),ref=document.querySelector('.reference'),img=ref.querySelector('img');
+ layout.classList.toggle('coil-closeup',scene==='coil');
+ layout.classList.toggle('family-overview',scene==='overview');
+ ref.classList.toggle('variant-reference',tier!=='copper');
+ img.src=tier==='copper'?(scene==='coil'?'../reference/copper-winding-detail.png':'../reference/copper-detail.png'):'../v1/concept-board.png';
+ img.style.transform=tier==='copper'?'':`translate(${-25*index}%,-10.5%)`;
+ img.alt=A.tiers[index].zh+'概念参考';ref.querySelector('figcaption').textContent='概念图 · '+A.tiers[index].zh;
+}
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 canvas.addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-.25,Math.min(1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(scene==='coil'?.5:1.25,Math.min(16,distance*Math.exp(e.deltaY*.001)));},{passive:false});
-document.querySelector('#reset').onclick=setCamera;document.querySelector('#scene').onchange=setCamera;
+document.querySelector('#reset').onclick=setCamera;document.querySelector('#scene').onchange=setCamera;document.querySelector('#tier').onchange=setCamera;
 document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'暂停灯光':'播放灯光';document.querySelector('#play').setAttribute('aria-pressed',String(!playing));};
 const gridBuffer=gl.createBuffer(),gridData=[];
 for(let i=-6;i<=6;i++)for(const p of [[i,-.015,-6],[i,-.015,6],[-6,-.015,i],[6,-.015,i]])gridData.push(...p,0,0,1);
@@ -68,8 +79,8 @@ function render(now){
  if(scene==='overview'){
   const cols=canvas.clientWidth<1050?2:4,rows=4/cols;
   A.tiers.forEach((t,i)=>{
-   const width=Math.floor(w/cols),height=Math.floor(h/rows),x=(i%cols)*width,y=(rows-1-Math.floor(i/cols))*height;
-   const fitted=1.55/(2*Math.tan(Math.PI/8)*Math.min(width/height,1))*distance/3;
+   const width=Math.floor(w/cols),cellHeight=Math.floor(h/rows),height=cellHeight-40*ratio,x=(i%cols)*width,y=(rows-1-Math.floor(i/cols))*cellHeight+40*ratio;
+   const fitted=1.4/(2*Math.tan(Math.PI/8)*Math.min(width/height,1))*distance/3;
    const vp=view(x,y,width,height,[.5,.5,.5],fitted);
    drawShadow(vp);if(document.querySelector('#grid').checked)drawGrid(vp);
    drawMesh(t.id+'/'+suffix,transform(0,0,0),vp,time);
@@ -86,7 +97,7 @@ function render(now){
  requestAnimationFrame(render);
 }
 Promise.all(Object.entries(A.textures).map(([ref,info])=>loadTexture(ref,info))).then(()=>{setCamera();requestAnimationFrame(render);window.WIRELESS_READY=true;}).catch(error=>{document.querySelector('#error').textContent=String(error);document.querySelector('#error').style.display='block';});
-for(const t of A.tiers.filter(t=>t.id==='copper'))for(const name of ['band_1','band_2','band_3','ferrite','ceramic','post','housing']){
+for(const t of A.tiers)for(const name of ['band_1','band_2','band_3','band_top']){
  const ref=`ic2:block/wireless_power/${t.id}/${name}`,card=document.createElement('div');card.className='tex';
  const sprite=document.createElement('div');sprite.className='sprite';sprite.style.backgroundImage=`url('${A.textures[ref].url}')`;
  const label=document.createElement('code');label.textContent=t.zh+' / '+name+'.png';card.append(sprite,label);document.querySelector('#textures').append(card);

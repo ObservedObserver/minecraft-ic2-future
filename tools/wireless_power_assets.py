@@ -20,8 +20,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v11-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v11-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v12-family'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v12-family.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -366,8 +366,53 @@ def copper_textures():
                 face[y+16][x]=rgb('#%02x%02x%02x'%(int(r*side_r),int(g*side_g),int(b*.35)))
                 face[y+32][x]=rgb('#%02x%02x%02x'%(int(r*.74),int(g*.59),int(b*.5)))
         save_texture(f'copper/band_{i+1}',[face])
+        variant_band_textures(i,face)
     # Constant top tone also prevents a painted seam where cuboid tiles meet.
     save_texture('copper/band_top',[pixels('#d33e00',32)])
+
+
+def variant_band_textures(index,copper):
+    # Reuse the approved large pixel clusters, with material-specific palettes.
+    palettes={
+        'gold':('#b77a0d','#eab51b','#ffe787','#be8a10'),
+        'composite':('#262a2d','#3b4044','#73797e','#303538'),
+        'lapotron':('#06378b','#075ee5','#54c5ff','#0849aa'),
+    }
+    for tier,(low,base,high,top) in palettes.items():
+        atlas=pixels(base,64)
+        for y in range(16):
+            for x in range(64):
+                r,g,b=copper[y][x][:3]
+                value=(g-101)/71+(r-255)/255
+                a,bcol=(rgb(base),rgb(high)) if value>=0 else (rgb(base),rgb(low))
+                weight=min(1,abs(value))
+                color=tuple(round(a[k]+(bcol[k]-a[k])*weight) for k in range(3))
+                if tier=='composite' and y in (0,1,15):
+                    color=rgb('#cf804b' if y<2 else '#9c4e2b')[:3]
+                atlas[y][x]=color+(255,)
+                shadow=.72 if 2<=y<6 else .84
+                atlas[y+16][x]=tuple(round(c*shadow) for c in color)+(255,)
+                atlas[y+32][x]=tuple(round(c*.76) for c in color)+(255,)
+        save_texture(f'{tier}/band_{index+1}',[atlas])
+        if index==0:save_texture(tier+'/band_top',[pixels(top,32)])
+
+
+def family_core(t):
+    parts=copper_core()
+    if t['id']=='copper':return parts
+    for part in parts:part['name']=part['name'].replace('copper_tape',t['id']+'_tape')
+    if t['id']=='composite':
+        parts.append(box('energy_module_mount',[6.75,9.1,4.45],[9.25,11.65,4.95],'dark'))
+        parts.append(box('energy_module_red',[7.15,9.5,4.25],[8.85,11.3,4.46],'crystal',
+                         {'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
+    elif t['id']=='lapotron':
+        parts.append(box('resonator_front_mount',[9.75,7.0,4.35],[11.1,9.4,4.95],'dark'))
+        parts.append(box('resonator_front_blue',[9.97,7.3,4.15],[10.88,9.13,4.36],'crystal',
+                         {'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
+        parts.append(box('resonator_side_mount',[4.35,7.0,8.55],[4.95,9.4,10.05],'dark'))
+        parts.append(box('resonator_side_blue',[4.15,7.3,8.78],[4.36,9.13,9.82],'crystal',
+                         {'west':{'texture':'#crystal','uv':[0,0,16,16]}}))
+    return parts
 
 
 def copper_base(role='tx'):
@@ -500,6 +545,14 @@ def model(elements,t=TIERS[0],role='tx',active=False):
             tex[key]='ic2:block/wireless_power/copper/'+path
         for key in ('band_1','band_2','band_3','band_top'):tex[key]='ic2:block/wireless_power/copper/'+key
         tex['particle']=tex['frame']
+    else:
+        # All grades share the approved chassis, ferrite and cap materials.
+        for key,path in {'frame':'housing','edge':'armor','dark':'ferrite','post':'post','cap':'cap','side':'side','panel':'panel_'+role}.items():
+            tex[key]='ic2:block/wireless_power/copper/'+path
+        for key in ('band_1','band_2','band_3','band_top'):
+            tex[key]='ic2:block/wireless_power/'+t['id']+'/'+key
+        tex['insulator']=tex['ceramic_cyan'] if t['id']=='lapotron' else tex['dark']
+        tex['particle']=tex['frame']
     return {'parent':'minecraft:block/block','ambientocclusion':True,'textures':tex,'elements':elements,'display':DISPLAY}
 
 
@@ -507,10 +560,10 @@ def build():
     textures(); copper_textures(); models={}; items=[];zh={};en={}
     models['empty']=model(copper_base())
     for t in TIERS:
-        models[t['id']+'/core']=model(copper_core() if t['id']=='copper' else core(t),t)
+        models[t['id']+'/core']=model(family_core(t),t)
         for role in ('tx','rx'):
             for state in ('idle','active'):
-                models[f'{t["id"]}/{role}_{state}']=model(copper_base(role)+copper_core() if t['id']=='copper' else base(role)+core(t),t,role,state=='active')
+                models[f'{t["id"]}/{role}_{state}']=model(copper_base(role)+family_core(t),t,role,state=='active')
     for key,m in models.items():
         write_json(ASSETS/'models/block/wireless_power'/f'{key}.json',m)
         ident='wireless_power_'+key.replace('/','_')
@@ -533,7 +586,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v11 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v12 family - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -556,13 +609,13 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v11-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v12-family','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 
 def check():
     models=list((ASSETS/'models').rglob('*.json'));pngs=list((ASSETS/'textures').rglob('*.png'))
-    assert len(models)==21 and len(pngs)==44
+    assert len(models)==21 and len(pngs)==56
     faces=0
     for p in models:
         m=json.loads(p.read_text());names=set()
