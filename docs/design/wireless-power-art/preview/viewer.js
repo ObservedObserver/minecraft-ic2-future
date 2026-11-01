@@ -17,7 +17,7 @@ function normalize(a){const l=Math.hypot(...a);return a.map(x=>x/l);}
 function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
 function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0);}
 function camera(eye,target){const z=normalize(eye.map((x,i)=>x-target[i])),x=normalize(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]);}
-function perspective(aspect){const f=1/Math.tan(Math.PI/8),n=.1,far=100;return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0]);}
+function orthographic(aspect,d){const h=d*Math.tan(Math.PI/8),w=h*aspect,n=.1,f=100;return new Float32Array([1/w,0,0,0,0,1/h,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1]);}
 function transform(x,y,z,angle=0,pivot=[.5,0,.5]){const c=Math.cos(angle),s=Math.sin(angle),[px,,pz]=pivot;return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,x+px-c*px-s*pz,y,z+pz+s*px-c*pz,1]);}
 function vertices(element,face){const [a,b,c]=element.from.map(v=>v/16),[d,e,f]=element.to.map(v=>v/16);return {up:[[a,e,c],[a,e,f],[d,e,f],[d,e,c]],down:[[a,b,f],[a,b,c],[d,b,c],[d,b,f]],north:[[d,e,c],[d,b,c],[a,b,c],[a,e,c]],south:[[a,e,f],[a,b,f],[d,b,f],[d,e,f]],west:[[a,e,c],[a,b,c],[a,b,f],[a,e,f]],east:[[d,e,f],[d,b,f],[d,b,c],[d,e,c]]}[face];}
 function rotateElement(v,r){
@@ -30,9 +30,9 @@ function rotateElement(v,r){
 function mesh(name){if(meshCache[name])return meshCache[name];const model=A.models[name],groups={};for(const element of model.elements){for(const [face,def]of Object.entries(element.faces)){const ref=model.textures[def.texture.slice(1)],list=groups[ref]||=[];let p=vertices(element,face).map(v=>rotateElement(v,element.rotation));const [u0,v0,u1,v1]=def.uv.map(v=>v/16),uv=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]],light={up:1,down:.45,north:.87,south:.8,west:.76,east:.93}[face];for(const i of [0,1,2,0,2,3])list.push(...p[i],...uv[i],light);}}
 return meshCache[name]=Object.entries(groups).map(([ref,data])=>{const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return {ref,buffer,count:data.length/6};});}
 function drawMesh(name,world,vp,time){gl.uniformMatrix4fv(loc.matrix,false,multiply(vp,world));for(const g of mesh(name)){const t=textureMap[g.ref];gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform1f(loc.frames,t.frames);gl.uniform1f(loc.frame,Math.floor(time*20/t.ticks)%t.frames);gl.bindBuffer(gl.ARRAY_BUFFER,g.buffer);for(const [n,size,offset]of [['position',3,0],['uv',2,12],['shade',1,20]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,24,offset);}gl.drawArrays(gl.TRIANGLES,0,g.count);}}
-let yaw=2.55,pitch=.42,distance=3,playing=true,time=0,last=performance.now(),drag=null,scene='overview';
+let yaw=-2.60,pitch=.30,distance=3,playing=true,time=0,last=performance.now(),drag=null,scene='overview';
 const select=id=>document.querySelector('#'+id).value;
-function setCamera(){scene=select('scene');yaw=2.55;pitch=.42;distance=scene==='overview'?3:scene==='exploded'?4.1:3.2;document.querySelector('#legend').textContent={overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];}
+function setCamera(){scene=select('scene');yaw=-2.60;pitch=.30;distance=scene==='overview'?3:scene==='exploded'?3.6:2.3;document.querySelector('#legend').textContent={overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];}
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 canvas.addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-.25,Math.min(1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}});
@@ -63,13 +63,13 @@ function render(now){
  function view(x,y,width,height,target,d){
   gl.viewport(x,y,width,height);
   const eye=[target[0]+Math.sin(yaw)*Math.cos(pitch)*d,target[1]+Math.sin(pitch)*d,target[2]+Math.cos(yaw)*Math.cos(pitch)*d];
-  return multiply(perspective(width/height),camera(eye,target));
+  return multiply(orthographic(width/height,d),camera(eye,target));
  }
  if(scene==='overview'){
-  const cols=canvas.clientWidth<760?2:4,rows=4/cols;
+  const cols=canvas.clientWidth<1050?2:4,rows=4/cols;
   A.tiers.forEach((t,i)=>{
    const width=Math.floor(w/cols),height=Math.floor(h/rows),x=(i%cols)*width,y=(rows-1-Math.floor(i/cols))*height;
-   const fitted=1.7/(2*Math.tan(Math.PI/8)*Math.min(width/height,1))*distance/3;
+   const fitted=1.55/(2*Math.tan(Math.PI/8)*Math.min(width/height,1))*distance/3;
    const vp=view(x,y,width,height,[.5,.5,.5],fitted);
    drawShadow(vp);if(document.querySelector('#grid').checked)drawGrid(vp);
    drawMesh(t.id+'/'+suffix,transform(0,0,0),vp,time);
