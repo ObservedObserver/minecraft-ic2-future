@@ -7,6 +7,8 @@ import argparse
 import base64
 import hashlib
 import json
+import math
+from itertools import product
 import re
 from pathlib import Path
 import struct
@@ -18,8 +20,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v7-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v7-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v8-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v8-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -337,29 +339,31 @@ def copper_textures():
         points += [(37+d,y) for d in range(9) for y in range(8+d,25-d)]
         for x,y in points:panel[y][x if role=='tx' else 63-x]=rgb('#a9adae' if y<17 else '#8f9598')
         save_texture('copper/panel_'+role,[panel])
-    # Deliberately coarse 32x8 faces: a handful of broad copper patches, not
-    # grooves or stacked trim. The side atlas keeps the concept's darker copper.
-    patches=[[(2,2,7,3,'#f77a09'),(10,3,5,4,'#f06803'),(16,1,3,3,'#ff920e'),
-              (20,2,9,4,'#ed5c02'),(5,5,6,3,'#e95502')],
-             [(2,3,6,4,'#ed5902'),(8,1,8,3,'#fb7907'),(17,4,7,4,'#f36c04'),
-              (24,2,6,3,'#e95702')],
-             [(2,2,9,3,'#f87807'),(12,4,7,4,'#e95a02'),(19,1,3,3,'#ff8c0a'),
-              (23,3,7,4,'#f36c03')]]
+    # Palette measured from the reference after ICC -> sRGB conversion.
+    # Large clusters only; the 64px atlas gives the single glint a narrow edge.
+    patches=[[(4,4,14,6,'#ff6800'),(20,6,10,8,'#f84c00'),(32,2,6,6,'#ff7907'),
+              (40,4,18,8,'#ed4000'),(10,10,12,5,'#f34300')],
+             [(4,6,12,8,'#ed4200'),(16,2,16,6,'#ff6400'),(34,8,14,7,'#ff5700'),
+              (48,4,12,6,'#f44600')],
+             [(4,4,18,6,'#ff6200'),(24,8,14,7,'#ef4300'),(38,2,6,6,'#ff7606'),
+              (46,6,14,8,'#ff5600')]]
     for i in range(3):
-        face=pixels('#f66b03',32)
+        face=pixels('#ef5d00',64)
         for x,y,w,h,c in patches[i]:rect(face,x,y,x+w,y+h,c)
-        rect(face,0,0,32,1,'#ff971d')
-        rect(face,5+i*3,0,15+i*3,1,'#ffb43e')
-        rect(face,0,7,32,8,'#d54a01')
-        for y in range(8):
-            for x in range(32):
+        rect(face,0,0,64,2,'#ffac33')
+        rect(face,0,2,64,3,'#ff8914')
+        rect(face,10+i*6,0,30+i*6,1,'#ffac33')
+        rect(face,0,15,64,16,'#cf3400')
+        for y in range(16):
+            for x in range(64):
                 r,g,b=face[y][x][:3]
-                face[y+8][x]=rgb('#%02x%02x%02x'%(int(r*.73),int(g*.63),int(b*.60)))
+                # Final side balance checked against the reference in the same
+                # browser capture, including the renderer's face lighting.
+                face[y+16][x]=rgb('#%02x%02x%02x'%(int(r*.64),int(g*.65),int(b*.4)))
+                face[y+32][x]=rgb('#%02x%02x%02x'%(int(r*.77),int(g*.70),int(b*.6)))
         save_texture(f'copper/band_{i+1}',[face])
-    turn=pixels('#d95703',32)
-    rect(turn,0,0,32,2,'#f47808')
-    rect(turn,4,4,17,16,'#e56003');rect(turn,18,17,30,29,'#cc4801')
-    save_texture('copper/band_top',[turn])
+    # Constant top tone also prevents a painted seam where cuboid tiles meet.
+    save_texture('copper/band_top',[pixels('#d33e00',32)])
 
 
 def copper_base(role='tx'):
@@ -407,10 +411,25 @@ def copper_core():
     # small radial overhang. Ends retain the exposed spindle and ceramic clamps.
     e.append(box('winding_former',[5.25,6.85,5.25],[10.75,13.2,10.75],'dark'))
     for i,y in enumerate((7.4,9.4,11.4)):
-        sides={f:{'texture':f'#band_{i+1}','uv':[0,0,16,4]} for f in ('north','south')}
-        sides.update({f:{'texture':f'#band_{i+1}','uv':[0,4,16,8]} for f in ('west','east')})
-        ends={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
-        e.append(box(f'copper_tape_{i}',[5,y,5],[11,y+1.4,11],'winding',{**sides,**ends}))
+        lo,hi,c,h=5,11,.38,1.4
+        top={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
+        front={'texture':f'#band_{i+1}','uv':[0,0,16,4]}
+        side={'texture':f'#band_{i+1}','uv':[0,4,16,8]}
+        corner={'texture':f'#band_{i+1}','uv':[8,8,8.25,12]}
+        # Cross-shaped center and four 45 degree diamonds form an eight-sided
+        # perimeter. Only exposed side faces are emitted, never internal seams.
+        def part(label,a,b,faces,rotation=None):
+            item={'name':f'copper_tape_{i}_{label}','from':a,'to':b,'faces':{**top,**faces}}
+            if rotation:item['rotation']=rotation
+            e.append(item)
+        part('center',[lo+c,y,lo],[hi-c,y+h,hi],{'north':front,'south':front})
+        part('west',[lo,y,lo+c],[lo+c,y+h,hi-c],{'west':side})
+        part('east',[hi-c,y,lo+c],[hi,y+h,hi-c],{'east':side})
+        r=c/(2**.5)
+        for label,x,z,face in [('nw',lo+c,lo+c,'north'),('ne',hi-c,lo+c,'east'),
+                               ('se',hi-c,hi-c,'south'),('sw',lo+c,hi-c,'west')]:
+            part(label,[x-r,y,z-r],[x+r,y+h,z+r],{face:corner},
+                 {'origin':[x,y,z],'axis':'y','angle':45,'rescale':False})
     for part in ring('resonator_cap',14.55,'cap',1.15,3.6,5.75):
         for f in ('north','south','west','east'):part['faces'][f]={'texture':'#cap','uv':[0,0,16,4]}
         e.append(part)
@@ -425,6 +444,7 @@ def copper_core():
     e.append(box('tier_badge',[6.8,6.15,10.25],[9.2,6.75,10.75],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
     for part in e:
         for key in ('from','to'):part[key][1]=6.55+(part[key][1]-6.05)*.947
+        if 'rotation' in part:part['rotation']['origin'][1]=6.55+(part['rotation']['origin'][1]-6.05)*.947
     return e
 
 
@@ -473,7 +493,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v7 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v8 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -496,7 +516,7 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v7-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v8-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 
@@ -511,6 +531,16 @@ def check():
             assert e['name'] not in names,(p,e['name'])
             names.add(e['name'])
             assert all(0<=a<b<=16 for a,b in zip(e['from'],e['to'])),(p,e['name'])
+            if 'rotation' in e:
+                rotation=e['rotation'];axis=rotation['axis'];angle=rotation['angle']
+                assert axis in ('x','y','z') and angle in (-45,-22.5,0,22.5,45)
+                assert not rotation.get('rescale',False), 'Bounds check requires unscaled rotations'
+                origin=rotation['origin'];i,j={'x':(1,2),'y':(2,0),'z':(0,1)}[axis]
+                c,s=math.cos(math.radians(angle)),math.sin(math.radians(angle))
+                for point in product(*zip(e['from'],e['to'])):
+                    point=[v-o for v,o in zip(point,origin)];u,v=point[i],point[j]
+                    point[i],point[j]=u*c-v*s,u*s+v*c
+                    assert all(-1e-8<=v+o<=16+1e-8 for v,o in zip(point,origin)),(p,e['name'])
             for f,d in e['faces'].items():
                 assert f in FACES and d['texture'][1:] in m['textures'],p
                 assert len(d['uv'])==4 and all(0<=v<=16 for v in d['uv']),p

@@ -1,0 +1,13 @@
+{
+  "baseline": "00ce2f14",
+  "other_tier_files_unchanged": 33,
+  "browser_views": [
+    "detail",
+    "zoomed detail",
+    "rotated detail"
+  ],
+  "browser_errors_warnings": [],
+  "game_started": false,
+  "review_passes": 3,
+  "scope": "copper corner shape and palette; not pixel-identical recreation"
+}

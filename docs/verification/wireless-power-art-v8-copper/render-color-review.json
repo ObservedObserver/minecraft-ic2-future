@@ -1,0 +1,71 @@
+{
+  "method": "Same browser screenshot, median RGB of copper-filtered pixels in interior face rectangles; excludes geometry/highlight edges. This compares color, not overall visual identity.",
+  "samples": {
+    "reference_front": {
+      "rectangle": [
+        181,
+        375,
+        265,
+        399
+      ],
+      "median_rgb": [
+        223,
+        102,
+        41
+      ],
+      "count": 1975
+    },
+    "model_front": {
+      "rectangle": [
+        829,
+        407,
+        920,
+        426
+      ],
+      "median_rgb": [
+        227,
+        105,
+        43
+      ],
+      "count": 1674
+    },
+    "reference_side": {
+      "rectangle": [
+        300,
+        377,
+        339,
+        389
+      ],
+      "median_rgb": [
+        111,
+        46,
+        18
+      ],
+      "count": 468
+    },
+    "model_side": {
+      "rectangle": [
+        949,
+        399,
+        988,
+        415
+      ],
+      "median_rgb": [
+        112,
+        52,
+        18
+      ],
+      "count": 581
+    }
+  },
+  "front_absolute_channel_difference": [
+    4,
+    3,
+    2
+  ],
+  "side_absolute_channel_difference": [
+    1,
+    6,
+    0
+  ]
+}
