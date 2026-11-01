@@ -2,103 +2,38 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "frame": "ic2:block/wireless_power/frame",
-    "dark": "ic2:block/wireless_power/dark",
-    "insulator": "ic2:block/wireless_power/insulator",
-    "side": "ic2:block/wireless_power/side",
+    "frame": "ic2:block/wireless_power/copper/housing",
+    "dark": "ic2:block/wireless_power/copper/ferrite",
+    "insulator": "ic2:block/wireless_power/copper/ceramic",
+    "side": "ic2:block/wireless_power/copper/side",
     "socket": "ic2:block/wireless_power/socket",
-    "edge": "ic2:block/wireless_power/edge",
-    "post": "ic2:block/wireless_power/post",
-    "cap": "ic2:block/wireless_power/cap",
+    "edge": "ic2:block/wireless_power/copper/armor",
+    "post": "ic2:block/wireless_power/copper/post",
+    "cap": "ic2:block/wireless_power/copper/cap",
     "ceramic_cyan": "ic2:block/wireless_power/ceramic_cyan",
     "winding": "ic2:block/wireless_power/copper/winding",
     "badge": "ic2:block/wireless_power/copper/badge",
     "crystal": "ic2:block/wireless_power/copper/crystal",
-    "panel": "ic2:block/wireless_power/panel_tx",
+    "panel": "ic2:block/wireless_power/copper/panel_tx",
     "lamp": "ic2:block/wireless_power/copper/lamp_idle",
     "binding": "ic2:block/wireless_power/copper/winding",
-    "particle": "ic2:block/wireless_power/frame"
+    "particle": "ic2:block/wireless_power/copper/housing",
+    "band_1": "ic2:block/wireless_power/copper/band_1",
+    "band_2": "ic2:block/wireless_power/copper/band_2",
+    "band_3": "ic2:block/wireless_power/copper/band_3",
+    "band_top": "ic2:block/wireless_power/copper/band_top"
   },
   "elements": [
     {
-      "name": "bottom_insulator",
-      "from": [
-        5.25,
-        6.15,
-        5.25
-      ],
-      "to": [
-        10.75,
-        6.85,
-        10.75
-      ],
-      "faces": {
-        "down": {
-          "texture": "#insulator",
-          "uv": [
-            5.25,
-            5.25,
-            10.75,
-            10.75
-          ]
-        },
-        "up": {
-          "texture": "#insulator",
-          "uv": [
-            5.25,
-            5.25,
-            10.75,
-            10.75
-          ]
-        },
-        "north": {
-          "texture": "#insulator",
-          "uv": [
-            5.25,
-            9.15,
-            10.75,
-            9.85
-          ]
-        },
-        "south": {
-          "texture": "#insulator",
-          "uv": [
-            5.25,
-            9.15,
-            10.75,
-            9.85
-          ]
-        },
-        "west": {
-          "texture": "#insulator",
-          "uv": [
-            5.25,
-            9.15,
-            10.75,
-            9.85
-          ]
-        },
-        "east": {
-          "texture": "#insulator",
-          "uv": [
-            5.25,
-            9.15,
-            10.75,
-            9.85
-          ]
-        }
-      }
-    },
-    {
-      "name": "ferrite_spindle",
+      "name": "magnetic_spindle",
       "from": [
         5.05,
-        6.85,
+        6.55,
         5.05
       ],
       "to": [
         10.95,
-        13.2,
+        14.599499999999999,
         10.95
       ],
       "faces": {
@@ -124,211 +59,487 @@
           "texture": "#dark",
           "uv": [
             5.050000000000001,
-            2.8000000000000007,
+            1.4499999999999993,
             10.95,
-            9.15
+            9.95
           ]
         },
         "south": {
           "texture": "#dark",
           "uv": [
             5.05,
-            2.8000000000000007,
+            1.4499999999999993,
             10.95,
-            9.15
+            9.95
           ]
         },
         "west": {
           "texture": "#dark",
           "uv": [
             5.05,
-            2.8000000000000007,
+            1.4499999999999993,
             10.95,
-            9.15
+            9.95
           ]
         },
         "east": {
           "texture": "#dark",
           "uv": [
             5.050000000000001,
-            2.8000000000000007,
+            1.4499999999999993,
             10.95,
-            9.15
+            9.95
           ]
         }
       }
     },
     {
-      "name": "upper_stem",
+      "name": "lower_left_ceramic",
       "from": [
-        5.5,
-        13.2,
-        5.5
+        5.0,
+        6.55,
+        5.0
       ],
       "to": [
-        10.5,
-        14.65,
-        10.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#dark",
-          "uv": [
-            5.5,
-            5.5,
-            10.5,
-            10.5
-          ]
-        },
-        "up": {
-          "texture": "#dark",
-          "uv": [
-            5.5,
-            5.5,
-            10.5,
-            10.5
-          ]
-        },
-        "north": {
-          "texture": "#dark",
-          "uv": [
-            5.5,
-            1.3499999999999996,
-            10.5,
-            2.8000000000000007
-          ]
-        },
-        "south": {
-          "texture": "#dark",
-          "uv": [
-            5.5,
-            1.3499999999999996,
-            10.5,
-            2.8000000000000007
-          ]
-        },
-        "west": {
-          "texture": "#dark",
-          "uv": [
-            5.5,
-            1.3499999999999996,
-            10.5,
-            2.8000000000000007
-          ]
-        },
-        "east": {
-          "texture": "#dark",
-          "uv": [
-            5.5,
-            1.3499999999999996,
-            10.5,
-            2.8000000000000007
-          ]
-        }
-      }
-    },
-    {
-      "name": "upper_insulator",
-      "from": [
-        5.2,
-        13.2,
-        5.2
-      ],
-      "to": [
-        10.8,
-        14.65,
-        10.8
+        6.25,
+        7.3076,
+        11.0
       ],
       "faces": {
         "down": {
           "texture": "#insulator",
           "uv": [
-            5.2,
-            5.199999999999999,
-            10.8,
-            10.8
+            0,
+            0,
+            16,
+            16
           ]
         },
         "up": {
           "texture": "#insulator",
           "uv": [
-            5.2,
-            5.2,
-            10.8,
-            10.8
+            0,
+            0,
+            16,
+            16
           ]
         },
         "north": {
           "texture": "#insulator",
           "uv": [
-            5.199999999999999,
-            1.3499999999999996,
-            10.8,
-            2.8000000000000007
+            0,
+            0,
+            16,
+            16
           ]
         },
         "south": {
           "texture": "#insulator",
           "uv": [
-            5.2,
-            1.3499999999999996,
-            10.8,
-            2.8000000000000007
+            0,
+            0,
+            16,
+            16
           ]
         },
         "west": {
           "texture": "#insulator",
           "uv": [
-            5.2,
-            1.3499999999999996,
-            10.8,
-            2.8000000000000007
+            0,
+            0,
+            16,
+            16
           ]
         },
         "east": {
           "texture": "#insulator",
           "uv": [
-            5.199999999999999,
-            1.3499999999999996,
-            10.8,
-            2.8000000000000007
+            0,
+            0,
+            16,
+            16
           ]
         }
       }
     },
     {
-      "name": "winding_1_front",
+      "name": "lower_right_ceramic",
+      "from": [
+        9.75,
+        6.55,
+        5.0
+      ],
+      "to": [
+        11.0,
+        7.3076,
+        11.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower_magnetic_end",
+      "from": [
+        6.25,
+        6.59735,
+        4.98
+      ],
+      "to": [
+        9.75,
+        7.26025,
+        11.02
+      ],
+      "faces": {
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "upper_left_ceramic",
+      "from": [
+        5.0,
+        13.463099999999999,
+        5.0
+      ],
+      "to": [
+        6.25,
+        14.599499999999999,
+        11.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "upper_right_ceramic",
+      "from": [
+        9.75,
+        13.463099999999999,
+        5.0
+      ],
+      "to": [
+        11.0,
+        14.599499999999999,
+        11.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#insulator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "upper_magnetic_end",
+      "from": [
+        6.25,
+        13.510449999999999,
+        4.98
+      ],
+      "to": [
+        9.75,
+        14.552149999999997,
+        11.02
+      ],
+      "faces": {
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_tape_0_front",
       "from": [
         4.6,
-        7.1,
+        7.44965,
         4.6
       ],
       "to": [
         11.4,
-        8.35,
+        8.9175,
         5.1
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -337,7 +548,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -346,7 +557,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -355,7 +566,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -366,38 +577,38 @@
       }
     },
     {
-      "name": "winding_1_back",
+      "name": "copper_tape_0_back",
       "from": [
         4.6,
-        7.1,
+        7.44965,
         10.9
       ],
       "to": [
         11.4,
-        8.35,
+        8.9175,
         11.4
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -406,7 +617,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -415,7 +626,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -424,7 +635,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -435,38 +646,38 @@
       }
     },
     {
-      "name": "winding_1_left",
+      "name": "copper_tape_0_left",
       "from": [
         4.6,
-        7.1,
+        7.44965,
         5.1
       ],
       "to": [
         5.1,
-        8.35,
+        8.9175,
         10.9
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -475,7 +686,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -484,7 +695,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -493,7 +704,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -504,38 +715,38 @@
       }
     },
     {
-      "name": "winding_1_right",
+      "name": "copper_tape_0_right",
       "from": [
         10.9,
-        7.1,
+        7.44965,
         5.1
       ],
       "to": [
         11.4,
-        8.35,
+        8.9175,
         10.9
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -544,7 +755,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -553,7 +764,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -562,7 +773,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_1",
           "uv": [
             0,
             0,
@@ -573,590 +784,38 @@
       }
     },
     {
-      "name": "winding_1_lower_shoulder_front",
-      "from": [
-        4.7,
-        7,
-        4.7
-      ],
-      "to": [
-        11.3,
-        7.1,
-        5.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_lower_shoulder_back",
-      "from": [
-        4.7,
-        7,
-        10.9
-      ],
-      "to": [
-        11.3,
-        7.1,
-        11.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_lower_shoulder_left",
-      "from": [
-        4.7,
-        7,
-        5.1
-      ],
-      "to": [
-        5.1,
-        7.1,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_lower_shoulder_right",
-      "from": [
-        10.9,
-        7,
-        5.1
-      ],
-      "to": [
-        11.3,
-        7.1,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_upper_shoulder_front",
-      "from": [
-        4.7,
-        8.35,
-        4.7
-      ],
-      "to": [
-        11.3,
-        8.45,
-        5.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_upper_shoulder_back",
-      "from": [
-        4.7,
-        8.35,
-        10.9
-      ],
-      "to": [
-        11.3,
-        8.45,
-        11.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_upper_shoulder_left",
-      "from": [
-        4.7,
-        8.35,
-        5.1
-      ],
-      "to": [
-        5.1,
-        8.45,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_1_upper_shoulder_right",
-      "from": [
-        10.9,
-        8.35,
-        5.1
-      ],
-      "to": [
-        11.3,
-        8.45,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_front",
+      "name": "copper_tape_1_front",
       "from": [
         4.6,
-        9.35,
+        9.53305,
         4.6
       ],
       "to": [
         11.4,
-        10.6,
+        11.0009,
         5.1
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1165,7 +824,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1174,7 +833,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1183,7 +842,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1194,38 +853,38 @@
       }
     },
     {
-      "name": "winding_2_back",
+      "name": "copper_tape_1_back",
       "from": [
         4.6,
-        9.35,
+        9.53305,
         10.9
       ],
       "to": [
         11.4,
-        10.6,
+        11.0009,
         11.4
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1234,7 +893,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1243,7 +902,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1252,7 +911,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1263,38 +922,38 @@
       }
     },
     {
-      "name": "winding_2_left",
+      "name": "copper_tape_1_left",
       "from": [
         4.6,
-        9.35,
+        9.53305,
         5.1
       ],
       "to": [
         5.1,
-        10.6,
+        11.0009,
         10.9
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1303,7 +962,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1312,7 +971,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1321,7 +980,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1332,38 +991,38 @@
       }
     },
     {
-      "name": "winding_2_right",
+      "name": "copper_tape_1_right",
       "from": [
         10.9,
-        9.35,
+        9.53305,
         5.1
       ],
       "to": [
         11.4,
-        10.6,
+        11.0009,
         10.9
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1372,7 +1031,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1381,7 +1040,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1390,7 +1049,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_2",
           "uv": [
             0,
             0,
@@ -1401,590 +1060,38 @@
       }
     },
     {
-      "name": "winding_2_lower_shoulder_front",
-      "from": [
-        4.7,
-        9.25,
-        4.7
-      ],
-      "to": [
-        11.3,
-        9.35,
-        5.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_lower_shoulder_back",
-      "from": [
-        4.7,
-        9.25,
-        10.9
-      ],
-      "to": [
-        11.3,
-        9.35,
-        11.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_lower_shoulder_left",
-      "from": [
-        4.7,
-        9.25,
-        5.1
-      ],
-      "to": [
-        5.1,
-        9.35,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_lower_shoulder_right",
-      "from": [
-        10.9,
-        9.25,
-        5.1
-      ],
-      "to": [
-        11.3,
-        9.35,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_upper_shoulder_front",
-      "from": [
-        4.7,
-        10.6,
-        4.7
-      ],
-      "to": [
-        11.3,
-        10.7,
-        5.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_upper_shoulder_back",
-      "from": [
-        4.7,
-        10.6,
-        10.9
-      ],
-      "to": [
-        11.3,
-        10.7,
-        11.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_upper_shoulder_left",
-      "from": [
-        4.7,
-        10.6,
-        5.1
-      ],
-      "to": [
-        5.1,
-        10.7,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_2_upper_shoulder_right",
-      "from": [
-        10.9,
-        10.6,
-        5.1
-      ],
-      "to": [
-        11.3,
-        10.7,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_front",
+      "name": "copper_tape_2_front",
       "from": [
         4.6,
-        11.6,
+        11.61645,
         4.6
       ],
       "to": [
         11.4,
-        12.85,
+        13.0843,
         5.1
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -1993,7 +1100,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2002,7 +1109,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2011,7 +1118,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2022,38 +1129,38 @@
       }
     },
     {
-      "name": "winding_3_back",
+      "name": "copper_tape_2_back",
       "from": [
         4.6,
-        11.6,
+        11.61645,
         10.9
       ],
       "to": [
         11.4,
-        12.85,
+        13.0843,
         11.4
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2062,7 +1169,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2071,7 +1178,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2080,7 +1187,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2091,38 +1198,38 @@
       }
     },
     {
-      "name": "winding_3_left",
+      "name": "copper_tape_2_left",
       "from": [
         4.6,
-        11.6,
+        11.61645,
         5.1
       ],
       "to": [
         5.1,
-        12.85,
+        13.0843,
         10.9
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2131,7 +1238,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2140,7 +1247,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2149,7 +1256,7 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2160,38 +1267,38 @@
       }
     },
     {
-      "name": "winding_3_right",
+      "name": "copper_tape_2_right",
       "from": [
         10.9,
-        11.6,
+        11.61645,
         5.1
       ],
       "to": [
         11.4,
-        12.85,
+        13.0843,
         10.9
       ],
       "faces": {
         "down": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "up": {
-          "texture": "#winding",
+          "texture": "#band_top",
           "uv": [
             0,
-            5,
+            0,
             16,
             16
           ]
         },
         "north": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2200,7 +1307,7 @@
           ]
         },
         "south": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2209,7 +1316,7 @@
           ]
         },
         "west": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
@@ -2218,564 +1325,12 @@
           ]
         },
         "east": {
-          "texture": "#winding",
+          "texture": "#band_3",
           "uv": [
             0,
             0,
             16,
             4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_lower_shoulder_front",
-      "from": [
-        4.7,
-        11.5,
-        4.7
-      ],
-      "to": [
-        11.3,
-        11.6,
-        5.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_lower_shoulder_back",
-      "from": [
-        4.7,
-        11.5,
-        10.9
-      ],
-      "to": [
-        11.3,
-        11.6,
-        11.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_lower_shoulder_left",
-      "from": [
-        4.7,
-        11.5,
-        5.1
-      ],
-      "to": [
-        5.1,
-        11.6,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_lower_shoulder_right",
-      "from": [
-        10.9,
-        11.5,
-        5.1
-      ],
-      "to": [
-        11.3,
-        11.6,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            3.5,
-            16,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_upper_shoulder_front",
-      "from": [
-        4.7,
-        12.85,
-        4.7
-      ],
-      "to": [
-        11.3,
-        12.95,
-        5.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_upper_shoulder_back",
-      "from": [
-        4.7,
-        12.85,
-        10.9
-      ],
-      "to": [
-        11.3,
-        12.95,
-        11.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_upper_shoulder_left",
-      "from": [
-        4.7,
-        12.85,
-        5.1
-      ],
-      "to": [
-        5.1,
-        12.95,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "winding_3_upper_shoulder_right",
-      "from": [
-        10.9,
-        12.85,
-        5.1
-      ],
-      "to": [
-        11.3,
-        12.95,
-        10.9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            5,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "south": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
-          ]
-        },
-        "east": {
-          "texture": "#winding",
-          "uv": [
-            0,
-            0,
-            16,
-            0.5
           ]
         }
       }
@@ -2784,20 +1339,20 @@
       "name": "resonator_cap_front",
       "from": [
         3.6,
-        14.7,
+        14.599499999999999,
         3.6
       ],
       "to": [
         12.4,
-        15.649999999999999,
-        5.5
+        15.688550000000003,
+        5.75
       ],
       "faces": {
         "down": {
           "texture": "#cap",
           "uv": [
             3.6,
-            10.5,
+            10.25,
             12.4,
             12.4
           ]
@@ -2808,43 +1363,43 @@
             3.6,
             3.6,
             12.4,
-            5.5
+            5.75
           ]
         },
         "north": {
           "texture": "#cap",
           "uv": [
-            3.5999999999999996,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "south": {
           "texture": "#cap",
           "uv": [
-            3.6,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "west": {
           "texture": "#cap",
           "uv": [
-            3.6,
-            0.3500000000000014,
-            5.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "east": {
           "texture": "#cap",
           "uv": [
-            10.5,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         }
       }
@@ -2853,12 +1408,12 @@
       "name": "resonator_cap_back",
       "from": [
         3.6,
-        14.7,
-        10.5
+        14.599499999999999,
+        10.25
       ],
       "to": [
         12.4,
-        15.649999999999999,
+        15.688550000000003,
         12.4
       ],
       "faces": {
@@ -2868,14 +1423,14 @@
             3.6,
             3.5999999999999996,
             12.4,
-            5.5
+            5.75
           ]
         },
         "up": {
           "texture": "#cap",
           "uv": [
             3.6,
-            10.5,
+            10.25,
             12.4,
             12.4
           ]
@@ -2883,37 +1438,37 @@
         "north": {
           "texture": "#cap",
           "uv": [
-            3.5999999999999996,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "south": {
           "texture": "#cap",
           "uv": [
-            3.6,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "west": {
           "texture": "#cap",
           "uv": [
-            10.5,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "east": {
           "texture": "#cap",
           "uv": [
-            3.5999999999999996,
-            0.3500000000000014,
-            5.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         }
       }
@@ -2922,67 +1477,67 @@
       "name": "resonator_cap_left",
       "from": [
         3.6,
-        14.7,
-        5.5
+        14.599499999999999,
+        5.75
       ],
       "to": [
-        5.5,
-        15.649999999999999,
-        10.5
+        5.75,
+        15.688550000000003,
+        10.25
       ],
       "faces": {
         "down": {
           "texture": "#cap",
           "uv": [
             3.6,
-            5.5,
-            5.5,
-            10.5
+            5.75,
+            5.75,
+            10.25
           ]
         },
         "up": {
           "texture": "#cap",
           "uv": [
             3.6,
-            5.5,
-            5.5,
-            10.5
+            5.75,
+            5.75,
+            10.25
           ]
         },
         "north": {
           "texture": "#cap",
           "uv": [
-            10.5,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "south": {
           "texture": "#cap",
           "uv": [
-            3.6,
-            0.3500000000000014,
-            5.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "west": {
           "texture": "#cap",
           "uv": [
-            5.5,
-            0.3500000000000014,
-            10.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "east": {
           "texture": "#cap",
           "uv": [
-            5.5,
-            0.3500000000000014,
-            10.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         }
       }
@@ -2990,619 +1545,343 @@
     {
       "name": "resonator_cap_right",
       "from": [
-        10.5,
-        14.7,
-        5.5
+        10.25,
+        14.599499999999999,
+        5.75
       ],
       "to": [
         12.4,
-        15.649999999999999,
-        10.5
+        15.688550000000003,
+        10.25
       ],
       "faces": {
         "down": {
           "texture": "#cap",
           "uv": [
-            10.5,
-            5.5,
+            10.25,
+            5.75,
             12.4,
-            10.5
+            10.25
           ]
         },
         "up": {
           "texture": "#cap",
           "uv": [
-            10.5,
-            5.5,
+            10.25,
+            5.75,
             12.4,
-            10.5
+            10.25
           ]
         },
         "north": {
           "texture": "#cap",
           "uv": [
-            3.5999999999999996,
-            0.3500000000000014,
-            5.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "south": {
           "texture": "#cap",
           "uv": [
-            10.5,
-            0.3500000000000014,
-            12.4,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "west": {
           "texture": "#cap",
           "uv": [
-            5.5,
-            0.3500000000000014,
-            10.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         },
         "east": {
           "texture": "#cap",
           "uv": [
-            5.5,
-            0.3500000000000014,
-            10.5,
-            1.3000000000000007
+            0,
+            0,
+            16,
+            4
           ]
         }
       }
     },
     {
-      "name": "cap_lower_lip_front",
+      "name": "cap_inner_rim_front",
       "from": [
-        3.7,
-        14.6,
-        3.7
+        5.6,
+        15.641200000000001,
+        5.6
       ],
       "to": [
-        12.3,
-        14.7,
-        5.5
+        10.4,
+        15.735899999999997,
+        5.85
       ],
       "faces": {
         "down": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            10.5,
-            12.3,
-            12.3
+            5.6,
+            10.15,
+            10.4,
+            10.4
           ]
         },
         "up": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            3.7,
-            12.3,
-            5.5
+            5.6,
+            5.6,
+            10.4,
+            5.85
           ]
         },
         "north": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.6999999999999993,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "south": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "west": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            1.3000000000000007,
-            5.5,
-            1.4000000000000004
-          ]
-        },
-        "east": {
-          "texture": "#edge",
-          "uv": [
-            10.5,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        }
-      }
-    },
-    {
-      "name": "cap_lower_lip_back",
-      "from": [
-        3.7,
-        14.6,
-        10.5
-      ],
-      "to": [
-        12.3,
-        14.7,
-        12.3
-      ],
-      "faces": {
-        "down": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            3.6999999999999993,
-            12.3,
-            5.5
-          ]
-        },
-        "up": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            10.5,
-            12.3,
-            12.3
-          ]
-        },
-        "north": {
-          "texture": "#edge",
-          "uv": [
-            3.6999999999999993,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "south": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "west": {
-          "texture": "#edge",
-          "uv": [
-            10.5,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "east": {
-          "texture": "#edge",
-          "uv": [
-            3.6999999999999993,
-            1.3000000000000007,
-            5.5,
-            1.4000000000000004
-          ]
-        }
-      }
-    },
-    {
-      "name": "cap_lower_lip_left",
-      "from": [
-        3.7,
-        14.6,
-        5.5
-      ],
-      "to": [
-        5.5,
-        14.7,
-        10.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            5.5,
-            5.5,
-            10.5
-          ]
-        },
-        "up": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            5.5,
-            5.5,
-            10.5
-          ]
-        },
-        "north": {
-          "texture": "#edge",
-          "uv": [
-            10.5,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "south": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            1.3000000000000007,
-            5.5,
-            1.4000000000000004
-          ]
-        },
-        "west": {
-          "texture": "#edge",
-          "uv": [
-            5.5,
-            1.3000000000000007,
-            10.5,
-            1.4000000000000004
-          ]
-        },
-        "east": {
-          "texture": "#edge",
-          "uv": [
-            5.5,
-            1.3000000000000007,
-            10.5,
-            1.4000000000000004
-          ]
-        }
-      }
-    },
-    {
-      "name": "cap_lower_lip_right",
-      "from": [
-        10.5,
-        14.6,
-        5.5
-      ],
-      "to": [
-        12.3,
-        14.7,
-        10.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#edge",
-          "uv": [
-            10.5,
-            5.5,
-            12.3,
-            10.5
-          ]
-        },
-        "up": {
-          "texture": "#edge",
-          "uv": [
-            10.5,
-            5.5,
-            12.3,
-            10.5
-          ]
-        },
-        "north": {
-          "texture": "#edge",
-          "uv": [
-            3.6999999999999993,
-            1.3000000000000007,
-            5.5,
-            1.4000000000000004
-          ]
-        },
-        "south": {
-          "texture": "#edge",
-          "uv": [
-            10.5,
-            1.3000000000000007,
-            12.3,
-            1.4000000000000004
-          ]
-        },
-        "west": {
-          "texture": "#edge",
-          "uv": [
-            5.5,
-            1.3000000000000007,
-            10.5,
-            1.4000000000000004
-          ]
-        },
-        "east": {
-          "texture": "#edge",
-          "uv": [
-            5.5,
-            1.3000000000000007,
-            10.5,
-            1.4000000000000004
-          ]
-        }
-      }
-    },
-    {
-      "name": "cap_top_bevel_front",
-      "from": [
-        3.7,
-        15.65,
-        3.7
-      ],
-      "to": [
-        12.3,
-        15.8,
-        5.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            10.5,
-            12.3,
-            12.3
-          ]
-        },
-        "up": {
-          "texture": "#edge",
-          "uv": [
-            3.7,
-            3.7,
-            12.3,
-            5.5
-          ]
-        },
-        "north": {
-          "texture": "#edge",
-          "uv": [
-            3.6999999999999993,
-            0.1999999999999993,
-            12.3,
+            5.6,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "south": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            0.1999999999999993,
-            12.3,
+            5.6,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "west": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            0.1999999999999993,
-            5.5,
+            5.6,
+            0.25,
+            5.85,
             0.34999999999999964
           ]
         },
         "east": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            10.5,
-            0.1999999999999993,
-            12.3,
+            10.15,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         }
       }
     },
     {
-      "name": "cap_top_bevel_back",
+      "name": "cap_inner_rim_back",
       "from": [
-        3.7,
-        15.65,
-        10.5
+        5.6,
+        15.641200000000001,
+        10.15
       ],
       "to": [
-        12.3,
-        15.8,
-        12.3
+        10.4,
+        15.735899999999997,
+        10.4
       ],
       "faces": {
         "down": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            3.6999999999999993,
-            12.3,
-            5.5
+            5.6,
+            5.6,
+            10.4,
+            5.85
           ]
         },
         "up": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            10.5,
-            12.3,
-            12.3
+            5.6,
+            10.15,
+            10.4,
+            10.4
           ]
         },
         "north": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.6999999999999993,
-            0.1999999999999993,
-            12.3,
+            5.6,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "south": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            0.1999999999999993,
-            12.3,
+            5.6,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "west": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            10.5,
-            0.1999999999999993,
-            12.3,
+            10.15,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "east": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.6999999999999993,
-            0.1999999999999993,
-            5.5,
+            5.6,
+            0.25,
+            5.85,
             0.34999999999999964
           ]
         }
       }
     },
     {
-      "name": "cap_top_bevel_left",
+      "name": "cap_inner_rim_left",
       "from": [
-        3.7,
-        15.65,
-        5.5
+        5.6,
+        15.641200000000001,
+        5.85
       ],
       "to": [
-        5.5,
-        15.8,
-        10.5
+        5.85,
+        15.735899999999997,
+        10.15
       ],
       "faces": {
         "down": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            5.5,
-            5.5,
-            10.5
+            5.6,
+            5.85,
+            5.85,
+            10.15
           ]
         },
         "up": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            5.5,
-            5.5,
-            10.5
+            5.6,
+            5.85,
+            5.85,
+            10.15
           ]
         },
         "north": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            10.5,
-            0.1999999999999993,
-            12.3,
+            10.15,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "south": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.7,
-            0.1999999999999993,
-            5.5,
+            5.6,
+            0.25,
+            5.85,
             0.34999999999999964
           ]
         },
         "west": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            5.5,
-            0.1999999999999993,
-            10.5,
+            5.85,
+            0.25,
+            10.15,
             0.34999999999999964
           ]
         },
         "east": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            5.5,
-            0.1999999999999993,
-            10.5,
+            5.85,
+            0.25,
+            10.15,
             0.34999999999999964
           ]
         }
       }
     },
     {
-      "name": "cap_top_bevel_right",
+      "name": "cap_inner_rim_right",
       "from": [
-        10.5,
-        15.65,
-        5.5
+        10.15,
+        15.641200000000001,
+        5.85
       ],
       "to": [
-        12.3,
-        15.8,
-        10.5
+        10.4,
+        15.735899999999997,
+        10.15
       ],
       "faces": {
         "down": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            10.5,
-            5.5,
-            12.3,
-            10.5
+            10.15,
+            5.85,
+            10.4,
+            10.15
           ]
         },
         "up": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            10.5,
-            5.5,
-            12.3,
-            10.5
+            10.15,
+            5.85,
+            10.4,
+            10.15
           ]
         },
         "north": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            3.6999999999999993,
-            0.1999999999999993,
-            5.5,
+            5.6,
+            0.25,
+            5.85,
             0.34999999999999964
           ]
         },
         "south": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            10.5,
-            0.1999999999999993,
-            12.3,
+            10.15,
+            0.25,
+            10.4,
             0.34999999999999964
           ]
         },
         "west": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            5.5,
-            0.1999999999999993,
-            10.5,
+            5.85,
+            0.25,
+            10.15,
             0.34999999999999964
           ]
         },
         "east": {
-          "texture": "#edge",
+          "texture": "#dark",
           "uv": [
-            5.5,
-            0.1999999999999993,
-            10.5,
+            5.85,
+            0.25,
+            10.15,
             0.34999999999999964
           ]
         }
@@ -3611,68 +1890,68 @@
     {
       "name": "cap_socket",
       "from": [
-        5.5,
-        14.55,
-        5.5
+        5.75,
+        14.552149999999997,
+        5.75
       ],
       "to": [
-        10.5,
-        15,
-        10.5
+        10.25,
+        15.073,
+        10.25
       ],
       "faces": {
         "down": {
           "texture": "#dark",
           "uv": [
-            5.5,
-            5.5,
-            10.5,
-            10.5
+            5.75,
+            5.75,
+            10.25,
+            10.25
           ]
         },
         "up": {
           "texture": "#dark",
           "uv": [
-            5.5,
-            5.5,
-            10.5,
-            10.5
+            5.75,
+            5.75,
+            10.25,
+            10.25
           ]
         },
         "north": {
           "texture": "#dark",
           "uv": [
-            5.5,
-            1,
-            10.5,
-            1.4499999999999993
+            5.75,
+            0.9499999999999993,
+            10.25,
+            1.5
           ]
         },
         "south": {
           "texture": "#dark",
           "uv": [
-            5.5,
-            1,
-            10.5,
-            1.4499999999999993
+            5.75,
+            0.9499999999999993,
+            10.25,
+            1.5
           ]
         },
         "west": {
           "texture": "#dark",
           "uv": [
-            5.5,
-            1,
-            10.5,
-            1.4499999999999993
+            5.75,
+            0.9499999999999993,
+            10.25,
+            1.5
           ]
         },
         "east": {
           "texture": "#dark",
           "uv": [
-            5.5,
-            1,
-            10.5,
-            1.4499999999999993
+            5.75,
+            0.9499999999999993,
+            10.25,
+            1.5
           ]
         }
       }
@@ -3680,41 +1959,41 @@
     {
       "name": "tier_badge",
       "from": [
-        6,
-        6.9,
-        11.35
+        6.5,
+        6.69205,
+        11.02
       ],
       "to": [
-        10,
-        8.2,
-        11.5
+        9.5,
+        7.26025,
+        11.08
       ],
       "faces": {
         "down": {
           "texture": "#dark",
           "uv": [
-            6,
-            4.5,
-            10,
-            4.65
+            6.5,
+            4.92,
+            9.5,
+            4.98
           ]
         },
         "up": {
           "texture": "#dark",
           "uv": [
-            6,
-            11.35,
-            10,
-            11.5
+            6.5,
+            11.02,
+            9.5,
+            11.08
           ]
         },
         "north": {
           "texture": "#dark",
           "uv": [
-            6,
-            7.800000000000001,
-            10,
-            9.1
+            6.5,
+            9.2,
+            9.5,
+            9.8
           ]
         },
         "south": {
@@ -3729,19 +2008,19 @@
         "west": {
           "texture": "#dark",
           "uv": [
-            11.35,
-            7.800000000000001,
-            11.5,
-            9.1
+            11.02,
+            9.2,
+            11.08,
+            9.8
           ]
         },
         "east": {
           "texture": "#dark",
           "uv": [
-            4.5,
-            7.800000000000001,
-            4.65,
-            9.1
+            4.92,
+            9.2,
+            4.98,
+            9.8
           ]
         }
       }

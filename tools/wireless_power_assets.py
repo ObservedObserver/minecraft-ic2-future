@@ -7,6 +7,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path
 import struct
 import zipfile
@@ -17,8 +18,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v3'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v3.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v4-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v4-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -288,6 +289,139 @@ def core(t):
     return e
 
 
+def copper_textures():
+    """Copper-only face atlases; retain all other tiers as the previous proposal."""
+    metal=grain('#989a9c',64,41,2.1)
+    for x,y,w,h,c in [(3,3,7,9,'#babbbc'),(13,9,6,12,'#85888b'),(24,2,9,5,'#b3b5b6'),
+                       (36,8,7,12,'#797d80'),(45,2,9,9,'#aaadaf'),(55,14,6,10,'#85898c')]:
+        rect(metal,x,y,x+w,y+h,c)
+    save_texture('copper/housing',[metal])
+    edge=grain('#afb1b2',64,13,1.8)
+    rect(edge,0,0,64,2,'#d4d4d1');rect(edge,0,2,2,64,'#c6c7c5')
+    save_texture('copper/armor',[edge])
+    ferrite=grain('#252629',32,32,.9)
+    rect(ferrite,1,0,3,32,'#393a3d');rect(ferrite,4,2,13,30,'#292b2e')
+    rect(ferrite,14,0,17,32,'#181a1d');rect(ferrite,28,0,32,32,'#15171a')
+    for y in (8,22):rect(ferrite,3,y,29,y+2,'#1b1d20')
+    save_texture('copper/ferrite',[ferrite])
+    ceramic=pixels('#b7ad92',32)
+    for x,y,w,h,c in [(0,0,32,3,'#e4dcc4'),(0,3,4,29,'#d1c8ad'),(5,3,11,12,'#d9ceb1'),
+                      (17,3,10,7,'#c7bca0'),(5,17,9,10,'#c1b799'),(16,12,12,14,'#cfc3a5'),
+                      (26,12,6,20,'#9e947d'),(3,28,23,4,'#a69c84')]:rect(ceramic,x,y,x+w,y+h,c)
+    save_texture('copper/ceramic',[ceramic])
+    post=grain('#85888c',64,24,1.1)
+    rect(post,0,0,16,2,'#bec0c1');rect(post,0,2,2,64,'#c3c4c3')
+    rect(post,3,3,6,64,'#a8aaab');rect(post,7,5,12,62,'#777b80')
+    rect(post,12,2,16,64,'#65696e');rect(post,4,10,7,31,'#9da0a2')
+    rect(post,0,46,16,52,'#575c62');rect(post,0,46,3,52,'#84898d')
+    rect(post,4,54,11,63,'#747a7e');rect(post,0,63,16,64,'#454a4f')
+    save_texture('copper/post',[post])
+    cap=grain('#979a9d',64,83,2.2)
+    for x,y,w,h,c in [(0,0,64,2,'#d0d0cb'),(0,2,3,12,'#b8b9b7'),(8,2,8,9,'#9c9e9e'),
+                      (19,2,5,11,'#808487'),(30,2,8,5,'#aeb0af'),(44,2,4,12,'#767c80'),
+                      (54,2,5,8,'#aaadae'),(0,13,64,3,'#676c70')]:rect(cap,x,y,x+w,y+h,c)
+    save_texture('copper/cap',[cap])
+    side=grain('#8f9294',64,61,2)
+    rect(side,0,0,64,2,'#babdbc');rect(side,0,22,64,24,'#555c60')
+    rect(side,41,5,56,21,'#51575b')
+    for y in (6,11,16):
+        rect(side,42,y,55,y+3,'#252b30');rect(side,42,y+3,55,y+4,'#767b7e')
+    for x in (19,28):
+        for y in (6,12,18):rect(side,x,y,x+4,y+3,'#555a5f')
+    save_texture('copper/side',[side])
+    for role in ('tx','rx'):
+        panel=grain('#303438',64,66,.8)
+        bevel(panel,0,0,64,32,'#15191d','#53595d',2)
+        rect(panel,3,3,61,5,'#41474c');rect(panel,59,4,61,29,'#242a2e')
+        points=[(x,y) for x in range(15,37) for y in range(13,20)]
+        points += [(37+d,y) for d in range(9) for y in range(8+d,25-d)]
+        for x,y in points:panel[y][x if role=='tx' else 63-x]=rgb('#a9adae' if y<17 else '#8f9598')
+        save_texture('copper/panel_'+role,[panel])
+    # Three distinct non-periodic painted copper faces. A narrow bright lip, broad
+    # orange planes, and irregular stepped reflections replace the repeating frieze.
+    palettes=['#9c3502','#c44b03','#f25f05','#ff7104','#ff7e0a','#ff921b','#ffa137','#ffb955']
+    rows=[
+        [3,4,4,5,4,3,3,4,5,4,3,2,3,4,3,2],
+        [3,3,4,5,5,4,3,3,4,5,4,3,3,2,2,3],
+        [2,3,3,4,4,3,2,3,3,4,4,3,2,2,1,2],
+    ]
+    for i in range(3):
+        face=pixels('#e95e03',64)
+        for y in range(16):
+            for x in range(64):
+                if y==0: color='#b34203'
+                elif y==1: color='#ffc168'
+                elif y==2: color='#ff8a1b'
+                elif y>=14: color='#963303' if y==14 else '#6c2809'
+                else: color=palettes[rows[min(2,(y-3)//4)][(x//4+i*5)%16]]
+                face[y][x]=rgb(color)
+        gx=(17,31,10)[i]
+        rect(face,gx,3,gx+3,8,'#ffb34b');rect(face,gx+3,6,gx+8,10,'#f98214')
+        rect(face,1,3,3,12,'#fb8a23');rect(face,61,3,64,14,'#b44102')
+        save_texture(f'copper/band_{i+1}',[face])
+    # One dark turn surface shared by the rings; front/side lighting stays coherent.
+    turn=grain('#c54a03',32,5,1.2)
+    for x,y,w,h,c in [(0,0,32,2,'#ff9d32'),(5,5,8,7,'#dd5906'),(17,3,7,10,'#ae3b01'),
+                      (3,16,9,8,'#ce4b02'),(18,19,10,9,'#e3610b')]:rect(turn,x,y,x+w,y+h,c)
+    save_texture('copper/band_top',[turn])
+
+
+def copper_base(role='tx'):
+    e=[box('foot',[1.6,0,1.6],[14.4,.45,14.4],'dark'),
+       box('chassis',[1.8,.45,1.8],[14.2,5.6,14.2],'frame',
+           {f:{'texture':'#side','uv':[0,0,16,6]} for f in ('west','east')}),
+       box('bottom_trim',[1.6,.35,1.6],[14.4,.75,14.4],'edge'),
+       box('socket_floor',[4.4,5.6,4.4],[11.6,5.65,11.6],'dark')]
+    e+=ring('deck_rim',5.6,'edge',.4,1.6,4.4)
+    e+=ring('socket_recess',5.65,'dark',.18,4.4,4.8)
+    for x in (1.6,12.95):
+        e.append(box(f'front_armor_{x}',[x,.7,1.55],[x+1.45,5.6,1.8],'frame'))
+        e.append(box(f'front_bolt_{x}',[x+.45,4.45,1.5],[x+.95,5.0,1.55],'dark'))
+    e.append(box('front_header',[3.05,4.5,1.55],[12.95,5.6,1.8],'edge'))
+    e.append(box('panel_bezel',[3.65,1.0,1.5],[12.35,4.5,1.8],'dark'))
+    e.append(box('arrow_panel',[5.65,1.2,1.45],[12.1,4.25,1.5],'dark',{'north':{'texture':'#panel','uv':[0,0,16,8]}}))
+    e.append(box('lamp_panel',[3.9,1.2,1.45],[5.55,4.25,1.5],'dark'))
+    e.append(box('status_lamp',[4.05,1.8,1.4],[5.4,3.75,1.45],'dark',{'north':{'texture':'#lamp','uv':[0,0,16,16]}}))
+    e.append(box('rear_port',[6,1.2,14.2],[10,4.5,14.6],'dark',{'south':{'texture':'#socket','uv':[0,0,16,16]}}))
+    for label,x,z in [('left',1.8,8.3),('right',12.55,4.5)]:
+        e.append(box(label+'_post',[x,6,z],[x+1.65,13.3,z+1.65],'post',
+            {f:{'texture':'#post','uv':[0,0,4,16]} for f in ('north','south','west','east')}))
+        e.append(box(label+'_post_top',[x,13.3,z],[x+1.65,13.45,z+1.65],'edge'))
+        e.append(box(label+'_post_recess',[x+.35,13.451,z+.35],[x+1.3,13.48,z+1.3],'dark'))
+    for part in e:
+        for key in ('from','to'):
+            y=part[key][1]
+            part[key][1]=y*6.5/6 if y<=6 else y+.15
+    return e
+
+
+def copper_core():
+    # The reference shows a dark exposed center at each end, held between two
+    # ceramic cheeks. Do not enclose that magnetic core in a white sleeve.
+    e=[box('magnetic_spindle',[5.05,6.05,5.05],[10.95,14.55,10.95],'dark')]
+    for end,y,Y in [('lower',6.05,6.85),('upper',13.35,14.55)]:
+        for side,x,X in [('left',5.0,6.25),('right',9.75,11.0)]:
+            e.append(box(end+'_'+side+'_ceramic',[x,y,5.0],[X,Y,11.0],'insulator',
+                {f:{'texture':'#insulator','uv':[0,0,16,16]} for f in FACES}))
+        e.append(box(end+'_magnetic_end',[6.25,y+.05,4.98],[9.75,Y-.05,11.02],'dark',
+            {f:{'texture':'#dark','uv':[0,0,16,16]} for f in FACES}))
+    for i,y in enumerate((7,9.2,11.4)):
+        for part in ring(f'copper_tape_{i}',y,'winding',1.55,4.6,5.1):
+            for f in ('north','south','west','east'):
+                part['faces'][f]={'texture':f'#band_{i+1}','uv':[0,0,16,4]}
+            for f in ('up','down'):part['faces'][f]={'texture':'#band_top','uv':[0,0,16,16]}
+            e.append(part)
+    for part in ring('resonator_cap',14.55,'cap',1.15,3.6,5.75):
+        for f in ('north','south','west','east'):part['faces'][f]={'texture':'#cap','uv':[0,0,16,4]}
+        e.append(part)
+    e+=ring('cap_inner_rim',15.65,'dark',.1,5.6,5.85)
+    e.append(box('cap_socket',[5.75,14.5,5.75],[10.25,15.05,10.25],'dark'))
+    e.append(box('tier_badge',[6.5,6.2,11.02],[9.5,6.8,11.08],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
+    for part in e:
+        for key in ('from','to'):part[key][1]=6.55+(part[key][1]-6.05)*.947
+    return e
+
+
 def model(elements,t=TIERS[0],role='tx',active=False):
     names=['frame','dark','insulator','side','socket','edge','post','cap','ceramic_cyan']
     tex={n:'ic2:block/wireless_power/'+n for n in names}
@@ -295,17 +429,22 @@ def model(elements,t=TIERS[0],role='tx',active=False):
     tex.update(panel='ic2:block/wireless_power/panel_'+role,
                lamp='ic2:block/wireless_power/'+t['id']+'/lamp_'+('active' if active else 'idle'),
                binding='ic2:block/wireless_power/copper/winding',particle=tex['frame'])
+    if t['id']=='copper':
+        for key,path in {'frame':'housing','edge':'armor','dark':'ferrite','insulator':'ceramic','post':'post','cap':'cap','side':'side','panel':'panel_'+role}.items():
+            tex[key]='ic2:block/wireless_power/copper/'+path
+        for key in ('band_1','band_2','band_3','band_top'):tex[key]='ic2:block/wireless_power/copper/'+key
+        tex['particle']=tex['frame']
     return {'parent':'minecraft:block/block','ambientocclusion':True,'textures':tex,'elements':elements,'display':DISPLAY}
 
 
 def build():
-    textures(); models={}; items=[];zh={};en={}
-    models['empty']=model(base())
+    textures(); copper_textures(); models={}; items=[];zh={};en={}
+    models['empty']=model(copper_base())
     for t in TIERS:
-        models[t['id']+'/core']=model(core(t),t)
+        models[t['id']+'/core']=model(copper_core() if t['id']=='copper' else core(t),t)
         for role in ('tx','rx'):
             for state in ('idle','active'):
-                models[f'{t["id"]}/{role}_{state}']=model(base(role)+core(t),t,role,state=='active')
+                models[f'{t["id"]}/{role}_{state}']=model(copper_base(role)+copper_core() if t['id']=='copper' else base(role)+core(t),t,role,state=='active')
     for key,m in models.items():
         write_json(ASSETS/'models/block/wireless_power'/f'{key}.json',m)
         ident='wireless_power_'+key.replace('/','_')
@@ -328,7 +467,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v3 - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v4 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -343,13 +482,21 @@ def build():
     PREVIEW.mkdir(parents=True,exist_ok=True)
     payload={'tiers':TIERS,'models':models,'textures':texdata,'items':items}
     (PREVIEW/'assets.js').write_text('window.WIRELESS_ASSETS = '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n')
-    write_json(ART/'manifest.json',{'revision':'art-v3-band','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    # The embedded browser may retain a fresh script across page reloads.
+    # Content hashes keep the camera and resources on the same revision.
+    html_path=PREVIEW/'index.html'
+    html=html_path.read_text()
+    for script in ('assets.js','viewer.js'):
+        digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
+        html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
+    html_path.write_text(html)
+    write_json(ART/'manifest.json',{'revision':'art-v4-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 
 def check():
     models=list((ASSETS/'models').rglob('*.json'));pngs=list((ASSETS/'textures').rglob('*.png'))
-    assert len(models)==21 and len(pngs)==31
+    assert len(models)==21 and len(pngs)==44
     faces=0
     for p in models:
         m=json.loads(p.read_text());names=set()

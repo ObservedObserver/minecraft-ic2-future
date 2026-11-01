@@ -1,0 +1,15 @@
+[22:11:46] [Download-2/ERROR]: Failed to fetch user properties
+[22:11:47] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, file/wireless-power-art-v1.zip
+[22:11:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:overworld
+[22:11:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_end
+[22:11:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_nether
+[22:11:54] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[22:12:11] [Server thread/INFO]: System chat: [WirelessArt: Teleported WirelessArt to -5.600000, 200.300000, -2.200000]
+[22:12:11] [Render thread/INFO]: [System] [CHAT] Teleported WirelessArt to -5.600000, 200.300000, -2.200000
+[22:13:51] [Server thread/INFO]: System chat: [WirelessArt: Set minecraft:overworld to time marker minecraft:noon]
+[22:13:51] [Render thread/INFO]: [System] [CHAT] Set minecraft:overworld to time marker minecraft:noon
+[22:14:14] [Render thread/INFO]: Stopping!
+[22:14:14] [Server thread/INFO]: Saving worlds
+[22:14:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:overworld
+[22:14:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_end
+[22:14:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_nether

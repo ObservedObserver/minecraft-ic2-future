@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-31",
+  "baseline": "da793fb6",
+  "resource_pack_sha256": "19540d8008be09a17343709d33d068cfc1aa7ea2de60f40895486b7ace2992e8",
+  "loaded_pack_identical": true,
+  "unchanged_other_tier_files": 33,
+  "browser_error_warning_logs": [],
+  "native_runtime": "Minecraft 26.3 vanilla, isolated offline art review world",
+  "observed": "Copper assembled and separate core models render; noon screenshot saved; client stopped and worlds saved",
+  "limitations": [
+    "No production IC2 registration or wireless energy transfer",
+    "No NeoForge integration or gameplay tests",
+    "Browser uses simplified directional lighting and orthographic projection",
+    "Offline profile 401, platform shader and missing end_of_frame post-effect warnings remain"
+  ]
+}

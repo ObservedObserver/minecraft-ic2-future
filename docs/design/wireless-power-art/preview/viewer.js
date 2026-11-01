@@ -27,16 +27,16 @@ function rotateElement(v,r){
  p[i]=u*c-w*s;p[j]=u*s+w*c;
  return p.map((x,k)=>x+origin[k]);
 }
-function mesh(name){if(meshCache[name])return meshCache[name];const model=A.models[name],groups={};for(const element of model.elements){for(const [face,def]of Object.entries(element.faces)){const ref=model.textures[def.texture.slice(1)],list=groups[ref]||=[];let p=vertices(element,face).map(v=>rotateElement(v,element.rotation));const [u0,v0,u1,v1]=def.uv.map(v=>v/16),uv=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]],light={up:1,down:.45,north:.87,south:.8,west:.76,east:.93}[face];for(const i of [0,1,2,0,2,3])list.push(...p[i],...uv[i],light);}}
+function mesh(name){if(meshCache[name])return meshCache[name];const model=A.models[name],groups={};for(const element of model.elements){for(const [face,def]of Object.entries(element.faces)){const ref=model.textures[def.texture.slice(1)],list=groups[ref]||=[];let p=vertices(element,face).map(v=>rotateElement(v,element.rotation));const [u0,v0,u1,v1]=def.uv.map(v=>v/16),uv=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]],light={up:1,down:.45,north:1,south:.8,west:.76,east:.93}[face];for(const i of [0,1,2,0,2,3])list.push(...p[i],...uv[i],light);}}
 return meshCache[name]=Object.entries(groups).map(([ref,data])=>{const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return {ref,buffer,count:data.length/6};});}
 function drawMesh(name,world,vp,time){gl.uniformMatrix4fv(loc.matrix,false,multiply(vp,world));for(const g of mesh(name)){const t=textureMap[g.ref];gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform1f(loc.frames,t.frames);gl.uniform1f(loc.frame,Math.floor(time*20/t.ticks)%t.frames);gl.bindBuffer(gl.ARRAY_BUFFER,g.buffer);for(const [n,size,offset]of [['position',3,0],['uv',2,12],['shade',1,20]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,24,offset);}gl.drawArrays(gl.TRIANGLES,0,g.count);}}
 let yaw=-2.60,pitch=.30,distance=3,playing=true,time=0,last=performance.now(),drag=null,scene='overview';
 const select=id=>document.querySelector('#'+id).value;
-function setCamera(){scene=select('scene');yaw=-2.60;pitch=.30;distance=scene==='overview'?3:scene==='exploded'?3.6:2.3;document.querySelector('#legend').textContent={overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];}
+function setCamera(){scene=select('scene');yaw=-2.60;pitch=.30;distance=scene==='overview'?3:scene==='exploded'?3.6:scene==='detail'?1.65:2.3;document.querySelector('#legend').textContent={overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];}
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 canvas.addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-.25,Math.min(1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}});
-canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(1.8,Math.min(16,distance*Math.exp(e.deltaY*.001)));},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(1.25,Math.min(16,distance*Math.exp(e.deltaY*.001)));},{passive:false});
 document.querySelector('#reset').onclick=setCamera;document.querySelector('#scene').onchange=setCamera;
 document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'暂停灯光':'播放灯光';document.querySelector('#play').setAttribute('aria-pressed',String(!playing));};
 const gridBuffer=gl.createBuffer(),gridData=[];
@@ -86,7 +86,7 @@ function render(now){
  requestAnimationFrame(render);
 }
 Promise.all(Object.entries(A.textures).map(([ref,info])=>loadTexture(ref,info))).then(()=>{setCamera();requestAnimationFrame(render);window.WIRELESS_READY=true;}).catch(error=>{document.querySelector('#error').textContent=String(error);document.querySelector('#error').style.display='block';});
-for(const t of A.tiers)for(const name of ['winding','badge','lamp_active']){
+for(const t of A.tiers.filter(t=>t.id==='copper'))for(const name of ['band_1','band_2','band_3','ferrite','ceramic','post','housing']){
  const ref=`ic2:block/wireless_power/${t.id}/${name}`,card=document.createElement('div');card.className='tex';
  const sprite=document.createElement('div');sprite.className='sprite';sprite.style.backgroundImage=`url('${A.textures[ref].url}')`;
  const label=document.createElement('code');label.textContent=t.zh+' / '+name+'.png';card.append(sprite,label);document.querySelector('#textures').append(card);
