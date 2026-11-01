@@ -18,8 +18,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v4-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v4-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v5-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v5-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -337,37 +337,57 @@ def copper_textures():
         points += [(37+d,y) for d in range(9) for y in range(8+d,25-d)]
         for x,y in points:panel[y][x if role=='tx' else 63-x]=rgb('#a9adae' if y<17 else '#8f9598')
         save_texture('copper/panel_'+role,[panel])
-    # Three distinct non-periodic painted copper faces. A narrow bright lip, broad
-    # orange planes, and irregular stepped reflections replace the repeating frieze.
-    palettes=['#9c3502','#c44b03','#f25f05','#ff7104','#ff7e0a','#ff921b','#ffa137','#ffb955']
-    rows=[
-        [3,4,4,5,4,3,3,4,5,4,3,2,3,4,3,2],
-        [3,3,4,5,5,4,3,3,4,5,4,3,3,2,2,3],
-        [2,3,3,4,4,3,2,3,3,4,4,3,2,2,1,2],
-    ]
+    # Brushed copper tape, less saturated than the old flat orange. Each band face
+    # reads light-to-dark from top to bottom: a bright upper lip, two wound turns
+    # split by a dark seam, then a shadowed lower edge. Horizontal runs of uneven
+    # length replace the 4px checker blocks.
+    cu={'shadow':'#4e1d0c','deep':'#7c3016','dark':'#a2421d','body':'#c45627',
+        'mid':'#d66a31','light':'#e8834a','high':'#f4a065','glint':'#ffc48c'}
+    def hashed(x,y,k):
+        n=(x*73856093^y*19349663^k*83492791)&0xffffffff
+        return ((n^(n>>13))*1274126177&0xffffffff)>>8
+    # Per-row palettes: the upper turn catches light, the lower turn falls off.
+    row_sets=[['light','high','light'],['high','light','glint','high'],
+              ['mid','light','mid','body'],['body','mid','light','mid'],
+              ['body','mid','body','dark'],['mid','body','mid','light'],
+              ['dark','body','dark'],['deep','dark','deep'],
+              ['mid','light','mid'],['body','mid','body','light'],
+              ['body','dark','body','mid'],['dark','body','dark'],
+              ['dark','body','dark','deep'],['deep','dark','deep'],
+              ['deep','shadow','deep'],['shadow']]
     for i in range(3):
-        face=pixels('#e95e03',64)
-        for y in range(16):
-            for x in range(64):
-                if y==0: color='#b34203'
-                elif y==1: color='#ffc168'
-                elif y==2: color='#ff8a1b'
-                elif y>=14: color='#963303' if y==14 else '#6c2809'
-                else: color=palettes[rows[min(2,(y-3)//4)][(x//4+i*5)%16]]
-                face[y][x]=rgb(color)
-        gx=(17,31,10)[i]
-        rect(face,gx,3,gx+3,8,'#ffb34b');rect(face,gx+3,6,gx+8,10,'#f98214')
-        rect(face,1,3,3,12,'#fb8a23');rect(face,61,3,64,14,'#b44102')
+        face=pixels(cu['body'],64)
+        for y,choices in enumerate(row_sets):
+            x=-int(hashed(i,y,3)%9)
+            while x<64:
+                run=5+hashed(x+40,y,i)%13
+                color=cu[choices[hashed(x,y,i+11)%len(choices)]]
+                rect(face,max(0,x),y,min(64,x+run),y+1,color)
+                x+=run
+        # Rounded tape corners catch a little light at both ends of every face.
+        rect(face,0,1,1,13,cu['high']);rect(face,63,1,64,13,cu['light'])
+        # One long reflection per band, placed differently so the stack never repeats.
+        gx=(9,30,46)[i]
+        rect(face,gx,2,gx+11,3,cu['glint']);rect(face,gx+4,3,gx+9,4,cu['high'])
+        # Rows 16..31 are the inner-step strip: visible only as a thin lit top lip
+        # and a dark bottom lip around the wider outer turn.
+        rect(face,0,16,64,20,cu['high']);rect(face,0,16,64,17,cu['glint'])
+        rect(face,0,20,64,28,cu['dark']);rect(face,0,28,64,32,cu['shadow'])
         save_texture(f'copper/band_{i+1}',[face])
-    # One dark turn surface shared by the rings; front/side lighting stays coherent.
-    turn=grain('#c54a03',32,5,1.2)
-    for x,y,w,h,c in [(0,0,32,2,'#ff9d32'),(5,5,8,7,'#dd5906'),(17,3,7,10,'#ae3b01'),
-                      (3,16,9,8,'#ce4b02'),(18,19,10,9,'#e3610b')]:rect(turn,x,y,x+w,y+h,c)
+    # Top view shows the wound turns as concentric square rings.
+    turn=pixels(cu['mid'],32)
+    for y in range(32):
+        for x in range(32):
+            d=min(x,y,31-x,31-y)
+            color=cu['high'] if d==0 else cu['light'] if d%3==1 else cu['dark'] if d%3==0 else cu['mid']
+            if d%3==2 and hashed(x,y,7)%5==0:color=cu['light']
+            turn[y][x]=rgb(color)
     save_texture('copper/band_top',[turn])
 
 
 def copper_base(role='tx'):
-    e=[box('foot',[1.6,0,1.6],[14.4,.45,14.4],'dark'),
+    # A recessed grey plinth; a black foot read as a heavy outline under the base.
+    e=[box('foot',[1.75,0,1.75],[14.25,.45,14.25],'frame'),
        box('chassis',[1.8,.45,1.8],[14.2,5.6,14.2],'frame',
            {f:{'texture':'#side','uv':[0,0,16,6]} for f in ('west','east')}),
        box('bottom_trim',[1.6,.35,1.6],[14.4,.75,14.4],'edge'),
@@ -386,8 +406,8 @@ def copper_base(role='tx'):
     for label,x,z in [('left',1.8,8.3),('right',12.55,4.5)]:
         e.append(box(label+'_post',[x,6,z],[x+1.65,13.3,z+1.65],'post',
             {f:{'texture':'#post','uv':[0,0,4,16]} for f in ('north','south','west','east')}))
+        # Solid posts with a flat lighter top; the concept shows no tube opening.
         e.append(box(label+'_post_top',[x,13.3,z],[x+1.65,13.45,z+1.65],'edge'))
-        e.append(box(label+'_post_recess',[x+.35,13.451,z+.35],[x+1.3,13.48,z+1.3],'dark'))
     for part in e:
         for key in ('from','to'):
             y=part[key][1]
@@ -398,25 +418,29 @@ def copper_base(role='tx'):
 def copper_core():
     # The reference shows a dark exposed center at each end, held between two
     # ceramic cheeks. Do not enclose that magnetic core in a white sleeve.
-    e=[box('magnetic_spindle',[5.05,6.05,5.05],[10.95,14.55,10.95],'dark')]
+    # Ceramic clamps sit on all four corners, so every visible face reads
+    # cream / recessed black core / cream as in the copper close-up.
+    e=[box('magnetic_spindle',[5.75,6.05,5.75],[10.25,14.55,10.25],'dark')]
     for end,y,Y in [('lower',6.05,6.85),('upper',13.35,14.55)]:
-        for side,x,X in [('left',5.0,6.25),('right',9.75,11.0)]:
-            e.append(box(end+'_'+side+'_ceramic',[x,y,5.0],[X,Y,11.0],'insulator',
-                {f:{'texture':'#insulator','uv':[0,0,16,16]} for f in FACES}))
-        e.append(box(end+'_magnetic_end',[6.25,y+.05,4.98],[9.75,Y-.05,11.02],'dark',
-            {f:{'texture':'#dark','uv':[0,0,16,16]} for f in FACES}))
+        for xs,x,X in [('w',5.3,6.8),('e',9.2,10.7)]:
+            for zs,z,Z in [('n',5.3,6.8),('s',9.2,10.7)]:
+                e.append(box(f'{end}_{zs}{xs}_ceramic',[x,y,z],[X,Y,Z],'insulator',
+                    {f:{'texture':'#insulator','uv':[0,0,16,16]} for f in FACES}))
+    # Each tape band is a full-height inner turn plus a wider outer turn, leaving
+    # a lit step above and a shadowed step below: thin, wide, wrapped tape.
     for i,y in enumerate((7,9.2,11.4)):
-        for part in ring(f'copper_tape_{i}',y,'winding',1.55,4.6,5.1):
-            for f in ('north','south','west','east'):
-                part['faces'][f]={'texture':f'#band_{i+1}','uv':[0,0,16,4]}
-            for f in ('up','down'):part['faces'][f]={'texture':'#band_top','uv':[0,0,16,16]}
-            e.append(part)
+        sides={f:{'texture':f'#band_{i+1}','uv':[0,4,16,8]} for f in ('north','south','west','east')}
+        ends={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
+        e.append(box(f'copper_tape_{i}_inner',[5.05,y,5.05],[10.95,y+1.55,10.95],'winding',{**sides,**ends}))
+        sides={f:{'texture':f'#band_{i+1}','uv':[0,0,16,4]} for f in ('north','south','west','east')}
+        e.append(box(f'copper_tape_{i}_outer',[4.9,y+.18,4.9],[11.1,y+1.37,11.1],'winding',{**sides,**ends}))
     for part in ring('resonator_cap',14.55,'cap',1.15,3.6,5.75):
         for f in ('north','south','west','east'):part['faces'][f]={'texture':'#cap','uv':[0,0,16,4]}
         e.append(part)
     e+=ring('cap_inner_rim',15.65,'dark',.1,5.6,5.85)
     e.append(box('cap_socket',[5.75,14.5,5.75],[10.25,15.05,10.25],'dark'))
-    e.append(box('tier_badge',[6.5,6.2,11.02],[9.5,6.8,11.08],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
+    # Badge fills the rear recess between the lower clamps instead of floating.
+    e.append(box('tier_badge',[6.8,6.15,10.25],[9.2,6.75,10.75],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
     for part in e:
         for key in ('from','to'):part[key][1]=6.55+(part[key][1]-6.05)*.947
     return e
@@ -467,7 +491,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v4 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v5 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -490,7 +514,7 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v4-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v5-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "models": 21,
+  "textures": 44,
+  "animated_textures": 4,
+  "model_faces": 8370,
+  "state_variants": 80,
+  "bounds": "All elements inside 0..16 on all axes",
+  "preview_matches_resources": true,
+  "resource_pack_sha256": "bd2d08429ad04f6c0f38211ac93e9991727a15fdc1e5214fff1089ebcdba4a0e",
+  "scope": "Static assets, not in-game validation"
+}
