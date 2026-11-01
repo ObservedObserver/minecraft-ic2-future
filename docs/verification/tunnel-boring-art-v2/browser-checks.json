@@ -1,0 +1,338 @@
+{
+  "cases": [
+    {
+      "name": "images",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "recipes",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "name": "head_upgrade_recipes",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "普通采矿",
+      "actual": "可进行基础开挖与收料",
+      "expected": "可进行基础开挖与收料",
+      "pass": true
+    },
+    {
+      "name": "海底穿行",
+      "actual": "可组成海底施工配置",
+      "expected": "可组成海底施工配置",
+      "pass": true
+    },
+    {
+      "name": "岩浆区域",
+      "actual": "可组成岩浆施工配置",
+      "expected": "可组成岩浆施工配置",
+      "pass": true
+    },
+    {
+      "name": "建筑隧道",
+      "actual": "可铺设或补齐隧道管壁",
+      "expected": "可铺设或补齐隧道管壁",
+      "pass": true
+    },
+    {
+      "name": "head_width_3",
+      "actual": "108",
+      "expected": "108",
+      "pass": true
+    },
+    {
+      "name": "fixed_body_3",
+      "actual": [
+        "66",
+        "121",
+        "72",
+        "90"
+      ],
+      "expected": [
+        "66",
+        "121",
+        "72",
+        "90"
+      ],
+      "pass": true
+    },
+    {
+      "name": "clearance_3",
+      "actual": "3 × 3",
+      "expected": "3 × 3",
+      "pass": true
+    },
+    {
+      "name": "3/stone/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "3/stone/gap",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "3/stone/full",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "3/gap/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "3/gap/gap",
+      "actual": "6",
+      "expected": "6",
+      "pass": true
+    },
+    {
+      "name": "3/gap/full",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "3/sea/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "3/sea/gap",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "3/sea/full",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "head_width_4",
+      "actual": "144",
+      "expected": "144",
+      "pass": true
+    },
+    {
+      "name": "fixed_body_4",
+      "actual": [
+        "66",
+        "121",
+        "72",
+        "90"
+      ],
+      "expected": [
+        "66",
+        "121",
+        "72",
+        "90"
+      ],
+      "pass": true
+    },
+    {
+      "name": "clearance_4",
+      "actual": "4 × 4",
+      "expected": "4 × 4",
+      "pass": true
+    },
+    {
+      "name": "4/stone/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "4/stone/gap",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "4/stone/full",
+      "actual": "20",
+      "expected": "20",
+      "pass": true
+    },
+    {
+      "name": "4/gap/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "4/gap/gap",
+      "actual": "6",
+      "expected": "6",
+      "pass": true
+    },
+    {
+      "name": "4/gap/full",
+      "actual": "20",
+      "expected": "20",
+      "pass": true
+    },
+    {
+      "name": "4/sea/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "4/sea/gap",
+      "actual": "20",
+      "expected": "20",
+      "pass": true
+    },
+    {
+      "name": "4/sea/full",
+      "actual": "20",
+      "expected": "20",
+      "pass": true
+    },
+    {
+      "name": "head_width_5",
+      "actual": "180",
+      "expected": "180",
+      "pass": true
+    },
+    {
+      "name": "fixed_body_5",
+      "actual": [
+        "66",
+        "121",
+        "72",
+        "90"
+      ],
+      "expected": [
+        "66",
+        "121",
+        "72",
+        "90"
+      ],
+      "pass": true
+    },
+    {
+      "name": "clearance_5",
+      "actual": "5 × 5",
+      "expected": "5 × 5",
+      "pass": true
+    },
+    {
+      "name": "5/stone/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "5/stone/gap",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "5/stone/full",
+      "actual": "24",
+      "expected": "24",
+      "pass": true
+    },
+    {
+      "name": "5/gap/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "5/gap/gap",
+      "actual": "6",
+      "expected": "6",
+      "pass": true
+    },
+    {
+      "name": "5/gap/full",
+      "actual": "24",
+      "expected": "24",
+      "pass": true
+    },
+    {
+      "name": "5/sea/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "5/sea/gap",
+      "actual": "24",
+      "expected": "24",
+      "pass": true
+    },
+    {
+      "name": "5/sea/full",
+      "actual": "24",
+      "expected": "24",
+      "pass": true
+    },
+    {
+      "name": "missing_water",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "missing_liner",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "overflow_1440",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "overflow_768",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "overflow_390",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "offline_head_change",
+      "actual": "24",
+      "expected": "24",
+      "pass": true
+    },
+    {
+      "name": "runtime_errors",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "scope": "Document and SVG geometry only, not game model or mechanics",
+  "html_sha256": "17a324d2c377052cb6912a74e026374fdc87a3bb139baa6808f3b6f7ae465b4a"
+}
