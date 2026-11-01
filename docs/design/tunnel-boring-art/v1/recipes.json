@@ -1,0 +1,184 @@
+{
+  "status": "概念配方，尚未注册，不代表游戏内可合成",
+  "output_count": 1,
+  "materials": {
+    "I": [
+      "铁板",
+      "ic2:iron_plate"
+    ],
+    "T": [
+      "锡板",
+      "ic2:tin_plate"
+    ],
+    "C": [
+      "铜板",
+      "ic2:copper_plate"
+    ],
+    "S": [
+      "钢板",
+      "ic2:steel_plate"
+    ],
+    "A": [
+      "高级合金",
+      "ic2:alloy"
+    ],
+    "D": [
+      "致密钢板",
+      "ic2:dense_steel_plate"
+    ],
+    "M": [
+      "电动马达",
+      "ic2:electric_motor"
+    ],
+    "E": [
+      "电路板",
+      "ic2:circuit"
+    ],
+    "V": [
+      "高级电路板",
+      "ic2:advanced_circuit"
+    ],
+    "H": [
+      "基础机械外壳",
+      "ic2:machine"
+    ],
+    "J": [
+      "高级机械外壳",
+      "ic2:advanced_machine"
+    ],
+    "P": [
+      "泵",
+      "ic2:pump"
+    ],
+    "R": [
+      "橡胶",
+      "ic2:rubber"
+    ],
+    "K": [
+      "热传导器",
+      "ic2:heat_conductor"
+    ],
+    "G": [
+      "火力发电机",
+      "ic2:generator"
+    ],
+    "B": [
+      "箱子",
+      "minecraft:chest"
+    ],
+    "O": [
+      "漏斗",
+      "minecraft:hopper"
+    ],
+    "N": [
+      "活塞",
+      "minecraft:piston"
+    ],
+    "W": [
+      "干海绵",
+      "minecraft:sponge"
+    ],
+    "F": [
+      "蓝冰",
+      "minecraft:blue_ice"
+    ],
+    "s": [
+      "空载小型机身",
+      "proposal:small_chassis"
+    ],
+    "m": [
+      "空载中型机身",
+      "proposal:medium_chassis"
+    ]
+  },
+  "recipes": [
+    {
+      "id": "small_chassis",
+      "name": "小型机身",
+      "stage": "基础",
+      "pattern": [
+        "IEI",
+        "MHM",
+        "IBI"
+      ],
+      "desc": "含履带、驾驶位、盾壳与基础货仓。钻头、电池和升级模块另行装入。"
+    },
+    {
+      "id": "water_module",
+      "name": "吸水模块",
+      "stage": "环境",
+      "pattern": [
+        "TWT",
+        "RPR",
+        "WEM"
+      ],
+      "desc": "海绵用于制造滤芯，初版建议运行耗电，不按每格消耗海绵。"
+    },
+    {
+      "id": "cooling_module",
+      "name": "冷凝模块",
+      "stage": "环境",
+      "pattern": [
+        "FKF",
+        "CVC",
+        "RKR"
+      ],
+      "desc": "蓝冰作为冷却核心。额外耗材与岩浆凝固产物待试玩确定，不承诺无限免费冷却。"
+    },
+    {
+      "id": "lining_module",
+      "name": "管壁施工模块",
+      "stage": "施工",
+      "pattern": [
+        "INI",
+        "EHO",
+        "INI"
+      ],
+      "desc": "活塞驱动布置机构，漏斗供料。管壁使用独立材料仓中的建材，另行消耗。"
+    },
+    {
+      "id": "generator_module",
+      "name": "车载发电模块",
+      "stage": "可选",
+      "pattern": [
+        "IRI",
+        "EGE",
+        "IMI"
+      ],
+      "desc": "专用车载组件，消耗手动装入的燃料。发电量、燃料效率和安装代价待平衡。"
+    },
+    {
+      "id": "cargo_module",
+      "name": "扩展货仓",
+      "stage": "可选",
+      "pattern": [
+        "IBI",
+        "EHO",
+        "IBI"
+      ],
+      "desc": "增加产物容量，具体槽数待定。不得占用海底施工必需的吸水与施工插槽。"
+    },
+    {
+      "id": "medium_chassis",
+      "name": "中型机身升级",
+      "stage": "机型升级",
+      "pattern": [
+        "SJS",
+        "MsM",
+        "SVS"
+      ],
+      "desc": "只接受完全空载小型机身。装配前取出模块、钻头、电池与所有物资。"
+    },
+    {
+      "id": "large_chassis",
+      "name": "大型机身升级",
+      "stage": "机型升级",
+      "pattern": [
+        "AJA",
+        "DmD",
+        "AVA"
+      ],
+      "desc": "只接受完全空载中型机身。扩大断面，不默认提高同供电下的前进速度。"
+    }
+  ]
+}

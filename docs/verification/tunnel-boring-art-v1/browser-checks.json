@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "name": "raster_assets",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "recipe_cards",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "name": "recipe_cells",
+      "actual": 72,
+      "expected": 72,
+      "pass": true
+    },
+    {
+      "name": "普通采矿",
+      "actual": "可进行基础开挖与收料",
+      "expected": "可进行基础开挖与收料",
+      "pass": true
+    },
+    {
+      "name": "海底穿行",
+      "actual": "可组成海底施工配置",
+      "expected": "可组成海底施工配置",
+      "pass": true
+    },
+    {
+      "name": "岩浆区域",
+      "actual": "可组成岩浆施工配置",
+      "expected": "可组成岩浆施工配置",
+      "pass": true
+    },
+    {
+      "name": "建筑隧道",
+      "actual": "可铺设或补齐隧道管壁",
+      "expected": "可铺设或补齐隧道管壁",
+      "pass": true
+    },
+    {
+      "name": "stone/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "stone/gap",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "stone/full",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "gap/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "gap/gap",
+      "actual": "6",
+      "expected": "6",
+      "pass": true
+    },
+    {
+      "name": "gap/full",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "sea/off",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "sea/gap",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "sea/full",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "missing_water_warning",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "missing_liner_count",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "name": "missing_liner_warning",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "glass_count",
+      "actual": "16",
+      "expected": "16",
+      "pass": true
+    },
+    {
+      "name": "no_overflow_1440",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "no_overflow_768",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "no_overflow_390",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "offline_interaction",
+      "actual": "可进行基础开挖与收料",
+      "expected": "可进行基础开挖与收料",
+      "pass": true
+    },
+    {
+      "name": "runtime_errors",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "scope": "HTML document only; not Minecraft or game mechanics",
+  "html_sha256": "d61cc989cabf56b4ec2d853ea73e106811f91d8614e17080949b0e18161a53a0"
+}

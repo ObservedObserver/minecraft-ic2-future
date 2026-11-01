@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "docs/design/tunnel-boring-art/v1/index.html",
+      "bytes": 1654590,
+      "sha256": "d61cc989cabf56b4ec2d853ea73e106811f91d8614e17080949b0e18161a53a0"
+    },
+    {
+      "path": "docs/design/tunnel-boring-art/v1/assets/machine-concept.jpg",
+      "bytes": 618429,
+      "sha256": "6c00a4eb72c34a83188111f91eaf7983a10426a5d5372185a79c8a4d7a806ab1"
+    },
+    {
+      "path": "docs/design/tunnel-boring-art/v1/assets/module-concepts.jpg",
+      "bytes": 587439,
+      "sha256": "69692871235406eb995cd19a937097a145bb8cda51df5b96f877cb769d116020"
+    },
+    {
+      "path": "docs/design/tunnel-boring-art/v1/recipes.json",
+      "bytes": 3817,
+      "sha256": "330c947c51f6f804e2a71ecf135f66a1f3f82d9018b20eaa5a28751245a0c42c"
+    },
+    {
+      "path": "docs/design/tunnel-boring-art/v1/prompts.json",
+      "bytes": 3607,
+      "sha256": "c829772e39ae8a56d199f4c9f3aaa256c5f9bb098713cc65356a2ec2a23426c4"
+    }
+  ]
+}
