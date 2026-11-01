@@ -1,5 +1,5 @@
 {
-  "revision": "art-v2-coil",
+  "revision": "art-v3-band",
   "gameplay_implemented": false,
   "items": [
     {
@@ -110,6 +110,6 @@
   ],
   "models": 21,
   "textures": 31,
-  "resource_pack": "mods/ic2/build/wireless-power-art-v2.zip",
-  "resource_pack_sha256": "9d686a3246d27f54d8af7d29ac90f247a88738c620d44c018e4dbdf53fd50f82"
+  "resource_pack": "mods/ic2/build/wireless-power-art-v3.zip",
+  "resource_pack_sha256": "85b2f13555dd93dded69e4bed49d8465779a8a88b48caa214e4adc7c263eac05"
 }

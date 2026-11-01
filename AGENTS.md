@@ -44,7 +44,7 @@ IC2 的版本资料在 [docs/history/ic2](docs/history/ic2)，总索引见 [docs
 
 待实现的无线输电设计见 [特斯拉远程输电线圈草案](docs/design/wireless-power.md)。用户已确认新设备单独命名、保留现有特斯拉线圈的用途，采用有损耗的无线输电与可升级内核，低级可从铜绕组起步。具体配方、四级参数、同级配对、加载方式及其他附加规则仍是候选，不得作为已批准实现或已实现能力。
 
-无线输电美术资源在 `mods/ic2/art/wireless-power`，用户已认可概念造型并要求材质尽量还原。使用 `python3 tools/wireless_power_assets.py build` 生成，使用 `python3 tools/wireless_power_assets.py check` 校验。当前是实际模型、贴图与独立评审资源包，未进入 IC2 生产资源或注册；不可把美术状态、原版物品展示实体和网页拆装效果记成无线输电已实现。
+无线输电美术资源在 `mods/ic2/art/wireless-power`，用户已认可概念造型并要求材质尽量还原。后续美术保持纤细内芯、薄而宽的带状绕线、明显的像素明暗对比，以及厚而紧凑的机座；具体还原程度仍待用户评议。使用 `python3 tools/wireless_power_assets.py build` 生成，使用 `python3 tools/wireless_power_assets.py check` 校验。当前是实际模型、贴图与独立评审资源包，未进入 IC2 生产资源或注册；不可把美术状态、原版物品展示实体和网页拆装效果记成无线输电已实现。
 
 ### 暮色森林
 

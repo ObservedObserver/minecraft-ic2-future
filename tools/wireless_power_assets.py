@@ -17,8 +17,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v2'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v2.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v3'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v3.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -95,9 +95,9 @@ def bevel(p,x0,y0,x1,y1,light,shadow,width=2):
 
 
 def textures():
-    for name,color,strength in [('frame','#999b9d',1.8),('dark','#252729',.7),
+    for name,color,strength in [('frame','#999b9d',2.7),('dark','#252729',.7),
                                 ('insulator','#ccc5a9',.7),('edge','#bdc0c3',.8),
-                                ('post','#909295',.9),('cap','#a6a8aa',1.7)]:
+                                ('post','#909295',.9),('cap','#a6a8aa',2.2)]:
         p=grain(color,64,seed=len(name)*7,strength=strength)
         if name in ('frame','post','cap'):
             # Thin long seams and alternating metal strips, not black checkerboard.
@@ -113,11 +113,16 @@ def textures():
     save_texture('ceramic_cyan',[grain('#a8d3d6',32,8,.5)])
     side=grain('#949790',64,17,1)
     bevel(side,0,0,64,24,'#cbd0c7','#535b57',2)
-    for x in (30,41,52):
-        for y in (5,10,15):
-            rect(side,x,y,x+6,y+3,'#525956')
-            rect(side,x+1,y,x+6,y+1,'#3c4542')
-            rect(side,x,y+3,x+6,y+4,'#b1b8ae')
+    # One recessed louver panel with small secondary vent holes, as in the concept.
+    rect(side,39,5,57,22,'#404449')
+    bevel(side,39,5,57,22,'#686e73','#c0c2c3',1)
+    for y in (7,12,17):
+        rect(side,41,y,55,y+3,'#24282c')
+        rect(side,41,y+3,55,y+4,'#73787b')
+    for x in (20,28):
+        for y in (6,12,18):
+            rect(side,x,y,x+4,y+3,'#54585c')
+            rect(side,x,y+3,x+4,y+4,'#b8babc')
     for x in (5,58):
         rect(side,x,4,x+2,6,'#626b66');rect(side,x,6,x+2,7,'#bac1b6')
     save_texture('side',[side])
@@ -136,37 +141,38 @@ def textures():
             panel[y][x if role=='tx' else 63-x]=rgb('#a6afa8' if y<15 else '#89948e')
         save_texture('panel_'+role,[panel])
     for n,t in enumerate(TIERS):
-        # Paint the actual 64x16 visible strip. Large, irregular reflection patches
-        # keep the winding metallic, instead of horizontal wood-like noise.
-        base=['#e97521','#edb72a','#303234','#0759cf'][n]
-        light=['#ffb85e','#ffe272','#63666a','#3b9bff'][n]
-        shadow=['#77300e','#866014','#181a1c','#072659'][n]
-        winding=pixels(base,64)
-        for y in range(16):
-            for x in range(64):
-                if y<2: color=tone(light,-12 if y==0 else 0)
-                elif y==2: color=tone(base,22)
-                elif y>=14: color=shadow
-                elif y>=12: color=tone(base,-32)
-                else:
-                    patches=[-6,4,9,0,-10,6,0,-9,7,3,10,-5]
-                    value=patches[(x//8+(y//5)*3)%len(patches)]
-                    color=tone(base,value)
-                winding[y][x]=rgb(color)
-        for x,w,y in ((6,9,3),(29,13,4),(50,8,5)):
-            rect(winding,x,y,x+w,y+4,tone(base,18 if n<2 else 12))
-            if x==6: rect(winding,x,y,x+3,y+5,light)
-        # Strong vertical corner reflection and a dark return edge.
-        rect(winding,0,3,2,12,tone(light,-12))
-        rect(winding,61,3,64,14,tone(base,-38))
+        # Deliberately coarse 32x8 band face: discrete shadow/midtone/glint
+        # clusters, not low-contrast noise or a continuous wood-like stripe.
+        palettes=[
+            ['#672607','#9c3b09','#ec6b17','#f88723','#ffad48','#ffd280'],
+            ['#775016','#aa7815','#d99b13','#efbd2e','#ffdb61','#fff09b'],
+            ['#111315','#222528','#303438','#44484c','#62666a','#85898b'],
+            ['#061a42','#073780','#0758bf','#087aef','#35a3ff','#8ed6ff'],
+        ]
+        shade,deep,body,mid,light,glint=palettes[n]
+        winding=pixels(body,32)
+        # Hard clusters have unequal widths and cross row boundaries.
+        bands=[(0,4,mid),(4,8,light),(8,14,body),(14,18,mid),
+               (18,23,body),(23,28,deep),(28,32,body)]
+        for x0,x1,color in bands:rect(winding,x0,2,x1,6,color)
+        rect(winding,0,0,32,1,mid)
+        rect(winding,0,1,32,2,light)
+        rect(winding,0,6,32,7,deep)
+        rect(winding,0,7,32,8,shade)
+        rect(winding,4,2,6,5,glint)
+        rect(winding,6,3,9,6,mid)
+        rect(winding,14,2,19,4,light)
+        rect(winding,19,3,22,5,mid)
+        rect(winding,26,2,30,4,body)
+        rect(winding,0,2,2,6,light)
+        rect(winding,30,3,32,7,deep)
         if n==2:
-            for y in range(4,12):
-                for x in range(2,61):
-                    if (x//3+y//3)%4==0:winding[y][x]=rgb('#3c3f42')
-        # Upper/lower surfaces use a separate atlas region, not the front stripe.
-        for y in range(20,64):
-            for x in range(64):
-                winding[y][x]=rgb(tone(base,12+((x//8+y//8)%3)*7))
+            # Carbon keeps broad facets; avoid speckle on its narrow band.
+            rect(winding,4,2,9,5,mid)
+            rect(winding,14,3,19,5,body)
+        for y in range(10,32):
+            for x in range(32):
+                winding[y][x]=rgb([body,mid,light,mid][(x//5+y//4)%4])
         save_texture(t['id']+'/winding',[winding])
         badge=grain('#313a37',32,6,.4)
         for i in range(n+1):rect(badge,4+i*6,8,7+i*6,24,t['colors'][2])
@@ -229,9 +235,9 @@ def base(role='tx'):
        box('right_post',[12.8,5.9,6.3],[14.35,12.65,9.3],'post'),
        box('left_post_cap',[1.55,12.65,6.2],[3.3,12.9,9.4],'edge'),
        box('right_post_cap',[12.7,12.65,6.2],[14.45,12.9,9.4],'edge'),
-       box('panel_bezel',[2.3,1.1,.7],[13.5,4.8,1],'dark'),
-       box('front_panel',[4.4,1.45,.6],[13,4.4,.7],'dark',{'north':{'texture':'#panel','uv':[0,0,16,7]}}),
-       box('status_lamp',[2.7,1.8,.5],[4,4,.7],'dark',{'north':{'texture':'#lamp','uv':[0,0,16,16]}}),
+       box('panel_bezel',[3.1,1.1,.7],[12.9,4.8,1],'dark'),
+       box('front_panel',[5.3,1.45,.6],[12.5,4.4,.7],'dark',{'north':{'texture':'#panel','uv':[0,0,16,7]}}),
+       box('status_lamp',[3.6,1.8,.5],[4.9,4,.7],'dark',{'north':{'texture':'#lamp','uv':[0,0,16,16]}}),
        box('rear_port',[6,1.1,15],[10,4.8,15.5],'dark',{'south':{'texture':'#socket','uv':[0,0,16,16]}})]
     # Framing pieces bring back the thick corner armor visible in the concept.
     for x in (.8,14.5):
@@ -241,46 +247,44 @@ def base(role='tx'):
     for part in e:
         for key in ('from','to'):
             if part['name'].startswith(('left_post','right_post')):
-                if part[key][1]<6: part[key][1]=4.9
+                if part[key][1]<6: part[key][1]=5.9
                 # Square cross-section rather than deep slabs.
                 part[key][2]=7 if key=='from' else 8.75
                 if part['name'].startswith('left_post'): part[key][0]=1 if key=='from' else 2.5
                 else: part[key][0]=13.5 if key=='from' else 15
-            else: part[key][1]*=4.9/6
+            # Compact footprint, retaining the full six-unit chassis height.
+            part[key][0]=8+(part[key][0]-8)*(12.8/14.4)
+            part[key][2]=8+(part[key][2]-8)*(12.8/14.4)
     return e
 
 
 def core(t):
-    # Concept proportions: taller core, three separate thick bands, broad black
-    # collars between them, short ceramic ends, and a cap wider than the winding.
+    # Thin, wide tape bands around a slender spindle, on a compact thick chassis.
     tier=t['id']
     end_material={'copper':'insulator','lapotron':'ceramic_cyan'}.get(tier,'dark')
-    e=[box('bottom_insulator',[5,5.02,5],[11,5.75,11],end_material),
-       box('ferrite_spindle',[4.7,5.75,4.7],[11.3,12.5,11.3],'dark'),
-       box('upper_stem',[5.4,12.5,5.4],[10.6,13.8,10.6],'dark'),
-       box('upper_insulator',[4.75,12.5,4.75],[11.25,13.8,11.25],end_material)]
-    for i,y in enumerate((5.85,8.2,10.55)):
-        # Shallow stepped shoulders simulate the beveled winding edge using
-        # native cuboids, and leave a visible 0.55-model-unit dark collar.
-        e+=ring(f'winding_{i+1}',y+.15,'winding',1.5,4.05,4.75)
-        e+=ring(f'winding_{i+1}_lower_shoulder',y,'winding',.15,4.2,4.75)
-        e+=ring(f'winding_{i+1}_upper_shoulder',y+1.65,'winding',.15,4.2,4.75)
+    e=[box('bottom_insulator',[5.25,6.15,5.25],[10.75,6.85,10.75],end_material),
+       box('ferrite_spindle',[5.05,6.85,5.05],[10.95,13.2,10.95],'dark'),
+       box('upper_stem',[5.5,13.2,5.5],[10.5,14.65,10.5],'dark'),
+       box('upper_insulator',[5.2,13.2,5.2],[10.8,14.65,10.8],end_material)]
+    for i,y in enumerate((7,9.25,11.5)):
+        e+=ring(f'winding_{i+1}',y+.1,'winding',1.25,4.6,5.1)
+        e+=ring(f'winding_{i+1}_lower_shoulder',y,'winding',.1,4.7,5.1)
+        e+=ring(f'winding_{i+1}_upper_shoulder',y+1.35,'winding',.1,4.7,5.1)
         if tier=='composite':
-            e+=ring(f'copper_binding_{i}',y+1.84,'binding',.27,4.3,4.75)
-    e+=ring('resonator_cap',13.9,'cap',1.15,3.15,5.15)
-    e+=ring('cap_lower_lip',13.78,'edge',.12,3.3,5.15)
-    e+=ring('cap_top_bevel',15.05,'edge',.15,3.3,5.15)
-    e.append(box('cap_socket',[5.15,13.75,5.15],[10.85,14.35,10.85],'dark'))
-    e.append(box('tier_badge',[6,5.9,11.95],[10,7.2,12.1],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
+            e+=ring(f'copper_binding_{i}',y+1.49,'binding',.25,4.8,5.1)
+    e+=ring('resonator_cap',14.7,'cap',.95,3.6,5.5)
+    e+=ring('cap_lower_lip',14.6,'edge',.1,3.7,5.5)
+    e+=ring('cap_top_bevel',15.65,'edge',.15,3.7,5.5)
+    e.append(box('cap_socket',[5.5,14.55,5.5],[10.5,15,10.5],'dark'))
+    e.append(box('tier_badge',[6,6.9,11.35],[10,8.2,11.5],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
     if tier=='composite':
-        e.append(box('crystal_bezel',[6.2,7.45,3.65],[9.8,11.15,4.05],'dark'))
-        e.append(box('energy_crystal',[6.65,7.8,3.4],[9.35,10.8,3.65],'dark',{'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
+        e.append(box('crystal_bezel',[6.3,8.4,4.2],[9.7,12.05,4.6],'dark'))
+        e.append(box('energy_crystal',[6.7,8.75,3.95],[9.3,11.7,4.2],'dark',{'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
     if tier=='lapotron':
-        # Cyan ceramic windows and upright crystals on two adjoining faces.
-        e.append(box('lapotron_front_bezel',[9.4,5.85,3.65],[11.6,8.6,4.1],'dark'))
-        e.append(box('lapotron_front_crystal',[9.7,6.15,3.4],[11.3,8.3,3.65],'dark',{'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
-        e.append(box('lapotron_side_bezel',[3.65,5.85,6.2],[4.1,8.6,8.4],'dark'))
-        e.append(box('lapotron_side_crystal',[3.4,6.15,6.5],[3.65,8.3,8.1],'dark',{'west':{'texture':'#crystal','uv':[0,0,16,16]}}))
+        e.append(box('lapotron_front_bezel',[9.1,6.95,4.2],[11.25,9.7,4.65],'dark'))
+        e.append(box('lapotron_front_crystal',[9.4,7.25,3.95],[10.95,9.4,4.2],'dark',{'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
+        e.append(box('lapotron_side_bezel',[4.2,6.95,6.3],[4.65,9.7,8.45],'dark'))
+        e.append(box('lapotron_side_crystal',[3.95,7.25,6.6],[4.2,9.4,8.15],'dark',{'west':{'texture':'#crystal','uv':[0,0,16,16]}}))
     return e
 
 
@@ -324,7 +328,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v2 - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v3 - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -339,7 +343,7 @@ def build():
     PREVIEW.mkdir(parents=True,exist_ok=True)
     payload={'tiers':TIERS,'models':models,'textures':texdata,'items':items}
     (PREVIEW/'assets.js').write_text('window.WIRELESS_ASSETS = '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n')
-    write_json(ART/'manifest.json',{'revision':'art-v2-coil','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v3-band','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 
