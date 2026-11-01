@@ -1,0 +1,26 @@
+{
+  "index.html": {
+    "bytes": 832784,
+    "sha256": "cf0cbd070c924d8be5be04eb9240304f9ac0bc68d64cd0d0637c9e6b27b67877"
+  },
+  "source.html": {
+    "bytes": 39429,
+    "sha256": "0728784196523ae5f766776bcf4955c5262bcde5c912e8d08a332b11c9b37089"
+  },
+  "assets/module-shells-v2-1.jpg": {
+    "bytes": 334491,
+    "sha256": "6babd280038d8e89f37ed3b265a143898f0f938d797069df769c8ceb13f33968"
+  },
+  "module-shells-v2-1-prompt.json": {
+    "bytes": 2893,
+    "sha256": "a374fcb494add60b9c52c29508f7a4cd61195c8819e4e34c85ccb1365fb25b96"
+  },
+  "assets/machine-concept.jpg": {
+    "bytes": 252731,
+    "sha256": "15b095debfff702b285d535db72935c1d07d7dba0d4fee6a5793cceabf20f380"
+  },
+  "recipes.json": {
+    "bytes": 3880,
+    "sha256": "5ef9c4b01a644857705b50248ddcb235270a2108533c7247d75d566652c7fa8a"
+  }
+}
