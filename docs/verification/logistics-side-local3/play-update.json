@@ -1,0 +1,21 @@
+{
+  "player_list": "There are 1 of a max of 20 players online: LogiKeys\n",
+  "down_idle": "",
+  "release_test_chunks": "Unmarked 4 chunks in Overworld from [9, 9] to [10, 10] for force loading\n",
+  "save": "Saving the game (this may take a moment!)\nSaved the game\n",
+  "player_files_before": {
+    "159a5d67-7872-3365-810c-68491f311a9c.dat": "8e4e516505d7c6e50686a0dfad531c8349ebfa290b7131ce6f6181a1c1b70ba9",
+    "de85f283-1a66-352b-b53b-c9e4f251459e.dat": "66684af68ae048dfbccba6b640107e4c873cdc17be68c3b83b2ba567a56d219f"
+  },
+  "player_before_stage": "After clean local2 server stop; before replacing JAR",
+  "server_launcher_pid": 26257,
+  "player_files_after_restart": {
+    "159a5d67-7872-3365-810c-68491f311a9c.dat": "8e4e516505d7c6e50686a0dfad531c8349ebfa290b7131ce6f6181a1c1b70ba9",
+    "de85f283-1a66-352b-b53b-c9e4f251459e.dat": "66684af68ae048dfbccba6b640107e4c873cdc17be68c3b83b2ba567a56d219f"
+  },
+  "player_data_unchanged": true,
+  "final_client_join": "There are 1 of a max of 20 players online: LogiKeys\n",
+  "final_down_idle": "Test passed\n",
+  "release_test_chunks_after_restart": "Unmarked 4 chunks in Overworld from [9, 9] to [10, 10] for force loading\n",
+  "save_after_restart": "Saving the game (this may take a moment!)\nSaved the game\n"
+}

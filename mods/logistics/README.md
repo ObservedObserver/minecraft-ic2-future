@@ -1,6 +1,8 @@
-# Simple Logistics · local2 试玩版
+# Simple Logistics · local3 试玩版
 
-独立物流模组，适用于 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。无需安装 IC2；物品接口使用 NeoForge 的事务式库存能力。用户已授权从美术阶段推进功能，本版已包含 Java 注册、完整构建和可运行 JAR。基础功能见 [local1 记录](../../docs/verification/logistics-local1/README.md)，本轮按键实测与修复见 [local2 记录](../../docs/verification/logistics-input-local2/README.md)。
+独立物流模组，适用于 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。无需安装 IC2；物品接口使用 NeoForge 的事务式库存能力。用户已授权从美术阶段推进功能，本版已包含 Java 注册、完整构建和可运行 JAR。基础功能见 [local1 记录](../../docs/verification/logistics-local1/README.md)，按键实测与修复见 [local2 记录](../../docs/verification/logistics-input-local2/README.md)。
+
+local3 修复带体与边框共面导致的侧面闪烁，覆盖三档直线、转角、汇入和上下坡的运行／暂停模型；配色、纹理和玩法不变。见 [模型修复验收](../../docs/verification/logistics-side-local3/README.md)。
 
 ## 玩法与操作
 
@@ -48,7 +50,7 @@ python3 tools/logistics_assets.py check
 
 JAR 位于 `build/libs/logistics-neoforge-26.3.0-local.2.jar`。客户端与服务器都需安装同一版本；未并入已交付八模组包，不替换 IC2 或暮色。
 
-`art/tiers.json` 管理原创配色，`art/gameplay-lang.json` 管理功能文本，`tools/logistics_assets.py` 管理几何和贴图。生产资源含 57 个方块模型、42 张 PNG、15 条带面动画，以及工具图标与活动臂模型入口。方块状态使用底座模型，客户端渲染器单独绘制活动臂和带上物品。直接修改生成文件会被重建覆盖。
+`art/tiers.json` 管理原创配色，`art/gameplay-lang.json` 管理功能文本，`tools/logistics_assets.py` 管理几何和贴图。生产资源含 57 个方块模型、42 张 PNG、15 条带面动画，以及工具图标与活动臂模型入口。方块状态使用底座模型，客户端渲染器单独绘制活动臂和带上物品。直接修改生成文件会被重建覆盖。生成器通过 `tools/logistics_geometry.py` 裁去内部／重叠面，保留外轮廓与原 UV；`python3 tools/test_logistics_geometry.py` 检查表面面积、局部 UV 和全部 48 个带子变体。
 
 [网页美术评审](../../docs/design/logistics/art-v1/index.html)继续保留；它不是功能模拟。资源包 `build/logistics-art-v1-resources.zip` 仅包含 assets 和包元数据，不包含配方、测试结构或模组注册。历史 [art-v1](../../docs/verification/logistics-art-v1/README.md) 与 [art-v2](../../docs/verification/logistics-art-v2/README.md) 记录保持原有验收边界。
 

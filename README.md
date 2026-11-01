@@ -8,7 +8,7 @@
 mods/ic2/                  IC2 全部源码、资源、GameTests、JUnit 与 Gradle 工程
 mods/twilightforest/        暮色森林全部源码、资源、ASM 子工程与 JUnit
 validation/twilightforest/  密度、地形、资源及原生 ASM 挂钩独立验证工程
-mods/logistics/            独立物流 local2 试玩模组：传送带、分拣器、连续铺设
+mods/logistics/            独立物流 local3 试玩模组：传送带、分拣器、连续铺设
 tools/project.py           统一构建与检查入口
 tools/migration-archive/    一次性迁移脚本档案，不作为日常构建步骤
 pack/mods.lock.json        已交付八模组版本、来源与哈希

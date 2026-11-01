@@ -13,6 +13,7 @@ from pathlib import Path
 import struct
 import zlib
 import zipfile
+from logistics_geometry import exterior_faces, coplanar_overlaps
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / 'mods/logistics'
@@ -175,7 +176,7 @@ def model(t, shape, idle=False):
         elif slope:
             for face in ('north','south'):
                 element['faces'][face]['uv']=[0,0,16,2]
-    return {'parent':'minecraft:block/block','ambientocclusion':False,'textures':textures,'elements':e,'display':DISPLAY}
+    return {'parent':'minecraft:block/block','ambientocclusion':False,'textures':textures,'elements':exterior_faces(e),'display':DISPLAY}
 
 
 def inserter(t, part='complete'):
@@ -248,7 +249,7 @@ def build():
         texture_data[key]={'url':'data:image/png;base64,'+base64.b64encode(f.read_bytes()).decode(), 'animation':json.loads(meta.read_text())['animation'] if meta.exists() else None}
     payload={'tiers':CONFIG['tiers'],'models':preview_models,'textures':texture_data,'items':inventory,'rig':json.loads((ART/'rig.json').read_text())}
     (REVIEW/'assets.js').write_text('window.LOGISTICS_ASSETS = '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n')
-    write_json(ART/'manifest.json',{'revision':CONFIG['revision'],'namespace':'logistics','items':inventory,'shapes':SHAPES,'resource_pack_contains_gameplay':False,'mod_stage':'local1-prototype','resource_pack':str(pack.relative_to(ROOT)), 'resource_pack_sha256':hashlib.sha256(pack.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':CONFIG['revision'],'namespace':'logistics','items':inventory,'shapes':SHAPES,'resource_pack_contains_gameplay':False,'mod_stage':'functional-prototype','resource_pack':str(pack.relative_to(ROOT)), 'resource_pack_sha256':hashlib.sha256(pack.read_bytes()).hexdigest()})
     print('Built',len(preview_models),'models,',len(texture_data),'textures,',len(inventory),'device definitions.')
 
 
@@ -259,6 +260,8 @@ def check(report_path=None):
     face_count=0
     for path in models:
         m=json.loads(path.read_text()); tex=m['textures']
+        if path.name.startswith('belt_'):
+            assert not coplanar_overlaps(m['elements']), ('Overlapping belt faces',path)
         for k,ref in tex.items():
             assert ref.startswith('logistics:'), (path,k,ref)
             assert (ASSETS/'textures'/ (ref.split(':',1)[1]+'.png')).exists(), (path,ref)

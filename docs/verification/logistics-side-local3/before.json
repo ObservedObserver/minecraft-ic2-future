@@ -1,0 +1,9702 @@
+{
+  "models": 48,
+  "overlapping_face_pairs": 600,
+  "details": {
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_merge_both.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_ascending_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_merge_both_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_straight_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_left_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_right_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_ascending.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_descending.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_merge_right.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_straight.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_right.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_descending_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_left.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_merge_left_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_merge_left.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/high/belt_merge_right_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_merge_both.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_ascending_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_merge_both_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_straight_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_left_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_right_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_ascending.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_descending.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_merge_right.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_straight.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_right.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_descending_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_left.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_merge_left_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_merge_left.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/low/belt_merge_right_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_merge_both.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_ascending_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_merge_both_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_straight_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_left_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_right_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_ascending.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_descending.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_merge_right.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_straight.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_right.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_edge",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_back",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_descending_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          -3.313708498984761,
+          1,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          -3.313708498984761,
+          16,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          8.585786437626904,
+          1,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          8.585786437626904,
+          16,
+          10
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          8.585786437626904,
+          -3.313708498984761,
+          10,
+          19.31370849898476
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_left.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          0,
+          15,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "left_back",
+          "west"
+        ],
+        "b": [
+          "back_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "down"
+        ],
+        "b": [
+          "back_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "up"
+        ],
+        "b": [
+          "back_edge",
+          "up"
+        ],
+        "rectangle": [
+          15,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "south"
+        ],
+        "b": [
+          "back_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2.5
+        ]
+      },
+      {
+        "a": [
+          "right_edge",
+          "east"
+        ],
+        "b": [
+          "back_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          15,
+          2.5,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_merge_left_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_merge_left.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_front",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_back",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          13,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_edge",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_front",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_edge",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_back",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_edge",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_front",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_back",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_edge",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      }
+    ],
+    "mods/logistics/src/main/resources/assets/logistics/models/block/medium/belt_merge_right_idle.json": [
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "left_edge",
+          "down"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_front",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "down"
+        ],
+        "b": [
+          "right_back",
+          "down"
+        ],
+        "rectangle": [
+          15,
+          13,
+          16,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "left_edge",
+          "north"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "north"
+        ],
+        "b": [
+          "right_front",
+          "north"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "left_edge",
+          "south"
+        ],
+        "rectangle": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "south"
+        ],
+        "b": [
+          "right_back",
+          "south"
+        ],
+        "rectangle": [
+          15,
+          0,
+          16,
+          2
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "west"
+        ],
+        "b": [
+          "left_edge",
+          "west"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          16
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_front",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "a": [
+          "deck",
+          "east"
+        ],
+        "b": [
+          "right_back",
+          "east"
+        ],
+        "rectangle": [
+          0,
+          13,
+          2,
+          16
+        ]
+      }
+    ]
+  }
+}

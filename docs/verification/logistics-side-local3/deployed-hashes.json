@@ -1,0 +1,18 @@
+{
+  "/tmp/logistics-local1-verify/server/mods/logistics-neoforge-26.3.0-local.3.jar": {
+    "bytes": 165756,
+    "sha256": "908c4396a6bf05a57cc81e4def480f97b65d52284ab185c084d7316db3be4a28"
+  },
+  "/tmp/logistics-local1-verify/client/mods/logistics-neoforge-26.3.0-local.3.jar": {
+    "bytes": 165756,
+    "sha256": "908c4396a6bf05a57cc81e4def480f97b65d52284ab185c084d7316db3be4a28"
+  },
+  "/tmp/logistics-input-test/client/mods/logistics-neoforge-26.3.0-local.3.jar": {
+    "bytes": 165756,
+    "sha256": "908c4396a6bf05a57cc81e4def480f97b65d52284ab185c084d7316db3be4a28"
+  },
+  ".local/releases/logistics-neoforge-26.3.0-local.3.jar": {
+    "bytes": 165756,
+    "sha256": "908c4396a6bf05a57cc81e4def480f97b65d52284ab185c084d7316db3be4a28"
+  }
+}

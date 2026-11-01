@@ -1,5 +1,5 @@
 {
-  "revision": "art-v2",
+  "revision": "art-v3",
   "namespace": "logistics",
   "items": [
     {
@@ -56,7 +56,7 @@
     "descending"
   ],
   "resource_pack_contains_gameplay": false,
-  "mod_stage": "local1-prototype",
+  "mod_stage": "functional-prototype",
   "resource_pack": "mods/logistics/build/logistics-art-v1-resources.zip",
-  "resource_pack_sha256": "01a5c76cfd36876e7336c7b2f59b75615b3163584e0da745a1c639ee915e6b00"
+  "resource_pack_sha256": "0a1f9bf775fbd4e74546372b0e37de0c100aeb4297cc82798b025fddfe45f2d6"
 }
