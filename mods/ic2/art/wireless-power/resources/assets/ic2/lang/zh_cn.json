@@ -1,0 +1,23 @@
+{
+  "item.ic2.wireless_power_empty": "远程输电机座",
+  "item.ic2.wireless_power_copper_core": "铜绕组内核",
+  "item.ic2.wireless_power_copper_tx_idle": "铜绕组输电线圈 · 发送 · 停机",
+  "item.ic2.wireless_power_copper_tx_active": "铜绕组输电线圈 · 发送 · 工作",
+  "item.ic2.wireless_power_copper_rx_idle": "铜绕组输电线圈 · 接收 · 停机",
+  "item.ic2.wireless_power_copper_rx_active": "铜绕组输电线圈 · 接收 · 工作",
+  "item.ic2.wireless_power_gold_core": "金绕组内核",
+  "item.ic2.wireless_power_gold_tx_idle": "金绕组输电线圈 · 发送 · 停机",
+  "item.ic2.wireless_power_gold_tx_active": "金绕组输电线圈 · 发送 · 工作",
+  "item.ic2.wireless_power_gold_rx_idle": "金绕组输电线圈 · 接收 · 停机",
+  "item.ic2.wireless_power_gold_rx_active": "金绕组输电线圈 · 接收 · 工作",
+  "item.ic2.wireless_power_composite_core": "复合绕组内核",
+  "item.ic2.wireless_power_composite_tx_idle": "复合绕组输电线圈 · 发送 · 停机",
+  "item.ic2.wireless_power_composite_tx_active": "复合绕组输电线圈 · 发送 · 工作",
+  "item.ic2.wireless_power_composite_rx_idle": "复合绕组输电线圈 · 接收 · 停机",
+  "item.ic2.wireless_power_composite_rx_active": "复合绕组输电线圈 · 接收 · 工作",
+  "item.ic2.wireless_power_lapotron_core": "兰波顿谐振内核",
+  "item.ic2.wireless_power_lapotron_tx_idle": "兰波顿谐振输电线圈 · 发送 · 停机",
+  "item.ic2.wireless_power_lapotron_tx_active": "兰波顿谐振输电线圈 · 发送 · 工作",
+  "item.ic2.wireless_power_lapotron_rx_idle": "兰波顿谐振输电线圈 · 接收 · 停机",
+  "item.ic2.wireless_power_lapotron_rx_active": "兰波顿谐振输电线圈 · 接收 · 工作"
+}

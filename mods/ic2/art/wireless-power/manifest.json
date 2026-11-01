@@ -1,0 +1,115 @@
+{
+  "revision": "art-v1-refined",
+  "gameplay_implemented": false,
+  "items": [
+    {
+      "id": "ic2:wireless_power_empty",
+      "model": "ic2:block/wireless_power/empty",
+      "key": "empty"
+    },
+    {
+      "id": "ic2:wireless_power_copper_core",
+      "model": "ic2:block/wireless_power/copper/core",
+      "key": "copper/core"
+    },
+    {
+      "id": "ic2:wireless_power_copper_tx_idle",
+      "model": "ic2:block/wireless_power/copper/tx_idle",
+      "key": "copper/tx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_copper_tx_active",
+      "model": "ic2:block/wireless_power/copper/tx_active",
+      "key": "copper/tx_active"
+    },
+    {
+      "id": "ic2:wireless_power_copper_rx_idle",
+      "model": "ic2:block/wireless_power/copper/rx_idle",
+      "key": "copper/rx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_copper_rx_active",
+      "model": "ic2:block/wireless_power/copper/rx_active",
+      "key": "copper/rx_active"
+    },
+    {
+      "id": "ic2:wireless_power_gold_core",
+      "model": "ic2:block/wireless_power/gold/core",
+      "key": "gold/core"
+    },
+    {
+      "id": "ic2:wireless_power_gold_tx_idle",
+      "model": "ic2:block/wireless_power/gold/tx_idle",
+      "key": "gold/tx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_gold_tx_active",
+      "model": "ic2:block/wireless_power/gold/tx_active",
+      "key": "gold/tx_active"
+    },
+    {
+      "id": "ic2:wireless_power_gold_rx_idle",
+      "model": "ic2:block/wireless_power/gold/rx_idle",
+      "key": "gold/rx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_gold_rx_active",
+      "model": "ic2:block/wireless_power/gold/rx_active",
+      "key": "gold/rx_active"
+    },
+    {
+      "id": "ic2:wireless_power_composite_core",
+      "model": "ic2:block/wireless_power/composite/core",
+      "key": "composite/core"
+    },
+    {
+      "id": "ic2:wireless_power_composite_tx_idle",
+      "model": "ic2:block/wireless_power/composite/tx_idle",
+      "key": "composite/tx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_composite_tx_active",
+      "model": "ic2:block/wireless_power/composite/tx_active",
+      "key": "composite/tx_active"
+    },
+    {
+      "id": "ic2:wireless_power_composite_rx_idle",
+      "model": "ic2:block/wireless_power/composite/rx_idle",
+      "key": "composite/rx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_composite_rx_active",
+      "model": "ic2:block/wireless_power/composite/rx_active",
+      "key": "composite/rx_active"
+    },
+    {
+      "id": "ic2:wireless_power_lapotron_core",
+      "model": "ic2:block/wireless_power/lapotron/core",
+      "key": "lapotron/core"
+    },
+    {
+      "id": "ic2:wireless_power_lapotron_tx_idle",
+      "model": "ic2:block/wireless_power/lapotron/tx_idle",
+      "key": "lapotron/tx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_lapotron_tx_active",
+      "model": "ic2:block/wireless_power/lapotron/tx_active",
+      "key": "lapotron/tx_active"
+    },
+    {
+      "id": "ic2:wireless_power_lapotron_rx_idle",
+      "model": "ic2:block/wireless_power/lapotron/rx_idle",
+      "key": "lapotron/rx_idle"
+    },
+    {
+      "id": "ic2:wireless_power_lapotron_rx_active",
+      "model": "ic2:block/wireless_power/lapotron/rx_active",
+      "key": "lapotron/rx_active"
+    }
+  ],
+  "models": 21,
+  "textures": 30,
+  "resource_pack": "mods/ic2/build/wireless-power-art-v1.zip",
+  "resource_pack_sha256": "c577b35210924173f8c59fcd388393c1bc929464a518985d2324d2fd5382315e"
+}

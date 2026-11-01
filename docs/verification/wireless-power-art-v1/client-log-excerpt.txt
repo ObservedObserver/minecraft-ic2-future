@@ -1,0 +1,12 @@
+[20:37:05] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, file/wireless-power-art-v1.zip
+[20:37:07] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[20:37:07] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:overworld
+[20:37:07] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_nether
+[20:37:07] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_end
+[20:37:09] [Server thread/INFO]: WirelessArt[local:E:1d8ba061] logged in with entity id 103 at (1.5, 203.0, -5.5)
+[20:39:31] [Render thread/INFO]: Stopping!
+[20:39:31] [Server thread/INFO]: Stopping server
+[20:39:31] [Server thread/INFO]: Saving worlds
+[20:39:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:overworld
+[20:39:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_nether
+[20:39:31] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Wireless Art v1]'/minecraft:the_end

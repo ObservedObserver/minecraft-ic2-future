@@ -1,0 +1,324 @@
+{
+  "variants": {
+    "active=false,core=none,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 0
+    },
+    "active=false,core=none,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 90
+    },
+    "active=false,core=none,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 180
+    },
+    "active=false,core=none,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 270
+    },
+    "active=true,core=none,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 0
+    },
+    "active=true,core=none,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 90
+    },
+    "active=true,core=none,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 180
+    },
+    "active=true,core=none,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 270
+    },
+    "active=false,core=none,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 0
+    },
+    "active=false,core=none,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 90
+    },
+    "active=false,core=none,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 180
+    },
+    "active=false,core=none,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 270
+    },
+    "active=true,core=none,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 0
+    },
+    "active=true,core=none,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 90
+    },
+    "active=true,core=none,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 180
+    },
+    "active=true,core=none,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/empty",
+      "y": 270
+    },
+    "active=false,core=copper,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_idle",
+      "y": 0
+    },
+    "active=false,core=copper,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_idle",
+      "y": 90
+    },
+    "active=false,core=copper,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_idle",
+      "y": 180
+    },
+    "active=false,core=copper,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_idle",
+      "y": 270
+    },
+    "active=true,core=copper,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_active",
+      "y": 0
+    },
+    "active=true,core=copper,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_active",
+      "y": 90
+    },
+    "active=true,core=copper,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_active",
+      "y": 180
+    },
+    "active=true,core=copper,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/copper/tx_active",
+      "y": 270
+    },
+    "active=false,core=copper,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_idle",
+      "y": 0
+    },
+    "active=false,core=copper,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_idle",
+      "y": 90
+    },
+    "active=false,core=copper,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_idle",
+      "y": 180
+    },
+    "active=false,core=copper,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_idle",
+      "y": 270
+    },
+    "active=true,core=copper,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_active",
+      "y": 0
+    },
+    "active=true,core=copper,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_active",
+      "y": 90
+    },
+    "active=true,core=copper,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_active",
+      "y": 180
+    },
+    "active=true,core=copper,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/copper/rx_active",
+      "y": 270
+    },
+    "active=false,core=gold,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_idle",
+      "y": 0
+    },
+    "active=false,core=gold,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_idle",
+      "y": 90
+    },
+    "active=false,core=gold,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_idle",
+      "y": 180
+    },
+    "active=false,core=gold,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_idle",
+      "y": 270
+    },
+    "active=true,core=gold,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_active",
+      "y": 0
+    },
+    "active=true,core=gold,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_active",
+      "y": 90
+    },
+    "active=true,core=gold,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_active",
+      "y": 180
+    },
+    "active=true,core=gold,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/gold/tx_active",
+      "y": 270
+    },
+    "active=false,core=gold,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_idle",
+      "y": 0
+    },
+    "active=false,core=gold,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_idle",
+      "y": 90
+    },
+    "active=false,core=gold,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_idle",
+      "y": 180
+    },
+    "active=false,core=gold,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_idle",
+      "y": 270
+    },
+    "active=true,core=gold,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_active",
+      "y": 0
+    },
+    "active=true,core=gold,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_active",
+      "y": 90
+    },
+    "active=true,core=gold,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_active",
+      "y": 180
+    },
+    "active=true,core=gold,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/gold/rx_active",
+      "y": 270
+    },
+    "active=false,core=composite,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_idle",
+      "y": 0
+    },
+    "active=false,core=composite,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_idle",
+      "y": 90
+    },
+    "active=false,core=composite,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_idle",
+      "y": 180
+    },
+    "active=false,core=composite,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_idle",
+      "y": 270
+    },
+    "active=true,core=composite,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_active",
+      "y": 0
+    },
+    "active=true,core=composite,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_active",
+      "y": 90
+    },
+    "active=true,core=composite,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_active",
+      "y": 180
+    },
+    "active=true,core=composite,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/composite/tx_active",
+      "y": 270
+    },
+    "active=false,core=composite,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_idle",
+      "y": 0
+    },
+    "active=false,core=composite,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_idle",
+      "y": 90
+    },
+    "active=false,core=composite,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_idle",
+      "y": 180
+    },
+    "active=false,core=composite,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_idle",
+      "y": 270
+    },
+    "active=true,core=composite,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_active",
+      "y": 0
+    },
+    "active=true,core=composite,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_active",
+      "y": 90
+    },
+    "active=true,core=composite,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_active",
+      "y": 180
+    },
+    "active=true,core=composite,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/composite/rx_active",
+      "y": 270
+    },
+    "active=false,core=lapotron,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_idle",
+      "y": 0
+    },
+    "active=false,core=lapotron,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_idle",
+      "y": 90
+    },
+    "active=false,core=lapotron,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_idle",
+      "y": 180
+    },
+    "active=false,core=lapotron,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_idle",
+      "y": 270
+    },
+    "active=true,core=lapotron,facing=north,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_active",
+      "y": 0
+    },
+    "active=true,core=lapotron,facing=east,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_active",
+      "y": 90
+    },
+    "active=true,core=lapotron,facing=south,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_active",
+      "y": 180
+    },
+    "active=true,core=lapotron,facing=west,mode=tx": {
+      "model": "ic2:block/wireless_power/lapotron/tx_active",
+      "y": 270
+    },
+    "active=false,core=lapotron,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_idle",
+      "y": 0
+    },
+    "active=false,core=lapotron,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_idle",
+      "y": 90
+    },
+    "active=false,core=lapotron,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_idle",
+      "y": 180
+    },
+    "active=false,core=lapotron,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_idle",
+      "y": 270
+    },
+    "active=true,core=lapotron,facing=north,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_active",
+      "y": 0
+    },
+    "active=true,core=lapotron,facing=east,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_active",
+      "y": 90
+    },
+    "active=true,core=lapotron,facing=south,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_active",
+      "y": 180
+    },
+    "active=true,core=lapotron,facing=west,mode=rx": {
+      "model": "ic2:block/wireless_power/lapotron/rx_active",
+      "y": 270
+    }
+  }
+}

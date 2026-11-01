@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Deterministic, original cuboid and pixel assets for wireless power art review.
+
+Standard library only. Does not edit/crop generated concept art or production assets.
+"""
+import argparse
+import base64
+import hashlib
+import json
+from pathlib import Path
+import struct
+import zipfile
+import zlib
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / 'mods/ic2/art/wireless-power'
+RES = ART / 'resources'
+ASSETS = RES / 'assets/ic2'
+PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v1'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v1.zip'
+TIERS = [
+    {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
+    {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
+    {'id': 'composite', 'zh': '复合绕组', 'en': 'Composite', 'colors': ['#292e32', '#40484d', '#657079', '#9da6a9']},
+    {'id': 'lapotron', 'zh': '兰波顿谐振', 'en': 'Lapotron Resonance', 'colors': ['#132848', '#1c5199', '#4389da', '#a0d9f1']},
+]
+FACES = ['down', 'up', 'north', 'south', 'west', 'east']
+DISPLAY = {
+    'gui': {'rotation': [30,225,0], 'translation': [0,0,0], 'scale': [.82,.82,.82]},
+    'ground': {'translation': [0,3,0], 'scale': [.5,.5,.5]},
+    'fixed': {'rotation': [0,180,0], 'scale': [.8,.8,.8]},
+    'firstperson_righthand': {'rotation': [0,45,0], 'scale': [.5,.5,.5]},
+    'thirdperson_righthand': {'rotation': [75,45,0], 'translation': [0,2.5,0], 'scale': [.375,.375,.375]},
+}
+
+
+def write_json(p, value):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+
+def rgb(hexcode):
+    return tuple(bytes.fromhex(hexcode[1:])) + (255,)
+
+
+def pixels(color, size=16):
+    return [[rgb(color) for _ in range(size)] for _ in range(size)]
+
+
+def rect(p, x0, y0, x1, y1, color):
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            p[y][x] = rgb(color)
+
+
+def save_texture(name, frames, ticks=4):
+    rows = [row for frame in frames for row in frame]
+    width, height = len(rows[0]), len(rows)
+    def chunk(kind, data):
+        return struct.pack('>I',len(data)) + kind + data + struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
+    raw = b''.join(b'\0'+bytes(c for px in row for c in px) for row in rows)
+    out = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,6,0,0,0))
+    out += chunk(b'IDAT',zlib.compress(raw,9)) + chunk(b'IEND',b'')
+    path = ASSETS/'textures/block/wireless_power'/f'{name}.png'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(out)
+    if len(frames)>1:
+        write_json(Path(str(path)+'.mcmeta'), {'animation': {'frametime': ticks, 'width': width, 'height': width, 'interpolate': False}})
+
+
+def tone(color, amount):
+    channels=rgb(color)[:3]
+    return '#'+''.join(f'{max(0,min(255,int(c+amount))):02x}' for c in channels)
+
+
+def grain(color, size=64, seed=1, strength=1):
+    """Clustered, hand-art-directed pixel patches; no isolated random white dots."""
+    out=pixels(color,size)
+    def noise(x,y,k):
+        n=(x*374761393+y*668265263+k*1442695041)&0xffffffff
+        n=((n^(n>>13))*1274126177)&0xffffffff
+        return ((n^(n>>16))%21)-10
+    for y in range(size):
+        for x in range(size):
+            # Stepped clusters read as worked metal at game distance.
+            n=noise(x//8,y//8,seed)*.7+noise(x//3,y//3,seed+4)*.38
+            out[y][x]=rgb(tone(color,n*strength))
+    return out
+
+
+def bevel(p,x0,y0,x1,y1,light,shadow,width=2):
+    rect(p,x0,y0,x1,y0+width,light);rect(p,x0,y0,x0+width,y1,light)
+    rect(p,x0,y1-width,x1,y1,shadow);rect(p,x1-width,y0,x1,y1,shadow)
+
+
+def textures():
+    for name,color,strength in [('frame','#9b9d98',1.8),('dark','#343838',.65),
+                                ('insulator','#ccc5a9',.7),('edge','#bdc0b9',.8),
+                                ('post','#8b8e8a',.9),('cap','#a4a7a0',1.7)]:
+        p=grain(color,64,seed=len(name)*7,strength=strength)
+        if name in ('frame','post','cap'):
+            # Thin long seams and alternating metal strips, not black checkerboard.
+            for x in (0,16,48,63):
+                for y in range(64):p[y][x]=rgb(tone(color,16 if x in (0,48) else -14))
+        if name=='post':
+            for y in range(64):
+                for x in range(64):
+                    v=(x%12)
+                    if v<2:p[y][x]=rgb(tone(color,27))
+                    elif v>9:p[y][x]=rgb(tone(color,-21))
+        save_texture(name,[p])
+    side=grain('#949790',64,17,1)
+    bevel(side,0,0,64,24,'#cbd0c7','#535b57',2)
+    for x in (30,41,52):
+        for y in (5,10,15):
+            rect(side,x,y,x+6,y+3,'#525956')
+            rect(side,x+1,y,x+6,y+1,'#3c4542')
+            rect(side,x,y+3,x+6,y+4,'#b1b8ae')
+    for x in (5,58):
+        rect(side,x,4,x+2,6,'#626b66');rect(side,x,6,x+2,7,'#bac1b6')
+    save_texture('side',[side])
+    socket=grain('#3b4140',32,2,.7)
+    bevel(socket,1,1,31,31,'#adb7b1','#202927',2)
+    rect(socket,6,6,26,26,'#222b29');bevel(socket,6,6,26,26,'#151e1b','#718078',2)
+    rect(socket,12,12,20,20,'#b77c43');bevel(socket,12,12,20,20,'#e5ab69','#6c482c',1)
+    save_texture('socket',[socket])
+    for role in ('tx','rx'):
+        panel=grain('#343a39',64,7,.45)
+        bevel(panel,0,0,64,28,'#1a211f','#6f7972',2)
+        # A compact broad arrow resembles the original concept faceplate.
+        coords=[(x,y) for x in range(16,36) for y in range(11,17)]
+        coords += [(36+d,y) for d in range(7) for y in range(7+d,21-d)]
+        for x,y in coords:
+            panel[y][x if role=='tx' else 63-x]=rgb('#a6afa8' if y<15 else '#89948e')
+        save_texture('panel_'+role,[panel])
+    for n,t in enumerate(TIERS):
+        base=['#c56b29','#d9aa30','#343b3d','#1459b4'][n]
+        light=['#f5a254','#ffdb6c','#697072','#3898f4'][n]
+        shadow=['#713b21','#8d611c','#1d2527','#102b56'][n]
+        winding=grain(base,64,19+n,1.3 if n<2 else .55)
+        # Each side uses a 64x16 strip. UVs preserve broad pixels, not crushed 64px squares.
+        for y in range(16):
+            for x in range(64):
+                if y<2:winding[y][x]=rgb(tone(light,((x//6)%3-1)*7))
+                elif y==2:winding[y][x]=rgb(tone(light,-21))
+                elif y>=13:winding[y][x]=rgb(tone(shadow,8 if y==13 else 0))
+                elif x%16==0:winding[y][x]=rgb(tone(base,-15))
+        for x in (5,24,43):
+            rect(winding,x,4,x+7,6,tone(base,21))
+            rect(winding,x+2,6,x+9,8,tone(base,10))
+        if n==2:
+            # Subtle woven carbon texture remains visible on the dark winding.
+            for y in range(3,13):
+                for x in range(64):
+                    if (x//2+y//2)%4==0:winding[y][x]=rgb('#465052')
+        save_texture(t['id']+'/winding',[winding])
+        badge=grain('#313a37',32,6,.4)
+        for i in range(n+1):rect(badge,4+i*6,8,7+i*6,24,t['colors'][2])
+        save_texture(t['id']+'/badge',[badge])
+        def lamp(color):
+            frame=grain('#333b37',32,12,.4)
+            bevel(frame,3,2,29,30,'#778079','#19201d',2)
+            rect(frame,7,6,25,26,color)
+            rect(frame,8,7,11,24,tone(color,25));rect(frame,11,7,23,10,tone(color,15))
+            rect(frame,22,11,25,26,tone(color,-30));rect(frame,11,23,22,26,tone(color,-20))
+            rect(frame,11,11,20,21,tone(color,49))
+            return frame
+        save_texture(t['id']+'/lamp_idle',[lamp('#4c5343')])
+        lightcolor=['#df8a27','#e3bd32','#ce3230','#3bbacf'][n]
+        save_texture(t['id']+'/lamp_active',[lamp(tone(lightcolor,a)) for a in (0,14,25,14)],5)
+        crystal=grain('#13304c' if n==3 else '#57272d',32,15,.5)
+        bevel(crystal,1,1,31,31,'#9dd5ef' if n==3 else '#ff9b89','#092039' if n==3 else '#5e2025',2)
+        color='#1768c5' if n==3 else '#c93639'
+        rect(crystal,4,3,28,29,color)
+        rect(crystal,5,4,9,24,'#8ddffb' if n==3 else '#ff9b92')
+        rect(crystal,9,5,25,8,'#419fee' if n==3 else '#eb6664')
+        rect(crystal,23,10,28,29,'#104989' if n==3 else '#8c252e')
+        rect(crystal,10,10,19,24,'#207ede' if n==3 else '#e4494b')
+        save_texture(t['id']+'/crystal',[crystal])
+
+
+def box(name, lo, hi, material='frame', overrides=None):
+    x,y,z=lo;X,Y,Z=hi
+    uv={'up':[x,z,X,Z],'down':[x,16-Z,X,16-z],
+        'north':[16-X,16-Y,16-x,16-y],'south':[x,16-Y,X,16-y],
+        'west':[z,16-Y,Z,16-y],'east':[16-Z,16-Y,16-z,16-y]}
+    faces={f:{'texture':'#'+material,'uv':uv[f]} for f in FACES}
+    if material in ('winding','binding'):
+        for f in ('north','south','west','east'): faces[f]['uv']=[0,0,16,4]
+    if overrides:faces.update(overrides)
+    return {'name':name,'from':lo,'to':hi,'faces':faces}
+
+
+def ring(name,y,material,height=1.5,outer=4,inner=5):
+    return [box(name+'_front',[outer,y,outer],[16-outer,y+height,inner],material),
+            box(name+'_back',[outer,y,16-inner],[16-outer,y+height,16-outer],material),
+            box(name+'_left',[outer,y,inner],[inner,y+height,16-inner],material),
+            box(name+'_right',[16-inner,y,inner],[16-outer,y+height,16-inner],material)]
+
+
+def base(role='tx'):
+    e=[box('foot',[.8,0,.8],[15.2,.6,15.2],'dark'),
+       box('chassis',[1,.6,1],[15,5.4,15],'frame',{
+           f:{'texture':'#side','uv':[0,0,16,6]} for f in ('west','east')}),
+       box('bottom_trim',[.8,.45,.8],[15.2,.9,15.2],'edge'),
+       box('deck_rim',[.8,5.4,.8],[15.2,5.9,15.2],'edge'),
+       box('deck_inset',[2,5.9,2],[14,6,14],'frame'),
+       box('core_socket',[4.5,6,4.5],[11.5,6.15,11.5],'dark'),
+       box('left_post',[1.65,5.9,6.3],[3.2,12.65,9.3],'post'),
+       box('right_post',[12.8,5.9,6.3],[14.35,12.65,9.3],'post'),
+       box('left_post_cap',[1.55,12.65,6.2],[3.3,12.9,9.4],'edge'),
+       box('right_post_cap',[12.7,12.65,6.2],[14.45,12.9,9.4],'edge'),
+       box('panel_bezel',[2.3,1.1,.7],[13.5,4.8,1],'dark'),
+       box('front_panel',[4.4,1.45,.6],[13,4.4,.7],'dark',{'north':{'texture':'#panel','uv':[0,0,16,7]}}),
+       box('status_lamp',[2.7,1.8,.5],[4,4,.7],'dark',{'north':{'texture':'#lamp','uv':[0,0,16,16]}}),
+       box('rear_port',[6,1.1,15],[10,4.8,15.5],'dark',{'south':{'texture':'#socket','uv':[0,0,16,16]}})]
+    # Framing pieces bring back the thick corner armor visible in the concept.
+    for x in (.8,14.5):
+        for z in (.8,14.5):e.append(box(f'corner_{x}_{z}',[x,.8,z],[x+.7,5.4,z+.7],'edge'))
+    for x in (1.4,13.9):
+        e.append(box('front_fastener_'+str(x),[x,4.6,.75],[x+.5,5.05,1],'dark'))
+    return e
+
+
+def core(t):
+    e=[box('bottom_insulator',[5,6.15,5],[11,6.85,11],'insulator'),
+       box('ferrite_spindle',[5.3,6.85,5.3],[10.7,14.1,10.7],'dark'),
+       box('upper_insulator',[5,13.25,5],[11,14.15,11],'insulator')]
+    for i,y in enumerate((7,9.2,11.4)):
+        e+=ring(f'winding_{i+1}',y,'winding',1.5,3.9,5.3)
+    e+=ring('resonator_cap',14.15,'cap',1.15,3.4,5.3)
+    e+=ring('cap_lip',14.1,'edge',.2,3.3,3.8)
+    e.append(box('cap_socket',[5.3,14,5.3],[10.7,14.4,10.7],'dark'))
+    e.append(box('tier_badge',[6,7,12.1],[10,8.3,12.25],'dark',{'south':{'texture':'#badge','uv':[0,0,16,16]}}))
+    if t['id']=='composite':
+        for y in (6.8,9,11.2):e+=ring('copper_binding_'+str(y),y,'binding',.2,3.9,4.5)
+        e.append(box('crystal_bezel',[6,8.5,3.25],[10,11.5,3.9],'dark'))
+        e.append(box('energy_crystal',[6.6,8.9,3.05],[9.4,11.1,3.25],'dark',{'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
+    if t['id']=='lapotron':
+        for x in (3.7,9.7):
+            e.append(box('lapotron_bezel_'+str(x),[x,7.2,3.25],[x+2.6,9.7,3.9],'dark'))
+            e.append(box('lapotron_crystal_'+str(x),[x+.3,7.5,3.05],[x+2.3,9.4,3.25],'dark',{'north':{'texture':'#crystal','uv':[0,0,16,16]}}))
+    return e
+
+
+def model(elements,t=TIERS[0],role='tx',active=False):
+    names=['frame','dark','insulator','side','socket','edge','post','cap']
+    tex={n:'ic2:block/wireless_power/'+n for n in names}
+    tex.update({n:'ic2:block/wireless_power/'+t['id']+'/'+n for n in ['winding','badge','crystal']})
+    tex.update(panel='ic2:block/wireless_power/panel_'+role,
+               lamp='ic2:block/wireless_power/'+t['id']+'/lamp_'+('active' if active else 'idle'),
+               binding='ic2:block/wireless_power/copper/winding',particle=tex['frame'])
+    return {'parent':'minecraft:block/block','ambientocclusion':True,'textures':tex,'elements':elements,'display':DISPLAY}
+
+
+def build():
+    textures(); models={}; items=[];zh={};en={}
+    models['empty']=model(base())
+    for t in TIERS:
+        models[t['id']+'/core']=model(core(t),t)
+        for role in ('tx','rx'):
+            for state in ('idle','active'):
+                models[f'{t["id"]}/{role}_{state}']=model(base(role)+core(t),t,role,state=='active')
+    for key,m in models.items():
+        write_json(ASSETS/'models/block/wireless_power'/f'{key}.json',m)
+        ident='wireless_power_'+key.replace('/','_')
+        ref='ic2:block/wireless_power/'+key
+        write_json(ASSETS/'items'/f'{ident}.json',{'model':{'type':'minecraft:model','model':ref}})
+        items.append({'id':'ic2:'+ident,'model':ref,'key':key})
+        if key=='empty':zname,ename='远程输电机座','Remote Power Chassis'
+        else:
+            tier,kind=key.split('/');t=next(t for t in TIERS if t['id']==tier)
+            zname=t['zh']+('内核' if kind=='core' else '输电线圈 · '+('发送' if kind.startswith('tx') else '接收')+' · '+('工作' if kind.endswith('active') else '停机'))
+            ename=t['en']+(' Core' if kind=='core' else ' Remote Power Coil '+kind)
+        zh['item.ic2.'+ident]=zname;en['item.ic2.'+ident]=ename
+    write_json(ASSETS/'lang/zh_cn.json',zh);write_json(ASSETS/'lang/en_us.json',en)
+    # Separate art staging namespace paths: ready for a future core/mode/active/facing block.
+    variants={}
+    for core_id in ['none']+[t['id'] for t in TIERS]:
+        for role in ('tx','rx'):
+            for active in (False,True):
+                for i,facing in enumerate(('north','east','south','west')):
+                    key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
+                    variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
+    write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v1 - model review only'}})
+    PACK.parent.mkdir(parents=True,exist_ok=True)
+    with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
+        for p in sorted(RES.rglob('*')):
+            if p.is_file():
+                info=zipfile.ZipInfo(p.relative_to(RES).as_posix(),(2026,10,31,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+                archive.writestr(info,p.read_bytes())
+    texdata={}
+    for p in sorted((ASSETS/'textures').rglob('*.png')):
+        meta=Path(str(p)+'.mcmeta')
+        ref='ic2:'+p.relative_to(ASSETS/'textures').with_suffix('').as_posix()
+        texdata[ref]={'url':'data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode(),'animation':json.loads(meta.read_text())['animation'] if meta.exists() else None}
+    PREVIEW.mkdir(parents=True,exist_ok=True)
+    payload={'tiers':TIERS,'models':models,'textures':texdata,'items':items}
+    (PREVIEW/'assets.js').write_text('window.WIRELESS_ASSETS = '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n')
+    write_json(ART/'manifest.json',{'revision':'art-v1-refined','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
+
+
+def check():
+    models=list((ASSETS/'models').rglob('*.json'));pngs=list((ASSETS/'textures').rglob('*.png'))
+    assert len(models)==21 and len(pngs)==30
+    faces=0
+    for p in models:
+        m=json.loads(p.read_text());names=set()
+        for ref in m['textures'].values():assert (ASSETS/'textures'/(ref.split(':')[1]+'.png')).is_file(),(p,ref)
+        for e in m['elements']:
+            assert e['name'] not in names,(p,e['name'])
+            names.add(e['name'])
+            assert all(0<=a<b<=16 for a,b in zip(e['from'],e['to'])),(p,e['name'])
+            for f,d in e['faces'].items():
+                assert f in FACES and d['texture'][1:] in m['textures'],p
+                assert len(d['uv'])==4 and all(0<=v<=16 for v in d['uv']),p
+                faces+=1
+    animated=0
+    for p in pngs:
+        data=p.read_bytes();assert data[:8]==b'\x89PNG\r\n\x1a\n'
+        w,h=struct.unpack('>II',data[16:24]);assert w in (16,32,64) and h in (w,4*w)
+        # Check complete PNG chunks, CRCs and decompressed RGBA byte count.
+        pos=8;compressed=b''
+        while pos<len(data):
+            n=struct.unpack('>I',data[pos:pos+4])[0];kind=data[pos+4:pos+8];body=data[pos+8:pos+8+n]
+            assert zlib.crc32(kind+body)&0xffffffff==struct.unpack('>I',data[pos+8+n:pos+12+n])[0]
+            if kind==b'IDAT':compressed+=body
+            pos+=12+n
+        assert len(zlib.decompress(compressed))==h*(1+w*4)
+        meta=Path(str(p)+'.mcmeta');assert meta.exists()==(h>w)
+        if meta.exists():
+            a=json.loads(meta.read_text())['animation'];assert a['width']==w and a['height']==w and a['frametime']>0
+            animated+=1
+    variants=json.loads((ASSETS/'blockstates/wireless_power_coil.json').read_text())['variants']
+    assert len(variants)==80
+    for v in variants.values():assert (ASSETS/'models'/(v['model'].split(':')[1]+'.json')).exists()
+    for item in (ASSETS/'items').glob('*.json'):
+        ref=json.loads(item.read_text())['model']['model'];assert (ASSETS/'models'/(ref.split(':')[1]+'.json')).is_file()
+    for language in ['en_us','zh_cn']:
+        labels=json.loads((ASSETS/'lang'/f'{language}.json').read_text())
+        for item in (ASSETS/'items').glob('*.json'):assert 'item.ic2.'+item.stem in labels
+    # Verify preview geometry and image bytes match delivered resources, not stale substitutes.
+    payload=json.loads((PREVIEW/'assets.js').read_text().removeprefix('window.WIRELESS_ASSETS = ').rstrip(';\n'))
+    for key,m in payload['models'].items():assert m==json.loads((ASSETS/'models/block/wireless_power'/f'{key}.json').read_text())
+    for ref,t in payload['textures'].items():assert base64.b64decode(t['url'].split(',')[1])==(ASSETS/'textures'/(ref.split(':')[1]+'.png')).read_bytes()
+    manifest=json.loads((ART/'manifest.json').read_text());assert hashlib.sha256(PACK.read_bytes()).hexdigest()==manifest['resource_pack_sha256']
+    with zipfile.ZipFile(PACK) as archive:
+        assert archive.testzip() is None
+        for path in RES.rglob('*'):
+            if path.is_file():assert archive.read(path.relative_to(RES).as_posix())==path.read_bytes()
+        assert not any(n.startswith('assets/minecraft/') for n in archive.namelist())
+    report={'status':'passed','models':len(models),'textures':len(pngs),'animated_textures':animated,'model_faces':faces,'state_variants':len(variants),'bounds':'All elements inside 0..16 on all axes','preview_matches_resources':True,'resource_pack_sha256':manifest['resource_pack_sha256'],'scope':'Static assets, not in-game validation'}
+    write_json(REPORT/'static-check.json',report);print(json.dumps(report,ensure_ascii=False))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('command',choices=['build','check'])
+    (build if parser.parse_args().command=='build' else check)()

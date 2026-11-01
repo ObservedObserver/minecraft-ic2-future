@@ -1,0 +1,23 @@
+{
+  "item.ic2.wireless_power_empty": "Remote Power Chassis",
+  "item.ic2.wireless_power_copper_core": "Copper Core",
+  "item.ic2.wireless_power_copper_tx_idle": "Copper Remote Power Coil tx_idle",
+  "item.ic2.wireless_power_copper_tx_active": "Copper Remote Power Coil tx_active",
+  "item.ic2.wireless_power_copper_rx_idle": "Copper Remote Power Coil rx_idle",
+  "item.ic2.wireless_power_copper_rx_active": "Copper Remote Power Coil rx_active",
+  "item.ic2.wireless_power_gold_core": "Gold Core",
+  "item.ic2.wireless_power_gold_tx_idle": "Gold Remote Power Coil tx_idle",
+  "item.ic2.wireless_power_gold_tx_active": "Gold Remote Power Coil tx_active",
+  "item.ic2.wireless_power_gold_rx_idle": "Gold Remote Power Coil rx_idle",
+  "item.ic2.wireless_power_gold_rx_active": "Gold Remote Power Coil rx_active",
+  "item.ic2.wireless_power_composite_core": "Composite Core",
+  "item.ic2.wireless_power_composite_tx_idle": "Composite Remote Power Coil tx_idle",
+  "item.ic2.wireless_power_composite_tx_active": "Composite Remote Power Coil tx_active",
+  "item.ic2.wireless_power_composite_rx_idle": "Composite Remote Power Coil rx_idle",
+  "item.ic2.wireless_power_composite_rx_active": "Composite Remote Power Coil rx_active",
+  "item.ic2.wireless_power_lapotron_core": "Lapotron Resonance Core",
+  "item.ic2.wireless_power_lapotron_tx_idle": "Lapotron Resonance Remote Power Coil tx_idle",
+  "item.ic2.wireless_power_lapotron_tx_active": "Lapotron Resonance Remote Power Coil tx_active",
+  "item.ic2.wireless_power_lapotron_rx_idle": "Lapotron Resonance Remote Power Coil rx_idle",
+  "item.ic2.wireless_power_lapotron_rx_active": "Lapotron Resonance Remote Power Coil rx_active"
+}
