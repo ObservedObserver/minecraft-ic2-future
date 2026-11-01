@@ -21,5 +21,6 @@
   "message.logistics.route_invalid": "路线无法生成：最多 64 格，拐角需保持平面，请增加水平距离",
   "message.logistics.route_blocked": "路线被占用、未加载或不允许放置",
   "message.logistics.route_materials": "传送带不足；副手选择等级，背包准备对应传送带",
-  "message.logistics.route_built": "已铺设 %s 格传送带"
+  "message.logistics.route_built": "已铺设 %s 格传送带",
+  "message.logistics.route_height": "铺设高度偏移：%s 格（相对准星目标）"
 }

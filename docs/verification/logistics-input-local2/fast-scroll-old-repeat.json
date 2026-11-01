@@ -1,0 +1,38 @@
+[
+  {
+    "trial": 0,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 8\n",
+    "item": "LogiKeys has the following entity data: {count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 1,
+    "beforeSlot": "LogiKeys has the following entity data: 8\n",
+    "afterSlot": "LogiKeys has the following entity data: 7\n",
+    "item": "LogiKeys has the following entity data: {count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 2,
+    "beforeSlot": "LogiKeys has the following entity data: 7\n",
+    "afterSlot": "LogiKeys has the following entity data: 6\n",
+    "item": "LogiKeys has the following entity data: {count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 3,
+    "beforeSlot": "LogiKeys has the following entity data: 6\n",
+    "afterSlot": "LogiKeys has the following entity data: 5\n",
+    "item": "LogiKeys has the following entity data: {count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 4,
+    "beforeSlot": "LogiKeys has the following entity data: 5\n",
+    "afterSlot": "LogiKeys has the following entity data: 4\n",
+    "item": "LogiKeys has the following entity data: {count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 5,
+    "beforeSlot": "LogiKeys has the following entity data: 4\n",
+    "afterSlot": "LogiKeys has the following entity data: 3\n",
+    "item": "LogiKeys has the following entity data: {count: 1, id: \"logistics:route_planner\"}\n"
+  }
+]

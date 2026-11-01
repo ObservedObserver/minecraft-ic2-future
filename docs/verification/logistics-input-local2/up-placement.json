@@ -1,0 +1,47 @@
+[
+  {
+    "pos": [
+      100,
+      80,
+      114
+    ],
+    "shape": "ascending",
+    "result": "100, 80, 114 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 100, y: 80, z: 114, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      101,
+      81,
+      114
+    ],
+    "shape": "ascending",
+    "result": "101, 81, 114 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 101, y: 81, z: 114, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      102,
+      82,
+      114
+    ],
+    "shape": "ascending",
+    "result": "102, 82, 114 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 102, y: 82, z: 114, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      103,
+      83,
+      114
+    ],
+    "shape": "straight",
+    "result": "103, 83, 114 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 103, y: 83, z: 114, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      104,
+      83,
+      114
+    ],
+    "shape": "straight",
+    "result": "104, 83, 114 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 104, y: 83, z: 114, clock: 3, id: \"logistics:conveyor\"}\n"
+  }
+]

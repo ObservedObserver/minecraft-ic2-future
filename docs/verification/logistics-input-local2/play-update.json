@@ -1,0 +1,10 @@
+{
+  "beforeInventory": "LogiVerifier has the following entity data: [{count: 1, Slot: 0b, id: \"logistics:configurator\"}, {components: {\"minecraft:custom_data\": {height: -16}}, count: 1, Slot: 1b, id: \"logistics:route_planner\"}, {count: 64, Slot: 2b, id: \"logistics:low_conveyor\"}, {count: 64, Slot: 3b, id: \"logistics:medium_conveyor\"}, {count: 64, Slot: 4b, id: \"logistics:high_conveyor\"}, {count: 64, Slot: 5b, id: \"logistics:low_inserter\"}, {count: 64, Slot: 6b, id: \"logistics:medium_inserter\"}, {count: 64, Slot: 7b, id: \"logistics:high_inserter\"}, {count: 64, Slot: 8b, id: \"minecraft:chest\"}, {count: 64, Slot: 9b, id: \"minecraft:coal\"}, {count: 16, Slot: 11b, id: \"minecraft:furnace\"}, {count: 16, Slot: 12b, id: \"minecraft:redstone_block\"}]\n",
+  "beforePosition": "LogiVerifier has the following entity data: [11.7992473742946d, 80.0d, 10.888367498811856d]\n",
+  "save": "Saving the game (this may take a moment!)\nSaved the game\n",
+  "serverLauncherPid": 91831,
+  "afterInventory": "LogiVerifier has the following entity data: [{count: 1, Slot: 0b, id: \"logistics:configurator\"}, {components: {\"minecraft:custom_data\": {height: -16}}, count: 1, Slot: 1b, id: \"logistics:route_planner\"}, {count: 64, Slot: 2b, id: \"logistics:low_conveyor\"}, {count: 64, Slot: 3b, id: \"logistics:medium_conveyor\"}, {count: 64, Slot: 4b, id: \"logistics:high_conveyor\"}, {count: 64, Slot: 5b, id: \"logistics:low_inserter\"}, {count: 64, Slot: 6b, id: \"logistics:medium_inserter\"}, {count: 64, Slot: 7b, id: \"logistics:high_inserter\"}, {count: 64, Slot: 8b, id: \"minecraft:chest\"}, {count: 64, Slot: 9b, id: \"minecraft:coal\"}, {count: 16, Slot: 11b, id: \"minecraft:furnace\"}, {count: 16, Slot: 12b, id: \"minecraft:redstone_block\"}]\n",
+  "afterPosition": "LogiVerifier has the following entity data: [11.7992473742946d, 80.0d, 10.888367498811856d]\n",
+  "inventoryPreserved": true,
+  "positionPreserved": true
+}

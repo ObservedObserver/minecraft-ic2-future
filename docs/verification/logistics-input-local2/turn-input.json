@@ -1,0 +1,5 @@
+{
+  "action": "CUA real right mouse click, held wrench; no direct block-state change for the turn",
+  "assertion": "execute if block 104 80 104 logistics:low_conveyor[facing=east,shape=right] run data get block 104 80 104",
+  "response": "104, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 104, y: 80, z: 104, clock: 1, id: \"logistics:conveyor\"}\n"
+}

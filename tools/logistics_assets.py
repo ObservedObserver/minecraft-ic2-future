@@ -252,7 +252,7 @@ def build():
     print('Built',len(preview_models),'models,',len(texture_data),'textures,',len(inventory),'device definitions.')
 
 
-def check():
+def check(report_path=None):
     models=list((ASSETS/'models/block').rglob('*.json'))
     pngs=list((ASSETS/'textures').rglob('*.png'))
     assert len(models)==19*len(CONFIG['tiers']) and len(pngs)==14*len(CONFIG['tiers'])
@@ -295,12 +295,17 @@ def check():
         assert not any(n.startswith('assets/minecraft/') for n in z.namelist())
         assert len(z.namelist())==len([p for p in RES.rglob('*') if p.is_file() and (p.is_relative_to(RES/'assets') or p.name=='pack.mcmeta')])+len(SHAPES)*len(CONFIG['tiers'])
     report={'status':'passed','models':len(models),'textures':len(pngs),'faces_checked':face_count,'devices':2*len(CONFIG['tiers']),'blockstates':2*len(CONFIG['tiers']),'animated_textures':5*len(CONFIG['tiers']),'resource_pack_sha256':manifest['resource_pack_sha256'],'scope':'Static JSON/resource/PNG/link/ZIP validation, not an in-game or gameplay test.'}
-    write_json(ROOT/'docs/verification/logistics-local1/static-check.json',report)
+    if report_path:
+        write_json(Path(report_path),report)
     print(json.dumps(report,ensure_ascii=False))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command',choices=['build','check'])
+    parser.add_argument('--report',type=Path,help='Write the check report to a new verification location')
     args=parser.parse_args()
-    (build if args.command=='build' else check)()
+    if args.command=='build':
+        build()
+    else:
+        check(args.report)

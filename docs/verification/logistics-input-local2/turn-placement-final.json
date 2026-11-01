@@ -1,0 +1,82 @@
+[
+  {
+    "pos": [
+      110,
+      80,
+      115
+    ],
+    "facing": "east",
+    "shape": "straight",
+    "result": "110, 80, 115 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 110, y: 80, z: 115, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      111,
+      80,
+      115
+    ],
+    "facing": "east",
+    "shape": "straight",
+    "result": "111, 80, 115 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 111, y: 80, z: 115, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      112,
+      80,
+      115
+    ],
+    "facing": "east",
+    "shape": "straight",
+    "result": "112, 80, 115 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 112, y: 80, z: 115, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      113,
+      80,
+      115
+    ],
+    "facing": "east",
+    "shape": "straight",
+    "result": "113, 80, 115 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 113, y: 80, z: 115, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      114,
+      80,
+      115
+    ],
+    "facing": "south",
+    "shape": "right",
+    "result": "114, 80, 115 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 114, y: 80, z: 115, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      114,
+      80,
+      116
+    ],
+    "facing": "south",
+    "shape": "straight",
+    "result": "114, 80, 116 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 114, y: 80, z: 116, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      114,
+      80,
+      117
+    ],
+    "facing": "south",
+    "shape": "straight",
+    "result": "114, 80, 117 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 114, y: 80, z: 117, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "pos": [
+      114,
+      80,
+      118
+    ],
+    "facing": "south",
+    "shape": "straight",
+    "result": "114, 80, 118 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 114, y: 80, z: 118, clock: 3, id: \"logistics:conveyor\"}\n"
+  }
+]

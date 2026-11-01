@@ -76,7 +76,7 @@ local20 增加单台中继，通用机座在 TX/RX/RELAY 三态间切换；中�
 
 盾构机仍处于策划阶段，见 [盾构机策划](docs/design/tunnel-boring-machine.md)。用户明确以玩家驾驶和模块组合为核心，提出可换电池与钻头、吸水与冷凝升级模块，以及消耗自备建材铺设管壁的搭建模式，期望组合完成海底隧道，偏好缺口补壁用于采矿。2026-11-01 纠正造型与比例：车身规模控制在 3×3 以内，简化为少量方块与粗像素，仅前端灵活扩展，例如 3×3、4×4、5×5；v1 的精细长车身和整车逐级放大方案不再作为当前设计。插盒共享安装接口，但不同功能必须通过顶面、侧面及外壳轮廓体现，不能仅换正面图案；具体外壳为 v2.1 评审提案。当前美术提案见 [HTML v2.1](docs/design/tunnel-boring-art/v2/index.html)。这些是目标玩法，不是已实现功能；具体尺寸、配方、运行成本、槽位和默认模式尚未定案。初稿“一律遇水或岩浆停机”已被模块化处理方向取代，不能继续当作最终约束；前端封闭、缺料停机与保存重启仍需实际验证。
 
-独立物流模组在 `mods/logistics`，用户已授权从美术阶段推进功能。当前 local1 已有 NeoForge 工程、三档传送带／分拣器、事务式库存搬运、精确组件过滤、红石暂停、持久化、配置扳手、两点连续铺设及客户端路径预览。名称使用低速／中速／高速和 `low`、`medium`、`high` ID，不绑定材料；速度和配方仍为试玩默认。使用见 [物流说明](mods/logistics/README.md)，本次验收边界见 [local1 记录](docs/verification/logistics-local1/README.md)。构建用 `./dev build logistics`，原生测试用 `./dev gametest logistics` 并检查 `logistics:*` 报告，不能只运行原版 always_pass。没有改动已交付八模组清单。
+独立物流模组在 `mods/logistics`，用户已授权从美术阶段推进功能。当前 local2 已有 NeoForge 工程、三档传送带／分拣器、事务式库存搬运、精确组件过滤、红石暂停、持久化、配置扳手、两点连续铺设及客户端路径预览。名称使用低速／中速／高速和 `low`、`medium`、`high` ID，不绑定材料；速度和配方仍为试玩默认。使用见 [物流说明](mods/logistics/README.md)，本次验收边界见 [local1 记录](docs/verification/logistics-local1/README.md)。构建用 `./dev build logistics`，原生测试用 `./dev gametest logistics` 并检查 `logistics:*` 报告，不能只运行原版 always_pass。没有改动已交付八模组清单。 local2 修复快速 Shift＋滚轮读取上一 tick 蹲下状态、误切快捷栏的问题，客户端改读即时 keyShift 映射，按原版累计滚轮轴选择方向；服务端回显相对准星目标的高度偏移。实际输入证据见 [local2 记录](docs/verification/logistics-input-local2/README.md)。
 
 物流设计约束继续保留：主干直行优先，侧带只在入口原有空位允许时接入，满载侧带等待是预期；不改成公平轮流汇入。不提供同层独立交叉。每格是一个功能方块，可悬空，不需支脚或桥墩。升降模型位于较低格，放置必须检查上方净空，转角不可接斜坡侧面。运输统一轮次结算，仅处理本轮实际 ticking 的方块实体，不加载目标区块；分拣器通过 NeoForge 事务能力访问选定的面，不依赖 IC2 内部槽位。这不改变 IC2 原有分拣机的主动／被动语义。
 

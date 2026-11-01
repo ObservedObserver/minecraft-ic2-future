@@ -1,0 +1,17 @@
+[
+  {
+    "input": "native Shift + right click",
+    "expected": "ascending",
+    "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 0, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "input": "native Shift + right click",
+    "expected": "descending",
+    "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 7, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "input": "native Shift + right click",
+    "expected": "straight",
+    "result": ""
+  }
+]

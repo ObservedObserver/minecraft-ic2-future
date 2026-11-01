@@ -1,0 +1,14 @@
+[
+  {
+    "source": "100, 80, 114 has the following block data: [{}, {}, {}, {}]\n",
+    "target": "104, 83, 114 has the following block data: [{}, {}, {}, {count: 1, id: \"minecraft:coal\"}]\n"
+  },
+  {
+    "source": "100, 82, 116 has the following block data: [{}, {}, {}, {}]\n",
+    "target": "104, 80, 116 has the following block data: [{}, {}, {}, {count: 1, id: \"minecraft:coal\"}]\n"
+  },
+  {
+    "source": "110, 80, 115 has the following block data: [{}, {}, {}, {}]\n",
+    "target": "114, 80, 118 has the following block data: [{}, {}, {}, {count: 1, id: \"minecraft:coal\"}]\n"
+  }
+]

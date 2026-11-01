@@ -1,0 +1,4 @@
+{
+  "input": "native Shift down, CUA right click, native Shift up",
+  "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 0, id: \"logistics:conveyor\"}\n"
+}

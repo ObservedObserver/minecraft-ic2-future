@@ -1,0 +1,38 @@
+[
+  {
+    "trial": 0,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 0\n",
+    "item": "LogiKeys has the following entity data: {components: {\"minecraft:custom_data\": {height: 1}}, count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 1,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 0\n",
+    "item": "LogiKeys has the following entity data: {components: {\"minecraft:custom_data\": {height: 1}}, count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 2,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 0\n",
+    "item": "LogiKeys has the following entity data: {components: {\"minecraft:custom_data\": {height: 1}}, count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 3,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 0\n",
+    "item": "LogiKeys has the following entity data: {components: {\"minecraft:custom_data\": {height: 1}}, count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 4,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 0\n",
+    "item": "LogiKeys has the following entity data: {components: {\"minecraft:custom_data\": {height: 1}}, count: 1, id: \"logistics:route_planner\"}\n"
+  },
+  {
+    "trial": 5,
+    "beforeSlot": "LogiKeys has the following entity data: 0\n",
+    "afterSlot": "LogiKeys has the following entity data: 0\n",
+    "item": "LogiKeys has the following entity data: {components: {\"minecraft:custom_data\": {height: 1}}, count: 1, id: \"logistics:route_planner\"}\n"
+  }
+]

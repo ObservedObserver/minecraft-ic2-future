@@ -1,0 +1,18 @@
+[
+  {
+    "expected": "ascending",
+    "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 2, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "expected": "descending",
+    "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 3, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "expected": "straight",
+    "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 4, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "expected": "rotate east",
+    "result": "108, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 108, y: 80, z: 104, clock: 3, id: \"logistics:conveyor\"}\n"
+  }
+]

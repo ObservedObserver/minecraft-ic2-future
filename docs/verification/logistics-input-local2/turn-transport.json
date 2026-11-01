@@ -1,0 +1,14 @@
+[
+  {
+    "command": "data get block 104 80 105",
+    "result": "104, 80, 105 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 104, y: 80, z: 105, clock: 2, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 104 80 104",
+    "result": "104, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 104, y: 80, z: 104, clock: 7, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 105 80 104",
+    "result": "105, 80, 104 has the following block data: {components: {}, stacks: [{}, {}, {}, {count: 1, id: \"minecraft:coal\"}], x: 105, y: 80, z: 104, clock: 2, id: \"logistics:conveyor\"}\n"
+  }
+]

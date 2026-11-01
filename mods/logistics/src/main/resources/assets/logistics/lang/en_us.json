@@ -21,5 +21,6 @@
   "message.logistics.route_invalid": "Invalid route: max 64 blocks; corners need flat space; extend horizontal run",
   "message.logistics.route_blocked": "Route occupied, unloaded or protected",
   "message.logistics.route_materials": "Not enough belts; offhand selects tier, inventory supplies belts",
-  "message.logistics.route_built": "Placed %s conveyor blocks"
+  "message.logistics.route_built": "Placed %s conveyor blocks",
+  "message.logistics.route_height": "Placement height offset: %s blocks (relative to aimed surface)"
 }

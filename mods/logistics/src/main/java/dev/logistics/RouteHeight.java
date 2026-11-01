@@ -5,6 +5,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Only a bounded adjustment is accepted; the server owns the route and validates placement. */
@@ -19,6 +20,7 @@ public record RouteHeight(int delta) implements CustomPacketPayload {
             var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
             data.putInt("height",Math.clamp(data.getIntOr("height",0)+payload.delta(),-16,16));
             stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
+            context.player().sendOverlayMessage(Component.translatable("message.logistics.route_height",data.getIntOr("height",0)));
         }));
     }
 }

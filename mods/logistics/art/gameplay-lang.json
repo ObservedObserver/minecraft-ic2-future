@@ -16,7 +16,8 @@
     "message.logistics.route_invalid": "路线无法生成：最多 64 格，拐角需保持平面，请增加水平距离",
     "message.logistics.route_blocked": "路线被占用、未加载或不允许放置",
     "message.logistics.route_materials": "传送带不足；副手选择等级，背包准备对应传送带",
-    "message.logistics.route_built": "已铺设 %s 格传送带"
+    "message.logistics.route_built": "已铺设 %s 格传送带",
+    "message.logistics.route_height": "铺设高度偏移：%s 格（相对准星目标）"
   },
   "en_us": {
     "itemGroup.logistics": "Simple Logistics",
@@ -35,6 +36,7 @@
     "message.logistics.route_invalid": "Invalid route: max 64 blocks; corners need flat space; extend horizontal run",
     "message.logistics.route_blocked": "Route occupied, unloaded or protected",
     "message.logistics.route_materials": "Not enough belts; offhand selects tier, inventory supplies belts",
-    "message.logistics.route_built": "Placed %s conveyor blocks"
+    "message.logistics.route_built": "Placed %s conveyor blocks",
+    "message.logistics.route_height": "Placement height offset: %s blocks (relative to aimed surface)"
   }
 }

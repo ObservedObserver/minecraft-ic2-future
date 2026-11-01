@@ -23,8 +23,11 @@ public final class LogisticsClient {
     }
     static void scroll(InputEvent.MouseScrollingEvent e){
         var mc=Minecraft.getInstance();
-        if(mc.player!=null&&mc.gui.screen()==null&&mc.player.isShiftKeyDown()&&mc.player.getMainHandItem().getItem() instanceof RouteItem&&e.getScrollDeltaY()!=0){
-            ClientPacketDistributor.sendToServer(new RouteHeight(e.getScrollDeltaY()>0?1:-1));e.setCanceled(true);
+        // Key mappings update in the input callback; player input is sampled only once per tick.
+        // Using the latter lets a quick Shift + wheel change the selected hotbar slot instead.
+        int direction=Integer.signum(e.getAccumulatedScrollY()!=0?e.getAccumulatedScrollY():-e.getAccumulatedScrollX());
+        if(mc.player!=null&&mc.gui.screen()==null&&mc.options.keyShift.isDown()&&mc.player.getMainHandItem().getItem() instanceof RouteItem&&direction!=0){
+            ClientPacketDistributor.sendToServer(new RouteHeight(direction));e.setCanceled(true);
         }
     }
     static void preview(ExtractLevelRenderStateEvent e){

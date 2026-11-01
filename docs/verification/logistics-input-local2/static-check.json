@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "models": 57,
+  "textures": 42,
+  "faces_checked": 1440,
+  "devices": 6,
+  "blockstates": 6,
+  "animated_textures": 15,
+  "resource_pack_sha256": "01a5c76cfd36876e7336c7b2f59b75615b3163584e0da745a1c639ee915e6b00",
+  "scope": "Static JSON/resource/PNG/link/ZIP validation, not an in-game or gameplay test."
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "command": "execute if block 110 80 110 logistics:low_conveyor[facing=east] run data get block 110 80 110",
+    "result": "110, 80, 110 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 110, y: 80, z: 110, clock: 0, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "execute if block 111 80 110 logistics:low_conveyor[facing=east] run data get block 111 80 110",
+    "result": "111, 80, 110 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 111, y: 80, z: 110, clock: 0, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "execute if block 112 80 110 logistics:low_conveyor[facing=east] run data get block 112 80 110",
+    "result": "112, 80, 110 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 112, y: 80, z: 110, clock: 0, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "execute if block 113 80 110 logistics:low_conveyor[facing=east] run data get block 113 80 110",
+    "result": "113, 80, 110 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 113, y: 80, z: 110, clock: 0, id: \"logistics:conveyor\"}\n"
+  }
+]
