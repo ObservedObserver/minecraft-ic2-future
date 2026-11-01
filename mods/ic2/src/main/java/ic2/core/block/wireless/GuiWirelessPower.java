@@ -13,22 +13,23 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
   private long confirmUntil;
 
   public GuiWirelessPower(ContainerWirelessPower menu, Inventory inventory, Component title) {
-    super(menu, inventory, title, 256, 260);
+    super(menu, inventory, title, 320, 300);
     addElement(
-        new VanillaButton(this, 8, 134, 76, 18, b -> send(0))
-            .withText(() -> tr(menu.base.receiver ? "rx" : "tx"))
+        new VanillaButton(this, 8, 166, 70, 18, b -> send(0))
+            .withText(() -> tr(menu.base.mode.getSerializedName()))
             .withDisableHandler(() -> menu.base.stored == 0)
             .withTooltip("ic2.wireless.mode_hint"));
     addElement(
-        new VanillaButton(this, 90, 134, 76, 18, b -> send(1))
+        new VanillaButton(this, 84, 166, 70, 18, b -> send(1))
             .withText(() -> tr(menu.base.enabled ? "disable" : "enable")));
-    addElement(new VanillaButton(this, 172, 134, 76, 18, b -> send(2)).withText(tr("unlink")));
+    addElement(new VanillaButton(this, 160, 166, 72, 18, b -> send(2)).withText(tr("unlink_up")));
+    addElement(new VanillaButton(this, 238, 166, 74, 18, b -> send(5)).withText(tr("unlink_down")));
     addElement(
         new VanillaButton(
                 this,
                 8,
-                155,
-                240,
+                188,
+                304,
                 18,
                 b -> {
                   long now = System.currentTimeMillis();
@@ -72,9 +73,9 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
   @Override
   protected void drawBackgroundAndTitle(
       GuiGraphicsExtractor g, float delta, int mouseX, int mouseY) {
-    g.fill(leftPos, topPos, leftPos + 256, topPos + 260, 0xffbcbcbc);
-    g.fill(leftPos + 2, topPos + 2, leftPos + 254, topPos + 258, 0xffd1d1d1);
-    drawXCenteredString(g, 128, 7, title, 0x303030, false);
+    g.fill(leftPos, topPos, leftPos + 320, topPos + 300, 0xffbcbcbc);
+    g.fill(leftPos + 2, topPos + 2, leftPos + 318, topPos + 298, 0xffd1d1d1);
+    drawXCenteredString(g, 160, 7, title, 0x303030, false);
     for (var slot : menu.slots) {
       g.fill(
           leftPos + slot.x - 1,
@@ -100,16 +101,32 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
         23,
         Component.translatable("ic2.wireless.buffer", num(b.stored), "8192").getString());
     line(g, 42, 35, tr("status." + b.status));
-    line(g, 8, 51, Component.translatable("ic2.wireless.partner", b.partnerDisplay).getString());
+    line(g, 8, 51, Component.translatable("ic2.wireless.upstream", b.upstreamDisplay).getString());
     line(
         g,
         8,
         64,
-        Component.translatable("ic2.wireless.range", num(b.distance), b.range).getString());
+        tr("status." + b.upstreamStatus)
+            + "  "
+            + Component.translatable("ic2.wireless.range", num(b.upstreamDistance), b.range)
+                .getString());
     line(
         g,
         8,
-        77,
+        79,
+        Component.translatable("ic2.wireless.downstream", b.downstreamDisplay).getString());
+    line(
+        g,
+        8,
+        92,
+        tr("status." + b.downstreamStatus)
+            + "  "
+            + Component.translatable("ic2.wireless.range", num(b.downstreamDistance), b.range)
+                .getString());
+    line(
+        g,
+        8,
+        108,
         Component.translatable(
                 "ic2.wireless.rating",
                 num(b.throughput),
@@ -119,12 +136,12 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
     line(
         g,
         8,
-        90,
+        121,
         Component.translatable("ic2.wireless.flow", num(b.sent), num(b.received), num(b.lost))
             .getString());
     line(
-        g, 8, 103, Component.translatable("ic2.wireless.total_loss", num(b.totalLoss)).getString());
-    line(g, 8, 119, tr("pair_hint"));
+        g, 8, 134, Component.translatable("ic2.wireless.total_loss", num(b.totalLoss)).getString());
+    line(g, 8, 150, tr("pair_hint"));
     super.drawForegroundLayer(g, mouseX, mouseY);
   }
 

@@ -29,9 +29,18 @@ public final class WirelessPowerNetwork {
     var set = nodes.get(level);
     if (set == null) return;
     var live = new ArrayList<>(set);
-    for (var node : live) node.beginWirelessTick();
-    // TX and RX roles are disjoint and each endpoint has exactly one reciprocal partner.
-    for (var node : live) if (!node.receiver && node.isTicking(server)) node.transfer();
+    tickNodes(server, live);
+  }
+
+  public static void tickNodes(ServerLevel server, List<TileEntityWirelessPower> nodes) {
+    var live = nodes.stream().filter(n -> n.isTicking(server)).toList();
+    var snapshots = new IdentityHashMap<TileEntityWirelessPower, Double>();
+    for (var node : live) {
+      node.beginWirelessTick();
+      snapshots.put(node, node.stored);
+    }
+    // Unique reciprocal input/output edges make the snapshot reservations independent.
+    for (var node : live) node.transfer(snapshots);
     for (var node : live) node.finishWirelessTick();
   }
 }

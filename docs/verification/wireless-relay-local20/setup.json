@@ -1,0 +1,714 @@
+[
+  {
+    "command": "gamemode creative WirelessVerifier",
+    "result": "Set WirelessVerifier's game mode to Creative Mode\n"
+  },
+  {
+    "command": "time set noon",
+    "result": "Set minecraft:overworld to time marker minecraft:noon\n"
+  },
+  {
+    "command": "weather clear",
+    "result": "Set the weather to clear\n"
+  },
+  {
+    "command": "forceload add 8 8",
+    "result": "No chunks were marked for force loading\n"
+  },
+  {
+    "command": "fill 6 63 5 13 63 11 minecraft:stone",
+    "result": "No blocks were filled\n"
+  },
+  {
+    "command": "fill 6 64 5 13 68 11 minecraft:air",
+    "result": "Successfully filled 3 block(s)\n"
+  },
+  {
+    "command": "setblock 8 64 8 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 8, 64, 8\n"
+  },
+  {
+    "command": "setblock 11 64 8 ic2:chunk_loader",
+    "result": "Changed the block at 11, 64, 8\n"
+  },
+  {
+    "command": "setblock 12 64 8 ic2:creative_generator",
+    "result": "Changed the block at 12, 64, 8\n"
+  },
+  {
+    "command": "tp WirelessVerifier 8.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 8.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.0 with minecraft:air",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Air]\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.1 with ic2:wireless_power_copper_core 1",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Copper Winding Core]\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "no_core",
+      "core": "NONE",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "no_core",
+      "downStatus": "no_core",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 28,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "slot",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "close",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "forceload add 104 8",
+    "result": "Marked chunk [6, 0] in minecraft:overworld to be force loaded\n"
+  },
+  {
+    "command": "fill 102 63 5 109 63 11 minecraft:stone",
+    "result": "Successfully filled 56 block(s)\n"
+  },
+  {
+    "command": "fill 102 64 5 109 68 11 minecraft:air",
+    "result": "No blocks were filled\n"
+  },
+  {
+    "command": "setblock 104 64 8 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 104, 64, 8\n"
+  },
+  {
+    "command": "setblock 107 64 8 ic2:chunk_loader",
+    "result": "Changed the block at 107, 64, 8\n"
+  },
+  {
+    "command": "setblock 108 64 8 ic2:creative_generator",
+    "result": "Changed the block at 108, 64, 8\n"
+  },
+  {
+    "command": "tp WirelessVerifier 104.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 104.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.0 with minecraft:air",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Air]\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.1 with ic2:wireless_power_copper_core 1",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Copper Winding Core]\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "no_core",
+      "core": "NONE",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "no_core",
+      "downStatus": "no_core",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 28,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "slot",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "click",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "click",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RELAY",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "close",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "forceload add 200 8",
+    "result": "Marked chunk [12, 0] in minecraft:overworld to be force loaded\n"
+  },
+  {
+    "command": "fill 198 63 5 205 63 11 minecraft:stone",
+    "result": "Successfully filled 56 block(s)\n"
+  },
+  {
+    "command": "fill 198 64 5 205 68 11 minecraft:air",
+    "result": "No blocks were filled\n"
+  },
+  {
+    "command": "setblock 200 64 8 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 200, 64, 8\n"
+  },
+  {
+    "command": "setblock 203 64 8 ic2:chunk_loader",
+    "result": "Changed the block at 203, 64, 8\n"
+  },
+  {
+    "command": "setblock 204 64 8 ic2:creative_generator",
+    "result": "Changed the block at 204, 64, 8\n"
+  },
+  {
+    "command": "tp WirelessVerifier 200.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 200.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.0 with minecraft:air",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Air]\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.1 with ic2:wireless_power_copper_core 1",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Copper Winding Core]\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "no_core",
+      "core": "NONE",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "no_core",
+      "downStatus": "no_core",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 28,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "slot",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "click",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "click",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RELAY",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "close",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "forceload add 296 8",
+    "result": "Marked chunk [18, 0] in minecraft:overworld to be force loaded\n"
+  },
+  {
+    "command": "fill 294 63 5 301 63 11 minecraft:stone",
+    "result": "Successfully filled 56 block(s)\n"
+  },
+  {
+    "command": "fill 294 64 5 301 68 11 minecraft:air",
+    "result": "No blocks were filled\n"
+  },
+  {
+    "command": "setblock 296 64 8 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 296, 64, 8\n"
+  },
+  {
+    "command": "setblock 299 64 8 ic2:chunk_loader",
+    "result": "Changed the block at 299, 64, 8\n"
+  },
+  {
+    "command": "setblock 300 64 8 ic2:creative_generator",
+    "result": "Changed the block at 300, 64, 8\n"
+  },
+  {
+    "command": "tp WirelessVerifier 296.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 296.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.0 with minecraft:air",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Air]\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.1 with ic2:wireless_power_copper_core 1",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Copper Winding Core]\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "no_core",
+      "core": "NONE",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "no_core",
+      "downStatus": "no_core",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 28,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "slot",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "TX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "click",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RX",
+      "enabled": true,
+      "stored": 0.0,
+      "status": "unpaired",
+      "core": "COPPER",
+      "loss": 0.0,
+      "upstream": "—",
+      "downstream": "—",
+      "upStatus": "unpaired",
+      "downStatus": "unpaired",
+      "sent": 0.0,
+      "received": 0.0,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "close",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.0 with ic2:frequency_transmitter",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Frequency Transmitter]\n"
+  },
+  {
+    "command": "tp WirelessVerifier 8.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 8.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "tp WirelessVerifier 104.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 104.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "tp WirelessVerifier 104.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 104.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "tp WirelessVerifier 200.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 200.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "tp WirelessVerifier 200.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 200.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "tp WirelessVerifier 296.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 296.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "setblock 7 64 8 ic2:creative_generator",
+    "result": "Changed the block at 7, 64, 8\n"
+  },
+  {
+    "command": "setblock 297 64 8 ic2:batbox",
+    "result": "Changed the block at 297, 64, 8\n"
+  },
+  {
+    "command": "forceload remove 8 8",
+    "result": "Unmarked chunk [0, 0] in minecraft:overworld for force loading\n"
+  },
+  {
+    "command": "forceload remove 104 8",
+    "result": "Unmarked chunk [6, 0] in minecraft:overworld for force loading\n"
+  },
+  {
+    "command": "forceload remove 200 8",
+    "result": "Unmarked chunk [12, 0] in minecraft:overworld for force loading\n"
+  },
+  {
+    "command": "forceload remove 296 8",
+    "result": "Unmarked chunk [18, 0] in minecraft:overworld for force loading\n"
+  },
+  {
+    "command": "tp WirelessVerifier 104.5 65 10.5 180 35",
+    "result": "Teleported WirelessVerifier to 104.500000, 65.000000, 10.500000\n"
+  },
+  {
+    "command": "item replace entity WirelessVerifier hotbar.0 with minecraft:air",
+    "result": "Replaced 1 slot(s) on WirelessVerifier with [Air]\n"
+  },
+  {
+    "action": "use",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RELAY",
+      "enabled": true,
+      "stored": 25.6,
+      "status": "transmitting",
+      "core": "COPPER",
+      "loss": 337.9200000000002,
+      "upstream": "8, 64, 8",
+      "downstream": "200, 64, 8",
+      "upStatus": "transmitting",
+      "downStatus": "transmitting",
+      "sent": 25.6,
+      "received": 25.6,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "screenshot",
+    "response": {
+      "ok": true,
+      "screen": "ic2.core.block.wireless.GuiWirelessPower",
+      "mode": "RELAY",
+      "enabled": true,
+      "stored": 25.6,
+      "status": "transmitting",
+      "core": "COPPER",
+      "loss": 491.5200000000003,
+      "upstream": "8, 64, 8",
+      "downstream": "200, 64, 8",
+      "upStatus": "transmitting",
+      "downStatus": "transmitting",
+      "sent": 25.6,
+      "received": 25.6,
+      "nonemptySlots": [
+        {
+          "index": 36,
+          "item": "1 ic2:wireless_power_copper_core"
+        }
+      ]
+    }
+  },
+  {
+    "action": "close",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  },
+  {
+    "command": "tp WirelessVerifier 4096 80 4096",
+    "result": "Teleported WirelessVerifier to 4096.500000, 80.000000, 4096.500000\n"
+  },
+  {
+    "command": "data get block 8 64 8",
+    "result": "8, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"TX\", components: {}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, downstream: {pos: 28587302355008L, id: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", token: \"50b6953c-a921-4a41-86bb-a0d3966c993e\"}, active: 1b, enabled: 1b, wirelessEU: 8160.0d, identity: \"7005b982-84c7-45ab-9759-b9506954a26f\", x: 8, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 1216.0d}\n"
+  },
+  {
+    "command": "data get block 104 64 8",
+    "result": "104, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"RELAY\", components: {}, upstream: {pos: 2199023288384L, id: \"7005b982-84c7-45ab-9759-b9506954a26f\", token: \"50b6953c-a921-4a41-86bb-a0d3966c993e\"}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, downstream: {pos: 54975581421632L, id: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", token: \"2c7385a3-de1d-4ec2-8731-5ea13e363555\"}, active: 1b, enabled: 1b, wirelessEU: 25.6d, identity: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", x: 104, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 967.6800000000007d}\n"
+  },
+  {
+    "command": "data get block 200 64 8",
+    "result": "200, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"RELAY\", components: {}, upstream: {pos: 28587302355008L, id: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", token: \"2c7385a3-de1d-4ec2-8731-5ea13e363555\"}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, downstream: {pos: 81363860488256L, id: \"cfbc629b-1e40-41fa-92f0-21cc4ed312b2\", token: \"0403d2bb-6945-4155-957b-b6ea6655cd59\"}, active: 1b, enabled: 1b, wirelessEU: 20.480000000000004d, identity: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", x: 200, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 770.0480000000006d}\n"
+  },
+  {
+    "command": "data get block 296 64 8",
+    "result": "296, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"RX\", components: {}, upstream: {pos: 54975581421632L, id: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", token: \"0403d2bb-6945-4155-957b-b6ea6655cd59\"}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, active: 1b, enabled: 1b, wirelessEU: 40.19200000000073d, identity: \"cfbc629b-1e40-41fa-92f0-21cc4ed312b2\", x: 296, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 0.0d}\n"
+  },
+  {
+    "command": "data get block 297 64 8",
+    "result": "297, 64, 8 has the following block data: {components: {}, ic2_components: {energy: {storage: 3040.0d}}, InvSlots: {charge: {Contents: []}, discharge: {Contents: []}}, x: 297, active: 0b, y: 64, z: 8, id: \"ic2:batbox\", redstoneMode: 0b}\n"
+  },
+  {
+    "command": "data get block 11 64 8",
+    "result": "11, 64, 8 has the following block data: {components: {}, ic2_components: {energy: {storage: 2500.0d}}, InvSlots: {upgrade: {Contents: []}, discharge: {Contents: []}}, x: 11, active: 1b, y: 64, z: 8, id: \"ic2:chunk_loader\", loadedChunks: [0L]}\n"
+  },
+  {
+    "command": "data get block 107 64 8",
+    "result": "107, 64, 8 has the following block data: {components: {}, ic2_components: {energy: {storage: 2500.0d}}, InvSlots: {upgrade: {Contents: []}, discharge: {Contents: []}}, x: 107, active: 1b, y: 64, z: 8, id: \"ic2:chunk_loader\", loadedChunks: [6L]}\n"
+  },
+  {
+    "command": "data get block 203 64 8",
+    "result": "203, 64, 8 has the following block data: {components: {}, ic2_components: {energy: {storage: 2500.0d}}, InvSlots: {upgrade: {Contents: []}, discharge: {Contents: []}}, x: 203, active: 1b, y: 64, z: 8, id: \"ic2:chunk_loader\", loadedChunks: [12L]}\n"
+  },
+  {
+    "command": "data get block 299 64 8",
+    "result": "299, 64, 8 has the following block data: {components: {}, ic2_components: {energy: {storage: 2500.0d}}, InvSlots: {upgrade: {Contents: []}, discharge: {Contents: []}}, x: 299, active: 1b, y: 64, z: 8, id: \"ic2:chunk_loader\", loadedChunks: [18L]}\n"
+  },
+  {
+    "command": "forceload query",
+    "result": "No force loaded chunks were found in Overworld\n"
+  }
+]

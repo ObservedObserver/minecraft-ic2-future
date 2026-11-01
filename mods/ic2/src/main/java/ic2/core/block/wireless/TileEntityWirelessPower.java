@@ -26,21 +26,21 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     implements IEnergySink, IEnergySource, IHasGui, INetworkClientTileEntityEventListener {
   public static final double CAPACITY = 8192;
   public final InvSlot coreSlot;
-  public boolean receiver;
+  public Mode mode = Mode.TX;
   public boolean enabled = true;
   public double stored;
   public double sent, received, lost, totalLoss;
   public String status = "unpaired";
-  public String partnerDisplay = "—";
-  public double distance;
+  public String upstreamDisplay = "—", downstreamDisplay = "—";
+  public String upstreamStatus = "unpaired", downstreamStatus = "unpaired";
+  public double upstreamDistance, downstreamDistance;
   public int range;
   public double throughput, lossRatio;
   private String identity = UUID.randomUUID().toString();
   private String owner = "";
-  private BlockPos partner;
-  private String partnerIdentity = "", link = "";
+  WirelessConnections.Link upstream, downstream;
   private WirelessTier registeredTier = WirelessTier.NONE;
-  private boolean registeredReceiver;
+  private Mode registeredMode;
   private boolean gridRegistered;
   private long outputTick = Long.MIN_VALUE;
   private double drawnThisTick;
@@ -108,6 +108,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   protected void onLoaded() {
     super.onLoaded();
     if (!level.isClientSide()) {
+      WirelessConnections.get((ServerLevel) level).register(this);
       configureGrid();
       WirelessPowerNetwork.add(this);
       setChanged();
@@ -126,20 +127,20 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   private void configureGrid() {
     WirelessTier now = tier();
-    if (gridRegistered && (now != registeredTier || receiver != registeredReceiver)) {
+    if (gridRegistered && (now != registeredTier || mode != registeredMode)) {
       EnergyNet.instance.removeTile(this);
       gridRegistered = false;
     }
     registeredTier = now;
-    registeredReceiver = receiver;
-    if (!gridRegistered && now != WirelessTier.NONE) {
+    registeredMode = mode;
+    if (!gridRegistered && now != WirelessTier.NONE && mode != Mode.RELAY) {
       EnergyNet.instance.addBlockEntityTile(this);
       gridRegistered = true;
     }
     var state =
         getBlockState()
             .setValue(Ic2TileEntityBlock.WIRELESS_CORE, now)
-            .setValue(Ic2TileEntityBlock.WIRELESS_MODE, receiver ? Mode.RX : Mode.TX);
+            .setValue(Ic2TileEntityBlock.WIRELESS_MODE, mode);
     if (state != getBlockState()) {
       level.setBlock(worldPosition, state, 3);
       setChanged();
@@ -155,118 +156,163 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     configureGrid();
   }
 
+  public boolean sendsWireless() {
+    return mode != Mode.RX;
+  }
+
+  public boolean receivesWireless() {
+    return mode != Mode.TX;
+  }
+
+  private String pauseReason() {
+    return !enabled
+        ? "disabled"
+        : tier() == WirelessTier.NONE
+            ? "no_core"
+            : level.hasNeighborSignal(worldPosition) ? "redstone" : "";
+  }
+
   public void beginWirelessTick() {
+    WirelessConnections.get((ServerLevel) level).register(this);
     sent = received = lost = 0;
-    status =
-        !enabled
-            ? "disabled"
-            : tier() == WirelessTier.NONE
-                ? "no_core"
-                : level.hasNeighborSignal(worldPosition)
-                    ? "redstone"
-                    : partner == null ? "unpaired" : "offline";
+    String pause = pauseReason();
+    upstreamStatus = !pause.isEmpty() ? pause : upstream == null ? "unpaired" : "offline";
+    downstreamStatus = !pause.isEmpty() ? pause : downstream == null ? "unpaired" : "offline";
+    status = !pause.isEmpty() ? pause : "unpaired";
   }
 
   public void finishWirelessTick() {
+    status =
+        sent > 0 || received > 0
+            ? "transmitting"
+            : mode == Mode.RX ? upstreamStatus : downstreamStatus;
     if (level instanceof ServerLevel server && isTicking(server))
       setActive(sent > 0 || received > 0);
   }
 
+  // Also used by single-hop regression fixtures. Production always supplies the whole tick
+  // snapshot.
   public void transfer() {
+    if (!(level instanceof ServerLevel server)) return;
+    var snapshots = new HashMap<TileEntityWirelessPower, Double>();
+    snapshots.put(this, stored);
+    if (downstream != null
+        && server.hasChunkAt(downstream.pos())
+        && server.getBlockEntity(downstream.pos()) instanceof TileEntityWirelessPower target)
+      snapshots.put(target, target.stored);
+    transfer(snapshots);
+  }
+
+  void transfer(Map<TileEntityWirelessPower, Double> snapshots) {
     if (!(level instanceof ServerLevel server)
-        || receiver
+        || !sendsWireless()
         || !isTicking(server)
         || !running()
-        || partner == null) return;
-    if (!server.hasChunkAt(partner)
-        || !server.shouldTickBlocksAt(net.minecraft.world.level.ChunkPos.pack(partner))) return;
-    if (!(server.getBlockEntity(partner) instanceof TileEntityWirelessPower target)
-        || !target.identity.equals(partnerIdentity)
-        || !target.partnerIdentity.equals(identity)
-        || !worldPosition.equals(target.partner)
-        || link.isEmpty()
-        || !link.equals(target.link)
-        || !target.receiver) {
-      status = "replaced";
+        || downstream == null) return;
+    var pos = downstream.pos();
+    if (!server.hasChunkAt(pos)
+        || !server.shouldTickBlocksAt(net.minecraft.world.level.ChunkPos.pack(pos))) return;
+    if (!(server.getBlockEntity(pos) instanceof TileEntityWirelessPower target)
+        || !target.receivesWireless()
+        || !WirelessConnections.get(server).matches(this, target)) {
+      downstreamStatus = status = "replaced";
       return;
     }
-    if (!target.isTicking(server)) return;
+    if (!target.isTicking(server) || !snapshots.containsKey(target)) return;
     if (!target.running()) {
-      status = target.status;
+      downstreamStatus = target.pauseReason();
       return;
     }
     if (tier() != target.tier()) {
-      status = target.status = "tier_mismatch";
+      edgeStatus(target, "tier_mismatch");
       return;
     }
-    double d2 = worldPosition.distSqr(partner);
-    distance = target.distance = Math.sqrt(d2);
-    if (d2 > (double) tier().range() * tier().range()) {
-      status = target.status = "range";
+    if (worldPosition.distSqr(pos) > (double) tier().range() * tier().range()) {
+      edgeStatus(target, "range");
       return;
     }
     double efficiency = 1 - tier().loss();
+    double free = Math.max(0, CAPACITY - snapshots.get(target));
     double amount =
         Math.min(
-            Math.min(stored, tier().throughput()),
-            Math.max(0, CAPACITY - target.stored) / efficiency);
+            Math.min(snapshots.getOrDefault(this, 0.0), tier().throughput()),
+            Math.min(free, target.tier().throughput()) / efficiency);
     if (!Double.isFinite(amount) || amount <= 0) {
-      status = target.status = target.stored >= CAPACITY ? "full" : "no_energy";
+      edgeStatus(target, free <= 0 ? "full" : "no_energy");
       return;
     }
-    double delivered = Math.min(CAPACITY - target.stored, amount * efficiency);
-    // Commit once on the server thread after validating BOTH endpoints. No third-party callbacks.
+    double delivered = amount * efficiency;
     stored -= amount;
     target.stored += delivered;
     sent = amount;
     target.received = delivered;
-    lost = target.lost = amount - delivered;
+    lost = amount - delivered;
     totalLoss += lost;
-    status = target.status = "transmitting";
+    edgeStatus(target, "transmitting");
     setChanged();
     target.setChanged();
+  }
+
+  private void edgeStatus(TileEntityWirelessPower target, String value) {
+    downstreamStatus = status = value;
+    target.upstreamStatus = value;
   }
 
   public static boolean pair(
       TileEntityWirelessPower first, TileEntityWirelessPower second, Player player) {
     if (first == second
+        || !(first.level instanceof ServerLevel server)
         || first.level != second.level
-        || first.receiver == second.receiver
+        || !first.sendsWireless()
+        || !second.receivesWireless()
         || !first.canConfigure(player)
         || !second.canConfigure(player)
         || first.tier() == WirelessTier.NONE
         || first.tier() != second.tier()
         || first.worldPosition.distSqr(second.worldPosition)
             > (double) first.tier().range() * first.tier().range()) return false;
-    String token = UUID.randomUUID().toString();
-    first.bind(second, token);
-    second.bind(first, token);
-    return true;
+    return WirelessConnections.get(server).connect(first, second);
   }
 
-  private void bind(TileEntityWirelessPower other, String token) {
-    partner = other.worldPosition.immutable();
-    partnerIdentity = other.identity;
-    link = token;
-    partnerDisplay = partner.getX() + ", " + partner.getY() + ", " + partner.getZ();
-    distance = Math.sqrt(worldPosition.distSqr(partner));
-    setChanged();
+  void updateConnections(WirelessConnections.Link up, WirelessConnections.Link down) {
+    if (!Objects.equals(upstream, up) || !Objects.equals(downstream, down)) {
+      upstream = up;
+      downstream = down;
+      setChanged();
+    }
+    upstreamDisplay = display(up);
+    downstreamDisplay = display(down);
+    upstreamDistance = up == null ? 0 : Math.sqrt(worldPosition.distSqr(up.pos()));
+    downstreamDistance = down == null ? 0 : Math.sqrt(worldPosition.distSqr(down.pos()));
+  }
+
+  private static String display(WirelessConnections.Link link) {
+    return link == null
+        ? "—"
+        : link.pos().getX() + ", " + link.pos().getY() + ", " + link.pos().getZ();
+  }
+
+  public void unlink(boolean upstream) {
+    if (level instanceof ServerLevel server) WirelessConnections.get(server).unlink(this, upstream);
   }
 
   public void unlink() {
-    partner = null;
-    partnerIdentity = "";
-    link = "";
-    partnerDisplay = "—";
-    distance = 0;
-    setChanged();
+    unlink(true);
+    unlink(false);
+  }
+
+  @Override
+  protected void onBlockBreak() {
+    if (level instanceof ServerLevel server) WirelessConnections.get(server).retire(this);
+    super.onBlockBreak();
   }
 
   public boolean changeMode() {
     if (stored != 0) return false;
-    receiver = !receiver;
     unlink();
+    mode = Mode.values()[(mode.ordinal() + 1) % Mode.values().length];
     configureGrid();
+    setChanged();
     return true;
   }
 
@@ -280,7 +326,8 @@ public final class TileEntityWirelessPower extends TileEntityInventory
       enabled = !enabled;
       clearArmedUntil = Long.MIN_VALUE;
       setChanged();
-    } else if (event == 2) unlink();
+    } else if (event == 2) unlink(true);
+    else if (event == 5) unlink(false);
     else if (event == 3 && !enabled) clearArmedUntil = level.getGameTime() + 100;
     else if (event == 4 && !enabled && level.getGameTime() <= clearArmedUntil) {
       stored = 0;
@@ -291,7 +338,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   public double getDemandedEnergy() {
-    return !receiver && running() ? CAPACITY - stored : 0;
+    return mode == Mode.TX && running() ? CAPACITY - stored : 0;
   }
 
   @Override
@@ -306,12 +353,12 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   public boolean acceptsEnergyFrom(IEnergyEmitter emitter, Direction side) {
-    return !receiver && tier() != WirelessTier.NONE;
+    return mode == Mode.TX && tier() != WirelessTier.NONE;
   }
 
   @Override
   public boolean emitsEnergyTo(IEnergyAcceptor acceptor, Direction side) {
-    return receiver && tier() != WirelessTier.NONE;
+    return mode == Mode.RX && tier() != WirelessTier.NONE;
   }
 
   @Override
@@ -335,14 +382,14 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   public double getOfferedEnergy() {
-    return receiver && running() && stored >= tier().packet()
+    return mode == Mode.RX && running() && stored >= tier().packet()
         ? Math.min(stored, outputRemaining())
         : 0;
   }
 
   @Override
   public void drawEnergy(double amount) {
-    if (!Double.isFinite(amount) || amount <= 0 || !receiver) return;
+    if (!Double.isFinite(amount) || amount <= 0 || mode != Mode.RX) return;
     double drawn = Math.min(Math.min(amount, stored), outputRemaining());
     stored -= drawn;
     drawnThisTick += drawn;
@@ -398,16 +445,28 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     stored = validEnergy(tag.getDoubleOr("wirelessEU", 0));
     totalLoss = tag.getDoubleOr("wirelessLoss", 0);
     if (!Double.isFinite(totalLoss) || totalLoss < 0) totalLoss = 0;
-    receiver = tag.getBooleanOr("receiver", false);
+    try {
+      mode =
+          Mode.valueOf(
+              tag.getStringOr("wirelessMode", tag.getBooleanOr("receiver", false) ? "RX" : "TX"));
+    } catch (IllegalArgumentException e) {
+      mode = Mode.TX;
+    }
     enabled = tag.getBooleanOr("enabled", true);
     identity = tag.getStringOr("identity", identity);
     owner = tag.getStringOr("owner", "");
-    partner = tag.contains("partner") ? BlockPos.of(tag.getLongOr("partner", 0)) : null;
-    partnerIdentity = tag.getStringOr("partnerIdentity", "");
-    link = tag.getStringOr("link", "");
-    partnerDisplay =
-        partner == null ? "—" : partner.getX() + ", " + partner.getY() + ", " + partner.getZ();
-    if (partner != null) distance = Math.sqrt(worldPosition.distSqr(partner));
+    var up = WirelessConnections.Link.read(tag, "upstream");
+    var down = WirelessConnections.Link.read(tag, "downstream");
+    if (!tag.contains("wirelessMode") && tag.contains("partner")) {
+      String id = tag.getStringOr("partnerIdentity", ""), token = tag.getStringOr("link", "");
+      if (!id.isEmpty() && !token.isEmpty()) {
+        var legacy =
+            new WirelessConnections.Link(BlockPos.of(tag.getLongOr("partner", 0)), id, token);
+        if (mode == Mode.RX) up = legacy;
+        else down = legacy;
+      }
+    }
+    updateConnections(up, down);
   }
 
   @Override
@@ -415,13 +474,12 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     super.saveAdditional(tag, lookup);
     tag.putDouble("wirelessEU", stored);
     tag.putDouble("wirelessLoss", totalLoss);
-    tag.putBoolean("receiver", receiver);
+    tag.putString("wirelessMode", mode.name());
     tag.putBoolean("enabled", enabled);
     tag.putString("identity", identity);
     tag.putString("owner", owner);
-    if (partner != null) tag.putLong("partner", partner.asLong());
-    tag.putString("partnerIdentity", partnerIdentity);
-    tag.putString("link", link);
+    WirelessConnections.Link.write(tag, "upstream", upstream);
+    WirelessConnections.Link.write(tag, "downstream", downstream);
   }
 
   @Override
@@ -441,7 +499,8 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   public enum Mode implements net.minecraft.util.StringRepresentable {
     TX,
-    RX;
+    RX,
+    RELAY;
 
     public String getSerializedName() {
       return name().toLowerCase(Locale.ROOT);

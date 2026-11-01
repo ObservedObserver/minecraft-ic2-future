@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class ContainerWirelessPower extends ContainerFullInv<TileEntityWirelessPower> {
   public ContainerWirelessPower(int id, Inventory inventory, TileEntityWirelessPower base) {
-    super(Ic2ScreenHandlers.WIRELESS_POWER, id, inventory, base, 256, 260);
+    super(Ic2ScreenHandlers.WIRELESS_POWER, id, inventory, base, 320, 300);
     addSlot(new SlotInvSlot(base.coreSlot, 0, 16, 24));
   }
 
@@ -17,7 +17,7 @@ public class ContainerWirelessPower extends ContainerFullInv<TileEntityWirelessP
     var fields = super.getNetworkedFields();
     fields.addAll(
         List.of(
-            "receiver",
+            "mode",
             "enabled",
             "stored",
             "sent",
@@ -25,8 +25,12 @@ public class ContainerWirelessPower extends ContainerFullInv<TileEntityWirelessP
             "lost",
             "totalLoss",
             "status",
-            "partnerDisplay",
-            "distance",
+            "upstreamDisplay",
+            "downstreamDisplay",
+            "upstreamStatus",
+            "downstreamStatus",
+            "upstreamDistance",
+            "downstreamDistance",
             "range",
             "throughput",
             "lossRatio"));

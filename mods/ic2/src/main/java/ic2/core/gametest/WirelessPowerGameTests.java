@@ -24,7 +24,7 @@ public final class WirelessPowerGameTests {
     h.setBlock(pos, Ic2Blocks.WIRELESS_POWER_COIL);
     var n = (TileEntityWirelessPower) h.getLevel().getBlockEntity(h.absolutePos(pos));
     n.coreSlot.put(0, new ItemStack(core));
-    n.receiver = receiver;
+    n.mode = receiver ? TileEntityWirelessPower.Mode.RX : TileEntityWirelessPower.Mode.TX;
     return n;
   }
 
@@ -140,8 +140,13 @@ public final class WirelessPowerGameTests {
     var c = node(h, C, Ic2Items.WIRELESS_COPPER_CORE, false);
     c.stored = 100;
     p[0].stored = 100;
+    h.assertFalse(
+        TileEntityWirelessPower.pair(c, p[1], h.makeMockPlayer(GameType.SURVIVAL)),
+        "occupied port rejected");
+    p[1].unlink(true);
     h.assertTrue(
-        TileEntityWirelessPower.pair(c, p[1], h.makeMockPlayer(GameType.SURVIVAL)), "new pair");
+        TileEntityWirelessPower.pair(c, p[1], h.makeMockPlayer(GameType.SURVIVAL)),
+        "new pair after explicit unlink");
     p[0].transfer();
     near(h, p[0].stored, 100, "old pair invalidated");
     c.transfer();
@@ -186,10 +191,10 @@ public final class WirelessPowerGameTests {
     p[0].transfer();
     var a = p[0].saveWithFullMetadata(h.getLevel().registryAccess());
     var b = p[1].saveWithFullMetadata(h.getLevel().registryAccess());
-    h.setBlock(A, Blocks.AIR);
-    h.setBlock(B, Blocks.AIR);
-    var aa = node(h, A, Ic2Items.WIRELESS_COPPER_CORE, false);
-    var bb = node(h, B, Ic2Items.WIRELESS_COPPER_CORE, true);
+    var aa = p[0];
+    var bb = p[1];
+    aa.stored = 0;
+    bb.stored = 0;
     aa.loadWithComponents(a, h.getLevel().registryAccess());
     bb.loadWithComponents(b, h.getLevel().registryAccess());
     near(h, aa.stored, 68.125, "sender reload");
@@ -425,7 +430,7 @@ public final class WirelessPowerGameTests {
     h.getLevel().setBlockAndUpdate(pos, Ic2Blocks.WIRELESS_POWER_COIL.defaultBlockState());
     var b = (TileEntityWirelessPower) h.getLevel().getBlockEntity(pos);
     b.coreSlot.put(0, new ItemStack(Ic2Items.WIRELESS_GOLD_CORE));
-    b.receiver = true;
+    b.mode = TileEntityWirelessPower.Mode.RX;
     h.assertTrue(
         TileEntityWirelessPower.pair(a, b, h.makeMockPlayer(GameType.SURVIVAL)), "remote pair");
     h.runAtTickTime(
@@ -447,13 +452,13 @@ public final class WirelessPowerGameTests {
     var b = node(h, B, Ic2Items.WIRELESS_COPPER_CORE, false);
     var player = h.makeMockPlayer(GameType.SURVIVAL);
     h.assertFalse(TileEntityWirelessPower.pair(a, b, player), "two TX rejected");
-    b.receiver = true;
+    b.mode = TileEntityWirelessPower.Mode.RX;
     b.coreSlot.put(0, new ItemStack(Ic2Items.WIRELESS_GOLD_CORE));
     h.assertFalse(TileEntityWirelessPower.pair(a, b, player), "different tiers rejected");
     var pos = h.absolutePos(A).offset(129, 0, 0);
     h.getLevel().setBlockAndUpdate(pos, Ic2Blocks.WIRELESS_POWER_COIL.defaultBlockState());
     var far = (TileEntityWirelessPower) h.getLevel().getBlockEntity(pos);
-    far.receiver = true;
+    far.mode = TileEntityWirelessPower.Mode.RX;
     far.coreSlot.put(0, new ItemStack(Ic2Items.WIRELESS_COPPER_CORE));
     h.assertFalse(TileEntityWirelessPower.pair(a, far, player), "beyond copper range rejected");
     h.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());

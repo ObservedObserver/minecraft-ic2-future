@@ -1,0 +1,62 @@
+[
+  {
+    "command": "setblock 7 64 8 minecraft:air",
+    "result": "Changed the block at 7, 64, 8\n"
+  },
+  {
+    "command": "setblock 297 64 8 minecraft:air",
+    "result": "Changed the block at 297, 64, 8\n"
+  },
+  {
+    "command": "data merge block 8 64 8 {enabled:0b}",
+    "result": "Modified block data of 8, 64, 8\n"
+  },
+  {
+    "command": "data merge block 104 64 8 {enabled:0b}",
+    "result": "Modified block data of 104, 64, 8\n"
+  },
+  {
+    "command": "data merge block 200 64 8 {enabled:0b}",
+    "result": "Modified block data of 200, 64, 8\n"
+  },
+  {
+    "command": "data merge block 296 64 8 {enabled:0b}",
+    "result": "Modified block data of 296, 64, 8\n"
+  },
+  {
+    "command": "data merge block 8 64 8 {wirelessEU:123.125d}",
+    "result": "Modified block data of 8, 64, 8\n"
+  },
+  {
+    "command": "data merge block 104 64 8 {wirelessEU:45.5d}",
+    "result": "Modified block data of 104, 64, 8\n"
+  },
+  {
+    "command": "data merge block 200 64 8 {wirelessEU:10.25d}",
+    "result": "Modified block data of 200, 64, 8\n"
+  },
+  {
+    "command": "data merge block 296 64 8 {wirelessEU:7.75d}",
+    "result": "Modified block data of 296, 64, 8\n"
+  },
+  {
+    "command": "save-all flush",
+    "result": "Saving the game (this may take a moment!)\nSaved the game\n"
+  },
+  {
+    "command": "data get block 8 64 8",
+    "result": "8, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"TX\", components: {}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, downstream: {pos: 28587302355008L, id: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", token: \"50b6953c-a921-4a41-86bb-a0d3966c993e\"}, active: 0b, enabled: 0b, wirelessEU: 123.125d, identity: \"7005b982-84c7-45ab-9759-b9506954a26f\", x: 8, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 3187.200000000028d}\n"
+  },
+  {
+    "command": "data get block 104 64 8",
+    "result": "104, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"RELAY\", components: {}, upstream: {pos: 2199023288384L, id: \"7005b982-84c7-45ab-9759-b9506954a26f\", token: \"50b6953c-a921-4a41-86bb-a0d3966c993e\"}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, downstream: {pos: 54975581421632L, id: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", token: \"2c7385a3-de1d-4ec2-8731-5ea13e363555\"}, active: 0b, enabled: 0b, wirelessEU: 45.5d, identity: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", x: 104, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 2544.6399999999685d}\n"
+  },
+  {
+    "command": "data get block 200 64 8",
+    "result": "200, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"RELAY\", components: {}, upstream: {pos: 28587302355008L, id: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", token: \"2c7385a3-de1d-4ec2-8731-5ea13e363555\"}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, downstream: {pos: 81363860488256L, id: \"cfbc629b-1e40-41fa-92f0-21cc4ed312b2\", token: \"0403d2bb-6945-4155-957b-b6ea6655cd59\"}, active: 0b, enabled: 0b, wirelessEU: 10.25d, identity: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", x: 200, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 2031.6160000000016d}\n"
+  },
+  {
+    "command": "data get block 296 64 8",
+    "result": "296, 64, 8 has the following block data: {owner: \"\", wirelessMode: \"RX\", components: {}, upstream: {pos: 54975581421632L, id: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", token: \"0403d2bb-6945-4155-957b-b6ea6655cd59\"}, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, active: 0b, enabled: 0b, wirelessEU: 7.75d, identity: \"cfbc629b-1e40-41fa-92f0-21cc4ed312b2\", x: 296, y: 64, z: 8, id: \"ic2:wireless_power_coil\", wirelessLoss: 0.0d}\n"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "wirelessEU": 123.125,
+    "wirelessLoss": 3187.200000000028,
+    "identity": "7005b982-84c7-45ab-9759-b9506954a26f",
+    "wirelessMode": "TX",
+    "upstream": null,
+    "downstream": "pos: 28587302355008L, id: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", token: \"50b6953c-a921-4a41-86bb-a0d3966c993e\""
+  },
+  {
+    "wirelessEU": 45.5,
+    "wirelessLoss": 2544.6399999999685,
+    "identity": "3d1b3897-b9b7-49ae-bff5-826ab7da551a",
+    "wirelessMode": "RELAY",
+    "upstream": "pos: 2199023288384L, id: \"7005b982-84c7-45ab-9759-b9506954a26f\", token: \"50b6953c-a921-4a41-86bb-a0d3966c993e\"",
+    "downstream": "pos: 54975581421632L, id: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", token: \"2c7385a3-de1d-4ec2-8731-5ea13e363555\""
+  },
+  {
+    "wirelessEU": 10.25,
+    "wirelessLoss": 2031.6160000000016,
+    "identity": "f08600fa-0eb4-4c1c-98b3-99767e224025",
+    "wirelessMode": "RELAY",
+    "upstream": "pos: 28587302355008L, id: \"3d1b3897-b9b7-49ae-bff5-826ab7da551a\", token: \"2c7385a3-de1d-4ec2-8731-5ea13e363555\"",
+    "downstream": "pos: 81363860488256L, id: \"cfbc629b-1e40-41fa-92f0-21cc4ed312b2\", token: \"0403d2bb-6945-4155-957b-b6ea6655cd59\""
+  },
+  {
+    "wirelessEU": 7.75,
+    "wirelessLoss": 0.0,
+    "identity": "cfbc629b-1e40-41fa-92f0-21cc4ed312b2",
+    "wirelessMode": "RX",
+    "upstream": "pos: 54975581421632L, id: \"f08600fa-0eb4-4c1c-98b3-99767e224025\", token: \"0403d2bb-6945-4155-957b-b6ea6655cd59\"",
+    "downstream": null
+  }
+]

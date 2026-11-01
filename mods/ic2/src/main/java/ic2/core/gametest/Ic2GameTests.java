@@ -89,6 +89,7 @@ public final class Ic2GameTests {
     NativeBlockHookGameTests.class,
     UpgradeGameTests.class,
     WirelessPowerGameTests.class,
+    WirelessRelayGameTests.class,
     WindGameTests.class
   };
 

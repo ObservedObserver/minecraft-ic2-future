@@ -32,6 +32,10 @@ public final class WirelessPairing {
             .copyTag()
             .getCompoundOrEmpty("wirelessTarget");
     if (!selection.contains("identity")) {
+      if (!node.sendsWireless()) {
+        message(player, "select_source");
+        return InteractionResult.FAIL;
+      }
       var tag = new CompoundTag();
       tag.putString("dimension", level.dimension().identifier().toString());
       tag.putLong("pos", node.getBlockPos().asLong());

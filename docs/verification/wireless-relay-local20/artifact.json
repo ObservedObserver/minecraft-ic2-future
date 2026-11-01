@@ -1,0 +1,17 @@
+{
+  "jar": "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.20.jar",
+  "bytes": 8862976,
+  "sha256": "34c6dfdf28921028557da087df360242f668a3acf13cdb746715a5f841c30e86",
+  "jarMatchesBuildAndBothRuntimes": true,
+  "blockStateVariants": 120,
+  "probeExcluded": true,
+  "full": {
+    "tests": 615,
+    "failures": 0
+  },
+  "wireless": {
+    "tests": 30,
+    "failures": 0
+  },
+  "junitTests": 8
+}
