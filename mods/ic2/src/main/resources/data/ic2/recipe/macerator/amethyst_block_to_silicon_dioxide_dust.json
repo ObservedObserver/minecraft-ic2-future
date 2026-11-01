@@ -4,7 +4,7 @@
     "item": "minecraft:amethyst_block"
   },
   "result": {
-    "item": "minecraft:amethyst_shard",
+    "item": "ic2:silicon_dioxide_dust",
     "count": 4
   }
 }

@@ -1,0 +1,25 @@
+{
+  "jar": "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.21.jar",
+  "bytes": 8870518,
+  "sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913",
+  "new_recipe_resources_equal_source": [
+    "cobbled_deepslate_to_stone_dust.json",
+    "tuff_to_stone_dust.json",
+    "basalt_to_stone_dust.json",
+    "smooth_basalt_to_stone_dust.json",
+    "blackstone_to_stone_dust.json",
+    "granite_to_stone_dust.json",
+    "diorite_to_stone_dust.json",
+    "andesite_to_stone_dust.json",
+    "amethyst_shard_to_silicon_dioxide_dust.json",
+    "amethyst_block_to_silicon_dioxide_dust.json"
+  ],
+  "obsolete_amethyst_recipe_absent": true,
+  "version_metadata": "26.3.0-local.21",
+  "gametests": {
+    "tests": 15,
+    "failures": 0
+  },
+  "baseline": "a841f2cf",
+  "production_change": "recipe JSON only; version local21"
+}

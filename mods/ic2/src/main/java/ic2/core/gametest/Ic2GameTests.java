@@ -78,6 +78,7 @@ public final class Ic2GameTests {
     StorageBoxGameTests.class,
     SulfurIntegrationGameTests.class,
     RecipeExpansionGameTests.class,
+    MineralMacerationGameTests.class,
     TeleporterGameTests.class,
     TerraformerGameTests.class,
     TeslaCoilGameTests.class,
