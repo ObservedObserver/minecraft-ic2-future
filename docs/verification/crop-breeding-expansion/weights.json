@@ -1,0 +1,405 @@
+{
+  "model": "Static source weights; light 15; empty center; conditional on admitted same-species parents. Not runtime frequencies.",
+  "baseline_commit": "5b1f64e9959b95b095ac0ebd8c60ad06083c6160",
+  "previous_count_including_weed": 67,
+  "current_count_including_weed": 86,
+  "added_cards": {
+    "cropAzalea": {
+      "properties": [
+        3,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "attributes": [
+        "Leaves",
+        "Sapling",
+        "Green"
+      ]
+    },
+    "cropBamboo": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Green",
+        "Reed",
+        "Wood"
+      ]
+    },
+    "cropCactusFlower": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Pink",
+        "Flower"
+      ]
+    },
+    "cropClosedEyeblossom": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Gray",
+        "Flower"
+      ]
+    },
+    "cropCrimsonFungus": {
+      "properties": [
+        3,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "attributes": [
+        "Nether",
+        "Mushroom",
+        "Wood"
+      ]
+    },
+    "cropFloweringAzalea": {
+      "properties": [
+        3,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "attributes": [
+        "Leaves",
+        "Sapling",
+        "Green"
+      ]
+    },
+    "cropGlowBerries": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Orange",
+        "Food",
+        "Vine"
+      ]
+    },
+    "cropGoldenDandelion": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Yellow",
+        "Flower"
+      ]
+    },
+    "cropLilac": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Purple",
+        "Flower"
+      ]
+    },
+    "cropMangrovePropagule": {
+      "properties": [
+        3,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "attributes": [
+        "Leaves",
+        "Sapling",
+        "Green"
+      ]
+    },
+    "cropOpenEyeblossom": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Orange",
+        "Flower"
+      ]
+    },
+    "cropPeony": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Pink",
+        "Flower"
+      ]
+    },
+    "cropPinkPetals": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Pink",
+        "Flower"
+      ]
+    },
+    "cropPoplarSapling": {
+      "properties": [
+        3,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "attributes": [
+        "Leaves",
+        "Sapling",
+        "Green"
+      ]
+    },
+    "cropRoseBush": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Red",
+        "Flower"
+      ]
+    },
+    "cropSunflower": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Yellow",
+        "Flower"
+      ]
+    },
+    "cropSweetBerries": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Red",
+        "Food",
+        "Berry"
+      ]
+    },
+    "cropWarpedFungus": {
+      "properties": [
+        3,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "attributes": [
+        "Nether",
+        "Mushroom",
+        "Wood"
+      ]
+    },
+    "cropWildflowers": {
+      "properties": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "attributes": [
+        "Yellow",
+        "Flower"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "parent": "cropReed",
+      "target": "cropStickyReed",
+      "target_weight": 8,
+      "before_total_weight": 571,
+      "after_total_weight": 615,
+      "before_conditional_percent": 1.4010507880910683,
+      "after_conditional_percent": 1.3008130081300813,
+      "relative_probability_decrease_percent": 7.154471544715446,
+      "added_weights": {
+        "cropAzalea": 0,
+        "cropBamboo": 8,
+        "cropCactusFlower": 3,
+        "cropClosedEyeblossom": 3,
+        "cropCrimsonFungus": 0,
+        "cropFloweringAzalea": 0,
+        "cropGlowBerries": 3,
+        "cropGoldenDandelion": 3,
+        "cropLilac": 3,
+        "cropMangrovePropagule": 0,
+        "cropOpenEyeblossom": 3,
+        "cropPeony": 3,
+        "cropPinkPetals": 3,
+        "cropPoplarSapling": 0,
+        "cropRoseBush": 3,
+        "cropSunflower": 3,
+        "cropSweetBerries": 3,
+        "cropWarpedFungus": 0,
+        "cropWildflowers": 3
+      }
+    },
+    {
+      "parent": "cropYellowFlower",
+      "target": "cropBlackFlower",
+      "target_weight": 15,
+      "before_total_weight": 815,
+      "after_total_weight": 1002,
+      "before_conditional_percent": 1.8404907975460123,
+      "after_conditional_percent": 1.4970059880239521,
+      "relative_probability_decrease_percent": 18.66267465069861,
+      "added_weights": {
+        "cropAzalea": 3,
+        "cropBamboo": 8,
+        "cropCactusFlower": 13,
+        "cropClosedEyeblossom": 13,
+        "cropCrimsonFungus": 3,
+        "cropFloweringAzalea": 3,
+        "cropGlowBerries": 8,
+        "cropGoldenDandelion": 18,
+        "cropLilac": 13,
+        "cropMangrovePropagule": 3,
+        "cropOpenEyeblossom": 13,
+        "cropPeony": 13,
+        "cropPinkPetals": 13,
+        "cropPoplarSapling": 3,
+        "cropRoseBush": 13,
+        "cropSunflower": 18,
+        "cropSweetBerries": 8,
+        "cropWarpedFungus": 3,
+        "cropWildflowers": 18
+      }
+    },
+    {
+      "parent": "cropOakSapling",
+      "target": "cropBirchSapling",
+      "target_weight": 25,
+      "before_total_weight": 753,
+      "after_total_weight": 917,
+      "before_conditional_percent": 3.3200531208499338,
+      "after_conditional_percent": 2.7262813522355507,
+      "relative_probability_decrease_percent": 17.884405670665217,
+      "added_weights": {
+        "cropAzalea": 25,
+        "cropBamboo": 8,
+        "cropCactusFlower": 3,
+        "cropClosedEyeblossom": 3,
+        "cropCrimsonFungus": 10,
+        "cropFloweringAzalea": 25,
+        "cropGlowBerries": 3,
+        "cropGoldenDandelion": 3,
+        "cropLilac": 3,
+        "cropMangrovePropagule": 25,
+        "cropOpenEyeblossom": 3,
+        "cropPeony": 3,
+        "cropPinkPetals": 3,
+        "cropPoplarSapling": 25,
+        "cropRoseBush": 3,
+        "cropSunflower": 3,
+        "cropSweetBerries": 3,
+        "cropWarpedFungus": 10,
+        "cropWildflowers": 3
+      }
+    }
+  ],
+  "example_weights": [
+    {
+      "parent": "cropYellowFlower",
+      "target": "cropGoldenDandelion",
+      "weight": 18
+    },
+    {
+      "parent": "cropReed",
+      "target": "cropBamboo",
+      "weight": 8
+    },
+    {
+      "parent": "cropOakSapling",
+      "target": "cropCrimsonFungus",
+      "weight": 10
+    },
+    {
+      "parent": "cropBamboo",
+      "target": "cropSweetBerries",
+      "weight": 10
+    },
+    {
+      "parent": "cropSweetBerries",
+      "target": "cropGoldenDandelion",
+      "weight": 10
+    }
+  ]
+}
