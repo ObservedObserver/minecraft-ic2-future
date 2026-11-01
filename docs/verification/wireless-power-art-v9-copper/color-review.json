@@ -1,0 +1,29 @@
+{
+  "source": "docs/design/wireless-power-art/reference/copper-winding-detail.png",
+  "profile": "Display",
+  "method": "ICC relative-colorimetric reference to Lab vs reference to sRGB to Lab; 8-bit Lab approximation; does not measure final model similarity",
+  "regions": {
+    "front": {
+      "samples": 9900,
+      "median_deltaE76_after_srgb_roundtrip": 25.0,
+      "srgb_red_255_percent": 67.0
+    },
+    "side": {
+      "samples": 5270,
+      "median_deltaE76_after_srgb_roundtrip": 5.02,
+      "srgb_red_255_percent": 0.0
+    },
+    "glint": {
+      "samples": 3600,
+      "median_deltaE76_after_srgb_roundtrip": 7.47,
+      "srgb_red_255_percent": 43.4
+    }
+  },
+  "final_texture_palette": {
+    "front": "#ff6500",
+    "glint": "#ffac33",
+    "top": "#d33e00",
+    "side": "upper shadow R*.65 G*.49; main R*.78 G*.60; rendered with existing face lighting"
+  },
+  "unchanged_other_tier_files": 33
+}

@@ -32,11 +32,11 @@ return meshCache[name]=Object.entries(groups).map(([ref,data])=>{const buffer=gl
 function drawMesh(name,world,vp,time){gl.uniformMatrix4fv(loc.matrix,false,multiply(vp,world));for(const g of mesh(name)){const t=textureMap[g.ref];gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform1f(loc.frames,t.frames);gl.uniform1f(loc.frame,Math.floor(time*20/t.ticks)%t.frames);gl.bindBuffer(gl.ARRAY_BUFFER,g.buffer);for(const [n,size,offset]of [['position',3,0],['uv',2,12],['shade',1,20]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,24,offset);}gl.drawArrays(gl.TRIANGLES,0,g.count);}}
 let yaw=-2.60,pitch=.30,distance=3,playing=true,time=0,last=performance.now(),drag=null,scene='overview';
 const select=id=>document.querySelector('#'+id).value;
-function setCamera(){scene=select('scene');yaw=-2.60;pitch=select('tier')==='copper'?.22:.30;distance=scene==='overview'?3:scene==='exploded'?3.6:scene==='detail'?1.65:2.3;document.querySelector('#legend').textContent={overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];}
+function setCamera(){scene=select('scene');yaw=-2.56;pitch=select('tier')==='copper'?.17:.30;distance=scene==='coil'?.68:scene==='overview'?3:scene==='exploded'?3.6:scene==='detail'?1.65:2.3;document.querySelector('#legend').textContent={coil:'铜圈近景 · 实际模型',overview:'铜绕组 / 金绕组 / 复合绕组 / 兰波顿谐振',detail:'拖动检查前后与端口 · 模型限制在一格内',exploded:'通用机座 + 可拆换内核',core:'独立内核物品 · 与装配模型使用相同几何'}[scene];document.querySelector('.comparison').classList.toggle('coil-closeup',scene==='coil');document.querySelector('.reference img').src=scene==='coil'?'../reference/copper-winding-detail.png':'../reference/copper-detail.png';}
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 canvas.addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-.25,Math.min(1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}});
-canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(1.25,Math.min(16,distance*Math.exp(e.deltaY*.001)));},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(scene==='coil'?.5:1.25,Math.min(16,distance*Math.exp(e.deltaY*.001)));},{passive:false});
 document.querySelector('#reset').onclick=setCamera;document.querySelector('#scene').onchange=setCamera;
 document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'暂停灯光':'播放灯光';document.querySelector('#play').setAttribute('aria-pressed',String(!playing));};
 const gridBuffer=gl.createBuffer(),gridData=[];
@@ -75,10 +75,10 @@ function render(now){
    drawMesh(t.id+'/'+suffix,transform(0,0,0),vp,time);
   });
  }else{
-  const target=scene==='exploded'?[.5,.95,.5]:[.5,.5,.5],vp=view(0,0,w,h,target,distance);
+  const target=scene==='exploded'?[.5,.95,.5]:scene==='coil'?[.5,.64,.5]:[.5,.5,.5],vp=view(0,0,w,h,target,distance);
   if(scene!=='core')drawShadow(vp);if(document.querySelector('#grid').checked)drawGrid(vp);
   const draw=(name,y=0)=>drawMesh(name,transform(0,y,0),vp,time);
-  if(scene==='detail')draw(tier+'/'+suffix);
+  if(scene==='detail'||scene==='coil')draw(tier+'/'+suffix);
   else if(scene==='core')draw(tier+'/core',-.25);
   else{draw('empty');draw(tier+'/core',Number(document.querySelector('#lift').value));}
  }

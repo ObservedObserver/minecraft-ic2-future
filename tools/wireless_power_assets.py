@@ -20,8 +20,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v8-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v8-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v9-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v9-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -339,28 +339,32 @@ def copper_textures():
         points += [(37+d,y) for d in range(9) for y in range(8+d,25-d)]
         for x,y in points:panel[y][x if role=='tx' else 63-x]=rgb('#a9adae' if y<17 else '#8f9598')
         save_texture('copper/panel_'+role,[panel])
-    # Palette measured from the reference after ICC -> sRGB conversion.
+    # sRGB approximation of the reference, reviewed at matched close-up scale.
     # Large clusters only; the 64px atlas gives the single glint a narrow edge.
-    patches=[[(4,4,14,6,'#ff6800'),(20,6,10,8,'#f84c00'),(32,2,6,6,'#ff7907'),
-              (40,4,18,8,'#ed4000'),(10,10,12,5,'#f34300')],
-             [(4,6,12,8,'#ed4200'),(16,2,16,6,'#ff6400'),(34,8,14,7,'#ff5700'),
-              (48,4,12,6,'#f44600')],
-             [(4,4,18,6,'#ff6200'),(24,8,14,7,'#ef4300'),(38,2,6,6,'#ff7606'),
-              (46,6,14,8,'#ff5600')]]
+    patches=[[(3,3,13,4,'#f45400'),(16,5,9,5,'#ff7100'),(26,2,6,5,'#ff7b00'),
+              (34,4,12,4,'#f55800'),(46,3,15,6,'#f45100'),(5,9,12,5,'#ff7100'),
+              (21,10,18,5,'#ff5900'),(42,10,9,5,'#ff7100'),(53,10,9,4,'#f34e00')],
+             [(3,3,12,5,'#f55300'),(17,2,12,4,'#ff7400'),(30,4,8,6,'#ff7100'),
+              (40,2,14,5,'#f65300'),(55,6,7,7,'#ff7100'),(7,9,16,6,'#ff6e00'),
+              (25,11,14,4,'#f54e00'),(42,9,10,5,'#ff7600')],
+             [(3,3,15,4,'#ff7100'),(19,5,9,5,'#f45300'),(30,2,7,5,'#ff7600'),
+              (39,4,13,5,'#f85500'),(54,3,8,5,'#ff7100'),(5,10,13,5,'#f95600'),
+              (21,11,18,4,'#ff7100'),(43,10,17,5,'#ff5900')]]
     for i in range(3):
-        face=pixels('#ef5d00',64)
+        face=pixels('#ff6500',64)
+        rect(face,0,2,64,4,'#e95100')
         for x,y,w,h,c in patches[i]:rect(face,x,y,x+w,y+h,c)
-        rect(face,0,0,64,2,'#ffac33')
-        rect(face,0,2,64,3,'#ff8914')
-        rect(face,10+i*6,0,30+i*6,1,'#ffac33')
-        rect(face,0,15,64,16,'#cf3400')
+        rect(face,0,0,64,1,'#ffac33')
+        rect(face,0,1,64,2,'#ff8b15')
+        rect(face,0,15,64,16,'#cf3900')
         for y in range(16):
             for x in range(64):
                 r,g,b=face[y][x][:3]
                 # Final side balance checked against the reference in the same
                 # browser capture, including the renderer's face lighting.
-                face[y+16][x]=rgb('#%02x%02x%02x'%(int(r*.64),int(g*.65),int(b*.4)))
-                face[y+32][x]=rgb('#%02x%02x%02x'%(int(r*.77),int(g*.70),int(b*.6)))
+                side_r,side_g=(.65,.49) if 2<=y<6 else (.78,.60)
+                face[y+16][x]=rgb('#%02x%02x%02x'%(int(r*side_r),int(g*side_g),int(b*.35)))
+                face[y+32][x]=rgb('#%02x%02x%02x'%(int(r*.74),int(g*.59),int(b*.5)))
         save_texture(f'copper/band_{i+1}',[face])
     # Constant top tone also prevents a painted seam where cuboid tiles meet.
     save_texture('copper/band_top',[pixels('#d33e00',32)])
@@ -402,16 +406,16 @@ def copper_core():
     # Ceramic clamps sit on all four corners, so every visible face reads
     # cream / recessed black core / cream as in the copper close-up.
     e=[box('magnetic_spindle',[5.75,6.05,5.75],[10.25,14.55,10.25],'dark')]
-    for end,y,Y in [('lower',6.05,6.85),('upper',13.35,14.55)]:
+    for end,y,Y in [('lower',6.05,6.6),('upper',13.65,14.55)]:
         for xs,x,X in [('w',5.3,6.8),('e',9.2,10.7)]:
             for zs,z,Z in [('n',5.3,6.8),('s',9.2,10.7)]:
                 e.append(box(f'{end}_{zs}{xs}_ceramic',[x,y,z],[X,Y,Z],'insulator',
                     {f:{'texture':'#insulator','uv':[0,0,16,16]} for f in FACES}))
     # The black winding former nearly fills the copper bands, leaving only a
     # small radial overhang. Ends retain the exposed spindle and ceramic clamps.
-    e.append(box('winding_former',[5.25,6.85,5.25],[10.75,13.2,10.75],'dark'))
-    for i,y in enumerate((7.4,9.4,11.4)):
-        lo,hi,c,h=5,11,.38,1.4
+    e.append(box('winding_former',[5.25,6.6,5.25],[10.75,13.65,10.75],'dark'))
+    for i,y in enumerate((6.65,9.15,11.65)):
+        lo,hi,c,h=5,11,.38,1.85
         top={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
         front={'texture':f'#band_{i+1}','uv':[0,0,16,4]}
         side={'texture':f'#band_{i+1}','uv':[0,4,16,8]}
@@ -493,7 +497,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v8 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v9 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -516,7 +520,7 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v8-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v9-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 

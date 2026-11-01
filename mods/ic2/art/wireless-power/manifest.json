@@ -1,5 +1,5 @@
 {
-  "revision": "art-v8-copper",
+  "revision": "art-v9-copper",
   "gameplay_implemented": false,
   "items": [
     {
@@ -110,6 +110,6 @@
   ],
   "models": 21,
   "textures": 44,
-  "resource_pack": "mods/ic2/build/wireless-power-art-v8-copper.zip",
-  "resource_pack_sha256": "16f5b5fd0f033eec0f7efc2996957df600f474b1eab0a9d8823756a6944f9aa6"
+  "resource_pack": "mods/ic2/build/wireless-power-art-v9-copper.zip",
+  "resource_pack_sha256": "c906329b8a0f17659c418e4e7a51a47295803e95f9dc48e3cdccf661cc590554"
 }
