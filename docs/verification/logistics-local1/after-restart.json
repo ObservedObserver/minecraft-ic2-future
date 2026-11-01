@@ -1,0 +1,38 @@
+[
+  {
+    "command": "list",
+    "result": "There are 0 of a max of 20 players online: \n"
+  },
+  {
+    "command": "tick freeze",
+    "result": "The game is frozen\n"
+  },
+  {
+    "command": "data get block 0 80 8",
+    "result": "0, 80, 8 has the following block data: {components: {}, stacks: [{components: {\"minecraft:damage\": 17}, count: 1, id: \"minecraft:iron_pickaxe\"}, {}, {count: 1, id: \"minecraft:diamond\"}, {}], x: 0, y: 80, z: 8, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 2 80 8",
+    "result": "2, 80, 8 has the following block data: {filter: {components: {\"minecraft:damage\": 17}, count: 1, id: \"minecraft:iron_pickaxe\"}, sourceFace: \"east\", components: {}, targetFace: \"west\", cooldown: 2, x: 2, y: 80, z: 8, source: [I; 1, 80, 8], id: \"logistics:inserter\", lastTransfer: -100L, target: [I; 3, 80, 8]}\n"
+  },
+  {
+    "command": "data get block -2 80 0",
+    "result": "-2, 80, 0 has the following block data: {components: {}, x: -2, y: 80, Items: [], z: 0, id: \"minecraft:chest\"}\n"
+  },
+  {
+    "command": "data get block 2 80 5",
+    "result": "2, 80, 5 has the following block data: {components: {}, x: 2, y: 80, Items: [], z: 5, id: \"minecraft:chest\"}\n"
+  },
+  {
+    "command": "data get block 9 80 0",
+    "result": "9, 80, 0 has the following block data: {components: {}, x: 9, y: 80, Items: [{count: 16, Slot: 0b, id: \"minecraft:iron_ingot\"}, {count: 16, Slot: 1b, id: \"minecraft:copper_ingot\"}], z: 0, id: \"minecraft:chest\"}\n"
+  },
+  {
+    "command": "tp LogiVerifier 5 83 10 155 35",
+    "result": "No entity was found\n"
+  },
+  {
+    "command": "tick unfreeze",
+    "result": "The game is running normally\n"
+  }
+]

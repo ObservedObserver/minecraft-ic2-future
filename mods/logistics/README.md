@@ -1,49 +1,55 @@
-# Logistics 美术资源评审版
+# Simple Logistics · local1 试玩版
 
-独立物流模组的资源阶段，工作命名空间为 `logistics`。本目录目前没有 Java 注册、Gradle 工程或可运行物流 JAR。用户要求先完成美术供评审，再推进功能。资源可以打成 26.3 的独立资源包，用原版物品模型组件验证，不修改 IC2 或暮色。
+独立物流模组，适用于 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。无需安装 IC2；物品接口使用 NeoForge 的事务式库存能力。用户已授权从美术阶段推进功能，本版已包含 Java 注册、完整构建和可运行 JAR。验证范围见 [local1 记录](../../docs/verification/logistics-local1/README.md)。
 
-首批名称为低速、中速、高速传送带及低速、中速、高速分拣器。资源 ID 使用 `low`、`medium`、`high`，不使用 `wood`、`copper`、`iron`。修改配方不需要改变物品身份；扩展等级时添加新的稳定 ID，不重排或复用旧 ID。
+## 玩法与操作
 
-每格传送带是一个独立功能方块，不要求支撑。模型里的带面、边缘和机械臂零件都只是模型元素，不是玩家要分别制作放置的方块。主干优先侧向汇入、周期性带间分拣、无同层独立交叉通道的设计约束继续生效。
+- 低速、中速、高速传送带和分拣器，ID 为 `low`、`medium`、`high`，名称不绑定配方材料。
+- 每格带子为一个薄型方块，可直接悬空。平面自动显示转弯／单侧或双侧汇入；升降段为连续 45° 斜面。
+- 每格有四个运输位置，每个位置承载一个物品。堵塞时等待；主干和侧带同轮到达时主干优先，侧带仅在入口有空位时进入。不提供同层互不混合的交叉。
+- 直接放置时沿玩家朝向输出。配置扳手右键带子旋转，Shift＋右键切换平面／上升／下降；升降段必须有上方净空。上坡与下坡的方块位置都在较低的一格。
+- 手持普通物品右键带子放入一个，空手右键取出一个。手持方块会继续正常放置。
+- 分拣器默认从背后抽取、向前方放入。用扳手依次点击分拣器、来源面、目标面，可设置接口；端点距分拣器最多 2 格曼哈顿距离，来源与目标不能相同。可用于平行带之间搬运。
+- 手持物品右键分拣器设置精确组件过滤，空手右键清除；空手 Shift＋右键交换输入输出。若过滤物品本身是方块，请按住 Shift。扳手 Shift＋右键分拣器恢复默认端点；Shift＋右键空气取消尚未完成的选择。
+- 原版熔炉顶面接原料、侧面接燃料、底面取成品。扳手选择的面参与实际库存访问，不能从任意一面无条件抽出所有槽位。
+- 红石信号暂停带子／分拣器；不消耗 EU。不自动加载区块，线路与端点只在实际运行区块中工作。
 
-当前资源为原创、可重复生成的像素与几何定义，没有将 AI 概念图裁剪为贴图，也没有复制其他模组的贴图或代码。当前颜色采用暖棕、铜色、冷灰色的等级外观，配合一、二、三道标记；材质外观和未来配方独立。
+## 连续铺设
 
-目录：
+使用“传送带铺设器”，右键方块面选择起点，再右键选择终点。Shift＋滚轮按格调整高度（−16 至 +16）；Shift＋右键空气取消。路径预览用三维细框与方向箭头表示，绿色表示本地几何可用，红色表示障碍或无法形成路线；最终以服务端权限、库存与空间检查为准。
 
-- `art/tiers.json`：三档配色、标记数量、评审动画帧时长。帧时长不是实际物流速度。
-- `art/rig.json`：分拣器活动部分、轴心和评审摆动范围，尚无游戏渲染器消费该文件。
-- `art/manifest.json`：资源清单与评审资源包哈希。
-- `src/main/resources/assets/logistics`：实际 PNG、`.mcmeta`、模型、物品模型定义、方块状态与中英文本。
-- [资源生成器](../../tools/logistics_assets.py)：原始像素绘制和模型几何的可编辑源码，仅依赖 Python 标准库。直接修改导出资源会在重建时被覆盖，应改生成器或配色文件。
-- [交互评审页](../../docs/design/logistics/art-v1/index.html)：直接渲染同一批 JSON 和 PNG，无外部网页依赖。
+副手放对应传送带选择等级；副手未持带子时选择低速。生存模式从背包扣除相同等级的带子，创造模式不扣。每次最多 64 格，先沿 X 后沿 Z 转弯，不自动绕障。高度变化需要足够水平长度，转角保持平面。目标空间必须为空气，整条路线检查通过后才铺设；保护插件取消批量放置时回滚且不收费。第一版不支持覆盖升级、自动接续旧带子或拖拽撤销。
 
-在仓库根目录执行：
+## 试玩参数与配方
+
+这些是首版测试默认值，尚非最终平衡。`config/logistics-local.toml` 的 `transport` 设置由服务端使用；修改后重启。
+
+| 等级 | 带子前进 1/4 格间隔 | 无堵塞单物品速度 | 分拣器尝试周期 |
+| --- | --- | --- | --- |
+| 低速 | 8 tick | 0.625 格/秒 | 20 tick，每次 1 个 |
+| 中速 | 4 tick | 1.25 格/秒 | 10 tick，每次 1 个 |
+| 高速 | 2 tick | 2.5 格/秒 | 5 tick，每次 1 个 |
+
+按 20 TPS 计算。带速不是吞吐：每轮以原有空位为准，密集输送需要留间隔，混用等级、汇入和堵塞都会影响吞吐。分拣器在目的地确实接收后才扣来源库存；机械臂摆动是成功搬运的显示反馈，没有独立持货库存。
+
+试玩配方全部使用原版材料：低速带由 6 木板和 3 铁粒合成 8 条；低速分拣器用 2 铁锭、2 木棍、1 红石。中速／高速分别以铜锭／铁锭和红石升级前一级。扳手和铺设器也有配方，可在创造栏“简易物流”直接取得。以后可调整配方，无需更改 ID。
+
+## 开发与资源
 
 ```sh
+# 先将 JAVA_HOME 指向已有的 JDK 25
+./dev build logistics
+./dev gametest logistics
+./dev client logistics
 python3 tools/logistics_assets.py build
 python3 tools/logistics_assets.py check
 ./dev check
 ```
 
-生成 51 个模型、42 张 PNG，其中 15 张为带面动画条，6 套物品模型定义和方块状态。三档均有直线、左侧转入、右侧转入、左侧汇入、右侧汇入、上坡、下坡以及对应静止模型；分拣器含完整模型、底座和活动臂三个模型。物品栏图标采用同一模型的三维渲染，不额外维护与实物不一致的平面图标。
+JAR 位于 `build/libs/logistics-neoforge-26.3.0-local.1.jar`。客户端与服务器都需安装同一版本；未并入已交付八模组包，不替换 IC2 或暮色。
 
-评审包输出 `build/logistics-art-v1-resources.zip`。它增加 `logistics` 资源和 `logistics_review` 中的评审用物品模型别名，不覆盖原版资源，也不注册新方块。`src/main/resources` 内不含评审数据包、原版物品替换、物品运输探针或配方。资源包不是整合包更新，不能当成可玩的物流模组。
+`art/tiers.json` 管理原创配色，`art/gameplay-lang.json` 管理功能文本，`tools/logistics_assets.py` 管理几何和贴图。生产资源含 57 个方块模型、42 张 PNG、15 条带面动画，以及工具图标与活动臂模型入口。方块状态使用底座模型，客户端渲染器单独绘制活动臂和带上物品。直接修改生成文件会被重建覆盖。
 
-在单独的 26.3 创造测试世界加载该资源包，可用以下命令查看物品模型：
+[网页美术评审](../../docs/design/logistics/art-v1/index.html)继续保留；它不是功能模拟。资源包 `build/logistics-art-v1-resources.zip` 仅包含 assets 和包元数据，不包含配方、测试结构或模组注册。历史 [art-v1](../../docs/verification/logistics-art-v1/README.md) 与 [art-v2](../../docs/verification/logistics-art-v2/README.md) 记录保持原有验收边界。
 
-```mcfunction
-give @s minecraft:paper[minecraft:item_model="logistics:low_conveyor"]
-give @s minecraft:paper[minecraft:item_model="logistics:medium_conveyor"]
-give @s minecraft:paper[minecraft:item_model="logistics:high_conveyor"]
-give @s minecraft:paper[minecraft:item_model="logistics:low_inserter"]
-give @s minecraft:paper[minecraft:item_model="logistics:medium_inserter"]
-give @s minecraft:paper[minecraft:item_model="logistics:high_inserter"]
-```
-
-可选展示场景：运行 `python3 mods/logistics/art/build_showcase.py`，将生成的 `build/logistics-art-showcase` 复制进新建测试世界的 `datapacks`，执行 `reload` 后执行 `function logistics_review:setup`。该函数会清空坐标 `-12 80 -8` 至 `12 90 16` 并铺设展示地面，因此只在本任务新建的隔离世界使用。场景使用物品展示实体，不证明真实方块碰撞、库存传输或区块生命周期。
-
-几何边界：平带带面高 2/16 格，边缘 2.5/16 格；升降段采用连续 45° 斜面，仍为一个方块模型。最高端带面与边缘会伸入上方空隙，后续放置逻辑必须检查相应净空，不能以添加支撑代替碰撞检查。上坡和下坡用于同一种物品的不同状态，不要求玩家拼装坡道。分拣器旋转轴为 `[8,8,8]`，活动臂独立；实际抓取位置、搬运周期和持货动画需要后续逻辑阶段校准。
-
-方块状态 JSON 为待实现 Java 类预留 `facing`、`shape`、`running` 属性。本轮未实现这些属性或完成 NeoForge 客户端联调。真实材质动画由 Minecraft `.mcmeta` 驱动，分拣器摆动仅在评审页面演示。游戏的暂停状态切换、渲染器和逻辑同步尚未实现。
-
-当前修订为 art-v2：带面 32px、边框和机身 16px，连续斜面、提亮配色；修复网页支带反向。保持原评审页路径和资源包文件名，版本以 `art/manifest.json` 为准。当前验收见 [第二版验证](../../docs/verification/logistics-art-v2/README.md)，[首版记录](../../docs/verification/logistics-art-v1/README.md)保留为历史。
+本版尚未完成完整八模组环境、全部 IC2 机器、跨区块卸载重载、长期多人和大规模性能验收；不保证意外断电时多个区块库存同时写盘。客户端视觉和交互验收情况以本版验证记录为准。

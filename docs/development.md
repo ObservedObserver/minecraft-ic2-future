@@ -22,7 +22,7 @@
 ./dev client twilightforest
 ```
 
-`build all` 按顺序组装两个模组和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。两个 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
+`build all` 按顺序组装 IC2、物流、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
 
 `test all` 按顺序运行三个工程的 JUnit。独立验证工程先构建暮色森林的 ASM 类并执行 `runClientData`，再加载真实迁移代码，检查数据生成输出与随包资源一致；不依赖旧任务目录残留的生成文件。
 
@@ -69,3 +69,7 @@ git log --oneline -- mods/ic2
 5. 涉及物品、能量、过滤配置或区块票据时，需要真实保存、关闭并重新启动。
 
 历史报告里有旧绝对路径，它们只用于来源追溯；当前构建入口和三个 Gradle 工程应使用仓库相对路径。`tools/migration-archive` 不是可重复执行的升级工具，不能将其作为构建前置任务。
+
+## 独立物流试玩工程
+
+`./dev build logistics` 生成独立 JAR；`./dev gametest logistics` 运行并校验 `logistics:*` 原生测试报告；`./dev client logistics` 启动隔离开发客户端。美术重建仍用 `python3 tools/logistics_assets.py build/check`。功能、默认参数和验收范围见 [物流说明](../mods/logistics/README.md)。

@@ -1,0 +1,58 @@
+[
+  {
+    "command": "data get block 0 80 0",
+    "result": "0, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 0, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 1 80 0",
+    "result": "1, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 1, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 2 80 0",
+    "result": "2, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 2, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 3 80 0",
+    "result": "3, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 3, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 4 80 0",
+    "result": "4, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 4, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 5 81 0",
+    "result": "5, 81, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 5, y: 81, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 6 80 0",
+    "result": "6, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 6, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 7 80 0",
+    "result": "7, 80, 0 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 7, y: 80, z: 0, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 2 80 1",
+    "result": "2, 80, 1 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 2, y: 80, z: 1, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 2 80 2",
+    "result": "2, 80, 2 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 2, y: 80, z: 2, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 2 80 3",
+    "result": "2, 80, 3 has the following block data: {components: {}, stacks: [{}, {}, {}, {}], x: 2, y: 80, z: 3, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block -2 80 0",
+    "result": "-2, 80, 0 has the following block data: {components: {}, x: -2, y: 80, Items: [], z: 0, id: \"minecraft:chest\"}\n"
+  },
+  {
+    "command": "data get block 2 80 5",
+    "result": "2, 80, 5 has the following block data: {components: {}, x: 2, y: 80, Items: [], z: 5, id: \"minecraft:chest\"}\n"
+  },
+  {
+    "command": "data get block 9 80 0",
+    "result": "9, 80, 0 has the following block data: {components: {}, x: 9, y: 80, Items: [{count: 32, Slot: 0b, id: \"minecraft:iron_ingot\"}, {count: 32, Slot: 1b, id: \"minecraft:copper_ingot\"}], z: 0, id: \"minecraft:chest\"}\n"
+  }
+]

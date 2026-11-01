@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable entry point for the two independent Gradle projects."""
+"""Portable entry point for the independent Gradle projects."""
 import argparse
 import hashlib
 import io
@@ -16,6 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
     "ic2": ROOT / "mods/ic2",
+    "logistics": ROOT / "mods/logistics",
     "twilightforest": ROOT / "mods/twilightforest",
     "validation": ROOT / "validation/twilightforest",
 }
@@ -93,7 +94,7 @@ def main():
     verify.add_argument("location", type=Path, help="Historical ZIP or extracted mods directory")
     for name in ["build", "test", "gametest", "client", "gradle"]:
         item = sub.add_parser(name)
-        choices = ["ic2"] if name == "gametest" else list(PROJECTS)
+        choices = ["ic2", "logistics"] if name == "gametest" else list(PROJECTS)
         if name in {"build", "test"}:
             choices += ["all"]
         item.add_argument("target", choices=choices)
@@ -118,7 +119,9 @@ def main():
         elif args.command == "test":
             tasks = ["test"]
         elif args.command == "gametest":
-            tasks = ["runGameTestServer", "-Pic2TestFilter=ic2:*", "-Pic2TestReport=build/reports/gametest.xml"]
+            tasks = ["runGameTestServer"]
+            if target == "ic2":
+                tasks += ["-Pic2TestFilter=ic2:*", "-Pic2TestReport=build/reports/gametest.xml"]
         elif args.command == "client":
             if target == "validation":
                 raise SystemExit("The independent validation project has no playable client.")
@@ -134,10 +137,10 @@ def main():
                 if option.startswith("-Pic2TestReport="):
                     report = option.split("=", 1)[1]
             cases = list(ET.parse(PROJECTS[target] / report).getroot().iter("testcase"))
-            cases = [c for c in cases if c.get("name", "").startswith("ic2:")]
+            cases = [c for c in cases if c.get("name", "").startswith(target + ":")]
             if not cases or any(c.find("failure") is not None or c.find("error") is not None for c in cases):
-                raise SystemExit("No passing IC2 suite in the report; vanilla always_pass is insufficient.")
-            print(f"Verified {len(cases)} IC2 GameTests in the actual XML report.")
+                raise SystemExit(f"No passing {target} suite in the report; vanilla always_pass is insufficient.")
+            print(f"Verified {len(cases)} {target} GameTests in the actual XML report.")
 
 
 if __name__ == "__main__":

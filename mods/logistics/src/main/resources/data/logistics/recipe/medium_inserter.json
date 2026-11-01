@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " M ",
+    "MBM",
+    " R "
+  ],
+  "key": {
+    "M": "minecraft:copper_ingot",
+    "B": "logistics:low_inserter",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "logistics:medium_inserter",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = 'dev.logistics'
+base { archivesName = 'logistics-neoforge' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories { mavenCentral() }
+neoForge {
+    version = '26.3.0.83'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        gameTestServer {
+            type = 'gameTestServer'
+            programArguments.addAll '--tests', 'logistics:*', '--report', file('build/reports/gametest.xml').absolutePath
+        }
+        configureEach { gameDirectory = layout.projectDirectory.dir("run-${name}") }
+    }
+    mods { logistics { sourceSet(sourceSets.main) } }
+    unitTest { enable(); testedMod = mods.logistics }
+}
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test { useJUnitPlatform() }
+processResources { inputs.property 'version', project.version; filesMatching('META-INF/neoforge.mods.toml') { expand version:project.version } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

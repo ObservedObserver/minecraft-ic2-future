@@ -1,0 +1,122 @@
+[
+  {
+    "command": "tick freeze",
+    "result": "The game is frozen\n"
+  },
+  {
+    "command": "forceload add -16 -16 32 32",
+    "result": "No chunks were marked for force loading\n"
+  },
+  {
+    "command": "fill -10 79 -8 15 79 14 minecraft:smooth_stone",
+    "result": "No blocks were filled\n"
+  },
+  {
+    "command": "setblock 0 80 0 logistics:medium_conveyor[facing=east,shape=straight]",
+    "result": "Changed the block at 0, 80, 0\n"
+  },
+  {
+    "command": "setblock 1 80 0 logistics:medium_conveyor[facing=east,shape=straight]",
+    "result": "Changed the block at 1, 80, 0\n"
+  },
+  {
+    "command": "setblock 2 80 0 logistics:medium_conveyor[facing=east,shape=straight]",
+    "result": "Changed the block at 2, 80, 0\n"
+  },
+  {
+    "command": "setblock 3 80 0 logistics:medium_conveyor[facing=east,shape=straight]",
+    "result": "Changed the block at 3, 80, 0\n"
+  },
+  {
+    "command": "setblock 4 80 0 logistics:medium_conveyor[facing=east,shape=ascending]",
+    "result": "Changed the block at 4, 80, 0\n"
+  },
+  {
+    "command": "setblock 5 81 0 logistics:medium_conveyor[facing=east,shape=straight]",
+    "result": "Changed the block at 5, 81, 0\n"
+  },
+  {
+    "command": "setblock 6 80 0 logistics:medium_conveyor[facing=east,shape=descending]",
+    "result": "Changed the block at 6, 80, 0\n"
+  },
+  {
+    "command": "setblock 7 80 0 logistics:medium_conveyor[facing=east,shape=straight]",
+    "result": "Changed the block at 7, 80, 0\n"
+  },
+  {
+    "command": "setblock 2 80 1 logistics:medium_conveyor[facing=north]",
+    "result": "Changed the block at 2, 80, 1\n"
+  },
+  {
+    "command": "setblock 2 80 2 logistics:medium_conveyor[facing=north]",
+    "result": "Changed the block at 2, 80, 2\n"
+  },
+  {
+    "command": "setblock 2 80 3 logistics:medium_conveyor[facing=north]",
+    "result": "Changed the block at 2, 80, 3\n"
+  },
+  {
+    "command": "setblock -2 80 0 minecraft:chest",
+    "result": "Changed the block at -2, 80, 0\n"
+  },
+  {
+    "command": "setblock -1 80 0 logistics:medium_inserter[facing=east]",
+    "result": "Changed the block at -1, 80, 0\n"
+  },
+  {
+    "command": "setblock 2 80 5 minecraft:chest",
+    "result": "Changed the block at 2, 80, 5\n"
+  },
+  {
+    "command": "setblock 2 80 4 logistics:medium_inserter[facing=north]",
+    "result": "Changed the block at 2, 80, 4\n"
+  },
+  {
+    "command": "setblock 8 80 0 logistics:medium_inserter[facing=east]",
+    "result": "Changed the block at 8, 80, 0\n"
+  },
+  {
+    "command": "setblock 9 80 0 minecraft:chest",
+    "result": "Changed the block at 9, 80, 0\n"
+  },
+  {
+    "command": "item replace block -2 80 0 container.0 with minecraft:iron_ingot 16",
+    "result": "Replaced 1 slot(s) at -2, 80, 0 with [Iron Ingot]\n"
+  },
+  {
+    "command": "item replace block 2 80 5 container.0 with minecraft:copper_ingot 16",
+    "result": "Replaced 1 slot(s) at 2, 80, 5 with [Copper Ingot]\n"
+  },
+  {
+    "command": "setblock 0 79 8 minecraft:redstone_block",
+    "result": "Changed the block at 0, 79, 8\n"
+  },
+  {
+    "command": "setblock 0 80 8 logistics:high_conveyor[facing=west]",
+    "result": "Changed the block at 0, 80, 8\n"
+  },
+  {
+    "command": "data merge block 0 80 8 {stacks:[{id:\"minecraft:iron_pickaxe\",count:1,components:{\"minecraft:damage\":17}},{},{id:\"minecraft:diamond\",count:1},{}],clock:1}",
+    "result": "Modified block data of 0, 80, 8\n"
+  },
+  {
+    "command": "setblock 2 80 8 logistics:high_inserter[facing=north]",
+    "result": "Changed the block at 2, 80, 8\n"
+  },
+  {
+    "command": "data merge block 2 80 8 {source:[I;1,80,8],target:[I;3,80,8],sourceFace:\"east\",targetFace:\"west\",filter:{id:\"minecraft:iron_pickaxe\",count:1,components:{\"minecraft:damage\":17}},cooldown:3}",
+    "result": "Modified block data of 2, 80, 8\n"
+  },
+  {
+    "command": "data get block 0 80 8",
+    "result": "0, 80, 8 has the following block data: {components: {}, stacks: [{components: {\"minecraft:damage\": 17}, count: 1, id: \"minecraft:iron_pickaxe\"}, {}, {count: 1, id: \"minecraft:diamond\"}, {}], x: 0, y: 80, z: 8, clock: 1, id: \"logistics:conveyor\"}\n"
+  },
+  {
+    "command": "data get block 2 80 8",
+    "result": "2, 80, 8 has the following block data: {filter: {components: {\"minecraft:damage\": 17}, count: 1, id: \"minecraft:iron_pickaxe\"}, sourceFace: \"east\", components: {}, targetFace: \"west\", cooldown: 3, x: 2, y: 80, z: 8, source: [I; 1, 80, 8], id: \"logistics:inserter\", lastTransfer: -100L, target: [I; 3, 80, 8]}\n"
+  },
+  {
+    "command": "save-all flush",
+    "result": "Saving the game (this may take a moment!)\nSaved the game\n"
+  }
+]

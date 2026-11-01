@@ -4,5 +4,22 @@
   "block.logistics.medium_conveyor": "Medium-speed Conveyor",
   "block.logistics.medium_inserter": "Medium-speed Inserter",
   "block.logistics.high_conveyor": "High-speed Conveyor",
-  "block.logistics.high_inserter": "High-speed Inserter"
+  "block.logistics.high_inserter": "High-speed Inserter",
+  "itemGroup.logistics": "Simple Logistics",
+  "item.logistics.configurator": "Logistics Wrench",
+  "item.logistics.route_planner": "Conveyor Planner",
+  "message.logistics.bad_endpoint": "Invalid endpoint: maximum reach 2, source and target must differ",
+  "message.logistics.choose_source": "Click the source extraction face",
+  "message.logistics.choose_target": "Click the target insertion face",
+  "message.logistics.configured": "Inserter endpoints configured",
+  "message.logistics.defaults": "Default adjacent endpoints restored",
+  "message.logistics.filter": "Filter: %s (exact components)",
+  "message.logistics.reversed": "Source and target reversed",
+  "message.logistics.filter_clear": "Filter cleared",
+  "message.logistics.cancelled": "Selection cancelled",
+  "message.logistics.route_end": "Start selected: choose end; Shift + scroll changes height; Shift + air-use cancels",
+  "message.logistics.route_invalid": "Invalid route: max 64 blocks; corners need flat space; extend horizontal run",
+  "message.logistics.route_blocked": "Route occupied, unloaded or protected",
+  "message.logistics.route_materials": "Not enough belts; offhand selects tier, inventory supplies belts",
+  "message.logistics.route_built": "Placed %s conveyor blocks"
 }

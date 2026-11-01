@@ -4,5 +4,22 @@
   "block.logistics.medium_conveyor": "中速传送带",
   "block.logistics.medium_inserter": "中速分拣器",
   "block.logistics.high_conveyor": "高速传送带",
-  "block.logistics.high_inserter": "高速分拣器"
+  "block.logistics.high_inserter": "高速分拣器",
+  "itemGroup.logistics": "简易物流",
+  "item.logistics.configurator": "物流配置扳手",
+  "item.logistics.route_planner": "传送带铺设器",
+  "message.logistics.bad_endpoint": "端点无效：距离分拣器最多 2 格，且输入输出不能相同",
+  "message.logistics.choose_source": "点击来源方块要抽取的面",
+  "message.logistics.choose_target": "点击目标方块要放入的面",
+  "message.logistics.configured": "已设置分拣器输入与输出",
+  "message.logistics.defaults": "已恢复前后相邻输入输出",
+  "message.logistics.filter": "过滤：%s（匹配物品组件）",
+  "message.logistics.reversed": "已交换输入与输出",
+  "message.logistics.filter_clear": "已清除过滤",
+  "message.logistics.cancelled": "已取消选择",
+  "message.logistics.route_end": "已选起点：选择终点；Shift＋滚轮调整高度；Shift＋右键空气取消",
+  "message.logistics.route_invalid": "路线无法生成：最多 64 格，拐角需保持平面，请增加水平距离",
+  "message.logistics.route_blocked": "路线被占用、未加载或不允许放置",
+  "message.logistics.route_materials": "传送带不足；副手选择等级，背包准备对应传送带",
+  "message.logistics.route_built": "已铺设 %s 格传送带"
 }

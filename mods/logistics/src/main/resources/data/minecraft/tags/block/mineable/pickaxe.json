@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "logistics:low_conveyor",
+    "logistics:low_inserter",
+    "logistics:medium_conveyor",
+    "logistics:medium_inserter",
+    "logistics:high_conveyor",
+    "logistics:high_inserter"
+  ]
+}

@@ -40,6 +40,14 @@
       "model": "logistics:block/medium/belt_merge_right_idle",
       "y": 0
     },
+    "facing=north,running=true,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both",
+      "y": 0
+    },
+    "facing=north,running=false,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both_idle",
+      "y": 0
+    },
     "facing=north,running=true,shape=ascending": {
       "model": "logistics:block/medium/belt_ascending",
       "y": 0
@@ -94,6 +102,14 @@
     },
     "facing=east,running=false,shape=merge_right": {
       "model": "logistics:block/medium/belt_merge_right_idle",
+      "y": 90
+    },
+    "facing=east,running=true,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both",
+      "y": 90
+    },
+    "facing=east,running=false,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both_idle",
       "y": 90
     },
     "facing=east,running=true,shape=ascending": {
@@ -152,6 +168,14 @@
       "model": "logistics:block/medium/belt_merge_right_idle",
       "y": 180
     },
+    "facing=south,running=true,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both",
+      "y": 180
+    },
+    "facing=south,running=false,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both_idle",
+      "y": 180
+    },
     "facing=south,running=true,shape=ascending": {
       "model": "logistics:block/medium/belt_ascending",
       "y": 180
@@ -206,6 +230,14 @@
     },
     "facing=west,running=false,shape=merge_right": {
       "model": "logistics:block/medium/belt_merge_right_idle",
+      "y": 270
+    },
+    "facing=west,running=true,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both",
+      "y": 270
+    },
+    "facing=west,running=false,shape=merge_both": {
+      "model": "logistics:block/medium/belt_merge_both_idle",
       "y": 270
     },
     "facing=west,running=true,shape=ascending": {

@@ -1,0 +1,10 @@
+{
+  "jar": "mods/logistics/build/libs/logistics-neoforge-26.3.0-local.1.jar",
+  "bytes": 155906,
+  "sha256": "65f3cb34224aab009d4baa6b3a171b9c6754af847164d17918672ba00de4aa69",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "tests": 22,
+  "status": "prototype",
+  "full_modpack_verified": false
+}

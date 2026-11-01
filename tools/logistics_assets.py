@@ -21,7 +21,7 @@ ASSETS = RES / 'assets/logistics'
 ART = MOD / 'art'
 REVIEW = ROOT / 'docs/design/logistics/art-v1'
 CONFIG = json.loads((ART / 'tiers.json').read_text())
-SHAPES = ['straight', 'left', 'right', 'merge_left', 'merge_right', 'ascending', 'descending']
+SHAPES = ['straight', 'left', 'right', 'merge_left', 'merge_right', 'merge_both', 'ascending', 'descending']
 FACES = ['down', 'up', 'north', 'south', 'west', 'east']
 
 
@@ -140,7 +140,7 @@ DISPLAY={'gui':{'rotation':[30,225,0],'translation':[0,1,0],'scale':[0.8,0.8,0.8
 
 def model(t, shape, idle=False):
     tier=t['id']; slope=shape in ('ascending','descending')
-    pattern='straight' if slope else shape
+    pattern='straight' if slope or shape=='merge_both' else shape
     textures={k:f'logistics:block/{tier}/{v}' for k,v in {'frame':'frame','housing':'housing','badge':'badge','bottom':'underside','belt':'belt_'+pattern+('_idle' if idle else '')}.items()}
     textures['particle']=textures['frame']
     e=[]
@@ -157,11 +157,11 @@ def model(t, shape, idle=False):
             e.append(element)
     else:
         e.append(box('deck',[0,0,0],[16,2,16],'#bottom','#belt'))
-        if shape not in ('left','merge_left'): e.append(box('left_edge',[0,0,0],[1,2.5,16]))
+        if shape not in ('left','merge_left','merge_both'): e.append(box('left_edge',[0,0,0],[1,2.5,16]))
         else:
             e.append(box('left_front',[0,0,0],[1,2.5,3]))
             e.append(box('left_back',[0,0,13],[1,2.5,16]))
-        if shape not in ('right','merge_right'): e.append(box('right_edge',[15,0,0],[16,2.5,16]))
+        if shape not in ('right','merge_right','merge_both'): e.append(box('right_edge',[15,0,0],[16,2.5,16]))
         else:
             e.append(box('right_front',[15,0,0],[16,2.5,3]))
             e.append(box('right_back',[15,0,13],[16,2.5,16]))
@@ -204,6 +204,7 @@ def build():
             m=inserter(t,part)
             write_json(ASSETS/'models/block'/f'{name}.json',m)
             preview_models[name]=m
+        write_json(ASSETS/'items'/f'{tier}_inserter_arm.json',{'model':{'type':'minecraft:model','model':f'logistics:block/{tier}/inserter_arm'}})
         for kind,label in [('conveyor','传送带'),('inserter','分拣器')]:
             ident=f'{tier}_{kind}'
             mref=f'logistics:block/{tier}/'+('belt_straight' if kind=='conveyor' else 'inserter')
@@ -216,12 +217,14 @@ def build():
                     for shape in SHAPES:
                         for running in [True,False]:
                             variants[f'facing={direction},running={str(running).lower()},shape={shape}']={'model':f'logistics:block/{tier}/belt_{shape}'+('' if running else '_idle'),'y':rot*90}
-                else: variants['facing='+direction]={'model':mref,'y':rot*90}
+                else: variants['facing='+direction]={'model':mref+'_base','y':rot*90}
             write_json(ASSETS/'blockstates'/f'{ident}.json',{'variants':variants})
             inventory.append({'id':'logistics:'+ident,'name':zh['block.logistics.'+ident],'tier':tier,'kind':kind,'model':mref})
+    gameplay_lang = json.loads((ART/'gameplay-lang.json').read_text())
+    zh.update(gameplay_lang['zh_cn']); en.update(gameplay_lang['en_us'])
     write_json(ASSETS/'lang/zh_cn.json',zh); write_json(ASSETS/'lang/en_us.json',en)
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'Logistics '+CONFIG['revision']+' · review resources · no gameplay'}})
-    write_json(ART/'rig.json',{'inserter':{'base_model':'{tier}/inserter_base','arm_model':'{tier}/inserter_arm','pivot':[8,8,8],'axis':'y','preview_angles':[0,180],'note':'Review pose animation only. Does not implement item transfer or a block-entity renderer.'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[121,0],'description':'Logistics '+CONFIG['revision']+' · resources'}})
+    write_json(ART/'rig.json',{'inserter':{'base_model':'{tier}/inserter_base','arm_model':'{tier}/inserter_arm','pivot':[8,8,8],'axis':'y','preview_angles':[0,180],'note':'Native renderer uses these model parts and pivot; arm motion indicates completed transfers.'}})
     # Vanilla item_model components let these exact models be inspected without mod registration.
     pack=MOD/'build/logistics-art-v1-resources.zip'
     pack.parent.mkdir(parents=True,exist_ok=True)
@@ -231,7 +234,7 @@ def build():
             preview_aliases[f'assets/logistics_review/items/{t["id"]}_{shape}.json']={'model':{'type':'minecraft:model','model':f'logistics:block/{t["id"]}/belt_{shape}'}}
     with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(RES.rglob('*')):
-            if f.is_file():
+            if f.is_file() and (f.is_relative_to(RES/'assets') or f.name=='pack.mcmeta'):
                 info=zipfile.ZipInfo(f.relative_to(RES).as_posix(),(2026,10,31,0,0,0))
                 info.compress_type=zipfile.ZIP_DEFLATED
                 z.writestr(info,f.read_bytes())
@@ -245,14 +248,14 @@ def build():
         texture_data[key]={'url':'data:image/png;base64,'+base64.b64encode(f.read_bytes()).decode(), 'animation':json.loads(meta.read_text())['animation'] if meta.exists() else None}
     payload={'tiers':CONFIG['tiers'],'models':preview_models,'textures':texture_data,'items':inventory,'rig':json.loads((ART/'rig.json').read_text())}
     (REVIEW/'assets.js').write_text('window.LOGISTICS_ASSETS = '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n')
-    write_json(ART/'manifest.json',{'revision':CONFIG['revision'],'namespace':'logistics','items':inventory,'shapes':SHAPES,'gameplay_implemented':False,'resource_pack':str(pack.relative_to(ROOT)), 'resource_pack_sha256':hashlib.sha256(pack.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':CONFIG['revision'],'namespace':'logistics','items':inventory,'shapes':SHAPES,'resource_pack_contains_gameplay':False,'mod_stage':'local1-prototype','resource_pack':str(pack.relative_to(ROOT)), 'resource_pack_sha256':hashlib.sha256(pack.read_bytes()).hexdigest()})
     print('Built',len(preview_models),'models,',len(texture_data),'textures,',len(inventory),'device definitions.')
 
 
 def check():
-    models=list((ASSETS/'models').rglob('*.json'))
+    models=list((ASSETS/'models/block').rglob('*.json'))
     pngs=list((ASSETS/'textures').rglob('*.png'))
-    assert len(models)==17*len(CONFIG['tiers']) and len(pngs)==14*len(CONFIG['tiers'])
+    assert len(models)==19*len(CONFIG['tiers']) and len(pngs)==14*len(CONFIG['tiers'])
     face_count=0
     for path in models:
         m=json.loads(path.read_text()); tex=m['textures']
@@ -290,9 +293,9 @@ def check():
     with zipfile.ZipFile(pack) as z:
         assert z.testzip() is None
         assert not any(n.startswith('assets/minecraft/') for n in z.namelist())
-        assert len(z.namelist())==len([p for p in RES.rglob('*') if p.is_file()])+len(SHAPES)*len(CONFIG['tiers'])
+        assert len(z.namelist())==len([p for p in RES.rglob('*') if p.is_file() and (p.is_relative_to(RES/'assets') or p.name=='pack.mcmeta')])+len(SHAPES)*len(CONFIG['tiers'])
     report={'status':'passed','models':len(models),'textures':len(pngs),'faces_checked':face_count,'devices':2*len(CONFIG['tiers']),'blockstates':2*len(CONFIG['tiers']),'animated_textures':5*len(CONFIG['tiers']),'resource_pack_sha256':manifest['resource_pack_sha256'],'scope':'Static JSON/resource/PNG/link/ZIP validation, not an in-game or gameplay test.'}
-    write_json(ROOT/f'docs/verification/logistics-{CONFIG["revision"]}/static-check.json',report)
+    write_json(ROOT/'docs/verification/logistics-local1/static-check.json',report)
     print(json.dumps(report,ensure_ascii=False))
 
 

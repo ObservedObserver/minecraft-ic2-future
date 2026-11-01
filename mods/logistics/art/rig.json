@@ -12,6 +12,6 @@
       0,
       180
     ],
-    "note": "Review pose animation only. Does not implement item transfer or a block-entity renderer."
+    "note": "Native renderer uses these model parts and pivot; arm motion indicates completed transfers."
   }
 }

@@ -51,10 +51,12 @@
     "right",
     "merge_left",
     "merge_right",
+    "merge_both",
     "ascending",
     "descending"
   ],
-  "gameplay_implemented": false,
+  "resource_pack_contains_gameplay": false,
+  "mod_stage": "local1-prototype",
   "resource_pack": "mods/logistics/build/logistics-art-v1-resources.zip",
-  "resource_pack_sha256": "dca6476cddfdd310168c34b3c21667b9147f05937f227730a8765cbe1f9768f9"
+  "resource_pack_sha256": "b08efef434673bc549b86970f60b3033d6815f63c04dd8391c0f8d93de8a6c96"
 }

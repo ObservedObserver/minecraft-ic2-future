@@ -1,0 +1,26 @@
+[
+  {
+    "command": "tp LogiVerifier 5.5 82 7.5 160 42",
+    "result": "Teleported LogiVerifier to 5.500000, 82.000000, 7.500000\n"
+  },
+  {
+    "command": "item replace entity LogiVerifier weapon.mainhand with logistics:route_planner[minecraft:custom_data={start:8273L,dimension:\"minecraft:overworld\",height:2}]",
+    "result": "Replaced 1 slot(s) on LogiVerifier with [Conveyor Planner]\n"
+  },
+  {
+    "command": "item replace entity LogiVerifier weapon.offhand with logistics:medium_conveyor 64",
+    "result": "Replaced 1 slot(s) on LogiVerifier with [Medium-speed Conveyor]\n"
+  },
+  {
+    "command": "item replace block -2 80 0 container.0 with minecraft:iron_ingot 16",
+    "result": "Replaced 1 slot(s) at -2, 80, 0 with [Iron Ingot]\n"
+  },
+  {
+    "command": "item replace block 2 80 5 container.0 with minecraft:copper_ingot 16",
+    "result": "Replaced 1 slot(s) at 2, 80, 5 with [Copper Ingot]\n"
+  },
+  {
+    "command": "data get entity LogiVerifier Pos",
+    "result": "LogiVerifier has the following entity data: [5.5d, 82.0d, 7.5d]\n"
+  }
+]

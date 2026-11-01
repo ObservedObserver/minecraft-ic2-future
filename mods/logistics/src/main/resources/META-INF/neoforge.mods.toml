@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="logistics"
+version="${version}"
+displayName="Simple Logistics"
+authors="minecraft26-modpack contributors"
+description='''Tiered single-block conveyors and transactional inserters. Independent of IC2.'''
+[[dependencies.logistics]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.83,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.logistics]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
