@@ -20,8 +20,8 @@ ART = ROOT / 'mods/ic2/art/wireless-power'
 RES = ART / 'resources'
 ASSETS = RES / 'assets/ic2'
 PREVIEW = ROOT / 'docs/design/wireless-power-art/preview'
-REPORT = ROOT / 'docs/verification/wireless-power-art-v9-copper'
-PACK = ROOT / 'mods/ic2/build/wireless-power-art-v9-copper.zip'
+REPORT = ROOT / 'docs/verification/wireless-power-art-v10-copper'
+PACK = ROOT / 'mods/ic2/build/wireless-power-art-v10-copper.zip'
 TIERS = [
     {'id': 'copper', 'zh': '铜绕组', 'en': 'Copper', 'colors': ['#713516', '#bd652a', '#ea984c', '#ffd08a']},
     {'id': 'gold', 'zh': '金绕组', 'en': 'Gold', 'colors': ['#73531c', '#c09632', '#ebc45b', '#ffe29a']},
@@ -411,19 +411,13 @@ def copper_core():
             for zs,z,Z in [('n',5.3,6.8),('s',9.2,10.7)]:
                 e.append(box(f'{end}_{zs}{xs}_ceramic',[x,y,z],[X,Y,Z],'insulator',
                     {f:{'texture':'#insulator','uv':[0,0,16,16]} for f in FACES}))
-    # The black winding former nearly fills the copper bands, leaving only a
-    # small radial overhang. Ends retain the exposed spindle and ceramic clamps.
-    e.append(box('winding_former',[5.25,6.6,5.25],[10.75,13.65,10.75],'dark'))
-    for i,y in enumerate((6.65,9.15,11.65)):
-        lo,hi,c,h=5,11,.38,1.85
-        top={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
-        front={'texture':f'#band_{i+1}','uv':[0,0,16,4]}
-        side={'texture':f'#band_{i+1}','uv':[0,4,16,8]}
-        corner={'texture':f'#band_{i+1}','uv':[8,8,8.25,12]}
-        # Cross-shaped center and four 45 degree diamonds form an eight-sided
-        # perimeter. Only exposed side faces are emitted, never internal seams.
+    # Recess the magnetic neck so each copper turn wraps a visibly smaller core.
+    e.append(box('winding_former',[5.55,6.6,5.55],[10.45,13.65,10.45],'dark'))
+
+    def octagonal_layer(name,y,h,lo,hi,c,front,side,corner,top):
+        # Cross and corner diamonds expose only the outside of the octagon.
         def part(label,a,b,faces,rotation=None):
-            item={'name':f'copper_tape_{i}_{label}','from':a,'to':b,'faces':{**top,**faces}}
+            item={'name':name+'_'+label,'from':a,'to':b,'faces':{**top,**faces}}
             if rotation:item['rotation']=rotation
             e.append(item)
         part('center',[lo+c,y,lo],[hi-c,y+h,hi],{'north':front,'south':front})
@@ -434,6 +428,25 @@ def copper_core():
                                ('se',hi-c,hi-c,'south'),('sw',lo+c,hi-c,'west')]:
             part(label,[x-r,y,z-r],[x+r,y+h,z+r],{face:corner},
                  {'origin':[x,y,z],'axis':'y','angle':45,'rescale':False})
+
+    for i,y in enumerate((6.65,9.15,11.65)):
+        top={f:{'texture':'#band_top','uv':[0,0,16,16]} for f in ('up','down')}
+        # One thick middle section with short inset shoulders. These are solid
+        # profile changes, not extra broad shelves or painted horizontal lines.
+        for label,dy,h,inset,v0,v1 in [('lower_return',0,.18,.10,3.5,4),
+                                      ('body',.18,1.59,0,.5,3.5),
+                                      ('upper_shoulder',1.77,.18,.10,0,.5)]:
+            front={'texture':f'#band_{i+1}','uv':[0,v0,16,v1]}
+            side={'texture':f'#band_{i+1}','uv':[0,4+v0,16,4+v1]}
+            corner={'texture':f'#band_{i+1}','uv':[8,8+v0,8.25,8+v1]}
+            octagonal_layer(f'copper_tape_{i}_{label}',y+dy,h,4.85+inset,11.15-inset,
+                            .38,front,side,corner,top)
+        # A darker seating collar sits inside each turn; the neck between the
+        # collars is narrower again, producing a nested copper / ferrite profile.
+        dark={'texture':'#dark','uv':[0,5,16,7]}
+        darktop={f:{'texture':'#dark','uv':[8,8,8,8]} for f in ('up','down')}
+        octagonal_layer(f'ferrite_seat_{i}',y-.16,.34,5.35,10.65,.25,
+                        dark,dark,dark,darktop)
     for part in ring('resonator_cap',14.55,'cap',1.15,3.6,5.75):
         for f in ('north','south','west','east'):part['faces'][f]={'texture':'#cap','uv':[0,0,16,4]}
         e.append(part)
@@ -497,7 +510,7 @@ def build():
                     key='empty' if core_id=='none' else f'{core_id}/{role}_'+('active' if active else 'idle')
                     variants[f'active={str(active).lower()},core={core_id},facing={facing},mode={role}']={'model':'ic2:block/wireless_power/'+key,'y':i*90}
     write_json(ASSETS/'blockstates/wireless_power_coil.json',{'variants':variants})
-    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v9 copper - model review only'}})
+    write_json(RES/'pack.mcmeta',{'pack':{'min_format':[97,1],'max_format':[97,1],'description':'IC2 wireless power art v10 copper - model review only'}})
     PACK.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(PACK,'w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(RES.rglob('*')):
@@ -520,7 +533,7 @@ def build():
         digest=hashlib.sha256((PREVIEW/script).read_bytes()).hexdigest()[:12]
         html=re.sub(r'src="'+re.escape(script)+r'(?:\?v=[^" ]*)?"',f'src="{script}?v={digest}"',html)
     html_path.write_text(html)
-    write_json(ART/'manifest.json',{'revision':'art-v9-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
+    write_json(ART/'manifest.json',{'revision':'art-v10-copper','gameplay_implemented':False,'items':items,'models':len(models),'textures':len(texdata),'resource_pack':str(PACK.relative_to(ROOT)),'resource_pack_sha256':hashlib.sha256(PACK.read_bytes()).hexdigest()})
     print(f'Built {len(models)} models, {len(texdata)} textures, {len(items)} item definitions')
 
 
