@@ -109,6 +109,7 @@ public class IC2Config {
     public final ModConfigSpec.BooleanValue ignoreWrenchRequirement;
     public final ModConfigSpec.BooleanValue watermillAutomation;
     public final ModConfigSpec.DoubleValue euPerChunk;
+    public final Wireless wireless;
 
     public final Energy energy;
     public final SteamKineticGenerator steamKineticGenerator;
@@ -157,6 +158,7 @@ public class IC2Config {
       b.comment("How many EU the Chunkloader uses per chunk it loads.");
       euPerChunk = b.defineInRange("euPerChunk", 1.0, 0.0, Double.MAX_VALUE);
 
+      wireless = new Wireless(b);
       energy = new Energy(b);
       steamKineticGenerator = new SteamKineticGenerator(b);
       steamGenerator = new SteamGenerator(b);
@@ -164,6 +166,25 @@ public class IC2Config {
       fermenter = new Fermenter(b);
       uuValues = new UuValues(b);
       b.pop();
+    }
+
+    public static class Wireless {
+      public final ModConfigSpec.IntValue[] range = new ModConfigSpec.IntValue[4];
+      public final ModConfigSpec.DoubleValue[] power = new ModConfigSpec.DoubleValue[4];
+      public final ModConfigSpec.DoubleValue[] loss = new ModConfigSpec.DoubleValue[4];
+      Wireless(ModConfigSpec.Builder b) {
+        b.comment("Wireless power: range in blocks, input EU/t, fractional transmission loss. Restart after changes.")
+            .push("wirelessPower");
+        String[] names = {"copper", "gold", "composite", "lapotron"};
+        for (int i = 0; i < 4; i++) {
+          b.push(names[i]);
+          range[i] = b.defineInRange("range", 128 << (2*i), 1, 1000000);
+          power[i] = b.defineInRange("euPerTick", (double)(32 << (2*i)), 0.01, 8192.0);
+          loss[i] = b.defineInRange("loss", new double[]{.20,.15,.10,.05}[i], 0.0, .99);
+          b.pop();
+        }
+        b.pop();
+      }
     }
 
     public static class Energy {

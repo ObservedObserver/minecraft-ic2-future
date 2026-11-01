@@ -267,7 +267,11 @@ public class AdvRecipe implements Ic2CraftingRecipe {
           return StackUtil.emptyStack;
         }
 
-        outputCharge += ElectricItem.manager.getCharge(StackUtil.copyWithSize(offer, 1));
+        double charge = ElectricItem.manager.getCharge(StackUtil.copyWithSize(offer, 1));
+        // Wireless cores do not store EU. Do not silently consume charged crystals.
+        if (ic2.core.block.wireless.WirelessTier.of(this.output.create())
+                != ic2.core.block.wireless.WirelessTier.NONE && charge != 0) return StackUtil.emptyStack;
+        outputCharge += charge;
       }
 
       i++;

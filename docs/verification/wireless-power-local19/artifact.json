@@ -1,0 +1,16 @@
+{
+  "version": "26.3.0-local.19",
+  "jar": "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.19.jar",
+  "jar_bytes": 8845169,
+  "sha256": "49495823f587ec25d4365c107878c641ffd2c1b8c3eacf1a3a5ba209f9fc52cb",
+  "identical_compiled_entries": 8158,
+  "approved_art_files_identical": 82,
+  "gametests": 605,
+  "wireless_tests": 20,
+  "binary_copies": {
+    "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.19.jar": "49495823f587ec25d4365c107878c641ffd2c1b8c3eacf1a3a5ba209f9fc52cb",
+    ".local/wireless-power/server/mods/ic2-neoforge-26.3.0-local.19.jar": "49495823f587ec25d4365c107878c641ffd2c1b8c3eacf1a3a5ba209f9fc52cb",
+    ".local/wireless-power/client/mods/ic2-neoforge-26.3.0-local.19.jar": "49495823f587ec25d4365c107878c641ffd2c1b8c3eacf1a3a5ba209f9fc52cb"
+  },
+  "probe_excluded_from_production": true
+}

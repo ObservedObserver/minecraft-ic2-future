@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "values_before_restart": [
+    123.125,
+    456.75
+  ],
+  "values_after_restart_before_enable": [
+    123.125,
+    456.75
+  ],
+  "values_after_enable": [
+    0.0,
+    555.2500000000001
+  ],
+  "expected_received_increment": 98.5,
+  "identity_and_reciprocal_link_preserved": true,
+  "comparison_absolute_tolerance_eu": 1e-08,
+  "note": "Initial assertion used an exact NBT decimal string; actual 555.2500000000001 is within floating-point tolerance. Production code unchanged."
+}

@@ -63,6 +63,8 @@ public final class Ic2TileEntityBlock extends Block
   public static final Property<Direction> verticalFacingProperty =
       EnumProperty.create("facing", Direction.class, java.util.List.copyOf(Util.verticalFacings));
   public static final BooleanProperty CROSSING_BASE = BooleanProperty.create("crossing_base");
+  public static final EnumProperty<ic2.core.block.wireless.WirelessTier> WIRELESS_CORE = EnumProperty.create("core", ic2.core.block.wireless.WirelessTier.class);
+  public static final EnumProperty<ic2.core.block.wireless.TileEntityWirelessPower.Mode> WIRELESS_MODE = EnumProperty.create("mode", ic2.core.block.wireless.TileEntityWirelessPower.Mode.class);
   public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
   private static final BlockEntityTicker<Ic2TileEntity> TICKER =
       (world, pos, state, be) -> be.tick();
@@ -241,6 +243,9 @@ public final class Ic2TileEntityBlock extends Block
       }
     }
 
+    if (data.teClass == ic2.core.block.wireless.TileEntityWirelessPower.class) {
+      builder.add(WIRELESS_CORE, WIRELESS_MODE);
+    }
     if (data.canActive) {
       builder.add(ACTIVE);
     }
@@ -500,6 +505,9 @@ public final class Ic2TileEntityBlock extends Block
 
   @Override
   protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+    if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof ic2.core.block.wireless.TileEntityWirelessPower wireless) {
+      return List.of(wireless.adjustDrop(new ItemStack(this), false));
+    }
     if (this.teClass == TileEntityWall.class) {
       BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
       if (blockEntity instanceof TileEntityWall wall) {

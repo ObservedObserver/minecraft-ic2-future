@@ -35,6 +35,7 @@ public class TickHandler {
       if (worldData != null) {
         net.minecraft.util.profiling.Profiler.get().push("energynet");
         worldData.energyNet.onTickEnd();
+        ic2.core.block.wireless.WirelessPowerNetwork.tick(world);
         net.minecraft.util.profiling.Profiler.get().popPush("Networking");
         IC2.network.get(true).onTickEnd(worldData);
         net.minecraft.util.profiling.Profiler.get().pop();

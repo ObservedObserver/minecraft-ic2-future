@@ -143,6 +143,7 @@ public final class SideProxyClient implements SideProxy {
     envProxy.registerScreen(Ic2ScreenHandlers.ELECTROLYZER, GuiElectrolyzer::new);
     envProxy.registerScreen(Ic2ScreenHandlers.TRANSFORMER, GuiTransformer::new);
     envProxy.registerScreen(Ic2ScreenHandlers.CHUNK_LOADER, GuiChunkLoader::new);
+    envProxy.registerScreen(Ic2ScreenHandlers.WIRELESS_POWER, ic2.core.block.wireless.GuiWirelessPower::new);
     envProxy.registerScreen(
         Ic2ScreenHandlers.WEIGHTED_FLUID_DISTRIBUTOR, GuiWeightedFluidDistributor::new);
     envProxy.registerScreen(

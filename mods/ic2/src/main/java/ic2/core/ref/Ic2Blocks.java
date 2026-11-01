@@ -1412,6 +1412,12 @@ public final class Ic2Blocks {
               Ic2TileEntityBlock.DefaultDrop.AdvMachine,
               Util.noFacings,
               false));
+  public static final Block WIRELESS_POWER_COIL = register("wireless_power_coil",
+      Ic2TileEntityBlock.create(Properties.of()
+          .setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, IC2.getIdentifier("wireless_power_coil")))
+          .mapColor(MapColor.COLOR_LIGHT_GRAY).strength(2.0F, 10.0F).noOcclusion().sound(SoundType.METAL),
+          ic2.core.block.wireless.TileEntityWirelessPower.class, true,
+          Ic2TileEntityBlock.DefaultDrop.Self, Util.horizontalFacings, true));
   public static final Block TESLA_COIL =
       register(
           "tesla_coil",

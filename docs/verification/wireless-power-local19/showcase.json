@@ -1,0 +1,62 @@
+[
+  {
+    "command": "setblock -1 64 0 minecraft:air",
+    "result": "Could not set the block\n"
+  },
+  {
+    "command": "setblock 0 64 7 minecraft:air",
+    "result": "Could not set the block\n"
+  },
+  {
+    "command": "setblock 0 64 0 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 0, 64, 0\n"
+  },
+  {
+    "command": "data merge block 0 64 0 {InvSlots:{core:{Contents:[{Index:0b,id:\"ic2:wireless_power_copper_core\",count:1}]}},enabled:0b}",
+    "result": "Nothing changed. The specified properties already have these values\n"
+  },
+  {
+    "command": "setblock 3 64 0 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 3, 64, 0\n"
+  },
+  {
+    "command": "data merge block 3 64 0 {InvSlots:{core:{Contents:[{Index:0b,id:\"ic2:wireless_power_gold_core\",count:1}]}},enabled:0b}",
+    "result": "Nothing changed. The specified properties already have these values\n"
+  },
+  {
+    "command": "setblock 6 64 0 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 6, 64, 0\n"
+  },
+  {
+    "command": "data merge block 6 64 0 {InvSlots:{core:{Contents:[{Index:0b,id:\"ic2:wireless_power_composite_core\",count:1}]}},enabled:0b}",
+    "result": "Nothing changed. The specified properties already have these values\n"
+  },
+  {
+    "command": "setblock 9 64 0 ic2:wireless_power_coil[facing=north]",
+    "result": "Changed the block at 9, 64, 0\n"
+  },
+  {
+    "command": "data merge block 9 64 0 {InvSlots:{core:{Contents:[{Index:0b,id:\"ic2:wireless_power_lapotron_core\",count:1}]}},enabled:0b}",
+    "result": "Nothing changed. The specified properties already have these values\n"
+  },
+  {
+    "command": "gamemode spectator WirelessVerifier",
+    "result": ""
+  },
+  {
+    "command": "setblock 0 64 6 minecraft:air",
+    "result": "Changed the block at 0, 64, 6\n"
+  },
+  {
+    "command": "tp WirelessVerifier 4.5 65.5 -5.5 0 18",
+    "result": "Teleported WirelessVerifier to 4.500000, 65.500000, -5.500000\n"
+  },
+  {
+    "action": "screenshot",
+    "id": "1793516445175433000",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  }
+]

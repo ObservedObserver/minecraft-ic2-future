@@ -1,0 +1,28 @@
+{
+  "type": "ic2:shaped",
+  "pattern": [
+    "APA",
+    "CKC",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "ic2:alloy"
+    },
+    "P": {
+      "item": "ic2:advanced_circuit"
+    },
+    "C": {
+      "item": "ic2:carbon_plate"
+    },
+    "K": {
+      "item": "ic2:wireless_power_gold_core"
+    },
+    "E": {
+      "item": "ic2:energy_crystal"
+    }
+  },
+  "result": {
+    "item": "ic2:wireless_power_composite_core"
+  }
+}

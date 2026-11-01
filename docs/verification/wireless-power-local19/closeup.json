@@ -1,0 +1,14 @@
+[
+  {
+    "command": "tp WirelessVerifier -1.8 65 -2.3 -39 26",
+    "result": "Teleported WirelessVerifier to -1.800000, 65.000000, -2.300000\n"
+  },
+  {
+    "action": "screenshot",
+    "id": "1793516446790819000",
+    "response": {
+      "ok": true,
+      "screen": "none"
+    }
+  }
+]

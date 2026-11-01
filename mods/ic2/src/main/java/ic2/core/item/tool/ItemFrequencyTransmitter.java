@@ -51,6 +51,9 @@ public class ItemFrequencyTransmitter extends Item {
     Player player = context.getPlayer();
     BlockPos pos = context.getClickedPos();
     InteractionHand hand = context.getHand();
+    if (world.getBlockEntity(pos) instanceof ic2.core.block.wireless.TileEntityWirelessPower wireless) {
+      return ic2.core.block.wireless.WirelessPairing.use(context, wireless);
+    }
     if (player == null) {
       return InteractionResult.PASS;
     } else if (world.isClientSide()) {

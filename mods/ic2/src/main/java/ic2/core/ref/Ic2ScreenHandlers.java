@@ -147,6 +147,7 @@ public final class Ic2ScreenHandlers {
   public static final MenuType<ContainerElectrolyzer> ELECTROLYZER =
       registerManagedBe("electrolyzer");
   public static final MenuType<ContainerTransformer> TRANSFORMER = registerManagedBe("transformer");
+  public static final MenuType<ic2.core.block.wireless.ContainerWirelessPower> WIRELESS_POWER = registerManagedBe("wireless_power_coil");
   public static final MenuType<ContainerChunkLoader> CHUNK_LOADER =
       registerManagedBe("chunk_loader");
   public static final MenuType<ContainerWeightedFluidDistributor> WEIGHTED_FLUID_DISTRIBUTOR =

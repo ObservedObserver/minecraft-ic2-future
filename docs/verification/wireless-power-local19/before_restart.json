@@ -1,0 +1,30 @@
+[
+  {
+    "command": "setblock -1 64 0 minecraft:air",
+    "result": "Changed the block at -1, 64, 0\n"
+  },
+  {
+    "command": "setblock 0 64 7 minecraft:air",
+    "result": "Changed the block at 0, 64, 7\n"
+  },
+  {
+    "command": "data merge block 0 64 0 {enabled:0b,wirelessEU:123.125d}",
+    "result": "Modified block data of 0, 64, 0\n"
+  },
+  {
+    "command": "data merge block 0 64 6 {enabled:0b,wirelessEU:456.75d}",
+    "result": "Modified block data of 0, 64, 6\n"
+  },
+  {
+    "command": "save-all flush",
+    "result": "Saving the game (this may take a moment!)\nSaved the game\n"
+  },
+  {
+    "command": "data get block 0 64 0",
+    "result": "0, 64, 0 has the following block data: {owner: \"\", components: {}, receiver: 0b, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, link: \"d02f7081-b19c-4665-ade6-4a004afaab9c\", active: 0b, enabled: 0b, wirelessEU: 123.125d, partner: 24640L, identity: \"9a12a515-9011-4584-a7c6-19576206d327\", x: 0, y: 64, z: 0, id: \"ic2:wireless_power_coil\", partnerIdentity: \"86896609-90f3-4fce-b48e-55e3642e5a08\", wirelessLoss: 2809.6000000000226d}\n"
+  },
+  {
+    "command": "data get block 0 64 6",
+    "result": "0, 64, 6 has the following block data: {owner: \"\", components: {}, receiver: 1b, InvSlots: {core: {Contents: [{count: 1, Index: 0b, id: \"ic2:wireless_power_copper_core\"}]}}, link: \"d02f7081-b19c-4665-ade6-4a004afaab9c\", active: 0b, enabled: 0b, wirelessEU: 456.75d, partner: 64L, identity: \"86896609-90f3-4fce-b48e-55e3642e5a08\", x: 0, y: 64, z: 6, id: \"ic2:wireless_power_coil\", partnerIdentity: \"9a12a515-9011-4584-a7c6-19576206d327\", wirelessLoss: 0.0d}\n"
+  }
+]

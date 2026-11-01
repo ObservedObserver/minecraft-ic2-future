@@ -1,0 +1,25 @@
+{
+  "type": "ic2:shaped",
+  "pattern": [
+    "GDG",
+    "CKD",
+    "G G"
+  ],
+  "key": {
+    "G": {
+      "item": "ic2:insulated_gold_cable"
+    },
+    "D": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "ic2:circuit"
+    },
+    "K": {
+      "item": "ic2:wireless_power_copper_core"
+    }
+  },
+  "result": {
+    "item": "ic2:wireless_power_gold_core"
+  }
+}

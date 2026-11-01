@@ -1566,6 +1566,11 @@ public final class Ic2Items {
                           net.minecraft.core.registries.Registries.ITEM,
                           IC2.getIdentifier("terraformer")))
                   .rarity(Rarity.UNCOMMON)));
+  public static final Item WIRELESS_POWER_COIL = register("wireless_power_coil", new ItemBlockIc2(Ic2Blocks.WIRELESS_POWER_COIL, new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_coil")))));
+  public static final Item WIRELESS_COPPER_CORE = register("wireless_power_copper_core", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_copper_core"))).stacksTo(1)));
+  public static final Item WIRELESS_GOLD_CORE = register("wireless_power_gold_core", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_gold_core"))).stacksTo(1)));
+  public static final Item WIRELESS_COMPOSITE_CORE = register("wireless_power_composite_core", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_composite_core"))).stacksTo(1)));
+  public static final Item WIRELESS_LAPOTRON_CORE = register("wireless_power_lapotron_core", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_lapotron_core"))).stacksTo(1)));
   public static final Item TESLA_COIL =
       register(
           "tesla_coil",
@@ -5444,6 +5449,12 @@ public final class Ic2Items {
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TELEPORTER);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TERRAFORMER);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TESLA_COIL);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_POWER_COIL);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_COPPER_CORE);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_GOLD_CORE);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_COMPOSITE_CORE);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_LAPOTRON_CORE);
+
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> LUMINATOR_FLAT);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TRADE_O_MAT);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> UU_SCANNER);

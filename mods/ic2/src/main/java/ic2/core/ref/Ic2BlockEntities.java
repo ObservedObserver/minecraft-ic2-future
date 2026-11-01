@@ -327,6 +327,8 @@ public final class Ic2BlockEntities {
           "bobs_yer_uncle_ranks_berries_crop",
           TileEntityCrop::new,
           Ic2Blocks.BOBS_YER_UNCLE_RANKS_BERRIES_CROP);
+  public static final BlockEntityType<ic2.core.block.wireless.TileEntityWirelessPower> WIRELESS_POWER_COIL =
+      register("wireless_power_coil", ic2.core.block.wireless.TileEntityWirelessPower::new, Ic2Blocks.WIRELESS_POWER_COIL);
   public static final BlockEntityType<TileEntityTesla> TESLA_COIL =
       register("tesla_coil", TileEntityTesla::new, Ic2Blocks.TESLA_COIL);
   public static final BlockEntityType<TileEntityCrop> CORIUM_CROP =
