@@ -33,6 +33,10 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   public String status = "unpaired";
   public String upstreamDisplay = "—", downstreamDisplay = "—";
   public String upstreamStatus = "unpaired", downstreamStatus = "unpaired";
+  public String displayStatus = "unpaired";
+  public String upstreamVisualStatus = "unpaired", downstreamVisualStatus = "unpaired";
+  private final WirelessActivity inputActivity = new WirelessActivity();
+  private final WirelessActivity outputActivity = new WirelessActivity();
   public double upstreamDistance, downstreamDistance;
   public int range;
   public double throughput, lossRatio;
@@ -117,6 +121,8 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   protected void onUnloaded() {
+    inputActivity.clear();
+    outputActivity.clear();
     if (!level.isClientSide()) {
       WirelessPowerNetwork.remove(this);
       if (gridRegistered) EnergyNet.instance.removeTile(this);
@@ -186,8 +192,22 @@ public final class TileEntityWirelessPower extends TileEntityInventory
         sent > 0 || received > 0
             ? "transmitting"
             : mode == Mode.RX ? upstreamStatus : downstreamStatus;
-    if (level instanceof ServerLevel server && isTicking(server))
-      setActive(sent > 0 || received > 0);
+    long now = level.getGameTime();
+    inputActivity.update(
+        upstream == null ? "" : upstream.token(), upstreamStatus, received > 0, now);
+    outputActivity.update(
+        downstream == null ? "" : downstream.token(), downstreamStatus, sent > 0, now);
+    upstreamVisualStatus = inputActivity.display(upstreamStatus, now);
+    downstreamVisualStatus = outputActivity.display(downstreamStatus, now);
+    boolean active = inputActivity.active(now) || outputActivity.active(now);
+    displayStatus = active ? "supplying" : status;
+    if (level instanceof ServerLevel server && isTicking(server)) setActive(active);
+  }
+
+  public WirelessBeamPayload.Beam visualBeam() {
+    if (downstream == null || !WirelessActivity.available(downstreamStatus)) return null;
+    return new WirelessBeamPayload.Beam(
+        worldPosition, downstream.pos(), tier().ordinal(), outputActivity.age(level.getGameTime()));
   }
 
   // Also used by single-hop regression fixtures. Production always supplies the whole tick
@@ -442,6 +462,8 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   @Override
   protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
     super.loadAdditional(tag, lookup);
+    inputActivity.clear();
+    outputActivity.clear();
     stored = validEnergy(tag.getDoubleOr("wirelessEU", 0));
     totalLoss = tag.getDoubleOr("wirelessLoss", 0);
     if (!Double.isFinite(totalLoss) || totalLoss < 0) totalLoss = 0;

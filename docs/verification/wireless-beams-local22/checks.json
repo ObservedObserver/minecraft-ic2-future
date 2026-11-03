@@ -1,0 +1,77 @@
+{
+  "baseline": "05a30ca7",
+  "version": "26.3.0-local.22",
+  "jar": "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.22.jar",
+  "sha256": "a20bc6e69f04d05b34b7d90faf69047be16bbe784352fdaa1ac95458e6796cc4",
+  "junit": [
+    {
+      "name": "ic2.core.energy.EnergyBridgeMathTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "ic2.core.block.wireless.WirelessActivityTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "ic2.core.model.ModelGuardTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "gametest": {
+    "tests": 634,
+    "failures": 0,
+    "errors": 0
+  },
+  "transfer_method_unchanged": true,
+  "production_probe_classes": [],
+  "client_mods": [
+    {
+      "file": "xaerominimap-neoforge-26.3-26.6.1.jar",
+      "sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112"
+    },
+    {
+      "file": "sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+      "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
+    },
+    {
+      "file": "libIPN-neoforge-26.3-6.9.0.jar",
+      "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c"
+    },
+    {
+      "file": "tea-craft-neoforge-26.3-1.4.19.jar",
+      "sha256": "7f1cf5386b9244d9c75771aa20ae3f0a584c36a4d32b615917bc59854a231ee4"
+    },
+    {
+      "file": "iris-neoforge-1.11.7+mc26.3.jar",
+      "sha256": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93"
+    },
+    {
+      "file": "twilightforest-26.3-4.9-local.6-universal.jar",
+      "sha256": "676e35831d49fc5b91e7748a2c5f717ed70afc9d83d295ebf8481078e94bf279"
+    },
+    {
+      "file": "xaeroworldmap-neoforge-26.3-1.47.1.jar",
+      "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    },
+    {
+      "file": "InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+      "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
+    },
+    {
+      "file": "ic2-neoforge-26.3.0-local.22.jar",
+      "sha256": "a20bc6e69f04d05b34b7d90faf69047be16bbe784352fdaa1ac95458e6796cc4"
+    },
+    {
+      "file": "jei-26.3-neoforge-31.16.0.90.jar",
+      "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133"
+    }
+  ],
+  "other_nine_mods_match_lock": true,
+  "jar_matches_compiled_classes": true
+}

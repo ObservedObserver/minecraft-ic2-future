@@ -91,6 +91,7 @@ public final class Ic2GameTests {
     UpgradeGameTests.class,
     WirelessPowerGameTests.class,
     WirelessRelayGameTests.class,
+    WirelessVisualGameTests.class,
     WindGameTests.class
   };
 

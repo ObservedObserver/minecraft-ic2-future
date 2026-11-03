@@ -1,0 +1,6 @@
+pack=Complementary-r5.9.3-IC2-ore-preview
+active=true
+fallback=false
+error=Optional.empty
+time=25000
+production=file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/wireless-beams/client/mods/ic2-neoforge-26.3.0-local.22.jar

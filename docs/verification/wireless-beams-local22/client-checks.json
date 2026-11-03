@@ -1,0 +1,13 @@
+{
+  "server_samples": 200,
+  "client_samples": 220,
+  "steady_server_raw_states": {
+    "transmitting": 58,
+    "full": 57
+  },
+  "steady_server_lamp_off_samples": 0,
+  "steady_client_dim_samples": 0,
+  "steady_client_non_supplying_menu_samples": 0,
+  "fade_monotonic": true,
+  "restart_energy_pairs_and_idle_state_equal": true
+}

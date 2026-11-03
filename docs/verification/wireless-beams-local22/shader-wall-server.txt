@@ -1,0 +1,8 @@
+TX 8182.0 transmitting supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=6}, target=BlockPos{x=6, y=100, z=6}, tier=1, age=0]
+RX 8192.0 transmitting supplying active=true beam=null
+TX 8182.588235294118 transmitting supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=2}, target=BlockPos{x=6, y=100, z=2}, tier=2, age=0]
+RX 8192.0 transmitting supplying active=true beam=null
+TX 8183.111111111111 transmitting supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=-2}, target=BlockPos{x=6, y=100, z=-2}, tier=3, age=0]
+RX 8192.0 transmitting supplying active=true beam=null
+TX 8183.578947368421 transmitting supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=-6}, target=BlockPos{x=6, y=100, z=-6}, tier=4, age=0]
+RX 8192.0 transmitting supplying active=true beam=null

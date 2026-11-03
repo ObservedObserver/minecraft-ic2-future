@@ -1,0 +1,8 @@
+TX 8192.0 full supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=6}, target=BlockPos{x=6, y=100, z=6}, tier=1, age=1]
+RX 8192.0 full supplying active=true beam=null
+TX 8192.0 full supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=2}, target=BlockPos{x=6, y=100, z=2}, tier=2, age=1]
+RX 8192.0 full supplying active=true beam=null
+TX 8192.0 full supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=-2}, target=BlockPos{x=6, y=100, z=-2}, tier=3, age=1]
+RX 8192.0 full supplying active=true beam=null
+TX 8192.0 full supplying active=true beam=Beam[source=BlockPos{x=-6, y=100, z=-6}, target=BlockPos{x=6, y=100, z=-6}, tier=4, age=1]
+RX 8192.0 full supplying active=true beam=null

@@ -1365,6 +1365,7 @@
   "ic2.wireless.status.full": "接收缓存已满",
   "ic2.wireless.status.no_energy": "等待输入电力",
   "ic2.wireless.status.transmitting": "正在传输",
+  "ic2.wireless.status.supplying": "供电中",
   "ic2.wireless_power_coil": "特斯拉远程输电线圈",
   "item.ic2.wireless_power_coil": "特斯拉远程输电线圈",
   "block.ic2.wireless_power_coil": "特斯拉远程输电线圈",

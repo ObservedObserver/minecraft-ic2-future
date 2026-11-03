@@ -27,8 +27,7 @@ public final class WirelessPowerNetwork {
   public static void tick(Level level) {
     if (!(level instanceof ServerLevel server)) return;
     var set = nodes.get(level);
-    if (set == null) return;
-    var live = new ArrayList<>(set);
+    var live = set == null ? List.<TileEntityWirelessPower>of() : new ArrayList<>(set);
     tickNodes(server, live);
   }
 
@@ -42,5 +41,6 @@ public final class WirelessPowerNetwork {
     // Unique reciprocal input/output edges make the snapshot reservations independent.
     for (var node : live) node.transfer(snapshots);
     for (var node : live) node.finishWirelessTick();
+    WirelessBeamSync.publish(server, live);
   }
 }

@@ -1365,6 +1365,7 @@
   "ic2.wireless.status.full": "Receiver buffer full",
   "ic2.wireless.status.no_energy": "Waiting for input energy",
   "ic2.wireless.status.transmitting": "Transmitting",
+  "ic2.wireless.status.supplying": "Supplying power",
   "ic2.wireless_power_coil": "Tesla Remote Power Coil",
   "item.ic2.wireless_power_coil": "Tesla Remote Power Coil",
   "block.ic2.wireless_power_coil": "Tesla Remote Power Coil",

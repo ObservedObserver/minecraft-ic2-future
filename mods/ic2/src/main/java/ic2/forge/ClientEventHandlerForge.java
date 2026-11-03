@@ -17,6 +17,18 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 
 public final class ClientEventHandlerForge {
   @SubscribeEvent
+  public void extractWirelessBeams(
+      net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent event) {
+    ic2.core.block.wireless.WirelessBeamRenderer.extract(event);
+  }
+
+  @SubscribeEvent
+  public void submitWirelessBeams(
+      net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent event) {
+    ic2.core.block.wireless.WirelessBeamRenderer.submit(event);
+  }
+
+  @SubscribeEvent
   public void receiveRecipes(net.neoforged.neoforge.client.event.RecipesReceivedEvent event) {
     ic2.core.proxy.SideProxyClient.acceptRecipes(event.getRecipeMap());
   }
@@ -69,6 +81,7 @@ public final class ClientEventHandlerForge {
 
   @SubscribeEvent
   public void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+    ic2.core.block.wireless.WirelessBeamRenderer.clear();
     // More reliable than PlayerLoggedOutEvent when leaving a dedicated server.
     EventHandlerClient.onDisconnect();
   }

@@ -20,6 +20,14 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.sound.SoundEngineLoadEvent;
 
 public final class ClientModEventHandlerForge {
+  @SubscribeEvent
+  public void onClientPayloads(
+      net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent event) {
+    event.register(
+        ic2.core.block.wireless.WirelessBeamPayload.TYPE,
+        (payload, context) -> ic2.core.block.wireless.WirelessBeamRenderer.receive(payload));
+  }
+
   private static <
           T extends BlockEntity,
           S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>

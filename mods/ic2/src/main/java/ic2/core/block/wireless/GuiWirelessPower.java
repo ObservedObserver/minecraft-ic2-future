@@ -100,13 +100,13 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
         42,
         23,
         Component.translatable("ic2.wireless.buffer", num(b.stored), "8192").getString());
-    line(g, 42, 35, tr("status." + b.status));
+    line(g, 42, 35, tr("status." + b.displayStatus));
     line(g, 8, 51, Component.translatable("ic2.wireless.upstream", b.upstreamDisplay).getString());
     line(
         g,
         8,
         64,
-        tr("status." + b.upstreamStatus)
+        tr("status." + b.upstreamVisualStatus)
             + "  "
             + Component.translatable("ic2.wireless.range", num(b.upstreamDistance), b.range)
                 .getString());
@@ -119,7 +119,7 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
         g,
         8,
         92,
-        tr("status." + b.downstreamStatus)
+        tr("status." + b.downstreamVisualStatus)
             + "  "
             + Component.translatable("ic2.wireless.range", num(b.downstreamDistance), b.range)
                 .getString());
