@@ -42,8 +42,8 @@ def gradle(target, tasks, extra):
 def check():
     lock = json.loads((ROOT / "pack/mods.lock.json").read_text())
     assert lock["minecraft"] == "26.3" and lock["neoforge"] == "26.3.0.83"
-    assert len(lock["mods"]) == 8
-    assert len({m["file"] for m in lock["mods"]}) == 8
+    assert len(lock["mods"]) > 0
+    assert len({m["file"] for m in lock["mods"]}) == len(lock["mods"])
     for target, project in PROJECTS.items():
         for name in ["build.gradle", "settings.gradle", "gradlew", "gradle/wrapper/gradle-wrapper.jar"]:
             assert (project / name).is_file(), (target, name)
@@ -57,7 +57,7 @@ def check():
                 continue
             json.loads(source.read_text(encoding="utf-8"))
             parsed += 1
-    print(f"Workspace checks passed; {parsed} JSON files parsed, 8 release mods locked.")
+    print(f"Workspace checks passed; {parsed} JSON files parsed, {len(lock['mods'])} release mods locked.")
 
 
 def verify_release(location):
@@ -83,7 +83,7 @@ def verify_release(location):
             if not file.is_file():
                 raise SystemExit(f"Missing release artifact: {file}")
             verify(file.read_bytes(), str(file), mod["sha256"])
-    print("All 8 JARs match the recorded delivery. Rebuilt JARs may have different hashes.")
+    print(f"All {len(lock['mods'])} JARs match the recorded delivery. Rebuilt JARs may have different hashes.")
 
 
 def main():

@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## Iris 兼容包局域网交付，2026-11-03
+
+按用户要求交付十模组客户端包，使用已验证的暮色 local6、Iris 1.11.7、Sodium 0.9.3-beta.1，原七个其他模组保持字节不变。保留许可和安装说明，Complementary 通过官方入口或随包 Windows 校验下载脚本安装。ZIP/JAR 校验及本机 LAN 地址完整 HTTP 下载核对通过；当前清单更新，旧 local21 清单归档。详见 [交付记录](verification/pack-iris-local6/README.md)。
+
 ## 暮色 Iris 兼容 local6，2026-11-03
 
 修复 Iris 包装模型准备方法后，暮色头部隐藏 ASM 无法找到原始动画调用而启动崩溃的问题。沿同类普通调用与动态 lambda 方法句柄找到唯一原方法体，保留动画后隐藏、渲染后恢复顺序。完整构建、85 项暮色 JUnit、72 项独立验证通过；完整十模组候选搭配 Iris 1.11.7、Sodium 0.9.3-beta.1 和 Complementary Reimagined r5.9.3，在实际客户端新世界与暮色维度启用／关闭光影通过。macOS 自动探针验收，Windows 和完整玩法仍未验收。见 [验证记录](verification/iris-compat-local6/README.md)。

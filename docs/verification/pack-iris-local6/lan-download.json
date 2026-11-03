@@ -1,0 +1,9 @@
+{
+  "url": "http://192.168.1.5:8778/Minecraft26.3-IC2local21-TFlocal6-Iris.zip",
+  "http_status": 200,
+  "content_length": 52441308,
+  "downloaded_bytes": 52441308,
+  "sha256": "5ad2aab250357a2ee578cea2c855a2e7aee7b2e00ad1fffebf118115f559381d",
+  "verified": true,
+  "scope": "Full HTTP download via current LAN IPv4 on hosting Mac; Windows peer reachability not tested."
+}

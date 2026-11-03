@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-NeoForge-TF-local5-IC2R-local21-TeaCraft1.4.19-JEI-Xaero-IPN.zip",
+  "package": "Minecraft26.3-IC2local21-TFlocal6-Iris.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,6 +15,11 @@
       "sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913"
     },
     {
+      "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
+      "bytes": 2804761,
+      "sha256": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93"
+    },
+    {
       "file": "mods/jei-26.3-neoforge-31.16.0.90.jar",
       "bytes": 4738735,
       "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133"
@@ -25,14 +30,19 @@
       "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c"
     },
     {
+      "file": "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+      "bytes": 1209577,
+      "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
+    },
+    {
       "file": "mods/tea-craft-neoforge-26.3-1.4.19.jar",
       "bytes": 761391,
       "sha256": "7f1cf5386b9244d9c75771aa20ae3f0a584c36a4d32b615917bc59854a231ee4"
     },
     {
-      "file": "mods/twilightforest-26.3-4.9-local.5.jar",
-      "bytes": 26377115,
-      "sha256": "329d3ccf6477163e5cdc3a18f899e46555c9d3767fb69c74e5894f7e844f20d9"
+      "file": "mods/twilightforest-26.3-4.9-local.6-universal.jar",
+      "bytes": 26378807,
+      "sha256": "676e35831d49fc5b91e7748a2c5f717ed70afc9d83d295ebf8481078e94bf279"
     },
     {
       "file": "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
@@ -254,6 +264,20 @@
         ],
         "dependencies": []
       }
+    },
+    {
+      "project": "iris",
+      "version": "1.11.7+26.3-neoforge",
+      "url": "https://modrinth.com/mod/iris/version/Ag5S66CF",
+      "source_url": "https://github.com/IrisShaders/Iris",
+      "license": "LGPL-3.0-only"
+    },
+    {
+      "project": "sodium",
+      "version": "mc26.3-0.9.3-beta.1-neoforge",
+      "url": "https://modrinth.com/mod/sodium/version/SS023RVV",
+      "source_url": "https://github.com/CaffeineMC/sodium",
+      "license": "PolyForm-Shield-1.0.0"
     }
   ],
   "teacraft": {
@@ -265,10 +289,18 @@
   },
   "source_versions": {
     "ic2": "26.3.0-local.21",
-    "twilightforest": "4.9-local.5"
+    "twilightforest": "4.9-local.6"
   },
-  "scope": "Local client trial pack, 2026-11-01; IC2 built from current source, seven unchanged JARs verified against local17 delivery.",
-  "source_commit": "b4bc6d6e",
-  "release_date": "2026-11-01",
-  "package_sha256": "ca15964c7d7bb94ef40d166a52f09f29648d4c311edc3a4ee46b648fbc2d9c1d"
+  "scope": "Ten-mod client shader compatibility trial; local LAN delivery.",
+  "source_commit": "4eead11a",
+  "release_date": "2026-11-03",
+  "shader": {
+    "bundled": false,
+    "version": "r5.9.3",
+    "file": "ComplementaryReimagined_r5.9.3.zip",
+    "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/Bqen1mJX/ComplementaryReimagined_r5.9.3.zip",
+    "sha256": "fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38",
+    "reason": "Complementary license 1.2.d prohibits direct file upload redistribution."
+  },
+  "package_sha256": "5ad2aab250357a2ee578cea2c855a2e7aee7b2e00ad1fffebf118115f559381d"
 }
