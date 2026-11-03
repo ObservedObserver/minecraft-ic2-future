@@ -37,6 +37,6 @@
 4. 实际客户端分别验证光影开启、光影关闭、资源包开关；确认游戏逻辑光照不变，不引入额外刷怪机制变化。
 5. 用户确认视觉后，再单独评估机器工作指示灯、能量晶体、无线线圈等。动态机器状态和特殊模型逐项核对，不承诺单个通用规则覆盖所有物品。
 
-当前已完成最简单 ID 登记方案的隔离预览，不必重编译 IC2。后续按用户对预览的反馈接入，暂不扩大到资源包或其他物品。
+当前已完成最简单 ID 登记方案的隔离预览，不必重编译 IC2。用户已接受预览，现按此方案定版，见 [小更新交付](../verification/ic2-ore-glow-release/README.md)。暂不扩大到资源包或其他物品。
 
 参考：[Complementary 官方方块材质表](https://github.com/ComplementaryDevelopment/ComplementaryReimagined/blob/main/shaders/block.properties)、[官方选项说明](https://github.com/ComplementaryDevelopment/ComplementaryReimagined/blob/main/shaders/lang/en_US.lang)、[Iris PBR 标准](https://shaders.properties/current/how-to/pbr_standards/)。具体选项以本机 r5.9.3 ZIP 核对结果为准，在线 main 分支可能继续变化。

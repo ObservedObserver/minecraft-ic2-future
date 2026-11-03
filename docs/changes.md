@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## IC2 矿石光影登记定版，2026-11-03
+
+用户接受六种矿石的午夜光影预览，正式采用 Complementary r5.9.3 模组矿石 ID 登记方案，不改 IC2 程序或真实光照。提供本地生成光影副本的 Windows 脚本及手动步骤，独立小更新已通过局域网完整下载校验。Windows 脚本尚未实机执行，渲染效果沿用已确认的客户端预览证据。见 [交付记录](verification/ic2-ore-glow-release/README.md)。
+
 ## TeaCraft 成熟茶树右键修复 local1，2026-11-03
 
 引入锁定 TeaCraft 源码与原非商业许可，完整构建 `1.4.19-local.1`。非剪刀交互返回 `TRY_WITH_EMPTY_HAND`，恢复成熟树空手采叶；剪刀分枝、未成熟拒绝、采叶数量、产地与计时不变。13 项原生回归及最终 JAR 回归通过，同套旧版在 3 个采叶用例失败。十模组 macOS 客户端实际鼠标采叶、剪刀分枝及关闭重启核对通过。提供独立替换 JAR，未重打整合包或改变历史锁定清单。见 [验证记录](verification/teacraft-harvest-local1/README.md)。

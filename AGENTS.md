@@ -60,6 +60,8 @@ local20 增加单台中继，通用机座在 TX/RX/RELAY 三态间切换；中�
 
 无线输电美术源在 `mods/ic2/art/wireless-power`，生产资源在 `mods/ic2/src/main/resources/assets/ic2`；1 种功能方块与 4 种内核物品，不把评审的 21 套展示物品全注册为机器。风格见 [美术规范](docs/design/wireless-power-art/style-guide.md)：厚紧凑机座、纤细黑轴、三层嵌套绕组、45° 转角、内高外低 22.5° 上表面、可见黑轴间隔、少量粗像素色块和窄高光。铜款与空机座字节冻结，扩展款不反向改铜款。`python3 tools/wireless_power_assets.py build/check` 管理美术源，后续变动应检查生产资源是否同步。美术迭代仍优先 Dev Server，自查明显偏差后再交付；功能验收使用实际游戏。local19 的本次检查范围见 [验证记录](docs/verification/wireless-power-local19/README.md)。
 
+IC2 矿石光影于 2026-11-03 确认采用简单登记方案：Complementary Reimagined r5.9.3 的模组矿石列表加入普通／深板岩铅、锡、铀六个 ID，IntegratedPBR+、发光开启、强度 1.00。不增加真实光照，不制作额外发光贴图；后续未经确认不扩大到其他物品。夜景证据及本地安装小更新见 `docs/verification/ic2-ore-glow-preview`、`docs/verification/ic2-ore-glow-release`。
+
 ### 暮色森林
 
 | 阶段 | 已落地的工作与维护重点 |
