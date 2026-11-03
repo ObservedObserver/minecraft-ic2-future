@@ -1,0 +1,51 @@
+[
+  {
+    "case": "ripe_empty_dispatch",
+    "age_before": 3,
+    "age_after": 3,
+    "result": "Pass[]",
+    "shears_damage": 0,
+    "inventory": []
+  },
+  {
+    "case": "ripe_stick_dispatch",
+    "age_before": 3,
+    "age_after": 3,
+    "result": "Pass[]",
+    "shears_damage": 0,
+    "inventory": [
+      "1 minecraft:stick"
+    ]
+  },
+  {
+    "case": "ripe_shears_dispatch",
+    "age_before": 3,
+    "age_after": 0,
+    "result": "Success[swingSource\u003dPREDICTED, itemContext\u003dItemContext[wasItemInteraction\u003dtrue, heldItemTransformedTo\u003dnull]]",
+    "shears_damage": 1,
+    "inventory": [
+      "1 minecraft:shears",
+      "2 teacraft:tea_bush"
+    ]
+  },
+  {
+    "case": "tree_shears_dispatch",
+    "age_before": 2,
+    "age_after": 2,
+    "result": "Pass[]",
+    "shears_damage": 0,
+    "inventory": [
+      "1 minecraft:shears"
+    ]
+  },
+  {
+    "case": "ripe_empty_direct_control",
+    "age_before": 3,
+    "age_after": 2,
+    "result": "Success[swingSource\u003dPREDICTED, itemContext\u003dItemContext[wasItemInteraction\u003dtrue, heldItemTransformedTo\u003dnull]]",
+    "shears_damage": 0,
+    "inventory": [
+      "3 teacraft:fresh_leaf_temperate"
+    ]
+  }
+]

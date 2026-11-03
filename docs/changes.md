@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## TeaCraft 成熟茶树交互核查，2026-11-03
+
+确认随包 1.4.19 非剪刀交互返回 `PASS`，截断当前游戏通向采叶方法的回退，成熟树空手右键因此无效。使用哈希一致 JAR 的隔离专服，经真实交互分发复现；剪刀分枝正常，直接调用采叶方法也正常。本轮仅检查并记录，未修复第三方模组或重打包。见 [核查与运行结果](verification/teacraft-interaction-audit/README.md)。
+
 ## Iris 兼容包局域网交付，2026-11-03
 
 按用户要求交付十模组客户端包，使用已验证的暮色 local6、Iris 1.11.7、Sodium 0.9.3-beta.1，原七个其他模组保持字节不变。保留许可和安装说明，Complementary 通过官方入口或随包 Windows 校验下载脚本安装。ZIP/JAR 校验及本机 LAN 地址完整 HTTP 下载核对通过；当前清单更新，旧 local21 清单归档。详见 [交付记录](verification/pack-iris-local6/README.md)。

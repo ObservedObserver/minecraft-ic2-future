@@ -2,6 +2,8 @@
 
 核查日期：2026-11-01。仓库基线提交 `c5b6ba94`，开工工作树干净。本次只核查并记录，不修改模组或玩家存档。
 
+2026-11-03 补充：下文“空手右键采叶”描述的是方法内预期行为。实际随包 1.4.19 的右键分发被 `useItemOn` 的 `PASS` 截断，成熟树空手无法采叶；成熟树剪刀分枝已在隔离服务端验证正常。见 [交互缺陷核查](../teacraft-interaction-audit/README.md)。
+
 ## 版本与证据
 
 从当前 `.local/releases/` 的 local21 八模组 ZIP 中提取 TeaCraft，确认 `tea-craft-neoforge-26.3-1.4.19.jar` 的 SHA-256 为 `7f1cf5386b9244d9c75771aa20ae3f0a584c36a4d32b615917bc59854a231ee4`，与 `pack/mods.lock.json` 一致。上游锁定提交为 `cc4bc481463ebf3a497dfdec388a810e3e473605`。
