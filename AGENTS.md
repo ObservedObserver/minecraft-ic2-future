@@ -93,6 +93,8 @@ IC2 矿石光影于 2026-11-03 确认采用简单登记方案：Complementary Re
 
 TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导致成熟茶树空手采叶无法进入 `useWithoutItem` 的缺陷，改为 `TRY_WITH_EMPTY_HAND`。剪刀分枝与未成熟拒绝保持原逻辑，采叶数量、产地和成熟计时不变。来源及原自定义非商业许可保留在 `mods/teacraft`，构建与测试使用 `./dev build teacraft`、`./dev gametest teacraft`；独立 `src/gameTest` 不进入生产 JAR。后续测试须经过游戏交互分发，直接调用采叶方法不能覆盖该缺陷。历史复现见 [交互记录](docs/verification/teacraft-interaction-audit/README.md)。最新完整包和当前锁定清单已纳入 local1，并与 IC2 local23 一起验证采叶、剪刀分枝和保存重启；旧包保持历史原样。
 
+用户计划持续向 TeaCraft 上游提交多个 PR。独立上游仓库在同级 `../tea-craft`，它与本仓库 `mods/teacraft` 分别维护；逐问题使用 `../tea-craft-prs/<问题>` 工作树。流程、issue／PR 草稿和首个最小补丁见 [上游贡献说明](docs/upstream/teacraft/README.md)。每个独立修复从作者最新 `main` 出发，不能把整合包首次导入提交或本地构建配置整批提交给作者。2026-11-03 准备时独立仓库的 `origin` 仍指向作者，线上 fork／issue／PR 尚未创建；后续发布前应复核实际远端和状态，不把准备稿写成已发布。
+
 ## 每次开发的流程
 
 1. **确定范围和预期。** 先分清原有机制、用户定制、迁移遗漏和新功能。核对源码与用户实际使用 JAR/整合包的版本和 SHA-256，避免审查了一个版本却测试另一个。已授权的修复继续完成，新增概率、配方或能力不要自行扩大范围。

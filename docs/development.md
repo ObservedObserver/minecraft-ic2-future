@@ -79,3 +79,5 @@ git log --oneline -- mods/ic2
 ## 茶工艺维护工程
 
 `./dev build teacraft` 完整编译 TeaCraft 本地维护版；`./dev gametest teacraft` 加载独立 `src/gameTest` 测试模组并检查 `teacraft:*` XML 报告；`./dev client teacraft` 启动隔离开发客户端。生产 JAR 不含该测试源码集。来源、许可和安装方式见 [TeaCraft 说明](../mods/teacraft/README.md)。
+
+持续向 TeaCraft 作者报告问题和提交 PR 时，使用独立上游仓库与每个修复自己的工作树，见 [上游贡献流程](upstream/teacraft/README.md)。整合包首次源码导入提交不直接提交给作者；通用修复验证后按补丁同步回本目录。

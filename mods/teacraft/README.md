@@ -15,3 +15,5 @@
 产物为 `build/libs/tea-craft-neoforge-26.3-1.4.19-local.1.jar`。放入实例时移除旧 TeaCraft JAR，一个实例只留一个版本。保留其他模组与玩家存档。
 
 交互回归放在独立 `src/gameTest`，通过真实 `ServerPlayerGameMode.useItemOn` 检查采叶、分枝、耐久、产地、背包满、重复点击、未成熟状态及重新计时。它们不会进入生产 JAR。测试 XML 为 `build/reports/gametest.xml`；统一入口检查 `teacraft:*` 测试及失败情况。
+
+持续贡献给作者时，使用 [上游贡献流程](../../docs/upstream/teacraft/README.md) 中的独立 Git 仓库和逐问题工作树；当前目录继续用于整合包组合维护。
