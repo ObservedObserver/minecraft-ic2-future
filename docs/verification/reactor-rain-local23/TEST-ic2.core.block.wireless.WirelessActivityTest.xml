@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ic2.core.block.wireless.WirelessActivityTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-03T16:11:02.329Z" hostname="ElwynnMac.local" time="0.006">
+  <properties/>
+  <testcase name="twoSecondHoldThenHalfSecondSmoothFade()" classname="ic2.core.block.wireless.WirelessActivityTest" time="0.004"/>
+  <testcase name="alternatingFullAndTransferNeverFlickers()" classname="ic2.core.block.wireless.WirelessActivityTest" time="0.0"/>
+  <testcase name="invalidLinksClearImmediatelyAndReconnectionDoesNotReviveActivity()" classname="ic2.core.block.wireless.WirelessActivityTest" time="0.001"/>
+  <testcase name="rePairAndReloadForgetOldTransferButANewTransferRenewsHold()" classname="ic2.core.block.wireless.WirelessActivityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

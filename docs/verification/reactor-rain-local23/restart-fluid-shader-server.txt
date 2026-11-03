@@ -1,0 +1,3 @@
+height=155
+rainingUnder=false
+rainingOutside=true

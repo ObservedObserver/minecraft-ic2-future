@@ -72,6 +72,7 @@ public final class Ic2GameTests {
     PumpGameTests.class,
     QuantumSuitGameTests.class,
     ReactorGameTests.class,
+    ReactorRoofGameTests.class,
     RubberLeavesGameTests.class,
     ScrapBoxGameTests.class,
     SteamBoilerCalcificationGameTests.class,

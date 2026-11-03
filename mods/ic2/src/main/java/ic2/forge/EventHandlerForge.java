@@ -123,8 +123,9 @@ public final class EventHandlerForge {
   @SubscribeEvent
   public void onChunkLoad(ChunkEvent.Load event) {
     ChunkAccess chunk = event.getChunk();
-    if (chunk instanceof LevelChunk) {
-      EventHandler.onChunkLoad((LevelChunk) chunk);
+    if (chunk instanceof LevelChunk levelChunk) {
+      ic2.core.block.reactor.ReactorRoofHeightmaps.repairLoadedChunk(levelChunk);
+      EventHandler.onChunkLoad(levelChunk);
     }
   }
 

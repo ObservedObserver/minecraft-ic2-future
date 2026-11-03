@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "ic2:reactor_vessel",
+    "ic2:reactor_access_hatch",
+    "ic2:reactor_fluid_port",
+    "ic2:reactor_redstone_port"
+  ]
+}

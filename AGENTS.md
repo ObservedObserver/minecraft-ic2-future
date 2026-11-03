@@ -62,6 +62,8 @@ local20 增加单台中继，通用机座在 TX/RX/RELAY 三态间切换；中�
 
 local22 按用户确认增加无线连接光束：铜橙、金黄、复合红、兰波顿蓝。每条边传输后保持 40 tick，再用 10 tick 平滑降为待机暗线；机座灯和 GUI 的“供电中”保持 40 tick，上下游独立计时。满缓存间歇补电不应使显示逐 tick 闪烁。原始状态和瞬时流量仍可诊断，活动计时仅用于显示、不得影响 EU 结算或写入 NBT；停机、断链、离线等清除对应活动。客户端绘制相机 128 格内的线段，不依赖两端同时在客户端加载，不加载沿途区块。光束纹理由 `python3 tools/wireless_beam_assets.py build/check` 管理，不改 art-v12 冻结模型。12 项 JUnit、634 项原生回归及当前光影客户端、GUI、保存重启记录见 [local22 验证](docs/verification/wireless-beams-local22/README.md)，历史整合包清单仍为 local21。
 
+local23 修复压力容器及访问／流体／红石三个接口漏雨，限定补入 `minecraft:blocks_motion_in_heightmap`。旧区块保存的高度图不会因补标签自动重算，因此服务端加载含这四种方块的区块时，按区段调色板筛选，定向抬高被遗漏的雨雪高度并通知保存；不改方块或方块实体，不降低已有高度，不加载邻块。不能只测试新放置屋顶就宣称旧存档已修复。638 项原生回归、12 项 JUnit 和当前 Complementary 光影下旧世界升级、保存重启证据见 [local23 验证](docs/verification/reactor-rain-local23/README.md)。不扩展到其他方块或所有高度图，历史整合包清单仍为 local21。
+
 IC2 矿石光影于 2026-11-03 确认采用简单登记方案：Complementary Reimagined r5.9.3 的模组矿石列表加入普通／深板岩铅、锡、铀六个 ID，IntegratedPBR+、发光开启、强度 1.00。不增加真实光照，不制作额外发光贴图；后续未经确认不扩大到其他物品。夜景证据及本地安装小更新见 `docs/verification/ic2-ore-glow-preview`、`docs/verification/ic2-ore-glow-release`。
 
 ### 暮色森林

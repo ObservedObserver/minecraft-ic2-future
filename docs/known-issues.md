@@ -2,7 +2,7 @@
 
 ## IC2 压力容器雨线穿透
 
-2026-11-03 原生对照确认，当前 local22 的核反应堆压力容器及访问、流体、红石接口未进入 26.3 的 `minecraft:blocks_motion_in_heightmap` 标签。完整实心屋顶被雨雪渲染所用高度图忽略，属于迁移适配遗漏。屋顶中心的天空光和 `isRainingAt` 对照仍正常阻止实际淋雨，不能将雨线穿模直接等同于角色被判定淋雨。本轮未修复，未进行客户端或光影画面复现。见[核查记录](verification/reactor-vessel-rain-audit/README.md)。
+local22 及此前版本的核反应堆压力容器和访问、流体、红石接口遗漏 26.3 的 `minecraft:blocks_motion_in_heightmap` 标签。2026-11-03 已在 local23 补齐，并定向校正旧区块保存的高度图。当前 Complementary 光影下四种旧屋顶及保存重启已验证，普通/OIT 路径也通过；历史交付包仍需替换 IC2 JAR 才包含修复。见[local23 验证](verification/reactor-rain-local23/README.md)及[原始核查](verification/reactor-vessel-rain-audit/README.md)。其他光影、Windows 和其他 IC2 方块未由本次验收覆盖。
 
 ## 暮色森林独立服务器启动
 

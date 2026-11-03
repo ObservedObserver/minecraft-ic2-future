@@ -1,0 +1,16 @@
+block=reactor_fluid_port
+pack=Complementary-r5.9.3-IC2-ore-preview
+active=true
+fallback=false
+error=Optional.empty
+rain=1.0
+oit=false
+camera=(6.5, 151.61999988555908, 0.5)
+roofY=154
+clientHeight=150
+clientRainingUnder=false
+clientRainingOutside=true
+rainColumns=441
+columnsOverRoof=81
+columnsBelowRoof=81
+production=file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/reactor-rain-local23/client/mods/ic2-neoforge-26.3.0-local.22.jar
