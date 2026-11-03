@@ -22,10 +22,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Pairing audit through the server's real block/item interaction dispatcher. The two audit cases
- * witness retained failed selections; update those observations if recovery changes.
- */
+/** Pairing recovery through the server's real block/item interaction dispatcher. */
 public final class WirelessPairingGameTests {
   private static final String EMPTY = "gametest/empty3x3x3";
   private static final BlockPos A = new BlockPos(0, 1, 0);
@@ -108,7 +105,7 @@ public final class WirelessPairingGameTests {
   }
 
   @GameTest(template = EMPTY)
-  public static void missingSourceAuditRecoversBySneakingWithoutReplacingRelay(GameTestHelper h) {
+  public static void missingSourceClearsSelectionAndNextClickCanStartAgain(GameTestHelper h) {
     node(h, A, Mode.TX);
     var r = node(h, R, Mode.RELAY);
     var b = node(h, B, Mode.RX);
@@ -116,16 +113,8 @@ public final class WirelessPairingGameTests {
     click(h, p, A);
     var saved = selection(p);
     h.setBlock(A, Blocks.AIR);
-    for (var pos : List.of(R, B, R)) {
-      h.assertTrue(click(h, p, pos) == InteractionResult.FAIL, "missing source blocks retry");
-      h.assertValueEqual(selection(p), saved, "audit: failed selection is retained");
-    }
-    p.gameMode.useItem(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND);
-    h.assertValueEqual(selection(p), saved, "audit: air use does not clear wireless selection");
-    p.setShiftKeyDown(true);
-    click(h, p, R);
-    p.setShiftKeyDown(false);
-    h.assertFalse(selection(p).contains("identity"), "sneak click clears failed selection");
+    h.assertTrue(click(h, p, R) == InteractionResult.FAIL, "missing source rejects pair");
+    h.assertFalse(selection(p).contains("identity"), "failed pair clears old selection");
     click(h, p, R);
     click(h, p, B);
     r.stored = 32;
@@ -135,7 +124,7 @@ public final class WirelessPairingGameTests {
   }
 
   @GameTest(template = EMPTY)
-  public static void unloadedSelectionAuditDoesNotLoadChunksAndResetKeepsExistingLink(
+  public static void unloadedSelectionClearsWithoutLoadingChunksAndKeepsExistingLink(
       GameTestHelper h) {
     var a = node(h, A, Mode.TX);
     var r = node(h, R, Mode.RELAY);
@@ -150,25 +139,47 @@ public final class WirelessPairingGameTests {
     saved.putString("dimension", h.getLevel().dimension().identifier().toString());
     saved.putLong("pos", far.asLong());
     saved.putString("identity", "unloaded-pairing-audit-fixture");
-    CustomData.update(
-        DataComponents.CUSTOM_DATA,
-        p.getMainHandItem(),
-        tag -> tag.put("wirelessTarget", saved.copy()));
     for (var pos : List.of(B, A, R)) {
+      CustomData.update(
+          DataComponents.CUSTOM_DATA,
+          p.getMainHandItem(),
+          tag -> tag.put("wirelessTarget", saved.copy()));
       h.assertTrue(click(h, p, pos) == InteractionResult.FAIL, "offline source blocks retries");
-      h.assertValueEqual(selection(p), saved, "audit: unavailable source selection persists");
+      h.assertFalse(selection(p).contains("identity"), "unavailable selection cleared");
       h.assertFalse(h.getLevel().hasChunkAt(far), "pairing must not load source chunk");
     }
-    p.setShiftKeyDown(true);
-    click(h, p, R);
-    p.setShiftKeyDown(false);
-    h.assertFalse(selection(p).contains("identity"), "reset works with unavailable source");
+    h.assertFalse(selection(p).contains("identity"), "no manual reset required");
     click(h, p, R);
     click(h, p, B);
     a.stored = 32;
     WirelessPowerNetwork.tickNodes(h.getLevel(), List.of(a, r, b));
     WirelessPowerNetwork.tickNodes(h.getLevel(), List.of(a, r, b));
     h.assertTrue(Math.abs(b.stored - 20.48) < 1e-8, "reset preserves relay upstream link");
+    h.succeed();
+  }
+
+  @GameTest(template = EMPTY)
+  public static void rejectedPairAndAirCancelPermitImmediateRetry(GameTestHelper h) {
+    var a = node(h, A, Mode.TX);
+    var r = node(h, R, Mode.RELAY);
+    var b = node(h, B, Mode.RX);
+    var p = player(h);
+    click(h, p, A);
+    click(h, p, A);
+    h.assertFalse(selection(p).contains("identity"), "self-pair failure clears selection");
+    click(h, p, R);
+    p.gameMode.useItem(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND);
+    h.assertFalse(selection(p).contains("identity"), "air use cancels wireless selection");
+    click(h, p, A);
+    b.coreSlot.put(0, new ItemStack(Ic2Items.WIRELESS_GOLD_CORE));
+    click(h, p, B);
+    h.assertFalse(selection(p).contains("identity"), "tier failure clears selection");
+    b.coreSlot.put(0, new ItemStack(Ic2Items.WIRELESS_COPPER_CORE));
+    click(h, p, R);
+    click(h, p, B);
+    r.stored = 32;
+    WirelessPowerNetwork.tickNodes(h.getLevel(), List.of(a, r, b));
+    h.assertTrue(Math.abs(b.stored - 25.6) < 1e-8, "retry with different source succeeds");
     h.succeed();
   }
 }

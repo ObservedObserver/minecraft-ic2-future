@@ -1349,10 +1349,10 @@
   "ic2.wireless.denied": "只有设备放置者可以配置此设备。",
   "ic2.wireless.selection_cleared": "已清除无线配对选择。",
   "ic2.wireless.selected": "已选中上游，请点击下游设备。",
-  "ic2.wireless.dimension": "无线端点必须在同一维度。",
-  "ic2.wireless.selection_offline": "所选端点尚未加载。",
-  "ic2.wireless.selection_replaced": "所选端点已被替换，请重新选择。",
-  "ic2.wireless.pair_failed": "连接失败：请检查方向、端口占用、内核、距离、权限或环路。",
+  "ic2.wireless.dimension": "不能跨维度配对，已清除选择；请重新选择上游。",
+  "ic2.wireless.selection_offline": "所选上游尚未加载，已清除选择；请保持上游加载后重新配对。",
+  "ic2.wireless.selection_replaced": "所选端点已被替换，已清除选择；请重新选择上游。",
+  "ic2.wireless.pair_failed": "连接失败，已清除选择；请检查方向、端口、内核、距离、权限或环路，再重新选择上游。",
   "ic2.wireless.paired": "无线输电端点已配对。",
   "ic2.wireless.status.disabled": "已关闭",
   "ic2.wireless.status.no_core": "缺少内核",
@@ -1387,5 +1387,9 @@
   "ic2.wireless.downstream": "下游：%s",
   "ic2.wireless.unlink_up": "解除上游",
   "ic2.wireless.unlink_down": "解除下游",
-  "ic2.wireless.select_source": "请先选择发送端或中继。"
+  "ic2.wireless.select_source": "请先选择发送端或中继。",
+  "ic2.wireless.selection_missing": "所选位置已无线圈，已清除选择；请重新选择上游。",
+  "ic2.wireless.loading_on": "本站区块常载：开启",
+  "ic2.wireless.loading_off": "本站区块常载：关闭",
+  "ic2.wireless.loading_hint": "仅维持本机所在区块运行，不耗电；断电、停机仍保持，关闭此开关或拆除后释放。"
 }

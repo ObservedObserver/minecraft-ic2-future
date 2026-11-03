@@ -29,6 +29,10 @@ public class ItemFrequencyTransmitter extends Item {
       @NotNull Level world, @NotNull Player player, @NotNull InteractionHand hand) {
     ItemStack stack = StackUtil.get(player, hand);
     if (IC2.sideProxy.isSimulating()) {
+      if (ic2.core.block.wireless.WirelessPairing.clearSelection(stack)) {
+        IC2.sideProxy.messagePlayer(player, "ic2.wireless.selection_cleared");
+        return InteractionResults.withStack(InteractionResult.SUCCESS, stack);
+      }
       CompoundTag nbtData = StackUtil.getOrCreateNbtData(stack);
       boolean hadJustSet = nbtData.getBooleanOr("targetJustSet", false);
       if (nbtData.getBooleanOr("targetSet", false) && !hadJustSet) {
@@ -51,7 +55,8 @@ public class ItemFrequencyTransmitter extends Item {
     Player player = context.getPlayer();
     BlockPos pos = context.getClickedPos();
     InteractionHand hand = context.getHand();
-    if (world.getBlockEntity(pos) instanceof ic2.core.block.wireless.TileEntityWirelessPower wireless) {
+    if (world.getBlockEntity(pos)
+        instanceof ic2.core.block.wireless.TileEntityWirelessPower wireless) {
       return ic2.core.block.wireless.WirelessPairing.use(context, wireless);
     }
     if (player == null) {

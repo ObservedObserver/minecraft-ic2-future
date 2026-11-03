@@ -64,22 +64,22 @@ public final class WirelessRelayGameTests {
   }
 
   @GameTest(template = EMPTY)
-  public static void relayHasIndependentInputOutputBudgetsAndNoLocalIO(GameTestHelper h) {
+  public static void relayHasIndependentWirelessBudgetsAndLocalOutput(GameTestHelper h) {
     var n = chain(h);
     n.get(0).stored = 100;
     n.get(1).stored = 100;
     var relay = n.get(1);
     near(h, relay.injectEnergy(Direction.DOWN, 100, 32), 100, "reject local input");
-    near(h, relay.getOfferedEnergy(), 0, "no local offer");
+    near(h, relay.getOfferedEnergy(), 32, "relay offers one local packet");
     relay.drawEnergy(32);
-    near(h, relay.stored, 100, "reject local draw");
+    near(h, relay.stored, 68, "local draw uses shared buffer");
     h.assertFalse(relay.acceptsEnergyFrom(null, Direction.UP), "no sink connection");
-    h.assertFalse(relay.emitsEnergyTo(null, Direction.UP), "no source connection");
+    h.assertTrue(relay.emitsEnergyTo(null, Direction.UP), "relay connects as local source");
     WirelessPowerNetwork.tickNodes(h.getLevel(), n);
     near(h, relay.received, 25.6, "receive while sending");
     near(h, relay.sent, 32, "full independent send budget");
     near(h, relay.lost, 6.4, "own outgoing loss only");
-    near(h, relay.stored, 93.6, "combined buffer");
+    near(h, relay.stored, 61.6, "local output plus wireless net balance");
     h.succeed();
   }
 

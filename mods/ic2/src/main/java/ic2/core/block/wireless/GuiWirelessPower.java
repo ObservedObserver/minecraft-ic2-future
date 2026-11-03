@@ -13,24 +13,28 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
   private long confirmUntil;
 
   public GuiWirelessPower(ContainerWirelessPower menu, Inventory inventory, Component title) {
-    super(menu, inventory, title, 320, 300);
+    super(menu, inventory, title, 320, 240);
     addElement(
-        new VanillaButton(this, 8, 166, 70, 18, b -> send(0))
+        new VanillaButton(this, 8, 120, 70, 16, b -> send(0))
             .withText(() -> tr(menu.base.mode.getSerializedName()))
             .withDisableHandler(() -> menu.base.stored == 0)
             .withTooltip("ic2.wireless.mode_hint"));
     addElement(
-        new VanillaButton(this, 84, 166, 70, 18, b -> send(1))
+        new VanillaButton(this, 84, 120, 70, 16, b -> send(1))
             .withText(() -> tr(menu.base.enabled ? "disable" : "enable")));
-    addElement(new VanillaButton(this, 160, 166, 72, 18, b -> send(2)).withText(tr("unlink_up")));
-    addElement(new VanillaButton(this, 238, 166, 74, 18, b -> send(5)).withText(tr("unlink_down")));
+    addElement(new VanillaButton(this, 160, 120, 72, 16, b -> send(2)).withText(tr("unlink_up")));
+    addElement(new VanillaButton(this, 238, 120, 74, 16, b -> send(5)).withText(tr("unlink_down")));
+    addElement(
+        new VanillaButton(this, 160, 138, 152, 16, b -> send(6))
+            .withText(() -> tr(menu.base.chunkLoading ? "loading_on" : "loading_off"))
+            .withTooltip("ic2.wireless.loading_hint"));
     addElement(
         new VanillaButton(
                 this,
                 8,
-                188,
-                304,
-                18,
+                138,
+                146,
+                16,
                 b -> {
                   long now = System.currentTimeMillis();
                   if (now < confirmUntil) {
@@ -73,8 +77,8 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
   @Override
   protected void drawBackgroundAndTitle(
       GuiGraphicsExtractor g, float delta, int mouseX, int mouseY) {
-    g.fill(leftPos, topPos, leftPos + 320, topPos + 300, 0xffbcbcbc);
-    g.fill(leftPos + 2, topPos + 2, leftPos + 318, topPos + 298, 0xffd1d1d1);
+    g.fill(leftPos, topPos, leftPos + 320, topPos + 240, 0xffbcbcbc);
+    g.fill(leftPos + 2, topPos + 2, leftPos + 318, topPos + 238, 0xffd1d1d1);
     drawXCenteredString(g, 160, 7, title, 0x303030, false);
     for (var slot : menu.slots) {
       g.fill(
@@ -98,14 +102,14 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
     line(
         g,
         42,
-        23,
+        22,
         Component.translatable("ic2.wireless.buffer", num(b.stored), "8192").getString());
-    line(g, 42, 35, tr("status." + b.displayStatus));
-    line(g, 8, 51, Component.translatable("ic2.wireless.upstream", b.upstreamDisplay).getString());
+    line(g, 42, 33, tr("status." + b.displayStatus));
+    line(g, 8, 45, Component.translatable("ic2.wireless.upstream", b.upstreamDisplay).getString());
     line(
         g,
         8,
-        64,
+        56,
         tr("status." + b.upstreamVisualStatus)
             + "  "
             + Component.translatable("ic2.wireless.range", num(b.upstreamDistance), b.range)
@@ -113,12 +117,12 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
     line(
         g,
         8,
-        79,
+        67,
         Component.translatable("ic2.wireless.downstream", b.downstreamDisplay).getString());
     line(
         g,
         8,
-        92,
+        78,
         tr("status." + b.downstreamVisualStatus)
             + "  "
             + Component.translatable("ic2.wireless.range", num(b.downstreamDistance), b.range)
@@ -126,7 +130,7 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
     line(
         g,
         8,
-        108,
+        89,
         Component.translatable(
                 "ic2.wireless.rating",
                 num(b.throughput),
@@ -136,12 +140,11 @@ public class GuiWirelessPower extends Ic2Gui<ContainerWirelessPower> {
     line(
         g,
         8,
-        121,
+        100,
         Component.translatable("ic2.wireless.flow", num(b.sent), num(b.received), num(b.lost))
             .getString());
     line(
-        g, 8, 134, Component.translatable("ic2.wireless.total_loss", num(b.totalLoss)).getString());
-    line(g, 8, 150, tr("pair_hint"));
+        g, 8, 111, Component.translatable("ic2.wireless.total_loss", num(b.totalLoss)).getString());
     super.drawForegroundLayer(g, mouseX, mouseY);
   }
 

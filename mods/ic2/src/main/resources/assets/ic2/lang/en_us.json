@@ -1349,10 +1349,10 @@
   "ic2.wireless.denied": "Only the placing player can configure this device.",
   "ic2.wireless.selection_cleared": "Wireless selection cleared.",
   "ic2.wireless.selected": "Upstream selected. Click the downstream device.",
-  "ic2.wireless.dimension": "Both endpoints must be in the same dimension.",
-  "ic2.wireless.selection_offline": "Selected endpoint is not loaded.",
-  "ic2.wireless.selection_replaced": "Selected endpoint was replaced. Select it again.",
-  "ic2.wireless.pair_failed": "Cannot link: check direction, free ports, cores, range, ownership or a cycle.",
+  "ic2.wireless.dimension": "Cannot pair across dimensions. Selection cleared; choose an upstream again.",
+  "ic2.wireless.selection_offline": "Selected upstream is not loaded. Selection cleared; keep it loaded and start again.",
+  "ic2.wireless.selection_replaced": "Selected endpoint was replaced. Selection cleared; choose an upstream again.",
+  "ic2.wireless.pair_failed": "Pairing failed; selection cleared. Check direction, ports, cores, range, permissions or cycles, then start again.",
   "ic2.wireless.paired": "Wireless endpoints linked.",
   "ic2.wireless.status.disabled": "Disabled",
   "ic2.wireless.status.no_core": "No core",
@@ -1387,5 +1387,9 @@
   "ic2.wireless.downstream": "Downstream: %s",
   "ic2.wireless.unlink_up": "Unlink input",
   "ic2.wireless.unlink_down": "Unlink output",
-  "ic2.wireless.select_source": "Select a sender or relay first."
+  "ic2.wireless.select_source": "Select a sender or relay first.",
+  "ic2.wireless.selection_missing": "Selected upstream no longer exists. Selection cleared; choose an upstream again.",
+  "ic2.wireless.loading_on": "Keep chunk loaded: ON",
+  "ic2.wireless.loading_off": "Keep chunk loaded: OFF",
+  "ic2.wireless.loading_hint": "Keeps only this node's chunk running without EU, even when unpowered or disabled. Turn this off or remove the node to release it."
 }

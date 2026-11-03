@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class ContainerWirelessPower extends ContainerFullInv<TileEntityWirelessPower> {
   public ContainerWirelessPower(int id, Inventory inventory, TileEntityWirelessPower base) {
-    super(Ic2ScreenHandlers.WIRELESS_POWER, id, inventory, base, 320, 300);
+    super(Ic2ScreenHandlers.WIRELESS_POWER, id, inventory, base, 320, 240);
     addSlot(new SlotInvSlot(base.coreSlot, 0, 16, 24));
   }
 
@@ -19,6 +19,7 @@ public class ContainerWirelessPower extends ContainerFullInv<TileEntityWirelessP
         List.of(
             "mode",
             "enabled",
+            "chunkLoading",
             "stored",
             "sent",
             "received",

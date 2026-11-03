@@ -28,6 +28,8 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   public final InvSlot coreSlot;
   public Mode mode = Mode.TX;
   public boolean enabled = true;
+  public boolean chunkLoading;
+  private boolean loadingRegistered;
   public double stored;
   public double sent, received, lost, totalLoss;
   public String status = "unpaired";
@@ -114,6 +116,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     if (!level.isClientSide()) {
       WirelessConnections.get((ServerLevel) level).register(this);
       configureGrid();
+      updateChunkLoading();
       WirelessPowerNetwork.add(this);
       setChanged();
     }
@@ -139,7 +142,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     }
     registeredTier = now;
     registeredMode = mode;
-    if (!gridRegistered && now != WirelessTier.NONE && mode != Mode.RELAY) {
+    if (!gridRegistered && now != WirelessTier.NONE) {
       EnergyNet.instance.addBlockEntityTile(this);
       gridRegistered = true;
     }
@@ -160,6 +163,28 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   protected void updateEntityServer() {
     super.updateEntityServer();
     configureGrid();
+    updateChunkLoading();
+  }
+
+  public void setChunkLoading(boolean value) {
+    if (!(level instanceof ServerLevel)) return;
+    chunkLoading = value;
+    updateChunkLoading();
+    setChanged();
+  }
+
+  private void updateChunkLoading() {
+    if (!(level instanceof ServerLevel server) || chunkLoading == loadingRegistered) return;
+    if (chunkLoading) {
+      ic2.core.ChunkLoaderLogic.updateChunkLoader(
+          server,
+          worldPosition,
+          new it.unimi.dsi.fastutil.longs.LongOpenHashSet(
+              new long[] {net.minecraft.world.level.ChunkPos.pack(worldPosition)}));
+    } else {
+      ic2.core.ChunkLoaderLogic.removeChunkLoader(server, worldPosition);
+    }
+    loadingRegistered = chunkLoading;
   }
 
   public boolean sendsWireless() {
@@ -323,7 +348,11 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   protected void onBlockBreak() {
-    if (level instanceof ServerLevel server) WirelessConnections.get(server).retire(this);
+    if (level instanceof ServerLevel server) {
+      ic2.core.ChunkLoaderLogic.removeChunkLoader(server, worldPosition);
+      loadingRegistered = false;
+      WirelessConnections.get(server).retire(this);
+    }
     super.onBlockBreak();
   }
 
@@ -348,6 +377,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
       setChanged();
     } else if (event == 2) unlink(true);
     else if (event == 5) unlink(false);
+    else if (event == 6) setChunkLoading(!chunkLoading);
     else if (event == 3 && !enabled) clearArmedUntil = level.getGameTime() + 100;
     else if (event == 4 && !enabled && level.getGameTime() <= clearArmedUntil) {
       stored = 0;
@@ -378,7 +408,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   public boolean emitsEnergyTo(IEnergyAcceptor acceptor, Direction side) {
-    return mode == Mode.RX && tier() != WirelessTier.NONE;
+    return mode != Mode.TX && tier() != WirelessTier.NONE;
   }
 
   @Override
@@ -402,14 +432,14 @@ public final class TileEntityWirelessPower extends TileEntityInventory
 
   @Override
   public double getOfferedEnergy() {
-    return mode == Mode.RX && running() && stored >= tier().packet()
+    return mode != Mode.TX && running() && stored >= tier().packet()
         ? Math.min(stored, outputRemaining())
         : 0;
   }
 
   @Override
   public void drawEnergy(double amount) {
-    if (!Double.isFinite(amount) || amount <= 0 || mode != Mode.RX) return;
+    if (!Double.isFinite(amount) || amount <= 0 || mode == Mode.TX || !running()) return;
     double drawn = Math.min(Math.min(amount, stored), outputRemaining());
     stored -= drawn;
     drawnThisTick += drawn;
@@ -475,6 +505,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
       mode = Mode.TX;
     }
     enabled = tag.getBooleanOr("enabled", true);
+    chunkLoading = tag.getBooleanOr("wirelessChunkLoading", false);
     identity = tag.getStringOr("identity", identity);
     owner = tag.getStringOr("owner", "");
     var up = WirelessConnections.Link.read(tag, "upstream");
@@ -498,6 +529,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     tag.putDouble("wirelessLoss", totalLoss);
     tag.putString("wirelessMode", mode.name());
     tag.putBoolean("enabled", enabled);
+    tag.putBoolean("wirelessChunkLoading", chunkLoading);
     tag.putString("identity", identity);
     tag.putString("owner", owner);
     WirelessConnections.Link.write(tag, "upstream", upstream);

@@ -188,8 +188,13 @@ public final class ChunkLoaderLogic {
             return;
           }
           for (BlockPos pos : new ObjectOpenHashSet<>(positions)) {
-            if (!(chunk.getBlockEntity(pos) instanceof TileEntityChunkLoader loader)
-                || !loader.getActive()) {
+            var blockEntity = chunk.getBlockEntity(pos);
+            boolean valid =
+                blockEntity instanceof TileEntityChunkLoader loader && loader.getActive()
+                    || blockEntity
+                            instanceof ic2.core.block.wireless.TileEntityWirelessPower wireless
+                        && wireless.chunkLoading;
+            if (!valid) {
               removeChunkLoader(world, pos);
             }
           }
