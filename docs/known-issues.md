@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## IC2 压力容器雨线穿透
+
+2026-11-03 原生对照确认，当前 local22 的核反应堆压力容器及访问、流体、红石接口未进入 26.3 的 `minecraft:blocks_motion_in_heightmap` 标签。完整实心屋顶被雨雪渲染所用高度图忽略，属于迁移适配遗漏。屋顶中心的天空光和 `isRainingAt` 对照仍正常阻止实际淋雨，不能将雨线穿模直接等同于角色被判定淋雨。本轮未修复，未进行客户端或光影画面复现。见[核查记录](verification/reactor-vessel-rain-audit/README.md)。
+
 ## 暮色森林独立服务器启动
 
 local5 的 `RegistrationEvents.setupPackets` 存在客户端 `ClientLevel` 类引用，在此前独立专服验证中可复现。加装或移除茶工艺均能触发，因此不能归因于茶工艺。当前完整八模组交付按客户端与集成服务器使用，不宣称支持独立专服。本次只整理仓库，没有顺手修改网络注册。

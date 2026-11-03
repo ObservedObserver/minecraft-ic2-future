@@ -1,0 +1,6 @@
+RAIN_AUDIT block=minecraft:air height=13 roofY=31 tagged=false sky=true rainingAt=true solidRender=false
+RAIN_AUDIT block=minecraft:stone height=32 roofY=31 tagged=true sky=false rainingAt=false solidRender=true
+RAIN_AUDIT block=ic2:reactor_vessel height=13 roofY=31 tagged=false sky=false rainingAt=false solidRender=true
+RAIN_AUDIT block=ic2:reactor_access_hatch height=13 roofY=31 tagged=false sky=false rainingAt=false solidRender=true
+RAIN_AUDIT block=ic2:reactor_fluid_port height=13 roofY=31 tagged=false sky=false rainingAt=false solidRender=true
+RAIN_AUDIT block=ic2:reactor_redstone_port height=13 roofY=31 tagged=false sky=false rainingAt=false solidRender=true
