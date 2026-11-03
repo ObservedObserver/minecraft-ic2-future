@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## 完整包 r1 的矿石高亮安装遗漏
+
+local23-r1 把矿石适配工具附在 ZIP 中，但主要安装流程仅复制 `mods`；矿石高亮依赖光影 ID 登记与 Iris 选择，因而不会随着 JAR 安装自动生效。此前组合验收复用了已配好的光影，不能证明新包干净安装完整。r2 已用 Windows 统一安装入口接通全部步骤，实际执行 PowerShell 安装、升级与失败回滚，并启动干净安装结果验证六种矿石夜景。Windows PowerShell 5.1 的双击／选目录界面和 Windows 渲染仍未实机验证。见 [r2 记录](verification/pack-local23-glow/README.md)。
+
 ## IC2 压力容器雨线穿透
 
 local22 及此前版本的核反应堆压力容器和访问、流体、红石接口遗漏 26.3 的 `minecraft:blocks_motion_in_heightmap` 标签。2026-11-03 已在 local23 补齐，并定向校正旧区块保存的高度图。当前 Complementary 光影下四种旧屋顶及保存重启已验证，普通/OIT 路径也通过。最新[完整整合包](verification/pack-local23/README.md)已包含修复，旧包仍有此缺陷。见[local23 验证](verification/reactor-rain-local23/README.md)及[原始核查](verification/reactor-vessel-rain-audit/README.md)。其他光影、Windows 和其他 IC2 方块未由本次验收覆盖。

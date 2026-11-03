@@ -1,0 +1,17 @@
+{
+  "all_ten_mods_unchanged": true,
+  "delivered_installer_matches_executed_installer": true,
+  "final_zip_install_passed": true,
+  "generated_shader_entries_match_rendered_clean_install": true,
+  "only_modified_shader_entry": "shaders/block.properties",
+  "powerShell": "7.6.9 macOS arm64",
+  "windows_gui_and_powershell_5_1_tested": false,
+  "shader_config": {
+    "shaderPack": "ComplementaryReimagined_r5.9.3-IC2OreGlow.zip",
+    "enableShaders": true,
+    "GLOWING_ORE_MASTER": 2,
+    "GLOWING_ORE_MULT": "1.00",
+    "RP_MODE": 1
+  },
+  "client_report": "pack=ComplementaryReimagined_r5.9.3-IC2OreGlow.zip\nactive=true\nfallback=false\nerror=Optional.empty\ntime=18000\nproduction=file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/pack-local23-glow/clean%20instance%20%E4%B8%AD%E6%96%87/mods/ic2-neoforge-26.3.0-local.23.jar\ncamera=(11.5, 104.61999988555908, 20.5)\n"
+}

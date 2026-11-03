@@ -4,7 +4,9 @@
 
 `pack/mods.lock.json` 记录当前完整十模组包：IC2 local23、TeaCraft 1.4.19-local.1、暮色 local6、Iris 1.11.7、Sodium 0.9.3-beta.1，其他五个模组保持原版本。来源、大小和 SHA-256 均锁定。
 
-2026-11-03 最新包在 `.local/releases/Minecraft26.3-Full-local23.zip`，安装、组合客户端和下载验证见 [交付记录](verification/pack-local23/README.md)。这是统一安装全部十个模组的 ZIP，不含启动器或游戏本体。旧实例整体备份旧 `mods`，放入包内完整 `mods`，不逐个挑选 JAR、不合并旧版本。Complementary 通过随包 `Install-IC2OreGlow.ps1` 从官方下载安装并保留已确认矿石发光设置，不内嵌再分发。
+2026-11-03 最新包在 `.local/releases/Minecraft26.3-Full-local23-r2.zip`，安装和干净环境验证见 [r2 交付记录](verification/pack-local23-glow/README.md)，组合玩法见 [r1 记录](verification/pack-local23/README.md)。不含启动器或游戏本体。Windows 用户解压后双击 `安装整合包.cmd` 并选择实际实例目录，统一安装十个模组、官方光影及六种矿石的高亮适配。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
+
+完整交付验证必须从解压包的安装入口执行，检查最后选中的光影、矿石 ID 和有效选项，再启动该安装结果。不能用已经适配过的光影目录证明新交付包安装完整。r1 清单归档为 `pack/history/mods-full-local23-r1.lock.json`。
 
 此前十模组 local21 光影包保持原样，旧锁定清单为 `pack/history/mods-iris-local21.lock.json`，原交付记录见 [local21 光影包](verification/pack-iris-local6/README.md)。
 

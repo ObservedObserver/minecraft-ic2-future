@@ -1,0 +1,7 @@
+pack=ComplementaryReimagined_r5.9.3-IC2OreGlow.zip
+active=true
+fallback=false
+error=Optional.empty
+time=18000
+production=file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/pack-local23-glow/clean%20instance%20%E4%B8%AD%E6%96%87/mods/ic2-neoforge-26.3.0-local.23.jar
+camera=(11.5, 104.61999988555908, 20.5)

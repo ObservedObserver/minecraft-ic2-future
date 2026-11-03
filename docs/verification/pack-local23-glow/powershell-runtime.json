@@ -1,0 +1,7 @@
+{
+  "tag": "v7.6.9",
+  "name": "powershell-7.6.9-osx-arm64.tar.gz",
+  "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.9/powershell-7.6.9-osx-arm64.tar.gz",
+  "digest": "sha256:a1c7e98ac403da4be5ba75c1c5855af272de7787a91d478c4267466fe58fc1af",
+  "bytes": 68117310
+}

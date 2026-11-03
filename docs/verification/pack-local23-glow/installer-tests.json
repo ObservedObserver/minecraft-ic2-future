@@ -1,0 +1,7 @@
+{
+  "clean_official_download": "passed",
+  "upgrade_backup_preserve_and_repeat": "passed",
+  "bad_shader_keeps_instance_unchanged": "passed",
+  "bad_mod_keeps_instance_unchanged": "passed",
+  "commit_failure_restores_mods_and_shader_settings": "passed"
+}

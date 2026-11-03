@@ -10,7 +10,7 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-2026-11-03 最新完整十模组包已统一纳入 IC2 local23 / TeaCraft 1.4.19-local.1 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1，当前 `pack/mods.lock.json` 对应此包。原十模组 IC2 local21 清单归档为 `pack/history/mods-iris-local21.lock.json`，历史八模组清单也保留。完整包、组合客户端及局域网下载校验见 [交付记录](docs/verification/pack-local23/README.md)。Complementary 因许可不直接托管，完整包已包含官方下载安装及矿石发光工具。Windows 与完整 Boss 流程仍未实测。
+2026-11-03 最新完整十模组包为 local23-r2，统一纳入 IC2 local23 / TeaCraft 1.4.19-local.1 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1，当前 `pack/mods.lock.json` 对应此包。r2 增加 Windows 双击统一安装入口，安装十个模组并从官方取得、适配和启用矿石高亮光影，不再仅随包附一个需另跑的工具。见 [r2 交付与干净安装验证](docs/verification/pack-local23-glow/README.md)，组合玩法见 [r1 记录](docs/verification/pack-local23/README.md)。原 r1 及其他历史清单保留于 `pack/history`。PowerShell 安装逻辑和干净实例夜景已在 macOS 实测，Windows 原生界面与显卡、完整 Boss 流程仍未实测。
 
 ## 已完成的定制与修复
 
@@ -152,6 +152,7 @@ TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导�
 ## 发布、磁盘和证据
 
 - **用户交付偏好：永远优先交付完整整合包。** 每次交付先汇总当前已集成模组中已完成并验收的更新，统一打成一个可整体安装的包；不能默认只给本轮修改模组的替换 JAR，漏掉其他已完成更新。单独 JAR 仅作附加选项或用户明确要求时提供。不自动加入尚未纳入整合包的独立试玩模组。局域网首页将最新完整包置顶，用户只输入 IP 和端口即可点击下载，不要求手输长文件名。
+- 用户实际游玩平台为 **Windows**。完整交付必须覆盖模组之外的必要光影适配和启用步骤；只把脚本附在 ZIP 里不等于已经安装。验收从干净解压／安装结果开始，不复用已配好的测试实例来证明新包可直接安装；Windows 界面未实测时如实标注，不能把 macOS PowerShell 通过写成 Windows 原生通过。
 - 后续发布提高对应模组版本号，历史 `pack/mods.lock.json` 哈希在新交付验证完成前保持原样。重编译哈希可能变化，不能据此直接判定逻辑变化，也不能未经核对就覆盖历史交付记录。
 - 打包时一个模组只保留一个版本，保留其他模组和许可；不混入测试探针、依赖缓存或玩家存档。按 [发布流程](docs/releases.md) 核对 ZIP 与各 JAR。局域网下载若在授权范围内，还要实际下载并核对完整字节数及 SHA-256；不沿用历史 IP 假装已托管。
 - 真实客户端测试用最终候选 JAR。临时探针不改变生产逻辑，验收后移除。记录自动探针、人工观察、单模组服务器与完整整合环境之间的区别，以及缺资源等实际限制。
