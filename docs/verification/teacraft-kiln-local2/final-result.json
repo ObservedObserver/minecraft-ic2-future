@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "final_restart",
+    "clientPresent": true,
+    "clientTicks": 0,
+    "clientFuel": 48,
+    "menuTicks": 0,
+    "serverTime": 51753,
+    "serverTicks": 0,
+    "fuel": 48,
+    "lit": false,
+    "blanks": [
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air"
+    ],
+    "outputs": [
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle",
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle"
+    ]
+  }
+]

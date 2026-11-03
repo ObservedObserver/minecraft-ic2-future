@@ -59,6 +59,8 @@ git push -u origin HEAD:codex/fix-mature-bush-harvest
 
 ## 后续每个问题的处理顺序
 
+2026-11-03 的第二个独立贡献已完成：窑炉假烧／远离返回重置 [issue #3](https://github.com/heiheids/tea-craft/issues/3) 和 [PR #4](https://github.com/heiheids/tea-craft/pull/4)，分支 `codex/fix-kiln-batch-ignition`，工作树同级 `../tea-craft-prs/kiln-batch-ignition`。PR 基于作者 `main`，与采叶修复无依赖，含四个生产文件及一个手动回归说明，不包含构建参数或本地版本。上游锁定 0.67-beta 和覆盖至 0.83 的完整构建、本地 27 项原生用例及真实客户端运行证据见[发布记录](kiln-batch-ignition/publication.md)。
+
 1. 先记录实际版本、加载器、JAR 哈希、游戏配置、复现操作及期望结果。使用 [问题记录模板](bug-template.md)。
 2. 在作者当前 `main` 核对是否仍有问题，并搜索已有 issue／PR。区分上游缺陷、整合包定制和模组冲突。
 3. 为独立根因新建 issue 和从 `upstream/main` 出发的修复分支。多个现象若确实共享根因，可以放在同一个 issue／PR；无关问题分别提交。

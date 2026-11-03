@@ -1,0 +1,134 @@
+[
+  {
+    "stage": "fuel_first_ready",
+    "clientPresent": true,
+    "clientTicks": 0,
+    "clientFuel": 64,
+    "menuTicks": 0,
+    "serverTime": 348,
+    "serverTicks": 0,
+    "fuel": 64,
+    "lit": false,
+    "blanks": [
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle",
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle"
+    ],
+    "outputs": [
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air"
+    ]
+  },
+  {
+    "stage": "stale_client_authoritative_zero",
+    "clientPresent": true,
+    "clientTicks": 9900,
+    "clientFuel": 64,
+    "menuTicks": 0,
+    "serverTime": 448,
+    "serverTicks": 0,
+    "fuel": 64,
+    "lit": false,
+    "blanks": [
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle",
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle"
+    ],
+    "outputs": [
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air"
+    ]
+  },
+  {
+    "stage": "first_running",
+    "clientPresent": true,
+    "clientTicks": 23898,
+    "clientFuel": 56,
+    "menuTicks": 23899,
+    "serverTime": 1467,
+    "serverTicks": 23898,
+    "fuel": 56,
+    "lit": true,
+    "blanks": [
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle",
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle"
+    ],
+    "outputs": [
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air"
+    ]
+  },
+  {
+    "stage": "distant",
+    "clientPresent": false,
+    "serverTime": 1567,
+    "serverTicks": 23798,
+    "fuel": 56,
+    "lit": true,
+    "blanks": [
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle",
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle"
+    ],
+    "outputs": [
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air"
+    ]
+  },
+  {
+    "stage": "returned",
+    "clientPresent": true,
+    "clientTicks": 23598,
+    "clientFuel": 56,
+    "menuTicks": 23599,
+    "serverTime": 1767,
+    "serverTicks": 23598,
+    "fuel": 56,
+    "lit": true,
+    "blanks": [
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle",
+      "1 teacraft:tea_cup",
+      "1 teacraft:gaiwan",
+      "1 teacraft:kettle"
+    ],
+    "outputs": [
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air",
+      "0 minecraft:air"
+    ]
+  }
+]

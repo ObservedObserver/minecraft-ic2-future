@@ -1,0 +1,14 @@
+{
+  "zipSha256": "d286268cbd535c112bbeb531adb17febbd62707684107f8ec0ec4861e46eba09",
+  "zipBytes": 52516553,
+  "jarCrcAndHashes": true,
+  "tenProductionMods": true,
+  "changedModCountComparedWithLocal23r2": 1,
+  "installedFromFinalZip": true,
+  "installerExit": 0,
+  "irisShaderSelected": true,
+  "oreIdsRetained": true,
+  "diagnosticProbeInZip": false,
+  "sharedPackLockModifiedByThisSession": false,
+  "lanPublishedByThisSession": false
+}

@@ -40,7 +40,7 @@ local20 使用同维度、同级内核、单向链路，中继支持一个上游
 
 ## TeaCraft 随包说明偏差
 
-2026-11-03 已从代码审查和生产 JAR 复现窑炉假烧与远离返回重置：先有煤或上一炉余煤，再通过拉坯机下六件坯料，服务端不会点火；客户端菜单库存同步会自行点火，界面优先假倒计时而忽略服务端 0。远离卸载客户端方块实体后返回并重开菜单，又会从 `24:00` 开始假烧；实测服务端始终强制加载，煤仍 64、六坯料不出货。尚未修复。另确认 Shift 煤无法搬入、第一个成品无法 Shift 取出的槽位编号问题，以及成品格满后丢失完成进度、腾空不重试的问题。详见[代码审查与复现](verification/teacraft-kiln-review/README.md)。此前[正常对照](verification/teacraft-kiln-audit/README.md)固定先放坯料后加煤，未覆盖此次触发顺序。
+2026-11-03 确认的窑炉假烧／远离返回重置已在源码 `1.4.19-local.2` 修复：预存煤或上一炉余煤时，放齐本批坯料，再点击新增可见的“开始烧制”按钮，由服务端启动整批；后加煤保留自动点火。客户端库存同步不再点火，界面服从权威 0。最终 JAR 的十模组客户端验证两炉六件、64 → 56 → 48 煤、远离返回与两次 JVM 重启。历史 local1 JAR 仍有此缺陷。见[local2 验证](verification/teacraft-kiln-local2/README.md)，上游 [issue #3](https://github.com/heiheids/tea-craft/issues/3)／[PR #4](https://github.com/heiheids/tea-craft/pull/4) 已提交。Shift 煤无法搬入、第一个成品无法 Shift 取出的槽位编号问题，以及成品格满后丢失完成进度、腾空不重试仍未修复，继续独立处理。原始证据见[代码审查](verification/teacraft-kiln-review/README.md)。
 
 历史交付 TeaCraft 1.4.19 的成熟茶树空手采叶存在入口缺陷：非剪刀交互返回 `PASS`，当前游戏不会继续调用采叶方法。2026-11-03 已在源码维护版 `1.4.19-local.1` 修复，剪刀分枝保持原逻辑。最新[完整整合包](verification/pack-local23/README.md)已纳入修复并与 IC2 local23 一起验证交互和保存重启，历史包保持原样。原始复现见 [交互核查](verification/teacraft-interaction-audit/README.md)，修复证据见 [local1 验证](verification/teacraft-harvest-local1/README.md)。
 
