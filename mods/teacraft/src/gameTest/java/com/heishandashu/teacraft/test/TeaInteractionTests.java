@@ -42,6 +42,7 @@ public class TeaInteractionTests {
             CASES.put("unripe_empty_age_" + a, h -> unripe(h, a, false));
             CASES.put("unripe_shears_age_" + a, h -> unripe(h, a, true));
         }
+        CASES.putAll(TeaKilnAuditTests.cases());
     }
 
     public TeaInteractionTests(IEventBus bus) {

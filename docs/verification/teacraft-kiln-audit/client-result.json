@@ -1,0 +1,60 @@
+[
+  {
+    "stage": "first_open",
+    "clientTicks": 23800,
+    "menuTicks": 23801,
+    "serverGameTime": 301,
+    "serverTicks": 23800,
+    "serverFuel": 56,
+    "serverClock": "23:48",
+    "serverLit": true,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "reopened",
+    "clientTicks": 23600,
+    "menuTicks": 23601,
+    "serverGameTime": 501,
+    "serverTicks": 23600,
+    "serverFuel": 56,
+    "serverClock": "23:36",
+    "serverLit": true,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "distant_forced_chunk",
+    "serverGameTime": 601,
+    "serverTicks": 23500,
+    "serverFuel": 56,
+    "serverClock": "23:30",
+    "serverLit": true,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "returned_and_opened",
+    "clientTicks": 23300,
+    "menuTicks": 23301,
+    "serverGameTime": 801,
+    "serverTicks": 23300,
+    "serverFuel": 56,
+    "serverClock": "23:18",
+    "serverLit": true,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "finished",
+    "clientTicks": 0,
+    "menuTicks": 0,
+    "serverGameTime": 24895,
+    "serverTicks": 0,
+    "serverFuel": 56,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 0,
+    "outputs": 6
+  }
+]

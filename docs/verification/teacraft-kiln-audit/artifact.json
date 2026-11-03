@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-03",
+  "baseCommit": "757ffe47",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "jar": "tea-craft-neoforge-26.3-1.4.19-local.1.jar",
+  "bytes": 808388,
+  "sha256": "087d2c30608cc9f0622808ea006fe3de44a6f4b569ed9300ac0341c3ce8ed510",
+  "upstreamCommit": "cc4bc481463ebf3a497dfdec388a810e3e473605",
+  "tests": 21,
+  "kilnCases": 8,
+  "failures": [],
+  "runtimeProductionMods": [
+    "teacraft"
+  ],
+  "nativeTestLayer": "maintenance-source gameTest, full cycles explicitly drive registered production ticker; 80-tick case uses world scheduler"
+}
