@@ -44,6 +44,8 @@ IC2 local17 客户端探针还完成真实界面配置、漏斗供料和跨区�
 
 传送带侧面共面闪烁已在 local3 修复，见 [模型验收](verification/logistics-side-local3/README.md)。本轮未测试第三方光影或其他显卡平台。
 
-## Iris / Sodium 客户端启动冲突
+## Iris / Sodium 客户端兼容性
 
-2026-11-03 在隔离 macOS 客户端复现：NeoForge 26.3.0.83 与 Sodium 0.9.2 存在渲染方法签名不匹配；换 Sodium 0.9.3-beta.1 后，Iris 1.11.7 与暮色 local5 同时加载又触发暮色渲染 ASM 目标缺失。尚未修复，未验证 Windows 或实际光影包。对照及边界见 [启动排查](verification/iris-sodium-startup/README.md)。
+2026-11-03 已在暮色 local6 修复 Iris 1.11.7 包装 `prepareModel` 后导致暮色渲染 ASM 找不到原始方法体的问题。完整十模组 macOS 隔离客户端使用 Sodium 0.9.3-beta.1 与 Complementary Reimagined r5.9.3，在主世界及暮色维度完成光影开启和关闭对照。Sodium 0.9.2 与 NeoForge 26.3.0.83 的签名冲突仍存在，不能沿用。Windows、其他光影包及完整 Boss/透明渲染流程尚未验收，见 [local6 验证](verification/iris-compat-local6/README.md)。
+
+本轮正常保存退出时，暮色 `travellers_wings_state` 的排队回包曾在 configuration 阶段访问玩家并记录异常，保存和退出完成，尚未修复。不要将此项日志写成完全无错误的验收。

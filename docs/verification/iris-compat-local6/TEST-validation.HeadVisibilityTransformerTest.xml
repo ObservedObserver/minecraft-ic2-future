@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="validation.HeadVisibilityTransformerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-03T09:12:43.919Z" hostname="ElwynnMac.local" time="0.004">
+  <properties/>
+  <testcase name="followsWrappedBodyWithoutDependingOnGeneratedName()" classname="validation.HeadVisibilityTransformerTest" time="0.002"/>
+  <testcase name="rejectsAmbiguousPreparationBodies()" classname="validation.HeadVisibilityTransformerTest" time="0.0"/>
+  <testcase name="followsLambdaBridgeUsedByMixinExtras()" classname="validation.HeadVisibilityTransformerTest" time="0.001"/>
+  <testcase name="targetsActualNativePreparationAndRestoresAfterRendering()" classname="validation.HeadVisibilityTransformerTest" time="0.0"/>
+  <testcase name="incompatibleNativeTargetsFailExplicitly()" classname="validation.HeadVisibilityTransformerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

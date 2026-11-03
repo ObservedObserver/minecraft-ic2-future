@@ -1,0 +1,5 @@
+dimension=twilightforest:twilight_forest
+pack=ComplementaryReimagined_r5.9.3.zip
+active=true
+fallback=false
+error=Optional.empty
