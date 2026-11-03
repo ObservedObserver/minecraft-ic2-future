@@ -39,6 +39,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   public String upstreamVisualStatus = "unpaired", downstreamVisualStatus = "unpaired";
   private final WirelessActivity inputActivity = new WirelessActivity();
   private final WirelessActivity outputActivity = new WirelessActivity();
+  private final WirelessActivity localActivity = new WirelessActivity();
   public double upstreamDistance, downstreamDistance;
   public int range;
   public double throughput, lossRatio;
@@ -126,6 +127,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   protected void onUnloaded() {
     inputActivity.clear();
     outputActivity.clear();
+    localActivity.clear();
     if (!level.isClientSide()) {
       WirelessPowerNetwork.remove(this);
       if (gridRegistered) EnergyNet.instance.removeTile(this);
@@ -213,8 +215,9 @@ public final class TileEntityWirelessPower extends TileEntityInventory
   }
 
   public void finishWirelessTick() {
+    boolean localOutput = outputTick == level.getGameTime() && drawnThisTick > 0;
     status =
-        sent > 0 || received > 0
+        sent > 0 || received > 0 || localOutput
             ? "transmitting"
             : mode == Mode.RX ? upstreamStatus : downstreamStatus;
     long now = level.getGameTime();
@@ -224,7 +227,9 @@ public final class TileEntityWirelessPower extends TileEntityInventory
         downstream == null ? "" : downstream.token(), downstreamStatus, sent > 0, now);
     upstreamVisualStatus = inputActivity.display(upstreamStatus, now);
     downstreamVisualStatus = outputActivity.display(downstreamStatus, now);
-    boolean active = inputActivity.active(now) || outputActivity.active(now);
+    localActivity.update("local", running() ? "no_energy" : pauseReason(), localOutput, now);
+    boolean active =
+        inputActivity.active(now) || outputActivity.active(now) || localActivity.active(now);
     displayStatus = active ? "supplying" : status;
     if (level instanceof ServerLevel server && isTicking(server)) setActive(active);
   }
@@ -276,11 +281,19 @@ public final class TileEntityWirelessPower extends TileEntityInventory
       edgeStatus(target, "range");
       return;
     }
+    // A wired relay must be able to accumulate a whole local voltage packet from cold.
+    // Without this reserve, each sub-packet wireless receipt is forwarded forever before
+    // the local grid can offer anything. Unwired relays keep the original pure forwarding path.
+    double reserve =
+        mode == Mode.RELAY && EnergyNet.instance.getAdjacentConnections(this) != 0
+            ? tier().packet()
+            : 0;
+    double available = Math.max(0, snapshots.getOrDefault(this, 0.0) - reserve);
     double efficiency = 1 - tier().loss();
     double free = Math.max(0, CAPACITY - snapshots.get(target));
     double amount =
         Math.min(
-            Math.min(snapshots.getOrDefault(this, 0.0), tier().throughput()),
+            Math.min(available, tier().throughput()),
             Math.min(free, target.tier().throughput()) / efficiency);
     if (!Double.isFinite(amount) || amount <= 0) {
       edgeStatus(target, free <= 0 ? "full" : "no_energy");
@@ -494,6 +507,7 @@ public final class TileEntityWirelessPower extends TileEntityInventory
     super.loadAdditional(tag, lookup);
     inputActivity.clear();
     outputActivity.clear();
+    localActivity.clear();
     stored = validEnergy(tag.getDoubleOr("wirelessEU", 0));
     totalLoss = tag.getDoubleOr("wirelessLoss", 0);
     if (!Double.isFinite(totalLoss) || totalLoss < 0) totalLoss = 0;

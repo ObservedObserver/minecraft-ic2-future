@@ -242,4 +242,38 @@ public final class WirelessLoadingGameTests {
           h.succeed();
         });
   }
+
+  @GameTest(template = EMPTY, timeoutTicks = 140)
+  public static void relayColdStartFeedsLocalLoadBeforeForwardingAndReleasesReserve(
+      GameTestHelper h) {
+    var a = node(h, A, Mode.TX);
+    var r = node(h, R, Mode.RELAY);
+    var b = node(h, B, Mode.RX);
+    var p = h.makeMockPlayer(GameType.SURVIVAL);
+    h.assertTrue(TileEntityWirelessPower.pair(a, r, p), "cold first hop");
+    h.assertTrue(TileEntityWirelessPower.pair(r, b, p), "cold second hop");
+    var sinkPos = new BlockPos(1, 1, 0);
+    h.setBlock(sinkPos, Ic2Blocks.BATBOX);
+    h.setBlock(new BlockPos(0, 1, 1), Ic2Blocks.CREATIVE_GENERATOR);
+    h.runAtTickTime(
+        50,
+        () -> {
+          var sink =
+              (ic2.core.block.wiring.tileentity.TileEntityElectricBlock)
+                  h.getLevel().getBlockEntity(h.absolutePos(sinkPos));
+          h.assertTrue(
+              sink.getComponent(ic2.core.block.comp.Energy.class).getEnergy() > 0,
+              "empty relay must accumulate a local voltage packet despite an available wireless downstream");
+          h.setBlock(sinkPos, Blocks.AIR);
+          h.setBlock(new BlockPos(0, 1, 1), Blocks.AIR);
+        });
+    h.runAtTickTime(
+        90,
+        () -> {
+          h.assertTrue(
+              b.stored > 0, "disconnecting local output releases all buffer for forwarding");
+          h.assertTrue(r.stored < 32, "unwired relay must not reserve a local packet");
+          h.succeed();
+        });
+  }
 }
