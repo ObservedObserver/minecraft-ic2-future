@@ -1,0 +1,23 @@
+{
+  "version": "26.3.0-local.23",
+  "jar": "ic2-neoforge-26.3.0-local.23.jar",
+  "bytes": 8894790,
+  "sha256": "b0bf96a3a3fff659b9bd717e8937c772832127bc01f6107caa4a1258cf9d9601",
+  "comparison": [
+    {
+      "class": "ic2/core/block/wireless/WirelessPairing.class",
+      "sha256": "28d247c726191a39e0cccf75eb4a660c945d4c7e269e3b8c03cb511e1be6e3c5",
+      "identical_to_tested_build": true
+    },
+    {
+      "class": "ic2/core/item/tool/ItemFrequencyTransmitter.class",
+      "sha256": "f6fa81973b8b39d7905275ea6f0591479c321a19511c774a92755b12ef15d418",
+      "identical_to_tested_build": true
+    },
+    {
+      "class": "ic2/core/block/wireless/TileEntityWirelessPower.class",
+      "sha256": "d66789fc2a47486350b7189b6a0e492e78afead1e10aa8e43dc8b75d321dfdc9",
+      "identical_to_tested_build": true
+    }
+  ]
+}
