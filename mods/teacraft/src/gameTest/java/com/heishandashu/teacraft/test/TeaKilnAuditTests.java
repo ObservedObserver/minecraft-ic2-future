@@ -26,8 +26,10 @@ final class TeaKilnAuditTests {
         cases.put("kiln_save_reload_six", TeaKilnAuditTests::saveReload);
         cases.put("kiln_reopen_and_refuel_six", TeaKilnAuditTests::reopen);
         cases.put("kiln_full_output_observation", TeaKilnAuditTests::fullOutput);
-        cases.put("kiln_fuel_first_observation", h -> fuelFirst(h, false));
-        cases.put("kiln_leftover_fuel_observation", h -> fuelFirst(h, true));
+        cases.put("kiln_fuel_first_batch", h -> fuelFirst(h, false));
+        cases.put("kiln_leftover_fuel_batch", h -> fuelFirst(h, true));
+        cases.put("kiln_menu_rejects_missing_inputs", TeaKilnAuditTests::missingInputs);
+        cases.put("kiln_inventory_sync_does_not_ignite_detached", TeaKilnAuditTests::detachedSync);
         cases.put("kiln_shift_fuel_observation", TeaKilnAuditTests::shiftFuel);
         cases.put("kiln_shift_first_output_observation", TeaKilnAuditTests::shiftOutput);
         return cases;
@@ -166,12 +168,47 @@ final class TeaKilnAuditTests {
         var menu = new com.heishandashu.teacraft.menu.ClayPotterWheelMenu(31, player.getInventory(), wheel);
         for (int i = 0; i < 6; i++) h.assertTrue(menu.clickMenuButton(player, 0), "production wheel menu accepts six orders");
         h.assertTrue(wheel.clayCount() == 0 && kiln.hasBlanks(), "clay consumed and blanks present");
+        h.assertTrue(!kiln.isLit() && kiln.remainingTicks() == 0, "batch remains editable until explicit ignition");
+        var expected = snapshot(kiln, 6);
+        var kilnMenu = new ClayKilnMenu(34, player.getInventory(), kiln);
+        h.assertTrue(kilnMenu.clickMenuButton(player, ClayKilnMenu.BUTTON_IGNITE), "server menu starts complete pre-fueled batch");
+        h.assertTrue(kiln.remainingTicks() == 24000 && kiln.isLit(), "full batch starts together");
+        h.assertTrue(!kilnMenu.clickMenuButton(player, ClayKilnMenu.BUTTON_IGNITE), "repeated start rejected");
+        h.assertTrue(!kiln.addBlank(new ItemStack(TeaItems.TEA_CUP.get())) && kiln.cancelBlank(0).isEmpty(), "burning batch remains locked");
+        h.assertTrue(kiln.getItem(0).getCount() == (leftover ? 48 : 56), "exactly eight coal consumed for six blanks");
         advance(h, kiln, 24000);
-        h.assertTrue(!kiln.isLit() && kiln.remainingTicks() == 0, "fuel-before-blanks never ignites on server");
-        h.assertTrue(kiln.getItem(0).getCount() == (leftover ? 56 : 64), "sufficient fuel remains unused");
-        for (int i = 0; i < 6; i++) {
-            h.assertTrue(kiln.blankAt(i).is(TeaItems.TEA_CUP.get()) && kiln.getItem(7 + i).isEmpty(), "six blanks remain with no outputs after full cycle");
-        }
+        outputs(h, kiln, expected);
+        h.assertTrue(kiln.getItem(0).getCount() == (leftover ? 48 : 56), "no extra fuel charge on completion");
+        h.succeed();
+    }
+
+    private static void missingInputs(GameTestHelper h) {
+        var kiln = idle(h);
+        var player = h.makeMockServerPlayerInLevel();
+        var menu = new ClayKilnMenu(35, player.getInventory(), kiln);
+        kiln.setItem(0, new ItemStack(Items.COAL, 64));
+        h.assertTrue(!menu.clickMenuButton(player, ClayKilnMenu.BUTTON_IGNITE), "fuel without blanks does not ignite");
+        kiln.setItem(0, new ItemStack(Items.COAL, 7));
+        kiln.addBlank(new ItemStack(TeaItems.TEA_CUP.get()));
+        h.assertTrue(!menu.clickMenuButton(player, ClayKilnMenu.BUTTON_IGNITE), "seven coal does not ignite");
+        h.assertTrue(kiln.remainingTicks() == 0 && kiln.getItem(0).getCount() == 7, "rejected start has no side effects");
+        kiln.setItem(0, new ItemStack(Items.COAL, 8));
+        h.assertTrue(kiln.remainingTicks() == 24000 && kiln.getItem(0).isEmpty(), "adding enough fuel still starts automatically");
+        h.succeed();
+    }
+
+    private static void detachedSync(GameTestHelper h) {
+        var detached = new ClayKilnBlockEntity(BlockPos.ZERO, TeaItems.CLAY_KILN.get().defaultBlockState());
+        var player = h.makeMockServerPlayerInLevel();
+        var menu = new ClayKilnMenu(36, player.getInventory(), detached);
+        var contents = new java.util.ArrayList<ItemStack>();
+        for (int i = 0; i < menu.slots.size(); i++) contents.add(ItemStack.EMPTY);
+        for (int i = 0; i < 6; i++) contents.set(i, new ItemStack(TeaItems.TEA_CUP.get()));
+        contents.set(12, new ItemStack(Items.COAL, 64));
+        menu.initializeContents(0, contents, ItemStack.EMPTY);
+        h.assertTrue(detached.remainingTicks() == 0 && !detached.isLit() && detached.getItem(0).getCount() == 64,
+                "native inventory initialization does not ignite outside a server world");
+        h.assertTrue(!detached.tryStartBurning(), "unbound entity cannot start processing");
         h.succeed();
     }
 
