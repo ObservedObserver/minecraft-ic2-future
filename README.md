@@ -2,13 +2,14 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-两个模组的完整源码、必要生成资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
+IC2、暮色森林、独立物流和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 
 ```text
 mods/ic2/                  IC2 全部源码、资源、GameTests、JUnit 与 Gradle 工程
 mods/twilightforest/        暮色森林全部源码、资源、ASM 子工程与 JUnit
 validation/twilightforest/  密度、地形、资源及原生 ASM 挂钩独立验证工程
 mods/logistics/            独立物流 local3 试玩模组：传送带、分拣器、连续铺设
+mods/teacraft/             TeaCraft 1.4.19-local.1：成熟茶树采叶入口修复
 tools/project.py           统一构建与检查入口
 tools/migration-archive/    一次性迁移脚本档案，不作为日常构建步骤
 pack/mods.lock.json        已交付整合包版本、来源与哈希

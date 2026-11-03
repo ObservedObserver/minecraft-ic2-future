@@ -2,7 +2,7 @@
 
 ## 环境
 
-目标是 Minecraft 26.3、NeoForge 26.3.0.83、JDK 25。三个工程使用各自已提交的 Gradle 9.2.1 wrapper；不需要全局安装 Gradle。
+目标是 Minecraft 26.3、NeoForge 26.3.0.83、JDK 25。各工程使用各自已提交的 Gradle 9.2.1 wrapper；不需要全局安装 Gradle。
 
 设置 `JAVA_HOME` 为 JDK 根目录，并确保 Python 3 可用。`./dev` 只用 Python 标准库。Windows 可直接执行 `python tools/project.py ...`，也可以进入对应工程运行 `gradlew.bat`。
 
@@ -20,11 +20,13 @@
 ./dev gametest ic2
 ./dev client ic2
 ./dev client twilightforest
+./dev build teacraft
+./dev gametest teacraft
 ```
 
-`build all` 按顺序组装 IC2、物流、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
+`build all` 按顺序组装 IC2、物流、茶工艺、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
 
-`test all` 按顺序运行三个工程的 JUnit。独立验证工程先构建暮色森林的 ASM 类并执行 `runClientData`，再加载真实迁移代码，检查数据生成输出与随包资源一致；不依赖旧任务目录残留的生成文件。
+`test all` 按顺序运行各工程的 JUnit 任务，茶工艺当前没有 JUnit 用例，其交互回归使用 GameTests。独立验证工程先构建暮色森林的 ASM 类并执行 `runClientData`，再加载真实迁移代码，检查数据生成输出与随包资源一致；不依赖旧任务目录残留的生成文件。
 
 `gametest ic2` 使用带命名空间的 `ic2:*` 选择器执行原生游戏测试，并将 XML 写到 `mods/ic2/build/reports/gametest.xml`。入口还检查报告确实含有 IC2 测试，避免只运行原版 `always_pass` 就误报通过。这些测试与 `src/test` 下的 JUnit 是不同的一组；单独运行 JUnit 不能替代它们。
 
@@ -68,8 +70,12 @@ git log --oneline -- mods/ic2
 4. 隔离客户端验证界面、输入网络、渲染和完整八模组联动。已有自动客户端探针属于历史验证，不会自动包含在普通 `runClient` 中。
 5. 涉及物品、能量、过滤配置或区块票据时，需要真实保存、关闭并重新启动。
 
-历史报告里有旧绝对路径，它们只用于来源追溯；当前构建入口和三个 Gradle 工程应使用仓库相对路径。`tools/migration-archive` 不是可重复执行的升级工具，不能将其作为构建前置任务。
+历史报告里有旧绝对路径，它们只用于来源追溯；当前构建入口和各 Gradle 工程应使用仓库相对路径。`tools/migration-archive` 不是可重复执行的升级工具，不能将其作为构建前置任务。
 
 ## 独立物流试玩工程
 
 `./dev build logistics` 生成独立 JAR；`./dev gametest logistics` 运行并校验 `logistics:*` 原生测试报告；`./dev client logistics` 启动隔离开发客户端。美术重建仍用 `python3 tools/logistics_assets.py build/check`。功能、默认参数和验收范围见 [物流说明](../mods/logistics/README.md)。
+
+## 茶工艺维护工程
+
+`./dev build teacraft` 完整编译 TeaCraft 本地维护版；`./dev gametest teacraft` 加载独立 `src/gameTest` 测试模组并检查 `teacraft:*` XML 报告；`./dev client teacraft` 启动隔离开发客户端。生产 JAR 不含该测试源码集。来源、许可和安装方式见 [TeaCraft 说明](../mods/teacraft/README.md)。

@@ -2,6 +2,8 @@
 
 2026-11-03，基线为 `5c93fafd80e44322ed14e0c5df447e48a4b708bd`，开工工作树干净。范围是检查玩家报告的成熟茶树无法右键问题，本轮未修改第三方模组或交付包。
 
+后续用户已授权修复，源码维护版 `1.4.19-local.1` 已恢复入口并完成剪刀对照与保存重启验收，见 [修复记录](../teacraft-harvest-local1/README.md)。以下保留原版 1.4.19 的历史核查结果。
+
 ## 结论
 
 TeaCraft 1.4.19 存在空手采叶入口缺陷。`TeaBushBlock.useItemOn` 对非剪刀返回 `InteractionResult.PASS`，但 Minecraft 26.3 的客户端 `MultiPlayerGameMode.performUseItemOn` 和服务端 `ServerPlayerGameMode.useItemOn` 都先调用方块的 `useItemOn`，空手也经过此处。只有返回 `TryEmptyHandInteraction` 且为主手时，才继续调用 `useWithoutItem`。应转入默认采叶的分支需要返回 `TRY_WITH_EMPTY_HAND`，普通 `PASS` 不会转入。

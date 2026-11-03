@@ -1,0 +1,4 @@
+# Keep upstream resource/source bytes, including CRLF, for provenance comparisons.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# This unmodified upstream diagnostic contains 13 existing trailing spaces.
+src/main/java/com/heishandashu/teacraft/selfcheck/TeaSelfCheck.java whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

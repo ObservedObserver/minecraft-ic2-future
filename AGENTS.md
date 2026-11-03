@@ -83,9 +83,9 @@ local20 增加单台中继，通用机座在 TX/RX/RELAY 三态间切换；中�
 
 物流美术源由 `python3 tools/logistics_assets.py build/check` 管理，art-v3 沿用 art-v2 配色和连续坡道，local1 增加双侧汇入口及活动臂渲染入口。local3 修复带体与边框共面闪烁：生成器裁掉隐藏面、拆分局部重叠面并保持 UV，不能重新输出相互覆盖的完整立方体面；`check` 对 48 个带子模型检查共面重叠，`python3 tools/test_logistics_geometry.py` 验证表面和 UV。证据见 [local3 模型验收](docs/verification/logistics-side-local3/README.md)。网页仍为美术展示，不能代替真实客户端验收。首版铺设固定先 X 后 Z、每次最多 64 格；Shift＋滚轮调高度，生存扣对应等级材料，障碍／缺料／放置事件取消时不留下残片或扣材料。分拣器每次只搬一个物品，端点距机座最多 2 格；过滤比对物品组件。未承诺全部模组专用容器、跨区块崩溃原子性或大规模性能。
 
-已交付八模组包还包含 TeaCraft 1.4.19、JEI、Xaero 小地图和世界地图、Inventory Profiles Next 与 libIPN。这些只锁定版本、来源和哈希，没有把第三方源码收进本仓库。不要在修复 IC2 或暮色时顺带升级或替换其他模组。保留各模组许可、署名和暮色资源许可，不能套一个根许可证覆盖所有内容。
+已交付八模组包还包含 TeaCraft 1.4.19、JEI、Xaero 小地图和世界地图、Inventory Profiles Next 与 libIPN。TeaCraft 现已单独引入 `mods/teacraft` 维护，其他这些第三方模组仍只锁定版本、来源和哈希。不要在修复 IC2 或暮色时顺带升级或替换其他模组。保留各模组许可、署名和暮色资源许可，不能套一个根许可证覆盖所有内容。
 
-2026-11-03 已确认随包 TeaCraft 1.4.19 的非剪刀 `useItemOn` 返回 `PASS`，导致成熟茶树空手采叶无法进入 `useWithoutItem`；成熟树剪刀分枝在隔离服务端正常。本轮仅核查，尚未修复或重打包。见 [交互记录](docs/verification/teacraft-interaction-audit/README.md)。后续测试须经过游戏交互分发，直接调用采叶方法不能覆盖该缺陷。
+TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导致成熟茶树空手采叶无法进入 `useWithoutItem` 的缺陷，改为 `TRY_WITH_EMPTY_HAND`。剪刀分枝与未成熟拒绝保持原逻辑，采叶数量、产地和成熟计时不变。来源及原自定义非商业许可保留在 `mods/teacraft`，构建与测试使用 `./dev build teacraft`、`./dev gametest teacraft`；独立 `src/gameTest` 不进入生产 JAR。后续测试须经过游戏交互分发，直接调用采叶方法不能覆盖该缺陷。历史复现见 [交互记录](docs/verification/teacraft-interaction-audit/README.md)。历史交付包和 `pack/mods.lock.json` 仍为原版 1.4.19，未随此修复重打包。
 
 ## 每次开发的流程
 

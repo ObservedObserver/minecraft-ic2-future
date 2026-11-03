@@ -1,0 +1,18 @@
+[
+  {
+    "case": "mouse_harvest",
+    "age": 2,
+    "leaves": 3,
+    "seedlings": 0,
+    "shears_damage": 0,
+    "countdown": 134399
+  },
+  {
+    "case": "mouse_branch",
+    "age": 0,
+    "leaves": 3,
+    "seedlings": 2,
+    "shears_damage": 1,
+    "countdown": 134399
+  }
+]

@@ -1,0 +1,97 @@
+// 茶工艺 · 26.3 NeoForge 版 —— 构建脚本
+//
+// 和 1.21.1 那支的区别只有三处：JDK 25（不是 21）、MC 26.3、NeoForge 26.3.x。
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+version = "${mod_version}"
+group = "${mod_group}"
+
+java {
+    // 26.3 跑在 Java 25 上（和 Fabric 支一致）
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+neoForge {
+    version = "${neoforge_version}"
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        teacraft_tests {
+            sourceSet sourceSets.gameTest
+        }
+    }
+
+    runs {
+        client {
+            client()
+            loadedMods = [mods.teacraft]
+        }
+        server {
+            server()
+            loadedMods = [mods.teacraft]
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.teacraft, mods.teacraft_tests]
+            programArguments.addAll '--tests', 'teacraft:*', '--report', file('build/reports/gametest.xml').absolutePath
+        }
+        configureEach { gameDirectory = layout.projectDirectory.dir("run-${name}") }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var expandProps = [
+            mod_id     : mod_id,
+            mod_name   : mod_name,
+            mod_version: mod_version,
+            mod_group  : mod_group,
+    ]
+    inputs.properties expandProps
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand expandProps
+    }
+}
+
+jar {
+    from('LICENSE')
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_name,
+                'Specification-Vendor'  : 'bilibili heishandashu',
+                'Specification-Version' : mod_version,
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': mod_version,
+        ])
+    }
+}
+
+tasks.register('printRuntimeClasspath') {
+    group = 'verification'
+    description = '把 main 源码集的编译 classpath 写进 build/runtime-classpath.txt（离线可跑）'
+    doLast {
+        def cp = sourceSets.main.runtimeClasspath
+        def out = layout.buildDirectory.file('runtime-classpath.txt').get().asFile
+        out.parentFile.mkdirs()
+        out.text = cp.asPath
+        println "写出 " + out + "（" + cp.files.size() + " 个条目）"
+    }
+}
+
+tasks.register('gameTestJar', Jar) {
+    from sourceSets.gameTest.output
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('test-libs')
+}

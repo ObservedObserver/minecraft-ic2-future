@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="Tea Craft custom non-commercial license (see LICENSE)"
+[[mods]]
+modId="teacraft_tests"
+version="1"
+displayName="TeaCraft interaction regression tests"
