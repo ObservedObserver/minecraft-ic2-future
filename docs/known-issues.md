@@ -43,3 +43,7 @@ IC2 local17 客户端探针还完成真实界面配置、漏斗供料和跨区�
 固定先 X 后 Z 的两点铺设器尚不支持自动绕障、覆盖升级和拖拽撤销。带上物品按离散位置显示，机械臂动作是已完成事务的反馈。速度／配方未定案；未完成完整八模组、全部 IC2 机器、跨区块卸载重载、长期多人及规模性能验证。异常中断的跨区块库存写盘不保证原子性。macOS 隔离客户端的上下坡、转弯及 Shift＋滚轮已实际验收，见 [local2 记录](verification/logistics-input-local2/README.md)；其他平台与完整整合环境仍未验收。切换坡向后，原准星可能落在斜面下方，需要重新对准带面或侧边。
 
 传送带侧面共面闪烁已在 local3 修复，见 [模型验收](verification/logistics-side-local3/README.md)。本轮未测试第三方光影或其他显卡平台。
+
+## Iris / Sodium 客户端启动冲突
+
+2026-11-03 在隔离 macOS 客户端复现：NeoForge 26.3.0.83 与 Sodium 0.9.2 存在渲染方法签名不匹配；换 Sodium 0.9.3-beta.1 后，Iris 1.11.7 与暮色 local5 同时加载又触发暮色渲染 ASM 目标缺失。尚未修复，未验证 Windows 或实际光影包。对照及边界见 [启动排查](verification/iris-sodium-startup/README.md)。
