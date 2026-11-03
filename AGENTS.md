@@ -10,7 +10,7 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-2026-11-03 已交付 IC2 local21 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1 十模组光影兼容包，当前 `pack/mods.lock.json` 对应此包；历史八模组 local21 和 local17 清单保存在 `pack/history`。Complementary 光影因许可不直接托管，按随包说明从官方安装。本次打包及局域网下载校验见 [交付记录](docs/verification/pack-iris-local6/README.md)，实际光影验收见 [local6 记录](docs/verification/iris-compat-local6/README.md)。Windows 与完整 Boss 流程仍未实测。
+2026-11-03 最新完整十模组包已统一纳入 IC2 local23 / TeaCraft 1.4.19-local.1 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1，当前 `pack/mods.lock.json` 对应此包。原十模组 IC2 local21 清单归档为 `pack/history/mods-iris-local21.lock.json`，历史八模组清单也保留。完整包、组合客户端及局域网下载校验见 [交付记录](docs/verification/pack-local23/README.md)。Complementary 因许可不直接托管，完整包已包含官方下载安装及矿石发光工具。Windows 与完整 Boss 流程仍未实测。
 
 ## 已完成的定制与修复
 
@@ -91,7 +91,7 @@ IC2 矿石光影于 2026-11-03 确认采用简单登记方案：Complementary Re
 
 已交付八模组包还包含 TeaCraft 1.4.19、JEI、Xaero 小地图和世界地图、Inventory Profiles Next 与 libIPN。TeaCraft 现已单独引入 `mods/teacraft` 维护，其他这些第三方模组仍只锁定版本、来源和哈希。不要在修复 IC2 或暮色时顺带升级或替换其他模组。保留各模组许可、署名和暮色资源许可，不能套一个根许可证覆盖所有内容。
 
-TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导致成熟茶树空手采叶无法进入 `useWithoutItem` 的缺陷，改为 `TRY_WITH_EMPTY_HAND`。剪刀分枝与未成熟拒绝保持原逻辑，采叶数量、产地和成熟计时不变。来源及原自定义非商业许可保留在 `mods/teacraft`，构建与测试使用 `./dev build teacraft`、`./dev gametest teacraft`；独立 `src/gameTest` 不进入生产 JAR。后续测试须经过游戏交互分发，直接调用采叶方法不能覆盖该缺陷。历史复现见 [交互记录](docs/verification/teacraft-interaction-audit/README.md)。历史交付包和 `pack/mods.lock.json` 仍为原版 1.4.19，未随此修复重打包。
+TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导致成熟茶树空手采叶无法进入 `useWithoutItem` 的缺陷，改为 `TRY_WITH_EMPTY_HAND`。剪刀分枝与未成熟拒绝保持原逻辑，采叶数量、产地和成熟计时不变。来源及原自定义非商业许可保留在 `mods/teacraft`，构建与测试使用 `./dev build teacraft`、`./dev gametest teacraft`；独立 `src/gameTest` 不进入生产 JAR。后续测试须经过游戏交互分发，直接调用采叶方法不能覆盖该缺陷。历史复现见 [交互记录](docs/verification/teacraft-interaction-audit/README.md)。最新完整包和当前锁定清单已纳入 local1，并与 IC2 local23 一起验证采叶、剪刀分枝和保存重启；旧包保持历史原样。
 
 ## 每次开发的流程
 
@@ -149,6 +149,7 @@ TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导�
 
 ## 发布、磁盘和证据
 
+- **用户交付偏好：永远优先交付完整整合包。** 每次交付先汇总当前已集成模组中已完成并验收的更新，统一打成一个可整体安装的包；不能默认只给本轮修改模组的替换 JAR，漏掉其他已完成更新。单独 JAR 仅作附加选项或用户明确要求时提供。不自动加入尚未纳入整合包的独立试玩模组。局域网首页将最新完整包置顶，用户只输入 IP 和端口即可点击下载，不要求手输长文件名。
 - 后续发布提高对应模组版本号，历史 `pack/mods.lock.json` 哈希在新交付验证完成前保持原样。重编译哈希可能变化，不能据此直接判定逻辑变化，也不能未经核对就覆盖历史交付记录。
 - 打包时一个模组只保留一个版本，保留其他模组和许可；不混入测试探针、依赖缓存或玩家存档。按 [发布流程](docs/releases.md) 核对 ZIP 与各 JAR。局域网下载若在授权范围内，还要实际下载并核对完整字节数及 SHA-256；不沿用历史 IP 假装已托管。
 - 真实客户端测试用最终候选 JAR。临时探针不改变生产逻辑，验收后移除。记录自动探针、人工观察、单模组服务器与完整整合环境之间的区别，以及缺资源等实际限制。

@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-IC2local21-TFlocal6-Iris.zip",
+  "package": "Minecraft26.3-Full-local23.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.21.jar",
-      "bytes": 8870518,
-      "sha256": "240878e16276fafdf5aaec1b6cb36e6a08bedc2915f66a332ee57ab904c81913"
+      "file": "mods/ic2-neoforge-26.3.0-local.23.jar",
+      "bytes": 8894790,
+      "sha256": "b0bf96a3a3fff659b9bd717e8937c772832127bc01f6107caa4a1258cf9d9601"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -35,9 +35,9 @@
       "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
     },
     {
-      "file": "mods/tea-craft-neoforge-26.3-1.4.19.jar",
-      "bytes": 761391,
-      "sha256": "7f1cf5386b9244d9c75771aa20ae3f0a584c36a4d32b615917bc59854a231ee4"
+      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.1.jar",
+      "bytes": 808388,
+      "sha256": "087d2c30608cc9f0622808ea006fe3de44a6f4b569ed9300ac0341c3ce8ed510"
     },
     {
       "file": "mods/twilightforest-26.3-4.9-local.6-universal.jar",
@@ -281,18 +281,19 @@
     }
   ],
   "teacraft": {
-    "version": "1.4.19",
+    "version": "1.4.19-local.1",
     "origin": "https://github.com/heiheids/tea-craft",
     "commit": "cc4bc481463ebf3a497dfdec388a810e3e473605",
-    "build": "locally compiled from unchanged NeoForge26.3 sources against26.3.0.83",
+    "build": "locally maintained mature-bush native interaction fix; original non-commercial license retained",
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.21",
-    "twilightforest": "4.9-local.6"
+    "ic2": "26.3.0-local.23",
+    "twilightforest": "4.9-local.6",
+    "teacraft": "1.4.19-local.1"
   },
-  "scope": "Ten-mod client shader compatibility trial; local LAN delivery.",
-  "source_commit": "4eead11a",
+  "scope": "Complete ten-mod client pack including all accepted IC2 and TeaCraft updates; LAN delivery.",
+  "source_commit": "38af3e24",
   "release_date": "2026-11-03",
   "shader": {
     "bundled": false,
@@ -300,7 +301,8 @@
     "file": "ComplementaryReimagined_r5.9.3.zip",
     "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/Bqen1mJX/ComplementaryReimagined_r5.9.3.zip",
     "sha256": "fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38",
-    "reason": "Complementary license 1.2.d prohibits direct file upload redistribution."
+    "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
+    "local_ore_glow_installer": "Install-IC2OreGlow.ps1"
   },
-  "package_sha256": "5ad2aab250357a2ee578cea2c855a2e7aee7b2e00ad1fffebf118115f559381d"
+  "package_sha256": "c6d5178800282672486d058755d3b793a54272a19f10f9f220f76f1761a1e5c2"
 }

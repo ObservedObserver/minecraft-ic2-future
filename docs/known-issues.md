@@ -2,7 +2,7 @@
 
 ## IC2 压力容器雨线穿透
 
-local22 及此前版本的核反应堆压力容器和访问、流体、红石接口遗漏 26.3 的 `minecraft:blocks_motion_in_heightmap` 标签。2026-11-03 已在 local23 补齐，并定向校正旧区块保存的高度图。当前 Complementary 光影下四种旧屋顶及保存重启已验证，普通/OIT 路径也通过；历史交付包仍需替换 IC2 JAR 才包含修复。见[local23 验证](verification/reactor-rain-local23/README.md)及[原始核查](verification/reactor-vessel-rain-audit/README.md)。其他光影、Windows 和其他 IC2 方块未由本次验收覆盖。
+local22 及此前版本的核反应堆压力容器和访问、流体、红石接口遗漏 26.3 的 `minecraft:blocks_motion_in_heightmap` 标签。2026-11-03 已在 local23 补齐，并定向校正旧区块保存的高度图。当前 Complementary 光影下四种旧屋顶及保存重启已验证，普通/OIT 路径也通过。最新[完整整合包](verification/pack-local23/README.md)已包含修复，旧包仍有此缺陷。见[local23 验证](verification/reactor-rain-local23/README.md)及[原始核查](verification/reactor-vessel-rain-audit/README.md)。其他光影、Windows 和其他 IC2 方块未由本次验收覆盖。
 
 ## 暮色森林独立服务器启动
 
@@ -34,7 +34,7 @@ local20 使用同维度、同级内核、单向链路，中继支持一个上游
 
 ## TeaCraft 随包说明偏差
 
-历史交付 TeaCraft 1.4.19 的成熟茶树空手采叶存在入口缺陷：非剪刀交互返回 `PASS`，当前游戏不会继续调用采叶方法。2026-11-03 已在源码维护版 `1.4.19-local.1` 修复，剪刀分枝保持原逻辑。历史包未重打包，使用历史 JAR 仍有此缺陷。原始复现见 [交互核查](verification/teacraft-interaction-audit/README.md)，修复证据见 [local1 验证](verification/teacraft-harvest-local1/README.md)。
+历史交付 TeaCraft 1.4.19 的成熟茶树空手采叶存在入口缺陷：非剪刀交互返回 `PASS`，当前游戏不会继续调用采叶方法。2026-11-03 已在源码维护版 `1.4.19-local.1` 修复，剪刀分枝保持原逻辑。最新[完整整合包](verification/pack-local23/README.md)已纳入修复并与 IC2 local23 一起验证交互和保存重启，历史包保持原样。原始复现见 [交互核查](verification/teacraft-interaction-audit/README.md)，修复证据见 [local1 验证](verification/teacraft-harvest-local1/README.md)。
 
 TeaCraft 1.4.19 随包说明称茶苗不能合成，但锁定 JAR 实际含有“1 片任意产地鲜茶叶 + 1 个泥土 → 1 棵茶树”的无序配方。说明还称保温篝火必须点燃，实际字节码只检查附近篝火方块标签。2026-11-01 已做资源与字节码核对，未运行本轮游戏测试，也未修改第三方说明或重打包。获取、扩种与产地机制见 [核查记录](verification/teacraft-acquisition/README.md)。
 

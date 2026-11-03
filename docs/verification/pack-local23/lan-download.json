@@ -1,0 +1,12 @@
+{
+  "url": "http://192.168.1.5:8778/Minecraft26.3-Full-local23.zip",
+  "http_status": 200,
+  "content_length": 52510652,
+  "downloaded_bytes": 52510652,
+  "sha256": "c6d5178800282672486d058755d3b793a54272a19f10f9f220f76f1761a1e5c2",
+  "matches_candidate": true,
+  "server_pid": 25913,
+  "bind": "192.168.1.5",
+  "public_directory": ".local/iris-lan-public",
+  "verification": "Full HTTP download on this Mac through the LAN address; remote device not tested."
+}
