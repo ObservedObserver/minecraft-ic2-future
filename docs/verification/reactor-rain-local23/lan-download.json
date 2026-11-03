@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-03",
+  "url": "http://192.168.1.5:8778/ic2-neoforge-26.3.0-local.23.jar",
+  "http_status": 200,
+  "content_length": 8894790,
+  "downloaded_bytes": 8894790,
+  "sha256": "b0bf96a3a3fff659b9bd717e8937c772832127bc01f6107caa4a1258cf9d9601",
+  "matches_final_candidate": true,
+  "server_pid": 25913,
+  "bind": "192.168.1.5",
+  "port": 8778,
+  "public_directory": ".local/iris-lan-public",
+  "existing_service_reused": true,
+  "verification": "Full HTTP download from this Mac through its LAN address; remote device not tested."
+}
