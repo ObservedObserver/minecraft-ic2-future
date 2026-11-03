@@ -26,6 +26,10 @@ final class TeaKilnAuditTests {
         cases.put("kiln_save_reload_six", TeaKilnAuditTests::saveReload);
         cases.put("kiln_reopen_and_refuel_six", TeaKilnAuditTests::reopen);
         cases.put("kiln_full_output_observation", TeaKilnAuditTests::fullOutput);
+        cases.put("kiln_fuel_first_observation", h -> fuelFirst(h, false));
+        cases.put("kiln_leftover_fuel_observation", h -> fuelFirst(h, true));
+        cases.put("kiln_shift_fuel_observation", TeaKilnAuditTests::shiftFuel);
+        cases.put("kiln_shift_first_output_observation", TeaKilnAuditTests::shiftOutput);
         return cases;
     }
 
@@ -138,6 +142,67 @@ final class TeaKilnAuditTests {
         h.assertTrue(kiln.hasBlanks() && kiln.getItem(7).isEmpty(), "freeing output does not retry completed blanks");
         h.assertTrue(kiln.tryStartBurning() && kiln.remainingTicks() == 24000, "manual reignition restarts a full cycle");
         h.assertTrue(kiln.getItem(0).getCount() == 48, "reignition charges eight more fuel");
+        h.succeed();
+    }
+
+    /** Reviews the actual potter-wheel menu path, rather than inserting blanks after ignition. */
+    private static void fuelFirst(GameTestHelper h, boolean leftover) {
+        ClayKilnBlockEntity kiln;
+        if (leftover) {
+            kiln = setup(h, 1, 64);
+            advance(h, kiln, 24000);
+            kiln.removeItem(7, 1);
+        } else {
+            var pos = h.absolutePos(new BlockPos(2, 2, 2));
+            h.getLevel().setBlock(pos, TeaItems.CLAY_KILN.get().defaultBlockState(), 3);
+            kiln = (ClayKilnBlockEntity) h.getLevel().getBlockEntity(pos);
+            kiln.setItem(0, new ItemStack(Items.COAL, 64));
+        }
+        var wheelPos = kiln.getBlockPos().east();
+        h.getLevel().setBlock(wheelPos, TeaItems.POTTER_WHEEL.get().defaultBlockState(), 3);
+        var wheel = (com.heishandashu.teacraft.block.PotterWheelBlockEntity) h.getLevel().getBlockEntity(wheelPos);
+        wheel.setItem(0, new ItemStack(Items.CLAY_BALL, 6));
+        var player = h.makeMockServerPlayerInLevel();
+        var menu = new com.heishandashu.teacraft.menu.ClayPotterWheelMenu(31, player.getInventory(), wheel);
+        for (int i = 0; i < 6; i++) h.assertTrue(menu.clickMenuButton(player, 0), "production wheel menu accepts six orders");
+        h.assertTrue(wheel.clayCount() == 0 && kiln.hasBlanks(), "clay consumed and blanks present");
+        advance(h, kiln, 24000);
+        h.assertTrue(!kiln.isLit() && kiln.remainingTicks() == 0, "fuel-before-blanks never ignites on server");
+        h.assertTrue(kiln.getItem(0).getCount() == (leftover ? 56 : 64), "sufficient fuel remains unused");
+        for (int i = 0; i < 6; i++) {
+            h.assertTrue(kiln.blankAt(i).is(TeaItems.TEA_CUP.get()) && kiln.getItem(7 + i).isEmpty(), "six blanks remain with no outputs after full cycle");
+        }
+        h.succeed();
+    }
+
+    private static ClayKilnBlockEntity idle(GameTestHelper h) {
+        var pos = h.absolutePos(new BlockPos(2, 2, 2));
+        h.getLevel().setBlock(pos, TeaItems.CLAY_KILN.get().defaultBlockState(), 3);
+        return (ClayKilnBlockEntity) h.getLevel().getBlockEntity(pos);
+    }
+
+    private static void shiftFuel(GameTestHelper h) {
+        var kiln = idle(h);
+        var player = h.makeMockServerPlayerInLevel();
+        player.getInventory().clearContent();
+        player.getInventory().setItem(9, new ItemStack(Items.COAL, 64));
+        var menu = new ClayKilnMenu(32, player.getInventory(), kiln);
+        menu.clicked(13, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
+        h.assertTrue(kiln.getItem(0).isEmpty() && player.getInventory().getItem(9).getCount() == 64, "shift-click coal fails to reach fuel slot due to menu/container index mismatch");
+        h.succeed();
+    }
+
+    private static void shiftOutput(GameTestHelper h) {
+        var kiln = idle(h);
+        var player = h.makeMockServerPlayerInLevel();
+        player.getInventory().clearContent();
+        kiln.setItem(7, new ItemStack(TeaItems.TEA_CUP.get()));
+        kiln.setItem(8, new ItemStack(TeaItems.GAIWAN.get()));
+        var menu = new ClayKilnMenu(33, player.getInventory(), kiln);
+        menu.clicked(6, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
+        h.assertTrue(kiln.getItem(7).is(TeaItems.TEA_CUP.get()), "first output incorrectly treated as a blank by quick-move");
+        menu.clicked(7, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
+        h.assertTrue(kiln.getItem(8).isEmpty(), "second output quick-move works as control");
         h.succeed();
     }
 }

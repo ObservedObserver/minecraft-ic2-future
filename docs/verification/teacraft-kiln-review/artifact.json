@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-03",
+  "baseCommit": "26d2b30e",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "jar": "tea-craft-neoforge-26.3-1.4.19-local.1.jar",
+  "jarSha256": "087d2c30608cc9f0622808ea006fe3de44a6f4b569ed9300ac0341c3ce8ed510",
+  "jarBytes": 808388,
+  "nativeCases": 25,
+  "failures": 0,
+  "newCasesAreCharacterization": true,
+  "productionMods": [
+    "teacraft"
+  ],
+  "serverChunk": "minecraft:overworld 0,0 forced with vanilla forceload",
+  "clientUnloadObserved": true,
+  "serverFalseIgnitionObserved": false,
+  "clientFalseIgnitionObserved": true,
+  "clientCountdownRestartAfterReturnObserved": true
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "stage": "first_open",
+    "clientPresent": true,
+    "clientTicks": 23900,
+    "clientFuel": 56,
+    "menuTicks": 0,
+    "serverGameTime": 301,
+    "serverTicks": 0,
+    "serverFuel": 64,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "reopened",
+    "clientPresent": true,
+    "clientTicks": 23700,
+    "clientFuel": 64,
+    "menuTicks": 0,
+    "serverGameTime": 501,
+    "serverTicks": 0,
+    "serverFuel": 64,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "distant_forced_chunk",
+    "clientPresent": false,
+    "serverGameTime": 601,
+    "serverTicks": 0,
+    "serverFuel": 64,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "returned_and_opened",
+    "clientPresent": true,
+    "clientTicks": 23900,
+    "clientFuel": 56,
+    "menuTicks": 0,
+    "serverGameTime": 801,
+    "serverTicks": 0,
+    "serverFuel": 64,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "after_2400_server_ticks",
+    "clientPresent": true,
+    "clientTicks": 23800,
+    "clientFuel": 56,
+    "serverGameTime": 3254,
+    "serverTicks": 0,
+    "serverFuel": 64,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 6,
+    "outputs": 0
+  },
+  {
+    "stage": "still_not_burning_on_server",
+    "clientPresent": true,
+    "clientTicks": 23700,
+    "clientFuel": 64,
+    "menuTicks": 0,
+    "serverGameTime": 3354,
+    "serverTicks": 0,
+    "serverFuel": 64,
+    "serverClock": "00:00",
+    "serverLit": false,
+    "blanks": 6,
+    "outputs": 0
+  }
+]
