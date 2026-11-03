@@ -1,0 +1,21 @@
+{
+  "url": "http://192.168.1.5:8778/",
+  "package": "Minecraft26.3-Full-local24.zip",
+  "http_status": 200,
+  "bytes": 52530683,
+  "sha256": "21410f3f0c830d4a0d02b5c710bab2855bdc89598b909d439c177ee164e1894d",
+  "all_index_links": {
+    "Minecraft26.3-Full-local24.zip": 200,
+    "Minecraft26.3-Full-local24.zip.sha256": 200,
+    "Minecraft26.3-Full-local23-r2.zip": 200,
+    "IC2-OreGlow-Update.zip": 200,
+    "Minecraft26.3-Full-local23.zip": 200,
+    "Minecraft26.3-IC2local21-TFlocal6-Iris.zip": 200,
+    "ic2-neoforge-26.3.0-local.23.jar": 200,
+    "Minecraft26.3-Full-local23-r2.zip.sha256": 200,
+    "Minecraft26.3-Full-local23.zip.sha256": 200,
+    "Minecraft26.3-IC2local21-TFlocal6-Iris.zip.sha256": 200,
+    "ic2-neoforge-26.3.0-local.23.jar.sha256": 200
+  },
+  "windows_remote_download_tested": false
+}

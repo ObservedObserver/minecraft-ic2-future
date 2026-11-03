@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Full-local23-r2.zip",
+  "package": "Minecraft26.3-Full-local24.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.23.jar",
-      "bytes": 8894790,
-      "sha256": "b0bf96a3a3fff659b9bd717e8937c772832127bc01f6107caa4a1258cf9d9601"
+      "file": "mods/ic2-neoforge-26.3.0-local.24.jar",
+      "bytes": 8910138,
+      "sha256": "b40fed452c53cb8384e84d2b34ba83c1a84694c70661fdd23d2abc7977a52185"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -35,9 +35,9 @@
       "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
     },
     {
-      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.1.jar",
-      "bytes": 808388,
-      "sha256": "087d2c30608cc9f0622808ea006fe3de44a6f4b569ed9300ac0341c3ce8ed510"
+      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.2.jar",
+      "bytes": 809245,
+      "sha256": "f972b7f093fcaab348444818238ee1e8e0a5b66c74ad3e721d3991c560b86a20"
     },
     {
       "file": "mods/twilightforest-26.3-4.9-local.6-universal.jar",
@@ -281,19 +281,19 @@
     }
   ],
   "teacraft": {
-    "version": "1.4.19-local.1",
+    "version": "1.4.19-local.2",
     "origin": "https://github.com/heiheids/tea-craft",
     "commit": "cc4bc481463ebf3a497dfdec388a810e3e473605",
-    "build": "locally maintained mature-bush native interaction fix; original non-commercial license retained",
+    "build": "locally maintained mature-bush harvest and server-authoritative kiln ignition/countdown fixes; original non-commercial license retained",
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.23",
+    "ic2": "26.3.0-local.24",
     "twilightforest": "4.9-local.6",
-    "teacraft": "1.4.19-local.1"
+    "teacraft": "1.4.19-local.2"
   },
-  "scope": "Complete ten-mod client pack including all accepted IC2 and TeaCraft updates; LAN delivery.",
-  "source_commit": "38af3e24",
+  "scope": "Complete ten-mod client pack: wireless recovery, relay local EU output, optional self-chunk loading, and TeaCraft kiln fixes; unified Windows installer and ore glow.",
+  "source_commit": "a5b17782960b3bba9612016476c76bcf05305682",
   "release_date": "2026-11-03",
   "shader": {
     "bundled": false,
@@ -304,12 +304,12 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "local_ore_glow_installer": "Install-IC2OreGlow.ps1"
   },
-  "packaging_revision": 2,
+  "packaging_revision": 1,
   "installation": {
     "windows_entry": "安装整合包.cmd",
     "script": "Install-Modpack.ps1",
     "includes_mods_and_shader_configuration": true,
     "official_shader_download_or_verified_local_reuse": true
   },
-  "package_sha256": "7aecce817b345a3840485907cd0da5dbe87eb2506fe4d44cdfe0067201e11676"
+  "package_sha256": "21410f3f0c830d4a0d02b5c710bab2855bdc89598b909d439c177ee164e1894d"
 }

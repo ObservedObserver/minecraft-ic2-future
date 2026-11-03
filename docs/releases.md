@@ -2,9 +2,9 @@
 
 用户已明确要求以后优先交付完整整合包。每次交付应汇总已集成模组中已完成并验收的更新，统一打包，不默认让用户逐个替换 JAR。独立 JAR 只作附加下载或用户明确要求时提供。下载首页将最新完整包置顶，保留简短的 IP 与端口入口。
 
-`pack/mods.lock.json` 记录当前完整十模组包：IC2 local23、TeaCraft 1.4.19-local.1、暮色 local6、Iris 1.11.7、Sodium 0.9.3-beta.1，其他五个模组保持原版本。来源、大小和 SHA-256 均锁定。
+`pack/mods.lock.json` 记录当前完整十模组包 local24：IC2 local24、TeaCraft 1.4.19-local.2、暮色 local6、Iris 1.11.7、Sodium 0.9.3-beta.1，其他五个模组保持原版本。来源、大小和 SHA-256 均锁定。
 
-2026-11-03 最新包在 `.local/releases/Minecraft26.3-Full-local23-r2.zip`，安装和干净环境验证见 [r2 交付记录](verification/pack-local23-glow/README.md)，组合玩法见 [r1 记录](verification/pack-local23/README.md)。不含启动器或游戏本体。Windows 用户解压后双击 `安装整合包.cmd` 并选择实际实例目录，统一安装十个模组、官方光影及六种矿石的高亮适配。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
+2026-11-03 最新包在 `.local/releases/Minecraft26.3-Full-local24.zip`，无线功能、实际客户端与保存重启、干净安装和下载校验见 [local24 交付记录](verification/wireless-local24/README.md)。此前 r2 的安装验证见 [r2 记录](verification/pack-local23-glow/README.md)，其清单归档为 `pack/history/mods-full-local23-r2.lock.json`，旧 ZIP 保持原样。不含启动器或游戏本体。Windows 用户解压后双击 `安装整合包.cmd` 并选择实际实例目录，统一安装十个模组、官方光影及六种矿石的高亮适配。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
 
 完整交付验证必须从解压包的安装入口执行，检查最后选中的光影、矿石 ID 和有效选项，再启动该安装结果。不能用已经适配过的光影目录证明新交付包安装完整。r1 清单归档为 `pack/history/mods-full-local23-r1.lock.json`。
 

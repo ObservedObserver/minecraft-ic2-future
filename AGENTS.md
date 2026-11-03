@@ -10,7 +10,9 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-2026-11-03 最新完整十模组包为 local23-r2，统一纳入 IC2 local23 / TeaCraft 1.4.19-local.1 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1，当前 `pack/mods.lock.json` 对应此包。r2 增加 Windows 双击统一安装入口，安装十个模组并从官方取得、适配和启用矿石高亮光影，不再仅随包附一个需另跑的工具。见 [r2 交付与干净安装验证](docs/verification/pack-local23-glow/README.md)，组合玩法见 [r1 记录](docs/verification/pack-local23/README.md)。原 r1 及其他历史清单保留于 `pack/history`。PowerShell 安装逻辑和干净实例夜景已在 macOS 实测，Windows 原生界面与显卡、完整 Boss 流程仍未实测。
+2026-11-03 最新完整十模组包为 local24，包含 IC2 local24 / TeaCraft 1.4.19-local.2 / 暮色 local6，以及其余七个固定版本模组，当前 `pack/mods.lock.json` 对应此包。无线节点配对失败恢复、中继本地输出、可选自身区块常载及完整包验证见 [local24 记录](docs/verification/wireless-local24/README.md)。
+
+此前完整十模组包为 local23-r2，统一纳入 IC2 local23 / TeaCraft 1.4.19-local.1 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1，此包清单已归档至 `pack/history/mods-full-local23-r2.lock.json`。r2 增加 Windows 双击统一安装入口，安装十个模组并从官方取得、适配和启用矿石高亮光影，不再仅随包附一个需另跑的工具。见 [r2 交付与干净安装验证](docs/verification/pack-local23-glow/README.md)，组合玩法见 [r1 记录](docs/verification/pack-local23/README.md)。原 r1 及其他历史清单保留于 `pack/history`。PowerShell 安装逻辑和干净实例夜景已在 macOS 实测，Windows 原生界面与显卡、完整 Boss 流程仍未实测。
 
 ## 已完成的定制与修复
 
@@ -34,6 +36,7 @@
 | local17 | 分拣器目标跨槽容量、默认出口过滤、现代组件匹配、规则/物品/能量保存通知，以及稀疏规则重载。 |
 | local18 | 补齐杨树、红树、两种杜鹃、竹子、浆果、下界菌及花卉等 19 种原版作物；原版花卉产植物本体。 |
 | local21 | 深板岩圆石、凝灰岩、玄武岩、平滑玄武岩、黑石、花岗岩、闪长岩、安山岩各 1 打成 1 石粉；紫水晶碎片／块各 1 打成 1／4 二氧化硅粉。 |
+| local24 | 配对失败清除选择与空气取消；中继可本地 EU 输出；所有模式可选自身区块常载，默认关闭、不耗电、断电保持。 |
 
 配方细节已确认：发酵蛛眼打粉得 4 蛤蛤粉，河豚得 2，4 腐肉得 1；保留其他已有配方。配方、标签及数量以 `mods/ic2/src/main/resources/data` 的当前实现为最终核对对象，不用聊天记忆覆盖源码。
 
@@ -53,11 +56,15 @@ IC2 的版本资料在 [docs/history/ic2](docs/history/ic2)，总索引见 [docs
 
 local20 增加单台中继，通用机座在 TX/RX/RELAY 三态间切换；中继最多一个上游、一个下游，纯无线转发，不接本地 EU 电网。集中向多个区域供电仍用多台发送线圈，不做单台分流、余电均衡或支路配额。频率变送器先点上游再点下游，成功后清除选择；占用端口须先解除，重复同一连接幂等，上下游可独立解绑。配对限同维度、同级，拒绝自连和闭环。设计见 [中继方案](docs/design/wireless-power-distribution.md)。
 
-2026-11-03 配对核查确认三台链需 A → R → R → B 四次点击。local23 工具在所选源未加载或已不存在时保留旧选择，普通重试和对空右击不清除；潜行右击自己有权配置的任意线圈可清除工具选择，不必拆机，也不解除已有链接。该恢复与提示问题仅已调查，尚未修改生产逻辑。见 [核查](docs/verification/wireless-pairing-audit/README.md)，4 项新增交互分发测试中含 `Audit` 的现状见证须在以后修复时更新。用户明确不愿提供现场诊断参数，优先自行构造对照，不把未加载提示直接等同于现场区块卸载。
+2026-11-03 配对核查确认三台链需 A → R → R → B 四次点击。local23 的工具保留不可用源选择问题已在 local24 修复，失败自动清除选择，空气右击和潜行右击均可取消，不改已有链接。未加载、已不存在和已替换分别提示。历史 [核查](docs/verification/wireless-pairing-audit/README.md) 保留，当前测试已更新为恢复断言。
+
+local24 按用户新授权开放中继本地输出，不接受本地输入。接有本地电网时在原缓存中预留一个完整电压包，避免冷启动时被无线下游持续抢空；本地电网先结算，余量再转发。没有本地连接时不预留，断线后释放，不新增缓存、不复制 EU。无线收发额度、损耗与电压等级保持原值，不承诺两出口公平分配。所接机器仍需匹配电压。
+
+local24 全部底座模式增加默认关闭的自身区块常载。只请求本机区块的模拟票据，复用共享计数和持久恢复；不耗 EU，与电量、内核、红石及输电启停独立，断电保持，关闭常载开关或拆除才释放本机请求。旧 NBT、拆除重放默认关闭。正常 JVM 保存重启、远处持续运行和来电恢复已验证。底层周边依赖不等于额外可选工厂覆盖，不加载连线沿途；跨区块电源和负载仍需单独覆盖。独立加载器的原供电规则保留。651 项原生回归、47 项无线专项、12 项 JUnit 和完整十模组客户端证据见 [local24 验证](docs/verification/wireless-local24/README.md)。用户不愿提供现场诊断参数时，优先自行构造对照，不把未加载提示直接等同于现场区块卸载。
 
 机座缓存固定 8192 EU，换核保留缓存，带电禁止切换模式；关闭后两次确认可丢弃余电。中继新收入只能下一 tick 转发，快照空余容量不包含同 tick 新腾出的空间。收、发功率分别限额，每跳扣一次发送损耗；末端按完整电压包输出。服务端在本地电网结算后统一处理，双方变化都通知保存。索引只保存连接和撤销信息，不保存电量、不加载区块；未加载祖先参与防环，旧 NBT 不能复活已解除链接。local19 一对一数据自动迁移，拆除重放保持电量但生成新身份，旧双设备中继站继续有效。
 
-无线节点必须处于运行区块，不自动发加载票据。查询 `shouldTickBlocksAt` 传 `ChunkPos.pack(pos)`，不能传方块位置 `asLong()`。用户明确自动加载先不做；沿用已有 IC2 加载器，并给纯中继旁的加载器独立供电。只有放置者可配置，同时检查原版权限。升级合成拒绝带电水晶。普通保存重启已验证，仍不承诺跨区块和连接索引的崩溃原子写盘。local20 的 615 项原生回归、30 项无线专项、8 项 JUnit 及真实三跳线路、保存重启证据见 [验证记录](docs/verification/wireless-relay-local20/README.md)，不能沿用历史数字代替后续测试。
+无线节点必须处于运行区块，不自动发加载票据。查询 `shouldTickBlocksAt` 传 `ChunkPos.pack(pos)`，不能传方块位置 `asLong()`。local20 当时按用户要求不自动加载，使用独立供电的 IC2 加载器；local24 已按新授权提供上述默认关闭的自身区块常载，中继也可给本地加载器输出。只有放置者可配置，同时检查原版权限。升级合成拒绝带电水晶。普通保存重启已验证，仍不承诺跨区块和连接索引的崩溃原子写盘。local20 的 615 项原生回归、30 项无线专项、8 项 JUnit 及真实三跳线路、保存重启证据见 [验证记录](docs/verification/wireless-relay-local20/README.md)，不能沿用历史数字代替后续测试。
 
 
 无线输电美术源在 `mods/ic2/art/wireless-power`，生产资源在 `mods/ic2/src/main/resources/assets/ic2`；1 种功能方块与 4 种内核物品，不把评审的 21 套展示物品全注册为机器。风格见 [美术规范](docs/design/wireless-power-art/style-guide.md)：厚紧凑机座、纤细黑轴、三层嵌套绕组、45° 转角、内高外低 22.5° 上表面、可见黑轴间隔、少量粗像素色块和窄高光。铜款与空机座字节冻结，扩展款不反向改铜款。`python3 tools/wireless_power_assets.py build/check` 管理美术源，后续变动应检查生产资源是否同步。美术迭代仍优先 Dev Server，自查明显偏差后再交付；功能验收使用实际游戏。local19 的本次检查范围见 [验证记录](docs/verification/wireless-power-local19/README.md)。
@@ -95,7 +102,7 @@ IC2 矿石光影于 2026-11-03 确认采用简单登记方案：Complementary Re
 
 TeaCraft `1.4.19-local.1` 修复非剪刀 `useItemOn` 错误返回 `PASS`、导致成熟茶树空手采叶无法进入 `useWithoutItem` 的缺陷，改为 `TRY_WITH_EMPTY_HAND`。剪刀分枝与未成熟拒绝保持原逻辑，采叶数量、产地和成熟计时不变。来源及原自定义非商业许可保留在 `mods/teacraft`，构建与测试使用 `./dev build teacraft`、`./dev gametest teacraft`；独立 `src/gameTest` 不进入生产 JAR。后续测试须经过游戏交互分发，直接调用采叶方法不能覆盖该缺陷。历史复现见 [交互记录](docs/verification/teacraft-interaction-audit/README.md)。最新完整包和当前锁定清单已纳入 local1，并与 IC2 local23 一起验证采叶、剪刀分枝和保存重启；旧包保持历史原样。
 
-TeaCraft 窑炉假烧／远离返回重置已在 `1.4.19-local.2` 修复：`tryStartBurning` 只允许服务端执行，界面计时、火焰与空闲状态服从菜单权威值，包括 0；接通既有按钮 100，已有煤／上一炉余煤时放齐坯料后点击“开始烧制”，后加煤仍自动点火。不能在第一件 `addBlank` 就点火锁住其余五件。六件每批 8 煤、24000 tick，`24:00` 是游戏时、分，保持原存档格式。27 项源码及最终 JAR 原生用例、十模组客户端两批各六件、远离返回和两次 JVM 重启见 [local2 验证](docs/verification/teacraft-kiln-local2/README.md)。Shift 槽位与满成品格三个 `observation` 仍是独立错误行为见证，尚未修复。上游 [issue #3](https://github.com/heiheids/tea-craft/issues/3)／[PR #4](https://github.com/heiheids/tea-craft/pull/4) 已提交，分支 `codex/fix-kiln-batch-ignition`，五文件且与采叶 PR 独立；状态需以后重新回读。用户不确定操作顺序不妨碍自行代码审查和构造复现，不能凭正常顺序对照未复现便停止调查。历史证据保留于 [补充审查](docs/verification/teacraft-kiln-review/README.md)。本轮完整本地快照使用 IC2 local23，统一 local24 包清单及 LAN 发布由对应 session 协调，本轮没有改写。
+TeaCraft 窑炉假烧／远离返回重置已在 `1.4.19-local.2` 修复：`tryStartBurning` 只允许服务端执行，界面计时、火焰与空闲状态服从菜单权威值，包括 0；接通既有按钮 100，已有煤／上一炉余煤时放齐坯料后点击“开始烧制”，后加煤仍自动点火。不能在第一件 `addBlank` 就点火锁住其余五件。六件每批 8 煤、24000 tick，`24:00` 是游戏时、分，保持原存档格式。27 项源码及最终 JAR 原生用例、十模组客户端两批各六件、远离返回和两次 JVM 重启见 [local2 验证](docs/verification/teacraft-kiln-local2/README.md)。Shift 槽位与满成品格三个 `observation` 仍是独立错误行为见证，尚未修复。上游 [issue #3](https://github.com/heiheids/tea-craft/issues/3)／[PR #4](https://github.com/heiheids/tea-craft/pull/4) 已提交，分支 `codex/fix-kiln-batch-ignition`，五文件且与采叶 PR 独立；状态需以后重新回读。用户不确定操作顺序不妨碍自行代码审查和构造复现，不能凭正常顺序对照未复现便停止调查。历史证据保留于 [补充审查](docs/verification/teacraft-kiln-review/README.md)。TeaCraft 单独验收曾提供 IC2 local23 的完整本地快照；之后的统一 local24 包已纳入同一已验收 TeaCraft local2 JAR，当前锁定清单和 LAN 首页以 local24 交付记录为准。
 
 用户计划持续向 TeaCraft 上游提交多个 PR。独立上游仓库在同级 `../tea-craft`，它与本仓库 `mods/teacraft` 分别维护；逐问题使用 `../tea-craft-prs/<问题>` 工作树。流程、issue／PR 正文和首个最小补丁见 [上游贡献说明](docs/upstream/teacraft/README.md)。每个独立修复从作者最新 `main` 出发，不能把整合包首次导入提交或本地构建配置整批提交给作者。2026-11-03 已获用户授权建立 `ObservedObserver/tea-craft` fork，发布采叶 [issue #1](https://github.com/heiheids/tea-craft/issues/1) 与 [PR #2](https://github.com/heiheids/tea-craft/pull/2)。独立仓库 `origin` 指向用户 fork，`upstream` 指向作者；PR 修复分支为 `codex/fix-mature-bush-harvest`，发布时 open、非草稿、仅改一文件，尚未合并。后续工作前仍需回读最新状态。
 

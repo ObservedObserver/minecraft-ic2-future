@@ -1,0 +1,18 @@
+[
+  {
+    "class": "ic2/core/block/wireless/TileEntityWirelessPower.class",
+    "matches_actual_gametest_build": true
+  },
+  {
+    "class": "ic2/core/block/wireless/WirelessPairing.class",
+    "matches_actual_gametest_build": true
+  },
+  {
+    "class": "ic2/core/ChunkLoaderLogic.class",
+    "matches_actual_gametest_build": true
+  },
+  {
+    "class": "ic2/core/block/wireless/GuiWirelessPower.class",
+    "matches_actual_gametest_build": true
+  }
+]

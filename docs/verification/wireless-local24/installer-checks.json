@@ -1,0 +1,12 @@
+{
+  "final_zip_clean_install": "passed",
+  "repeat_install": "passed",
+  "upgrade_from_local23_r2": "passed",
+  "old_mods_backed_up": true,
+  "world_sentinel_preserved": true,
+  "ten_jars_match_client_acceptance": true,
+  "shader_id_mapping_and_iris_enabled": true,
+  "windows_native_ui_tested": false,
+  "final_package_sha256": "21410f3f0c830d4a0d02b5c710bab2855bdc89598b909d439c177ee164e1894d",
+  "final_metadata_reinstall": "passed"
+}

@@ -1,0 +1,55 @@
+{
+  "label": "air-cleared",
+  "gameTime": 518,
+  "irisActive": true,
+  "irisFallback": false,
+  "shader": "ComplementaryReimagined_r5.9.3-IC2OreGlow.zip",
+  "shaderError": "Optional.empty",
+  "player": "2, 101, 4",
+  "serverSelection": "{}",
+  "nodes": [
+    {
+      "mode": "TX",
+      "identity": "11a1a4a9-10e8-4824-8461-7a1e490c4bca",
+      "eu": 0.0,
+      "loss": 0.0,
+      "enabled": true,
+      "loading": false,
+      "ticking": true,
+      "upstream": "\u2014",
+      "downstream": "3, 101, 1",
+      "clientPresent": true,
+      "selfTicket": false,
+      "selectedChunkCount": 0
+    },
+    {
+      "mode": "RELAY",
+      "identity": "30b391c0-51d7-4143-a718-08de8a9ba5ba",
+      "eu": 0.0,
+      "loss": 0.0,
+      "enabled": true,
+      "loading": false,
+      "ticking": true,
+      "upstream": "1, 101, 1",
+      "downstream": "3, 101, 3",
+      "clientPresent": true,
+      "selfTicket": false,
+      "selectedChunkCount": 0
+    },
+    {
+      "mode": "RX",
+      "identity": "99a40102-3842-4091-8386-f5d36f52db82",
+      "eu": 0.0,
+      "loss": 0.0,
+      "enabled": true,
+      "loading": false,
+      "ticking": true,
+      "upstream": "3, 101, 1",
+      "downstream": "\u2014",
+      "clientPresent": true,
+      "selfTicket": false,
+      "selectedChunkCount": 0
+    }
+  ],
+  "localLoadEU": 0.0
+}
