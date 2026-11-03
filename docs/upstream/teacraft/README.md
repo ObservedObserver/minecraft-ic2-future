@@ -11,27 +11,29 @@
 | 第一个 PR 的工作树 | 同级 `../tea-craft-prs/harvest-right-click` |
 | 第一个修复分支 | `codex/fix-mature-bush-harvest`，基于上游 `main` |
 | 第一个修复提交 | 2026-11-03，`fix(neoforge): restore mature tea bush harvesting`，`3c6b16f` |
-| 线上 fork、issue、PR | 尚未创建，也没有推送修复分支 |
+| 线上 fork | [ObservedObserver/tea-craft](https://github.com/ObservedObserver/tea-craft)，已创建 |
+| 首个 issue | [#1：成熟茶树空手右键无法采叶](https://github.com/heiheids/tea-craft/issues/1)，open |
+| 首个 PR | [#2：restore mature tea bush harvesting](https://github.com/heiheids/tea-craft/pull/2)，open、非草稿，关联 #1 |
 
 工作树是独立的工作目录，与 `tea-craft` 共享 Git 历史和远端配置。它不会切换原 `main` 的文件，也不需要复制依赖、JDK 或世界。不要把 PR 工作树放入整合包的 `mods` 目录。
 
-截至本次检查，本机 `tea-craft` 的 `origin` 直接指向 `heiheids/tea-craft`，不是用户的 fork。此前整合包内的修复没有同步提交到这里。本轮已经另外提取出一个只修改上游单文件的提交。
+本机 `tea-craft` 的 `origin` 现指向用户 fork `ObservedObserver/tea-craft`，`upstream` 指向作者仓库 `heiheids/tea-craft`。首个修复分支已推送，跟踪 `origin/codex/fix-mature-bush-harvest`；原 `main` 的文件保持干净。整合包修复已另行提取为只修改上游单文件的提交。
 
 ## 上游核查快照
 
 - [上游仓库](https://github.com/heiheids/tea-craft) 默认分支为 `main`，最新提交为 `cc4bc481463ebf3a497dfdec388a810e3e473605`，与整合包导入基线一致。
 - 仓库包含 `tea-craft-fabric-26.3`、`tea-craft-neoforge-26.3`、`tea-craft-neoforge-1.21.1` 三个工程。它们是目录，不是三个 Git 分支。
 - 完整文件树中未发现 `CONTRIBUTING`、`AGENTS.md`、issue／PR 模板或 GitHub Actions。可按现有代码风格提交小改动，并给出明确复现与验证。
-- 本次 GitHub 连接器检索未找到既有 issue 或 PR；发布当天仍需重新查重。
+- 首次发布前检索未找到既有 issue 或 PR；随后已发布上述 #1 和 #2。后续新问题仍需重新查重。
 - 原许可为作者的自定义非商业许可，保留 LICENSE、署名和原仓库链接。
 
-采叶缺陷仍存在于 NeoForge 26.3 的 `main`。Fabric 26.3 的相邻分支也返回 `PASS`，是待单独验证的同类风险。NeoForge 1.21.1 使用不同的 `ItemInteractionResult`，不能对三套源码批量替换。第一个拟提交 PR 只覆盖已经验证的 NeoForge 26.3。
+采叶缺陷在提交时仍存在于 NeoForge 26.3 的 `main`。Fabric 26.3 的相邻分支也返回 `PASS`，是待单独验证的同类风险。NeoForge 1.21.1 使用不同的 `ItemInteractionResult`，不能对三套源码批量替换。已提交的第一个 PR 只覆盖已经验证的 NeoForge 26.3。
 
-## 首次发布时配置 fork
+## 已完成的 fork 配置与首次发布
 
-首次发布需要在 GitHub 为 `heiheids/tea-craft` 建立自己的 fork。连接器当前账号为 `ObservedObserver`；目标仓库名以实际创建结果为准。这一步尚未执行。
+2026-11-03 用户明确授权后，已为 `heiheids/tea-craft` 建立 `ObservedObserver/tea-craft` fork，推送首个修复分支，发布 issue #1 与 PR #2。GitHub 连接器没有 fork 工具，且创建 issue 返回 integration 403，因此使用本机同一账号的 `gh`／`git` 完成发布，再通过连接器回读核对。详细结果见 [发布记录](harvest-right-click/publication.md)。
 
-fork 确认存在后，在独立 `tea-craft` 仓库中执行以下本地配置。执行前先查看 `git remote -v`，已有配置正确时不要重复改名。
+以下本地配置已经在独立 `tea-craft` 仓库执行，保留为配置记录，不需重复改名。
 
 ```sh
 git remote rename origin upstream
@@ -39,19 +41,19 @@ git remote add origin https://github.com/ObservedObserver/tea-craft.git
 git fetch upstream
 ```
 
-此后 `upstream` 用于获取作者更新，`origin` 用于推送自己的修复。远端配置由所有工作树共享。没有 fork 时，不要尝试向现有 `origin` 推送，它现在指向作者仓库。
+`upstream` 用于获取作者更新，`origin` 用于推送自己的修复。远端配置由所有工作树共享，后续操作前可用 `git remote -v` 核对目的地。
 
-第一份材料已经准备好：
+首份已发布内容的本地副本与补丁：
 
-- [issue 草稿](harvest-right-click/issue.md)
-- [PR 草稿](harvest-right-click/pr.md)
+- [issue 正文](harvest-right-click/issue.md)
+- [PR 正文](harvest-right-click/pr.md)
 - [修复补丁](harvest-right-click/fix.patch)
 - [既有验证记录](../../verification/teacraft-harvest-local1/README.md)
 
-发布顺序为先查重并创建 issue，再从修复工作树推送分支，最后以作者 `main` 为 base 创建 PR。PR 草稿中的 issue 关联编号必须替换为实际编号，不能预填虚构编号。
+后续发布先查重、建立 issue 和修复分支，再推送分支并以作者 `main` 为 base 创建 PR。PR 使用实际 issue 编号关联，不预填虚构编号。以下为首个分支已经完成的推送命令。
 
 ```sh
-# 在 harvest-right-click 工作树中，仅在 fork 配置完成后执行
+# 首个分支的已执行命令，后续提交可继续推送同一分支
 git push -u origin HEAD:codex/fix-mature-bush-harvest
 ```
 
@@ -87,4 +89,4 @@ PR 仍在审查时，在同一工作树追加小提交响应作者意见。不�
 
 整合包中的 13 项 GameTests 和客户端记录可以作为 PR 的验证证据；它们不等于作者当前 checkout 自带或本轮重新执行的测试。若作者要求把测试纳入其仓库，可单独移植到其现有自检机制，或提出测试基础设施改动。
 
-本轮只做上游读取、本地分支准备和文档检查，未重新构建或执行游戏，也没有发布任何线上内容。
+本轮已完成 fork、分支推送、issue 和 PR 发布，并回读确认。没有重新构建或执行游戏；PR 明确区分既有维护工程的运行证据与贡献分支本次的静态检查。
