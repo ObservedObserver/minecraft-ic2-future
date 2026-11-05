@@ -1,0 +1,83 @@
+{
+  "groups": [
+    {
+      "focus": "water",
+      "active": [
+        "water"
+      ],
+      "cuboids": 13
+    },
+    {
+      "focus": "battery",
+      "active": [
+        "battery"
+      ],
+      "cuboids": 16
+    },
+    {
+      "focus": "cooling",
+      "active": [
+        "cooling"
+      ],
+      "cuboids": 17
+    },
+    {
+      "focus": "lining",
+      "active": [
+        "lining"
+      ],
+      "cuboids": 14
+    },
+    {
+      "focus": "cargo",
+      "active": [
+        "cargo"
+      ],
+      "cuboids": 15
+    },
+    {
+      "focus": "generator",
+      "active": [
+        "generator"
+      ],
+      "cuboids": 19
+    },
+    {
+      "focus": "all",
+      "active": [
+        "body",
+        "head",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "cargo",
+        "pilot"
+      ],
+      "cuboids": 143
+    }
+  ],
+  "generator": [
+    "body",
+    "head",
+    "water",
+    "battery",
+    "cooling",
+    "lining",
+    "generator",
+    "pilot"
+  ],
+  "widths": [
+    {
+      "width": 1580,
+      "scrollWidth": 1580,
+      "ready": true
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "ready": true
+    }
+  ],
+  "errors": []
+}

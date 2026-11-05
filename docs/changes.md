@@ -1,5 +1,11 @@
 # 累计修改与版本
 
+## 盾构机实际模型 model-v1，2026-11-05
+
+按用户授权将装车概念稿制作成真实立方体模型、像素图集、可编辑 Blockbench 工程和 Java 模型层，网页使用同源几何与 UV，支持旋转、六款插盒近景、后位替换和比例人偶。车身 2.75×2.5 格，含基础前端占地 3×3；前端视觉高 2.5 格，开挖范围仍待实现。
+
+五轮独立 Subagent 视觉评审，按反馈修复前端与履带共面、增加刀块厚度、调整发电盒朝向及隔热板、增加海绵侧面露出和冰纹；最后收紧座椅避免后位相交。最终视觉复核通过，Blockbench 实际导入零警告／错误，几何、UV、尺寸和网页检查通过。未编译 Java 模型层或加载游戏，未修改生产版本和整合包。见 [预览](design/tunnel-boring-art/model-preview/index.html)、[模型](../mods/ic2/art/tunnel-boring/README.md)和[逐轮记录](verification/tunnel-boring-model-v1/README.md)。
+
 ## 盾构机插盒装车试排 v2.2，2026-11-05
 
 用户认可 v2.1 插盒，新增前侧、后侧装车效果与发电盒替换局部图。通过低舱沿露出顶面和外侧，补充五个安装位与驾驶位的俯视网格试排，车身仍按 2×2.5 格、基础前端组合 3×3 格约束。布局和尺寸是提案，未制作生产模型或实现游戏功能。见 [HTML](design/tunnel-boring-art/v2/index.html) 与 [文档检查](verification/tunnel-boring-art-v2-2/report.md)。

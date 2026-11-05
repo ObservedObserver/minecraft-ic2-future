@@ -1,0 +1,67 @@
+{
+  "format": "modded_entity",
+  "name": "TunnelBoringMachine",
+  "cubes": 162,
+  "groups": [
+    {
+      "name": "body",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "head",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "water",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "battery",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "cooling",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "lining",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "cargo",
+      "visible": true,
+      "export": true
+    },
+    {
+      "name": "generator",
+      "visible": false,
+      "export": true
+    },
+    {
+      "name": "pilot",
+      "visible": true,
+      "export": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "tunnel_boring.png",
+      "width": 512,
+      "height": 512,
+      "error": 0
+    }
+  ],
+  "resolution": [
+    512,
+    512
+  ],
+  "warnings": [],
+  "errors": [],
+  "javaExport": true
+}

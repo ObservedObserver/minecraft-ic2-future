@@ -1,0 +1,21 @@
+{
+  "revision": "model-v1",
+  "cubes": 159,
+  "parts": {
+    "body": 36,
+    "head": 18,
+    "water": 13,
+    "battery": 16,
+    "cooling": 17,
+    "lining": 14,
+    "cargo": 15,
+    "generator": 16,
+    "pilot": 14
+  },
+  "files": {
+    "geometry.json": "e622ecd8aeac9225096f775096ac0e0ff55b97b3d98a658ef62c4aa856ccc9e1",
+    "TunnelBoringModelLayer.java": "e478847037e9bf87dcbb4474492ea246c4e5b394f396c27d7678ad70c7732b33",
+    "tunnel_boring.png": "1281b904af70369d34d3c7a89ca3cf3bf14cc4e0cb472a78e8ea10711a0aba70",
+    "TunnelBoringMachine.bbmodel": "3e0492afa71dc363c02423a5338b22797413b1a8d36cddb211eff5a13007a02b"
+  }
+}

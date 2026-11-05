@@ -1,0 +1,34 @@
+{
+  "mods/ic2/art/tunnel-boring/geometry.json": {
+    "bytes": 208612,
+    "sha256": "91b3436a35e286981fec2187300c5bf23508bcf5bb3bba52e4bac6c243441f41"
+  },
+  "mods/ic2/art/tunnel-boring/TunnelBoringMachine.bbmodel": {
+    "bytes": 259262,
+    "sha256": "37fa1e7c89f2f3d1e361dc55519d8d148c90d129e3192b84252cfbb50403c6e3"
+  },
+  "mods/ic2/art/tunnel-boring/TunnelBoringModelLayer.java": {
+    "bytes": 14869,
+    "sha256": "8960eeafcea14ed05edcfb4f92e74b58f5c3fb80d0384bd187a2e9d3210d900d"
+  },
+  "mods/ic2/art/tunnel-boring/tunnel_boring.png": {
+    "bytes": 9534,
+    "sha256": "dc3bb190588b9d39b0f293a3689cafbf7c4b5102d81dcdda90f8ab1a09d28ce9"
+  },
+  "tools/tunnel_boring_assets.py": {
+    "bytes": 14456,
+    "sha256": "cb1f6c075ad9c2666f78885f94c94654d5c19b923cc3f60db814829a3760d878"
+  },
+  "docs/design/tunnel-boring-art/model-preview/index.html": {
+    "bytes": 5804,
+    "sha256": "a784d41700e169ed62843320437580005fb4a15715ee2bac0c562143bba32079"
+  },
+  "docs/design/tunnel-boring-art/model-preview/viewer.js": {
+    "bytes": 8223,
+    "sha256": "599e98e8ce3a6bff3bef130e826eca648939764a1e9f32ea587effd34b584499"
+  },
+  "docs/design/tunnel-boring-art/model-preview/assets.js": {
+    "bytes": 89958,
+    "sha256": "bd1fae425e807d4d0d5c1ac36f72d0c7b23b99938f2d5f83cc4327dc263e8a02"
+  }
+}
