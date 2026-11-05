@@ -6,7 +6,7 @@
 
 用户已在 Windows 测试旧 CMD 并反馈无法执行，因此不再把脚本作为默认安装入口。当前包升级打包模组至 local2，增加漏斗工作站与新材质／简化 UI；其他十个 JAR 保持原样。完整构建、56 项最终 JAR 原生用例、实际十一模组客户端、保存重启和复制安装核对见[local2 记录](verification/packaging-local2/README.md)。此前仅调整安装方式的记录保留于[直接复制安装](verification/manual-mods-install/README.md)。光影独立可选，原有配置可保留；复制 JAR 不会自动安装 Complementary 或启用矿石高亮。
 
-local1 复制包清单归档 `pack/history/mods-packaging-local1.lock.json`。原脚本版清单归档 `pack/history/mods-packaging-local1-installer.lock.json`，其 ZIP 和历史验证保持原样。local24 清单仍在 `pack/history/mods-full-local24.lock.json`。本轮仅本地交付，未改写此前局域网服务。
+local1 复制包清单归档 `pack/history/mods-packaging-local1.lock.json`。原脚本版清单归档 `pack/history/mods-packaging-local1-installer.lock.json`，其 ZIP 和历史验证保持原样。local24 清单仍在 `pack/history/mods-full-local24.lock.json`。local2 打包时仅本地交付；2026-11-05 已按新授权提供[局域网下载首页](http://192.168.1.6:8778/)，完整包置顶，完整 HTTP 下载与哈希核对见[托管记录](verification/packaging-local2-lan/README.md)。旧地址已不作为当前入口。
 
 2026-11-03 的历史包在 `.local/releases/Minecraft26.3-Full-local24.zip`，无线功能、实际客户端与保存重启、干净安装和下载校验见 [local24 交付记录](verification/wireless-local24/README.md)。此前 r2 的安装验证见 [r2 记录](verification/pack-local23-glow/README.md)，其清单归档为 `pack/history/mods-full-local23-r2.lock.json`，旧 ZIP 保持原样。不含启动器或游戏本体。该历史包曾提供 `安装整合包.cmd`，用于复制模组及自动配置光影；用户现已反馈 Windows 无法执行，停止推荐此入口。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
 

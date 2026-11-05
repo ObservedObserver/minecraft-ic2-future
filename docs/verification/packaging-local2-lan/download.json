@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-05",
+  "homepage": "http://192.168.1.6:8778/",
+  "homepage_status": 200,
+  "verification": "Full HTTP downloads via current LAN IP from serving Mac, bypassing proxy; Windows peer not yet tested",
+  "downloads": [
+    {
+      "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Packaging-local2.zip",
+      "status": 200,
+      "bytes": 52596404,
+      "sha256": "123b52f487d8b3eac8dcb5a93fd45469b4e88b0184744a040703364139d80b2e"
+    },
+    {
+      "url": "http://192.168.1.6:8778/packaging-neoforge-26.3.0-local.2.jar",
+      "status": 200,
+      "bytes": 86730,
+      "sha256": "501fcde5c3314f48ab17503673e6e83a16d58b0e8469846fcc6138e9cab0937c"
+    },
+    {
+      "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+      "status": 200,
+      "bytes": 210,
+      "sha256": "37b9678c9df14e1aa0efd51c30a360f1b125ce3d67d0403edf8b2f1a0fc86b7d"
+    }
+  ],
+  "process": {
+    "pid": 35428,
+    "ip": "192.168.1.6",
+    "port": 8778,
+    "public": "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/packaging-lan/public",
+    "package": "Minecraft26.3-Mods-Packaging-local2.zip"
+  },
+  "package_unchanged": true
+}
