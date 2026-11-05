@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TWT",
+    "RPR",
+    "WEM"
+  ],
+  "key": {
+    "E": "ic2:circuit",
+    "M": "ic2:electric_motor",
+    "P": "ic2:pump",
+    "R": "ic2:rubber",
+    "T": "ic2:tin_plate",
+    "W": "minecraft:sponge"
+  },
+  "result": {
+    "id": "ic2:boring_water",
+    "count": 1
+  }
+}

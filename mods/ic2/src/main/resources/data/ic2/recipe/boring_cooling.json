@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FKF",
+    "CVC",
+    "RKR"
+  ],
+  "key": {
+    "C": "ic2:copper_plate",
+    "F": "minecraft:blue_ice",
+    "K": "ic2:heat_conductor",
+    "R": "ic2:rubber",
+    "V": "ic2:advanced_circuit"
+  },
+  "result": {
+    "id": "ic2:boring_cooling",
+    "count": 1
+  }
+}

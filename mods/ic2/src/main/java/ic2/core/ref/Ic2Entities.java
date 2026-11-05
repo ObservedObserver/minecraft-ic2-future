@@ -58,6 +58,8 @@ public final class Ic2Entities {
               .sized(1.375F, 0.5625F)
               .clientTrackingRange(10));
 
+  public static final EntityType<ic2.core.entity.boring.BoringMachineEntity> BORING_MACHINE = register("boring_machine", Builder.<ic2.core.entity.boring.BoringMachineEntity>of(ic2.core.entity.boring.BoringMachineEntity::new, MobCategory.MISC).fireImmune().sized(3F, 2.3125F).clientTrackingRange(10).updateInterval(1));
+
   public static void init() {}
 
   private static <T extends Entity> EntityType<T> register(String name, Builder<T> builder) {

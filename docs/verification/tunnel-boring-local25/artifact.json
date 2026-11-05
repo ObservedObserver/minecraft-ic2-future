@@ -1,0 +1,12 @@
+{
+  "jar": "ic2-neoforge-26.3.0-local.25.jar",
+  "bytes": 9062832,
+  "sha256": "57c42cab8b9a9c8c9f407633e060f36795efc01cee0d9efe6eaece04358b39e5",
+  "client_jar_matches": true,
+  "source_baseline": "42ab667b",
+  "native_full": 684,
+  "native_boring": 33,
+  "junit": 12,
+  "native_final_jar_boring": 33,
+  "restart_state_equal": true
+}

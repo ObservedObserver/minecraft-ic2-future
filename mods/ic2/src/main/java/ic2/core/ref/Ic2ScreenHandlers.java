@@ -176,6 +176,7 @@ public final class Ic2ScreenHandlers {
   public static final MenuType<ContainerMiningFilter> MINING_FILTER =
       registerManagedItem("mining_filter");
 
+  public static final MenuType<ic2.core.entity.boring.BoringMenu> BORING_MACHINE = register("boring_machine", ic2.core.entity.boring.BoringMenu::new);
   public static void init() {}
 
   private static <T extends AbstractContainerMenu> MenuType<T> register(

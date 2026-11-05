@@ -1,5 +1,11 @@
 # 已知问题与验证边界
 
+## 盾构机 local25 首版边界
+
+已实现的玩法及本轮验收见[说明](design/tunnel-boring-implementation.md)与[验证](verification/tunnel-boring-local25/README.md)。当前按格移动，无连续履带／刀盘动画和 XP 收集；大盾头遮挡第一人称。水域施工要求封闭干燥起步段及未打开的前壁，不能直接在已经进水的岸边启动。发电盒实机组合、Windows、启用光影、多人长期压力及任意第三方事件副作用仍未验收，不承诺跨区块崩溃原子保存。
+
+2026-11-05 全量原生回归首次在既有 `CropGameTests.cropmatronHydratesNearbyFarmland` 第 1115 行读取已变为 dirt 的方块 moisture 属性而崩溃；相同源码重跑 684 项通过。尚未定位随机状态来源，本轮未改作物逻辑或通过跳过该测试来取得成功。
+
 ## Windows CMD 安装入口不可用反馈
 
 2026-11-04 用户确认此前在 Windows 测试 CMD 无法执行。具体失败原因尚未定位；按用户要求改为直接复制全部 JAR 到实例 `mods` 文件夹，停止推荐脚本入口。此前 macOS PowerShell 检查不代表 Windows 可用。模组自身没有脚本前置，光影单独可选。见[交付调整](verification/manual-mods-install/README.md)。

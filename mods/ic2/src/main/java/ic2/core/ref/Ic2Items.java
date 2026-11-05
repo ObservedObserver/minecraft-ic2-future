@@ -1566,6 +1566,15 @@ public final class Ic2Items {
                           net.minecraft.core.registries.Registries.ITEM,
                           IC2.getIdentifier("terraformer")))
                   .rarity(Rarity.UNCOMMON)));
+  public static final Item BORING_MACHINE = register("boring_machine", new ic2.core.entity.boring.BoringMachineItem(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_machine"))).stacksTo(1)));
+  public static final Item BORING_HEAD_3 = register("boring_head_3", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_3"))).stacksTo(1)));
+  public static final Item BORING_HEAD_4 = register("boring_head_4", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_4"))).stacksTo(1)));
+  public static final Item BORING_HEAD_5 = register("boring_head_5", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_5"))).stacksTo(1)));
+  public static final Item BORING_WATER = register("boring_water", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_water"))).stacksTo(1)));
+  public static final Item BORING_COOLING = register("boring_cooling", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_cooling"))).stacksTo(1)));
+  public static final Item BORING_LINING = register("boring_lining", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_lining"))).stacksTo(1)));
+  public static final Item BORING_CARGO = register("boring_cargo", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_cargo"))).stacksTo(1)));
+  public static final Item BORING_GENERATOR = register("boring_generator", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_generator"))).stacksTo(1)));
   public static final Item WIRELESS_POWER_COIL = register("wireless_power_coil", new ItemBlockIc2(Ic2Blocks.WIRELESS_POWER_COIL, new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_coil")))));
   public static final Item WIRELESS_COPPER_CORE = register("wireless_power_copper_core", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_copper_core"))).stacksTo(1)));
   public static final Item WIRELESS_GOLD_CORE = register("wireless_power_gold_core", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_gold_core"))).stacksTo(1)));
@@ -5449,6 +5458,15 @@ public final class Ic2Items {
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TELEPORTER);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TERRAFORMER);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> TESLA_COIL);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_MACHINE);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_3);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_4);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_5);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_WATER);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_COOLING);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_LINING);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_CARGO);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_GENERATOR);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_POWER_COIL);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_COPPER_CORE);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_GOLD_CORE);

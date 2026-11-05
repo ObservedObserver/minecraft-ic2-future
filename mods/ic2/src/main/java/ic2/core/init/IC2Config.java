@@ -110,6 +110,7 @@ public class IC2Config {
     public final ModConfigSpec.BooleanValue watermillAutomation;
     public final ModConfigSpec.DoubleValue euPerChunk;
     public final Wireless wireless;
+    public final Boring boring;
 
     public final Energy energy;
     public final SteamKineticGenerator steamKineticGenerator;
@@ -159,6 +160,7 @@ public class IC2Config {
       euPerChunk = b.defineInRange("euPerChunk", 1.0, 0.0, Double.MAX_VALUE);
 
       wireless = new Wireless(b);
+      boring = new Boring(b);
       energy = new Energy(b);
       steamKineticGenerator = new SteamKineticGenerator(b);
       steamGenerator = new SteamGenerator(b);
@@ -166,6 +168,20 @@ public class IC2Config {
       fermenter = new Fermenter(b);
       uuValues = new UuValues(b);
       b.pop();
+    }
+
+    public static class Boring {
+      public final ModConfigSpec.IntValue blockEnergy, fluidEnergy, placeEnergy, moveEnergy, stepTicks, generatorPower;
+      Boring(ModConfigSpec.Builder b) {
+        b.comment("Player-driven boring machine trial balance. Restart after changes.").push("boringMachine");
+        blockEnergy=b.defineInRange("blockEnergy",80,1,10000);
+        fluidEnergy=b.defineInRange("fluidEnergy",160,1,10000);
+        placeEnergy=b.defineInRange("placeEnergy",40,1,10000);
+        moveEnergy=b.defineInRange("moveEnergy",20,1,10000);
+        stepTicks=b.defineInRange("minimumStepTicks",20,5,1200);
+        generatorPower=b.defineInRange("generatorEuPerTick",10,1,128);
+        b.pop();
+      }
     }
 
     public static class Wireless {

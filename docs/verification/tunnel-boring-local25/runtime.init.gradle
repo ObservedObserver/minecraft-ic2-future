@@ -1,0 +1,12 @@
+import groovy.json.JsonOutput
+allprojects { p ->
+    afterEvaluate {
+        tasks.register('boringRuntimeManifest') {
+            doLast {
+                def run = p.tasks.getByName('runGameTestServer')
+                def data = [runGameTestServer: [classpath: p.sourceSets.main.runtimeClasspath.files.collect { it.absolutePath }, mainClass: run.mainClass.get()]]
+                new File(System.getProperty('boring.runtime.output')).text = JsonOutput.prettyPrint(JsonOutput.toJson(data))
+            }
+        }
+    }
+}
