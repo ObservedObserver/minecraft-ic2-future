@@ -57,7 +57,7 @@ public final class PackagingTests {
         CASES.put("invalid_cargo", PackagingTests::invalid);
         CASES.put("codec_components", PackagingTests::codec);
     }
-    public PackagingTests(IEventBus bus) { bus.addListener(this::functions); bus.addListener(this::tests); }
+    public PackagingTests(IEventBus bus) { new StationTests(bus); bus.addListener(this::functions); bus.addListener(this::tests); }
     private void functions(RegisterEvent event) {
         if (event.getRegistryKey() == Registries.TEST_FUNCTION) CASES.forEach((name,test) -> event.register(Registries.TEST_FUNCTION, Packaging.id(name), () -> test));
     }

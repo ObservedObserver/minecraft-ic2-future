@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "packaging:block/unpacking_station",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "packaging:block/unpacking_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "packaging:block/unpacking_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "packaging:block/unpacking_station",
+      "y": 270
+    }
+  }
+}

@@ -31,10 +31,17 @@ public final class Packaging {
     public static final DeferredItem<SealedCrateItem> SEALED_IRON = ITEMS.registerItem("iron_crate", p -> new SealedCrateItem(IRON.get(), p.stacksTo(1)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrateEntity>> ENTITY = ENTITIES.register("crate", () -> new BlockEntityType<>(CrateEntity::new, WOOD.get(), IRON.get()));
     public static final DeferredHolder<MenuType<?>, MenuType<CrateMenu>> MENU = MENUS.register("crate", () -> IMenuTypeExtension.create(CrateMenu::new));
+    public static final DeferredBlock<StationBlock> PACKER=BLOCKS.registerBlock("packing_station",p->new StationBlock(p,false),()->BlockBehaviour.Properties.of().strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD));
+    public static final DeferredBlock<StationBlock> UNPACKER=BLOCKS.registerBlock("unpacking_station",p->new StationBlock(p,true),()->BlockBehaviour.Properties.of().strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD));
+    public static final DeferredItem<BlockItem> PACKER_ITEM=ITEMS.registerSimpleBlockItem(PACKER);
+    public static final DeferredItem<BlockItem> UNPACKER_ITEM=ITEMS.registerSimpleBlockItem(UNPACKER);
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<StationEntity>> STATION_ENTITY=ENTITIES.register("station",()->new BlockEntityType<>(StationEntity::new,PACKER.get(),UNPACKER.get()));
+    public static final DeferredHolder<MenuType<?>,MenuType<StationMenu>> STATION_MENU=MENUS.register("station",()->IMenuTypeExtension.create(StationMenu::new));
     static {
-        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.packaging")).icon(() -> new ItemStack(EMPTY_WOOD.get())).displayItems((p, out) -> { out.accept(EMPTY_WOOD.get()); out.accept(EMPTY_IRON.get()); }).build());
+        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.packaging")).icon(() -> new ItemStack(EMPTY_WOOD.get())).displayItems((p, out) -> { out.accept(EMPTY_WOOD.get()); out.accept(EMPTY_IRON.get()); out.accept(PACKER_ITEM.get()); out.accept(UNPACKER_ITEM.get()); }).build());
     }
     public Packaging(IEventBus bus) {
+        bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,STATION_ENTITY.get(),(station,side)->station.storage.port(side)));
         COMPONENTS.register(bus); BLOCKS.register(bus); ITEMS.register(bus);
         ENTITIES.register(bus); MENUS.register(bus); TABS.register(bus);
     }

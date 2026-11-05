@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "packaging:wood_crate"
+    "packaging:wood_crate",
+    "packaging:packing_station",
+    "packaging:unpacking_station"
   ]
 }

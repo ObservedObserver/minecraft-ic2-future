@@ -1,0 +1,256 @@
+{
+  "time": 50825,
+  "source": "file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/packaging-local2/copy-only-client%20%E4%B8%AD%E6%96%87/mods/packaging-neoforge-26.3.0-local.2.jar",
+  "inventory": [
+    {
+      "slot": 0,
+      "id": "minecraft:coal",
+      "count": 64,
+      "customName": "Saved coal"
+    },
+    {
+      "slot": 1,
+      "id": "minecraft:coal",
+      "count": 59,
+      "customName": "Saved coal"
+    }
+  ],
+  "blocks": [
+    {
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:cobblestone]=minecraft:cobblestone}, count=1, components={}], count=512]",
+      "pos": "0, 201, 0",
+      "facing": "SOUTH"
+    },
+    {
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:cobblestone]=minecraft:cobblestone}, count=1, components={}], count=1024]",
+      "pos": "2, 201, 0",
+      "facing": "SOUTH"
+    },
+    {
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:coal]=minecraft:coal}, count=1, components={}], count=128]",
+      "pos": "0, 203, 0",
+      "facing": "SOUTH"
+    },
+    {
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:iron_ingot]=minecraft:iron_ingot}, count=1, components={}], count=900]",
+      "pos": "2, 203, 0",
+      "facing": "SOUTH"
+    }
+  ],
+  "chest": {
+    "slot": 0,
+    "id": "packaging:iron_crate",
+    "count": 1,
+    "cargoItem": "minecraft:iron_ingot",
+    "cargoCount": 1024
+  },
+  "stations": [
+    {
+      "buffered": 0,
+      "pos": "0, 201, 3",
+      "status": 0,
+      "signal": 0,
+      "target": 1024,
+      "slots": [
+        {
+          "slot": 1,
+          "id": "packaging:empty_iron_crate",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "buffered": 1024,
+      "pos": "2, 201, 3",
+      "status": 3,
+      "signal": 15,
+      "target": 1024,
+      "slots": [
+        {
+          "slot": 0,
+          "id": "packaging:wood_crate",
+          "count": 1,
+          "cargoItem": "minecraft:dirt",
+          "cargoCount": 65
+        },
+        {
+          "slot": 2,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 3,
+          "id": "minecraft:coal",
+          "count": 960
+        }
+      ]
+    },
+    {
+      "buffered": 0,
+      "pos": "8, 203, 4",
+      "status": 0,
+      "signal": 0,
+      "target": 512,
+      "slots": [
+        {
+          "slot": 1,
+          "id": "packaging:empty_wood_crate",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "buffered": 0,
+      "pos": "11, 203, 4",
+      "status": 0,
+      "signal": 0,
+      "target": 1024,
+      "slots": []
+    }
+  ],
+  "automation": [
+    {
+      "items": [],
+      "pos": "8, 205, 4"
+    },
+    {
+      "items": [],
+      "pos": "8, 204, 4"
+    },
+    {
+      "items": [],
+      "pos": "9, 203, 4"
+    },
+    {
+      "items": [],
+      "pos": "8, 202, 4"
+    },
+    {
+      "items": [
+        {
+          "slot": 0,
+          "id": "packaging:wood_crate",
+          "count": 1,
+          "cargoItem": "minecraft:cobblestone",
+          "cargoCount": 512
+        }
+      ],
+      "pos": "8, 201, 4"
+    },
+    {
+      "items": [],
+      "pos": "11, 204, 4"
+    },
+    {
+      "items": [],
+      "pos": "11, 202, 4"
+    },
+    {
+      "items": [
+        {
+          "slot": 0,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 2,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 3,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 5,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 6,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 7,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 8,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 10,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 11,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 12,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 13,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 14,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 15,
+          "id": "minecraft:coal",
+          "count": 64
+        },
+        {
+          "slot": 16,
+          "id": "minecraft:dirt",
+          "count": 64
+        },
+        {
+          "slot": 17,
+          "id": "minecraft:dirt",
+          "count": 1
+        }
+      ],
+      "pos": "11, 201, 4"
+    }
+  ],
+  "carried": {
+    "slot": -1,
+    "id": "minecraft:air",
+    "count": 0
+  },
+  "clientMenu": "dev.packaging.StationMenu",
+  "stationMenu": {
+    "unpacking": false,
+    "buffered": 0,
+    "status": 0,
+    "target": 1024
+  }
+}

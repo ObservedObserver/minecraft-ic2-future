@@ -1,0 +1,16 @@
+{
+  "requested_model": "claude-opus-5-5",
+  "canonical_model": "claude-opus-5-5",
+  "provider": "firstParty",
+  "runner": "Claude Code 2.1.296 custom subagent packaging_artist",
+  "worktree_branch": "codex/packaging-local2-art",
+  "base_commit": "5522b7ca",
+  "assigned_files": [
+    "tools/packaging_art_v2.py",
+    "mods/packaging/src/main/java/dev/packaging/client/CrateScreen.java",
+    "mods/packaging/src/main/java/dev/packaging/client/StationScreen.java",
+    "docs/design/packaging/art-v3/README.md"
+  ],
+  "prompt_sha256": "fb7d4ab125e0ed4dc3f01f5af6a756c3197d7243c0a2776f8128d7da08b8d6ca",
+  "integration": "parent reviewed, generated assets, adapted translations/preview/status, built and tested; see local2 verification"
+}

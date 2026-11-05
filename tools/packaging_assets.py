@@ -1,63 +1,30 @@
 #!/usr/bin/env python3
 """Deterministic coarse-pixel crate resources. No generated concept artwork is used as a texture."""
-import argparse, hashlib, io, json
+import argparse, io, json
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'mods/packaging/src/main/resources'
 
 def resources():
     files = {}
     def js(path, value): files[path] = (json.dumps(value, ensure_ascii=False, indent=2)+'\n').encode()
-    def texture(tier, face):
-        iron = tier == 'iron'
-        base = (87,98,112) if iron else (165,113,54)
-        im = Image.new('RGB',(16,16),base); d = ImageDraw.Draw(im)
-        for y in range(16):
-            for x in range(16):
-                # Few broad tonal blocks; no stochastic fine noise.
-                delta = (((x//3 + y//2*3) % 4) - 2)*3
-                d.point((x,y),fill=tuple(max(0,c+delta) for c in base))
-        if iron:
-            for x in [3,6,9,12]:
-                d.line((x,2,x,13),fill=(56,65,78));d.line((x+1,2,x+1,13),fill=(109,119,131))
-            frame, dark = (120,131,143),(47,55,66)
-        else:
-            for y in [4,8,12]:d.line((1,y,14,y),fill=(105,69,34))
-            if face in ['side','front','empty_front']:d.line((2,13,13,2),fill=(196,143,72),width=3)
-            frame,dark=(185,130,62),(65,49,35)
-        for box in [(0,0,15,1),(0,14,15,15),(0,0,1,15),(14,0,15,15)]:d.rectangle(box,fill=frame)
-        for x in [0,14]:
-            for y in [0,14]: d.rectangle((x,y,x+1,y+1),fill=dark if not iron else (145,154,165))
-        if face == 'front':
-            # 12/16 face area; vanilla item-frame-size content is rendered on top.
-            d.rectangle((2,2,13,13),fill=(113,101,80))
-            d.rectangle((3,3,12,12),fill=(232,217,184))
-        if face == 'empty_top':
-            d.rectangle((2,2,13,13),fill=(53,58,64) if iron else (81,53,29))
-            d.rectangle((4,4,11,11),fill=(66,72,80) if iron else (103,70,35))
-        buf=io.BytesIO();im.save(buf,format='PNG');return buf.getvalue()
-    for tier in ['wood','iron']:
-        for face in ['front','side','top','empty_front','empty_top']:
-            files[f'assets/packaging/textures/block/{tier}_{face}.png']=texture(tier,face)
-        for empty in [False,True]:
-            name=('empty_' if empty else '')+tier+'_crate'
-            tex={k:f'packaging:block/{tier}_{v}' for k,v in {'side':'side','top':'empty_top' if empty else 'top','front':'empty_front' if empty else 'front'}.items()}
-            tex['particle']=tex['side']
-            faces={side:{'texture':'#'+('front' if side=='north' else 'top' if side=='up' else 'side'),'cullface':side} for side in ['north','south','west','east','up','down']}
-            js(f'assets/packaging/models/block/{name}.json',{'parent':'minecraft:block/block','textures':tex,'elements':[{'from':[0,0,0],'to':[16,16,16],'faces':faces}]})
-            js(f'assets/packaging/models/item/{name}.json',{'parent':f'packaging:block/{name}'})
-            js(f'assets/packaging/items/{name}.json',{'model':{'type':'minecraft:model','model':f'packaging:item/{name}'}})
-            if not empty:
-                js(f'assets/packaging/blockstates/{name}.json',{'variants':{f'facing={face}':{'model':f'packaging:block/{name}','y':angle} for face,angle in [('north',0),('east',90),('south',180),('west',270)]}})
     js('data/packaging/recipe/empty_wood_crate.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':[' N ','NCN',' N '],'key':{'N':'minecraft:iron_nugget','C':'minecraft:chest'},'result':{'id':'packaging:empty_wood_crate','count':1}})
     js('data/packaging/recipe/empty_iron_crate.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['III','ICI','III'],'key':{'I':'minecraft:iron_ingot','C':'packaging:empty_wood_crate'},'result':{'id':'packaging:empty_iron_crate','count':1}})
+    for machine,center in [('packing_station','minecraft:chest'),('unpacking_station','minecraft:shears')]:
+        js(f'data/packaging/recipe/{machine}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['PIP','PCP','PPP'],'key':{'P':'#minecraft:planks','I':'minecraft:iron_ingot','C':center},'result':{'id':f'packaging:{machine}','count':1}})
     js('data/packaging/tags/item/not_packable.json',{'replace':False,'values':[{'id':f'ic2:{tier}_storage_box','required':False} for tier in ['wooden','bronze','iron','steel','iridium']]+['minecraft:bundle','minecraft:shulker_box']})
-    js('data/minecraft/tags/block/mineable/axe.json',{'replace':False,'values':['packaging:wood_crate']})
+    js('data/minecraft/tags/block/mineable/axe.json',{'replace':False,'values':['packaging:wood_crate','packaging:packing_station','packaging:unpacking_station']})
     js('data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':['packaging:iron_crate']})
     en={'itemGroup.packaging':'Cargo Packaging','item.packaging.empty_wood_crate':'Empty wooden packaging crate','item.packaging.empty_iron_crate':'Empty iron packaging crate','block.packaging.wood_crate':'Sealed wooden cargo crate','block.packaging.iron_crate':'Sealed iron cargo crate','item.packaging.wood_crate':'Sealed wooden cargo crate','item.packaging.iron_crate':'Sealed iron cargo crate','packaging.menu.pack':'Pack cargo','packaging.menu.unpack':'Sealed cargo','packaging.contents':'%s × %s','packaging.single_use':'Unpacking consumes the entire shell','packaging.quantity':'Quantity','packaging.choose':'Select an inventory item','packaging.max':'Fill','packaging.minus_stack':'− stack','packaging.plus_stack':'+ stack','packaging.unpack_all':'Unpack all · consume shell','packaging.seal':'Seal crate','packaging.amount':'%s items · %s stacks max','packaging.status.1':'Items changed or no output space','packaging.status.2':'Need room for %s more items','packaging.status.3':'This item cannot be packed','packaging.status.4':'Unpacking is not permitted'}
     zh={'itemGroup.packaging':'打包模组','item.packaging.empty_wood_crate':'空木质包装箱','item.packaging.empty_iron_crate':'空铁质包装箱','block.packaging.wood_crate':'已封装木质货箱','block.packaging.iron_crate':'已封装铁质货箱','item.packaging.wood_crate':'已封装木质货箱','item.packaging.iron_crate':'已封装铁质货箱','packaging.menu.pack':'物资打包','packaging.menu.unpack':'封装货物','packaging.contents':'%s × %s','packaging.single_use':'拆箱将消耗整个外壳','packaging.quantity':'数量','packaging.choose':'点击背包物品来选择','packaging.max':'装满','packaging.minus_stack':'−一组','packaging.plus_stack':'+一组','packaging.unpack_all':'全部拆出并消耗外壳','packaging.seal':'封装货箱','packaging.amount':'数量 %s · 容量 %s 组','packaging.status.1':'物资不足或没有成品空间','packaging.status.2':'还差 %s 个物品容量，原箱保留','packaging.status.3':'此物品不能打包','packaging.status.4':'此处不允许拆箱'}
+    en.update({'block.packaging.packing_station':'Packing Station','block.packaging.unpacking_station':'Unpacking Station','item.packaging.packing_station':'Packing Station','item.packaging.unpacking_station':'Unpacking Station'})
+    zh.update({'block.packaging.packing_station':'打包台','block.packaging.unpacking_station':'拆包台','item.packaging.packing_station':'打包台','item.packaging.unpacking_station':'拆包台'})
+    en.update({'packaging.choose': 'Click an item below', 'packaging.capacity': 'Holds up to %s stacks', 'packaging.amount.fill': '%s / %s items', 'packaging.amount.sealed': '%s items inside', 'packaging.hint.pick': "Pick the item to pack. Every matching stack in your inventory goes in, up to the crate's capacity.", 'packaging.hint.seal': 'The bar shows how many stacks will go in. Press Seal to finish.', 'packaging.hint.unpack': 'Everything comes out at once; you need enough free inventory space.', 'packaging.station.pack.input': 'Items', 'packaging.station.pack.crates': 'Crates', 'packaging.station.unpack.input': 'Sealed', 'packaging.station.output': 'Output', 'packaging.station.count': '%s/%s', 'packaging.station.remaining': '%s left', 'packaging.station.flush': 'Seal now', 'packaging.station.flush.tip': 'Seal the items collected so far into a crate without waiting until it is full.', 'packaging.station.reclaim': 'Take back', 'packaging.station.reclaim.tip': 'Return the unsealed items to your inventory. Only works if everything fits.', 'packaging.station.unpack.hint': 'Runs automatically — feed it with a hopper', 'packaging.station.pack.status.0': 'Waiting for items. Feed from a hopper or place them here.', 'packaging.station.pack.status.1': 'Needs an empty crate.', 'packaging.station.pack.status.2': 'Collecting… seals automatically when full.', 'packaging.station.pack.status.3': 'Output is full. Take crates out or put a hopper under it.', 'packaging.station.pack.status.4': 'Sealing crate…', 'packaging.station.pack.status.5': "This item can't be packed.", 'packaging.station.pack.status.6': 'Not enough inventory space to take everything back.', 'packaging.station.unpack.status.0': 'Waiting for sealed crates.', 'packaging.station.unpack.status.1': 'Waiting for a crate.', 'packaging.station.unpack.status.2': 'Receiving crate…', 'packaging.station.unpack.status.3': 'Output is full. Take items out or put a hopper under it.', 'packaging.station.unpack.status.4': 'Unpacking…', 'packaging.station.unpack.status.5': 'Only sealed crates can go in here.', 'packaging.station.unpack.status.6': 'Not enough inventory space.'})
+    zh.update({'packaging.choose': '点击下方背包物品', 'packaging.capacity': '最多装 %s 组', 'packaging.amount.fill': '%s / %s 个', 'packaging.amount.sealed': '箱内 %s 个', 'packaging.hint.pick': '选择要打包的物品。背包里所有相同物品都会装入，直到装满。', 'packaging.hint.seal': '进度条显示将装入几组。点击“封装货箱”完成。', 'packaging.hint.unpack': '一次取出全部物品，背包需要足够空位。', 'packaging.station.pack.input': '物品', 'packaging.station.pack.crates': '空箱', 'packaging.station.unpack.input': '货箱', 'packaging.station.output': '产出', 'packaging.station.count': '%s/%s', 'packaging.station.remaining': '剩余 %s', 'packaging.station.flush': '立即封箱', 'packaging.station.flush.tip': '不等装满，把已收集的物品立即封成一箱。', 'packaging.station.reclaim': '取回', 'packaging.station.reclaim.tip': '把未封箱的物品还给你；背包放得下全部时才会执行。', 'packaging.station.unpack.hint': '自动运行，用漏斗供料即可', 'packaging.station.pack.status.0': '等待物品，可用漏斗供料或手动放入。', 'packaging.station.pack.status.1': '需要空包装箱。', 'packaging.station.pack.status.2': '正在收集，装满后自动封箱。', 'packaging.station.pack.status.3': '产出已满，请取走货箱或在下方接漏斗。', 'packaging.station.pack.status.4': '正在封箱…', 'packaging.station.pack.status.5': '此物品不能打包。', 'packaging.station.pack.status.6': '背包空间不足，无法全部取回。', 'packaging.station.unpack.status.0': '等待封装货箱。', 'packaging.station.unpack.status.1': '等待货箱。', 'packaging.station.unpack.status.2': '正在接收货箱…', 'packaging.station.unpack.status.3': '产出已满，请取走物品或在下方接漏斗。', 'packaging.station.unpack.status.4': '正在拆包…', 'packaging.station.unpack.status.5': '只能放入封装货箱。', 'packaging.station.unpack.status.6': '背包空间不足。'})
     for lang,data in [('en_us',en),('zh_cn',zh)]:js(f'assets/packaging/lang/{lang}.json',data)
+    from packaging_art_v2 import resources as art_resources
+    files.update(art_resources())
     return files
 
 def main():

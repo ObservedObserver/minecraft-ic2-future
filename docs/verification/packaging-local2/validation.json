@@ -1,0 +1,21 @@
+{
+  "jar": "packaging-neoforge-26.3.0-local.2.jar",
+  "bytes": 86730,
+  "sha256": "501fcde5c3314f48ab17503673e6e83a16d58b0e8469846fcc6138e9cab0937c",
+  "native_tests": 56,
+  "failures": 0,
+  "client_mods": 11,
+  "client_platform": "macOS ARM64",
+  "client_input": "disposable fixture using production screen mouse handlers and network events",
+  "final_jar_scenarios": [
+    "wood/iron hand pack and unpack",
+    "full inventory refusal and recovery",
+    "23-coal tail pack/unpack/reclaim",
+    "native hopper 512 cobblestone pack",
+    "native hopper ordered 1024 coal plus 65 dirt unpack",
+    "JVM save/exit/restart exact inventory and component match",
+    "Chinese GUI scales 2,3,4 and English machine screens"
+  ],
+  "shader_enabled": false,
+  "windows_client_tested": false
+}

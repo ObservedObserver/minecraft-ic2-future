@@ -1,4 +1,6 @@
-# 打包模组玩法与美术 v0.3 / local1
+# 打包模组玩法与美术 / local2
+
+当前自动化方案已在 local2 实现，见[打包台／拆包台](automation.md)、[新版像素材质与 UI](art-v3/README.md)和[验证](../../verification/packaging-local2/README.md)。下文保留 local1 的基础包装设计；手持界面已简化，拆包台支持整箱转为散装缓冲后逐步排出。
 
 日期：2026-11-04。用户已接受木、铁两档方案并授权开发，要求标签与物品展示框里的物品具有相近大小。现已建立独立 local1 工程；使用与实际验证分别见[模组说明](../../../mods/packaging/README.md)和[验证记录](../../verification/packaging-local1/README.md)。
 

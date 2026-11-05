@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "packaging:item/unpacking_station"
+  }
+}
