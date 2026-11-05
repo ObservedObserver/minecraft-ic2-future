@@ -1,4 +1,6 @@
-# Simple Logistics · local3 试玩版
+# Simple Logistics · local4 试玩版
+
+local4 为全部 8 个合成配方补齐原版配方书发现条件，取得任一种相关原料即可解锁。仍为独立试玩 JAR，没有自动加入十一模组完整包。见[配方书验证](../../docs/verification/recipe-discovery-local26/README.md)。
 
 独立物流模组，适用于 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。无需安装 IC2；物品接口使用 NeoForge 的事务式库存能力。用户已授权从美术阶段推进功能，本版已包含 Java 注册、完整构建和可运行 JAR。基础功能见 [local1 记录](../../docs/verification/logistics-local1/README.md)，按键实测与修复见 [local2 记录](../../docs/verification/logistics-input-local2/README.md)。
 

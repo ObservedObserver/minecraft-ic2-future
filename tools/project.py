@@ -42,6 +42,10 @@ def gradle(target, tasks, extra):
 
 
 def check():
+    from recipe_discovery import audit
+    discovery = audit()
+    print("Recipe discovery coverage passed: " + ", ".join(
+        f"{mod} +{data['discovery_added']}" for mod, data in discovery.items()))
     lock = json.loads((ROOT / "pack/mods.lock.json").read_text())
     assert lock["minecraft"] == "26.3" and lock["neoforge"] == "26.3.0.83"
     assert len(lock["mods"]) > 0

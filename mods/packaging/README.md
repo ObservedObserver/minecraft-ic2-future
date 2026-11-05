@@ -1,8 +1,10 @@
-# 打包模组 local2
+# 打包模组 local3
 
 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 ID `packaging`，不要求安装 IC2。
 
-安装时将 `packaging-neoforge-26.3.0-local.2.jar` 复制到上述 NeoForge 实例的 `mods` 文件夹即可，不需要脚本或额外配置。整包安装时复制完整包 `mods` 内全部 JAR，并移出同模组旧版。光影不是本模组前置。
+安装时将 `packaging-neoforge-26.3.0-local.3.jar` 复制到上述 NeoForge 实例的 `mods` 文件夹即可，不需要脚本或额外配置。整包安装时复制完整包 `mods` 内全部 JAR，并移出同模组旧版。光影不是本模组前置。
+
+local3 为全部 4 个合成配方补齐原版配方书发现条件，取得任一种相关原料即可解锁。工作站与货箱玩法沿用 local2。见[配方书验证](../../docs/verification/recipe-discovery-local26/README.md)。
 
 木质包装箱封存最多 8 组同种物品，铁质包装箱封存最多 16 组。手持拆包一次取出全部内容；拆包台把整箱转成散装缓冲再由漏斗排出，两种方式都会消耗外壳；正常挖掉放置的货箱则保留整箱内容。正式配方和容量作为首版试玩值。
 

@@ -50,6 +50,8 @@ JAR 输出：
 
 ## 修改和数据生成
 
+普通配方需要同时维护原版配方书的解锁进度。`python3 tools/recipe_discovery.py build` 为缺少已有解锁进度的公开配方生成“取得任一种原料即发现”的资源；`python3 tools/recipe_discovery.py check` 核对覆盖与同源内容，已纳入 `./dev check`。该工具保留已有解锁规则，不给机器加工、隐藏配方或特殊动态配方强加原版配方书入口。流体原料的发现使用明确的水／岩浆桶与对应 IC2 流体单元，不改变配方实际的流体能力匹配。新增配方类型时应检查该工具的范围并通过原生加载验证。
+
 直接修改 `mods/<模组>/src`。IC2 的原生回归在 `src/main/java/ic2/core/gametest`，保持与现有运行注册方式一致。暮色森林 ASM 在 `src/asm`，由 `asm/` 子工程打包。
 
 必要的 `src/generated/resources` 已提交。修改数据生成逻辑后，执行相应数据生成任务并审核结果，不能只改生成器而漏掉实际随包数据。暮色森林当前 `runClientData` 默认输出到 `build/generated-port-resources`，这是迁移时为保护资源设置的行为。将预期变更审核并同步回 `src/generated/resources` 后再提交，不能直接用输出目录覆盖整个资源树。

@@ -1,0 +1,1351 @@
+[
+  {
+    "recipe": "ic2:boring_cargo",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "minecraft:chest",
+      "ic2:circuit",
+      "ic2:machine",
+      "minecraft:hopper"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_cooling",
+    "independent_material_samples": [
+      "minecraft:blue_ice",
+      "ic2:heat_conductor",
+      "ic2:copper_plate",
+      "ic2:advanced_circuit",
+      "ic2:rubber"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_generator",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:rubber",
+      "ic2:circuit",
+      "ic2:generator",
+      "ic2:electric_motor"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_head_3",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:electric_motor",
+      "ic2:machine"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_head_4",
+    "independent_material_samples": [
+      "ic2:steel_plate",
+      "ic2:advanced_machine",
+      "ic2:electric_motor",
+      "ic2:boring_head_3",
+      "ic2:advanced_circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_head_5",
+    "independent_material_samples": [
+      "ic2:alloy",
+      "ic2:advanced_machine",
+      "ic2:dense_steel_plate",
+      "ic2:boring_head_4",
+      "ic2:advanced_circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_lining",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "minecraft:piston",
+      "ic2:circuit",
+      "ic2:machine",
+      "minecraft:hopper"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_machine",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:circuit",
+      "ic2:electric_motor",
+      "ic2:machine",
+      "minecraft:chest"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:boring_water",
+    "independent_material_samples": [
+      "ic2:tin_plate",
+      "minecraft:sponge",
+      "ic2:rubber",
+      "ic2:pump",
+      "ic2:circuit",
+      "ic2:electric_motor"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/advanced_batpack",
+    "independent_material_samples": [
+      "ic2:advanced_re_battery",
+      "ic2:circuit",
+      "ic2:copper_casing"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/advanced_charging_re_battery",
+    "independent_material_samples": [
+      "ic2:heat_exchanger",
+      "ic2:advanced_re_battery",
+      "ic2:charging_re_battery"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/batpack",
+    "independent_material_samples": [
+      "ic2:re_battery",
+      "ic2:circuit",
+      "minecraft:oak_planks"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/carbon_boat",
+    "independent_material_samples": [
+      "ic2:carbon_plate",
+      "ic2:rubber_boat"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/centrifuge",
+    "independent_material_samples": [
+      "ic2:coil",
+      "ic2:mining_laser",
+      "minecraft:iron_ingot",
+      "ic2:advanced_machine",
+      "ic2:electric_motor"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/cf_pack",
+    "independent_material_samples": [
+      "ic2:foam_sprayer",
+      "ic2:circuit",
+      "ic2:empty_cell",
+      "ic2:iron_casing"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/chainsaw",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:power_unit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/chainsaw_from_steel",
+    "independent_material_samples": [
+      "ic2:steel_ingot",
+      "ic2:circuit",
+      "ic2:re_battery"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/charging_energy_crystal",
+    "independent_material_samples": [
+      "ic2:component_heat_exchanger",
+      "ic2:energy_crystal",
+      "ic2:advanced_charging_re_battery"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/charging_lapotron_crystal",
+    "independent_material_samples": [
+      "ic2:advanced_heat_exchanger",
+      "ic2:lapotron_crystal",
+      "ic2:charging_energy_crystal"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/charging_re_battery",
+    "independent_material_samples": [
+      "ic2:circuit",
+      "ic2:re_battery"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/component_heat_exchanger",
+    "independent_material_samples": [
+      "ic2:gold_plate",
+      "ic2:heat_exchanger"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/component_heat_vent",
+    "independent_material_samples": [
+      "minecraft:iron_bars",
+      "ic2:tin_plate",
+      "ic2:heat_vent"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/crop_analyzer",
+    "independent_material_samples": [
+      "ic2:insulated_copper_cable",
+      "minecraft:redstone",
+      "twilightforest:auroralized_glass",
+      "ic2:circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/crop_harvester",
+    "independent_material_samples": [
+      "ic2:circuit",
+      "minecraft:chest",
+      "minecraft:shears",
+      "ic2:machine",
+      "ic2:crop_stick"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/diamond_cutting_blade",
+    "independent_material_samples": [
+      "ic2:industrial_diamond",
+      "ic2:steel_cutting_blade"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/electric_boat",
+    "independent_material_samples": [
+      "ic2:insulated_copper_cable",
+      "ic2:iron_plate",
+      "ic2:electric_motor",
+      "ic2:iron_rotor"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/electric_hoe",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:small_power_unit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/energy_pack",
+    "independent_material_samples": [
+      "ic2:advanced_circuit",
+      "ic2:iron_casing",
+      "ic2:energy_crystal"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/foam_sprayer",
+    "independent_material_samples": [
+      "ic2:iron_casing",
+      "ic2:empty_cell"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/frequency_transmitter",
+    "independent_material_samples": [
+      "ic2:insulated_copper_cable",
+      "ic2:circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/heatpack",
+    "independent_material_samples": [
+      "ic2:circuit",
+      "ic2:lava_cell",
+      "ic2:dense_copper_plate"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/iron_cutting_blade",
+    "independent_material_samples": [
+      "ic2:dense_iron_plate",
+      "minecraft:andesite"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/jetpack_electric",
+    "independent_material_samples": [
+      "ic2:iron_casing",
+      "ic2:advanced_circuit",
+      "ic2:batbox",
+      "minecraft:glowstone_dust"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/lappack",
+    "independent_material_samples": [
+      "ic2:lapotron_crystal",
+      "ic2:advanced_circuit",
+      "ic2:energy_pack"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/luminator",
+    "independent_material_samples": [
+      "ic2:iron_casing",
+      "ic2:insulated_copper_cable",
+      "minecraft:glass",
+      "ic2:tin_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/meter",
+    "independent_material_samples": [
+      "minecraft:glowstone_dust",
+      "ic2:insulated_copper_cable",
+      "ic2:circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/mining_laser",
+    "independent_material_samples": [
+      "minecraft:redstone",
+      "ic2:energy_crystal",
+      "ic2:alloy",
+      "ic2:advanced_circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/nano_helmet",
+    "independent_material_samples": [
+      "ic2:carbon_plate",
+      "ic2:energy_crystal",
+      "ic2:night_vision_goggles"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/night_vision_goggles",
+    "independent_material_samples": [
+      "ic2:advanced_heat_exchanger",
+      "ic2:advanced_re_battery",
+      "ic2:luminator",
+      "ic2:reinforced_glass",
+      "ic2:rubber",
+      "ic2:advanced_circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/painter",
+    "independent_material_samples": [
+      "minecraft:white_wool",
+      "minecraft:iron_ingot"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/pattern_storage",
+    "independent_material_samples": [
+      "ic2:reinforced_stone",
+      "ic2:crystal_memory",
+      "ic2:advanced_machine",
+      "ic2:mining_laser",
+      "ic2:advanced_circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/quantum_chestplate",
+    "independent_material_samples": [
+      "ic2:alloy",
+      "ic2:nano_chestplate",
+      "ic2:iridium",
+      "ic2:lapotron_crystal"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/raw_lead_block",
+    "independent_material_samples": [
+      "ic2:raw_lead"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/raw_tin_block",
+    "independent_material_samples": [
+      "ic2:raw_tin"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/raw_uranium_block",
+    "independent_material_samples": [
+      "ic2:raw_uranium"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/refractory_bricks",
+    "independent_material_samples": [
+      "minecraft:clay_ball",
+      "minecraft:brick",
+      "minecraft:water_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/rubber_boat",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "minecraft:oak_boat"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/rubber_slab",
+    "independent_material_samples": [
+      "ic2:rubber_planks"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/steel_cutting_blade",
+    "independent_material_samples": [
+      "ic2:steel_plate",
+      "ic2:iron_cutting_blade"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/tank",
+    "independent_material_samples": [
+      "ic2:empty_cell",
+      "ic2:machine"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/teleporter",
+    "independent_material_samples": [
+      "ic2:advanced_circuit",
+      "ic2:frequency_transmitter",
+      "ic2:glass_fibre_cable",
+      "ic2:advanced_machine",
+      "ic2:industrial_diamond"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/uu_scanner",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:reinforced_glass",
+      "ic2:electric_motor",
+      "ic2:luminator",
+      "ic2:advanced_circuit",
+      "ic2:advanced_machine"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/weeding_trowel",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "ic2:rubber"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/wind_meter",
+    "independent_material_samples": [
+      "ic2:tin_casing",
+      "ic2:bronze_casing",
+      "ic2:small_power_unit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_coil",
+    "independent_material_samples": [
+      "ic2:iron_casing",
+      "minecraft:glass",
+      "ic2:rubber",
+      "ic2:machine",
+      "ic2:circuit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_composite_core",
+    "independent_material_samples": [
+      "ic2:alloy",
+      "ic2:advanced_circuit",
+      "ic2:carbon_plate",
+      "ic2:wireless_power_gold_core",
+      "ic2:energy_crystal"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_copper_core",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "minecraft:redstone",
+      "ic2:coil"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_gold_core",
+    "independent_material_samples": [
+      "ic2:insulated_gold_cable",
+      "minecraft:redstone",
+      "ic2:circuit",
+      "ic2:wireless_power_copper_core"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_lapotron_core",
+    "independent_material_samples": [
+      "ic2:glass_fibre_cable",
+      "ic2:advanced_circuit",
+      "ic2:lapotron_crystal",
+      "ic2:wireless_power_composite_core"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/black_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:black_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/blue_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:blue_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/bronze_casing",
+    "independent_material_samples": [
+      "ic2:bronze_plate",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/bronze_dust",
+    "independent_material_samples": [
+      "ic2:tin_dust",
+      "ic2:copper_dust"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/bronze_plate",
+    "independent_material_samples": [
+      "ic2:bronze_ingot",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/brown_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:brown_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/carbon_mesh",
+    "independent_material_samples": [
+      "ic2:carbon_fibre"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/coal_fuel_dust",
+    "independent_material_samples": [
+      "ic2:coal_dust",
+      "minecraft:water_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/coffee_mug",
+    "independent_material_samples": [
+      "ic2:dark_coffee_mug",
+      "minecraft:sugar",
+      "minecraft:milk_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/coffee_powder",
+    "independent_material_samples": [
+      "ic2:coffee_beans"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/coke_kiln",
+    "independent_material_samples": [
+      "ic2:refractory_bricks",
+      "ic2:iron_plate"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/coke_kiln_grate",
+    "independent_material_samples": [
+      "ic2:refractory_bricks",
+      "minecraft:iron_bars"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/coke_kiln_hatch",
+    "independent_material_samples": [
+      "ic2:refractory_bricks",
+      "minecraft:iron_trapdoor"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/cold_coffee_mug",
+    "independent_material_samples": [
+      "ic2:empty_mug",
+      "ic2:coffee_powder",
+      "minecraft:water_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/containment_reactor_plating",
+    "independent_material_samples": [
+      "ic2:reactor_plating",
+      "ic2:alloy"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/copper_cable",
+    "independent_material_samples": [
+      "ic2:copper_plate",
+      "ic2:cutter"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/copper_casing",
+    "independent_material_samples": [
+      "ic2:copper_plate",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/copper_plate",
+    "independent_material_samples": [
+      "minecraft:copper_ingot",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/cyan_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:cyan_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_gold_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:insulated_gold_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_gold_cable_2",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:gold_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_iron_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:iron_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_iron_cable_2",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:insulated_iron_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/electric_treetap",
+    "independent_material_samples": [
+      "ic2:treetap",
+      "ic2:small_power_unit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/electric_wrench",
+    "independent_material_samples": [
+      "ic2:wrench",
+      "ic2:small_power_unit"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/fertilizer",
+    "independent_material_samples": [
+      "ic2:scrap",
+      "minecraft:bone_meal"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/fertilizer_2",
+    "independent_material_samples": [
+      "ic2:scrap",
+      "ic2:fertilizer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/gold_cable",
+    "independent_material_samples": [
+      "ic2:gold_plate",
+      "ic2:cutter"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/gold_casing",
+    "independent_material_samples": [
+      "ic2:gold_plate",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/gold_plate",
+    "independent_material_samples": [
+      "minecraft:gold_ingot",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/gray_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:gray_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/green_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:green_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/hydrated_tin_dust",
+    "independent_material_samples": [
+      "ic2:tin_dust",
+      "minecraft:water_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_copper_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:copper_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_gold_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:gold_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_iron_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:iron_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_tin_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:tin_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/iron_casing",
+    "independent_material_samples": [
+      "ic2:iron_plate",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/iron_plate",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/lava_cell",
+    "independent_material_samples": [
+      "ic2:empty_cell",
+      "minecraft:lava_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/lead_casing",
+    "independent_material_samples": [
+      "ic2:lead_plate",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/lead_plate",
+    "independent_material_samples": [
+      "ic2:lead_ingot",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/light_blue_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:light_blue_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/light_gray_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:light_gray_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/lime_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:lime_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/magenta_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:magenta_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/manual_kinetic_generator",
+    "independent_material_samples": [
+      "ic2:machine",
+      "minecraft:lever"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/mining_filter_upgrade",
+    "independent_material_samples": [
+      "ic2:advanced_circuit",
+      "ic2:frequency_transmitter",
+      "ic2:item_buffer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/obsidian",
+    "independent_material_samples": [
+      "minecraft:water_bucket",
+      "minecraft:lava_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/orange_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:orange_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/pink_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:pink_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/purple_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:purple_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/raw_ore/lead",
+    "independent_material_samples": [
+      "ic2:raw_lead_block"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/raw_ore/tin",
+    "independent_material_samples": [
+      "ic2:raw_tin_block"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/raw_ore/uranium",
+    "independent_material_samples": [
+      "ic2:raw_uranium_block"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/reactor_plating",
+    "independent_material_samples": [
+      "ic2:lead_plate",
+      "ic2:alloy"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/red_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:red_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/rubber_boat",
+    "independent_material_samples": [
+      "ic2:broken_rubber_boat",
+      "ic2:rubber"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/rubber_button",
+    "independent_material_samples": [
+      "ic2:rubber_planks"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/rubber_planks",
+    "independent_material_samples": [
+      "ic2:rubber_log"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/small_plutonium",
+    "independent_material_samples": [
+      "ic2:plutonium"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/small_uranium_235",
+    "independent_material_samples": [
+      "ic2:uranium_235"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/tin_cable",
+    "independent_material_samples": [
+      "ic2:tin_plate",
+      "ic2:cutter"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/tin_casing",
+    "independent_material_samples": [
+      "ic2:tin_plate",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/tin_plate",
+    "independent_material_samples": [
+      "ic2:tin_ingot",
+      "ic2:forge_hammer"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/triple_insulated_iron_cable",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:iron_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/triple_insulated_iron_cable_2",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:insulated_iron_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/triple_insulated_iron_cable_3",
+    "independent_material_samples": [
+      "ic2:rubber",
+      "ic2:double_insulated_iron_cable"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/uranium_238",
+    "independent_material_samples": [
+      "ic2:uranium_block"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/water_cell",
+    "independent_material_samples": [
+      "ic2:empty_cell",
+      "minecraft:water_bucket"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/white_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:white_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:shapeless/yellow_painter",
+    "independent_material_samples": [
+      "ic2:painter",
+      "minecraft:yellow_dye"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:smelting/lead_ingot_from_raw_lead",
+    "independent_material_samples": [
+      "ic2:raw_lead"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:smelting/tin_ingot_from_raw_tin",
+    "independent_material_samples": [
+      "ic2:raw_tin"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "ic2:smelting/uranium_ingot_from_raw_uranium",
+    "independent_material_samples": [
+      "ic2:raw_uranium"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:configurator",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "minecraft:stick"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:high_conveyor",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "logistics:medium_conveyor",
+      "minecraft:redstone"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:high_inserter",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "logistics:medium_inserter",
+      "minecraft:redstone"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:low_conveyor",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:iron_nugget"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:low_inserter",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "minecraft:stick",
+      "minecraft:redstone"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:medium_conveyor",
+    "independent_material_samples": [
+      "minecraft:copper_ingot",
+      "logistics:low_conveyor",
+      "minecraft:redstone"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:medium_inserter",
+    "independent_material_samples": [
+      "minecraft:copper_ingot",
+      "logistics:low_inserter",
+      "minecraft:redstone"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "logistics:route_planner",
+    "independent_material_samples": [
+      "minecraft:paper",
+      "minecraft:redstone",
+      "minecraft:iron_ingot"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "packaging:empty_iron_crate",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "packaging:empty_wood_crate"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "packaging:empty_wood_crate",
+    "independent_material_samples": [
+      "minecraft:iron_nugget",
+      "minecraft:chest"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "packaging:packing_station",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:iron_ingot",
+      "minecraft:chest"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "packaging:unpacking_station",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:iron_ingot",
+      "minecraft:shears"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:clay_kiln",
+    "independent_material_samples": [
+      "minecraft:bricks"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:potter_wheel",
+    "independent_material_samples": [
+      "minecraft:oak_slab",
+      "minecraft:oak_fence"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_box",
+    "independent_material_samples": [
+      "minecraft:oak_slab"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_bush",
+    "independent_material_samples": [
+      "teacraft:fresh_leaf_tropical",
+      "minecraft:dirt"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_chair",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:oak_fence"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_charcoal_stove",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:bamboo"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_guide",
+    "independent_material_samples": [
+      "teacraft:tea_bush",
+      "minecraft:book"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_rolling_tray",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:bamboo_planks"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_set",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:bamboo_slab"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_table",
+    "independent_material_samples": [
+      "minecraft:dark_oak_log",
+      "minecraft:oak_planks"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_table_hot",
+    "independent_material_samples": [
+      "teacraft:tea_table",
+      "minecraft:magma_block"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_tray",
+    "independent_material_samples": [
+      "minecraft:oak_planks",
+      "minecraft:bamboo"
+    ],
+    "known": false
+  },
+  {
+    "recipe": "teacraft:tea_wok",
+    "independent_material_samples": [
+      "minecraft:iron_ingot",
+      "minecraft:oak_slab"
+    ],
+    "known": false
+  }
+]

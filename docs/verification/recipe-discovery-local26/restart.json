@@ -1,0 +1,606 @@
+[
+  {
+    "recipe": "ic2:boring_cargo",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_cooling",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_generator",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_head_3",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_head_4",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_head_5",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_lining",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_machine",
+    "known": true
+  },
+  {
+    "recipe": "ic2:boring_water",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/advanced_batpack",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/advanced_charging_re_battery",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/batpack",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/carbon_boat",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/centrifuge",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/cf_pack",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/chainsaw",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/chainsaw_from_steel",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/charging_energy_crystal",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/charging_lapotron_crystal",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/charging_re_battery",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/component_heat_exchanger",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/component_heat_vent",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/crop_analyzer",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/crop_harvester",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/diamond_cutting_blade",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/electric_boat",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/electric_hoe",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/energy_pack",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/foam_sprayer",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/frequency_transmitter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/heatpack",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/iron_cutting_blade",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/jetpack_electric",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/lappack",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/luminator",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/meter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/mining_laser",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/nano_helmet",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/night_vision_goggles",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/pattern_storage",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/quantum_chestplate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/raw_lead_block",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/raw_tin_block",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/raw_uranium_block",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/refractory_bricks",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/rubber_boat",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/rubber_slab",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/steel_cutting_blade",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/tank",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/teleporter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/uu_scanner",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/weeding_trowel",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/wind_meter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_coil",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_composite_core",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_copper_core",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_gold_core",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shaped/wireless_power_lapotron_core",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/black_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/blue_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/bronze_casing",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/bronze_dust",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/bronze_plate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/brown_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/carbon_mesh",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/coal_fuel_dust",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/coffee_mug",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/coffee_powder",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/coke_kiln",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/coke_kiln_grate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/coke_kiln_hatch",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/cold_coffee_mug",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/containment_reactor_plating",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/copper_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/copper_casing",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/copper_plate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/cyan_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_gold_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_gold_cable_2",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_iron_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/double_insulated_iron_cable_2",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/electric_treetap",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/electric_wrench",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/fertilizer",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/fertilizer_2",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/gold_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/gold_casing",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/gold_plate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/gray_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/green_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/hydrated_tin_dust",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_copper_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_gold_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_iron_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/insulated_tin_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/iron_casing",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/iron_plate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/lava_cell",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/lead_casing",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/lead_plate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/light_blue_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/light_gray_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/lime_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/magenta_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/manual_kinetic_generator",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/mining_filter_upgrade",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/obsidian",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/orange_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/pink_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/purple_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/raw_ore/lead",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/raw_ore/tin",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/raw_ore/uranium",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/reactor_plating",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/red_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/rubber_boat",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/rubber_button",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/rubber_planks",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/small_plutonium",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/small_uranium_235",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/tin_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/tin_casing",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/tin_plate",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/triple_insulated_iron_cable",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/triple_insulated_iron_cable_2",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/triple_insulated_iron_cable_3",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/uranium_238",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/water_cell",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/white_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:shapeless/yellow_painter",
+    "known": true
+  },
+  {
+    "recipe": "ic2:smelting/lead_ingot_from_raw_lead",
+    "known": true
+  },
+  {
+    "recipe": "ic2:smelting/tin_ingot_from_raw_tin",
+    "known": true
+  },
+  {
+    "recipe": "ic2:smelting/uranium_ingot_from_raw_uranium",
+    "known": true
+  },
+  {
+    "recipe": "packaging:empty_iron_crate",
+    "known": true
+  },
+  {
+    "recipe": "packaging:empty_wood_crate",
+    "known": true
+  },
+  {
+    "recipe": "packaging:packing_station",
+    "known": true
+  },
+  {
+    "recipe": "packaging:unpacking_station",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:clay_kiln",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:potter_wheel",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_box",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_bush",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_chair",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_charcoal_stove",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_guide",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_rolling_tray",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_set",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_table",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_table_hot",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_tray",
+    "known": true
+  },
+  {
+    "recipe": "teacraft:tea_wok",
+    "known": true
+  }
+]
