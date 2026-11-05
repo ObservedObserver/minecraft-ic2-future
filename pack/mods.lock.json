@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Packaging-local2.zip",
+  "package": "Minecraft26.3-Mods-Boring-local25.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.24.jar",
-      "bytes": 8910138,
-      "sha256": "b40fed452c53cb8384e84d2b34ba83c1a84694c70661fdd23d2abc7977a52185"
+      "file": "mods/ic2-neoforge-26.3.0-local.25.jar",
+      "bytes": 9062832,
+      "sha256": "57c42cab8b9a9c8c9f407633e060f36795efc01cee0d9efe6eaece04358b39e5"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -293,14 +293,14 @@
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.24",
+    "ic2": "26.3.0-local.25",
     "twilightforest": "4.9-local.6",
     "teacraft": "1.4.19-local.2",
     "packaging": "26.3.0-local.2"
   },
-  "scope": "Complete eleven-mod copy-JAR bundle; packaging local2 automation and art v3; the other ten JARs unchanged.",
-  "source_commit": "699d866e25789112c74aab1ce581a2123319c2b4",
-  "release_date": "2026-11-04",
+  "scope": "Complete eleven-mod copy-JAR bundle; IC2 local25 modular player-driven boring machine; other ten JARs unchanged.",
+  "source_commit": "d14fa6a05f3c28c7def2877f4bcf2862b81b7f53",
+  "release_date": "2026-11-05",
   "shader": {
     "bundled": false,
     "version": "r5.9.3",
@@ -324,6 +324,6 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI"
   },
-  "package_bytes": 52596404,
-  "package_sha256": "123b52f487d8b3eac8dcb5a93fd45469b4e88b0184744a040703364139d80b2e"
+  "package_bytes": 52726110,
+  "package_sha256": "3a261a5e82bfad525144f7b2fb05ceb7dadd69749d124c75740ec6af1ea66db9"
 }

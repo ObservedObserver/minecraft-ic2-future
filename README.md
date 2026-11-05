@@ -2,7 +2,7 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十一模组包 Minecraft26.3-Mods-Packaging-local2 加入漏斗打包台／拆包台，并由 Claude Opus 5.5 子代理重做像素材质和简化 UI，大标签保留。IC2 local24、TeaCraft 1.4.19-local.2 和其他原有模组保持不变。解压后把 `mods` 内全部 JAR 复制到实例 `mods` 文件夹，移出同模组旧版；不需要 CMD，光影单独管理。见[local2 验证与交付](docs/verification/packaging-local2/README.md)。历史 [local1](docs/verification/packaging-local1/README.md) 和 [local24](docs/verification/wireless-local24/README.md) 保留。后续默认优先交付完整包。
+最新完整十一模组包 `Minecraft26.3-Mods-Boring-local25.zip` 更新 IC2 至 local25，加入玩家驾驶的模块化盾构机、真实 3／4／5 格盾头与水域管壁施工。其余十个 JAR 与 Packaging-local2 包相同。解压后把 `mods` 内全部 JAR 复制到实例 `mods` 文件夹，移出同模组旧版；不需要 CMD，光影单独管理。见[盾构机使用](docs/design/tunnel-boring-implementation.md)与[验证交付](docs/verification/tunnel-boring-local25/README.md)。历史 [Packaging-local2](docs/verification/packaging-local2/README.md) 和 [local24](docs/verification/wireless-local24/README.md) 保留。后续默认优先交付完整包。
 
 IC2、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 

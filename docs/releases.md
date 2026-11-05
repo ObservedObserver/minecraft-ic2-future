@@ -2,7 +2,11 @@
 
 用户已明确要求以后优先交付完整整合包。每次交付应汇总已集成模组中已完成并验收的更新，统一打包，不默认让用户逐个替换 JAR。独立 JAR 只作附加下载或用户明确要求时提供。下载首页将最新完整包置顶，保留简短的 IP 与端口入口。
 
-`pack/mods.lock.json` 记录当前 `Minecraft26.3-Mods-Packaging-local2.zip`。解压后，把其中 `mods` 文件夹内全部 11 个 JAR 复制到已安装 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25 的实例 `mods` 文件夹。更新时移出同一模组旧版，避免同时加载两个版本。不需要额外配置、资源包、数据包、CMD 或 PowerShell。
+当前 `pack/mods.lock.json` 对应 `Minecraft26.3-Mods-Boring-local25.zip`：IC2 local25 盾构机首版，其他十个 JAR 与 Packaging-local2 保持字节一致。直接复制 11 个 JAR，移出旧版，无 CMD。源码、最终 JAR、客户端保存重启和干净解压校验见[本轮交付](verification/tunnel-boring-local25/README.md)。旧清单归档 `pack/history/mods-packaging-local2.lock.json`。本轮本地交付，未更新旧局域网下载首页。
+
+以下为 Packaging-local2 历史交付记录。
+
+`pack/history/mods-packaging-local2.lock.json` 记录 `Minecraft26.3-Mods-Packaging-local2.zip`。解压后，把其中 `mods` 文件夹内全部 11 个 JAR 复制到已安装 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25 的实例 `mods` 文件夹。更新时移出同一模组旧版，避免同时加载两个版本。不需要额外配置、资源包、数据包、CMD 或 PowerShell。
 
 用户已在 Windows 测试旧 CMD 并反馈无法执行，因此不再把脚本作为默认安装入口。当前包升级打包模组至 local2，增加漏斗工作站与新材质／简化 UI；其他十个 JAR 保持原样。完整构建、56 项最终 JAR 原生用例、实际十一模组客户端、保存重启和复制安装核对见[local2 记录](verification/packaging-local2/README.md)。此前仅调整安装方式的记录保留于[直接复制安装](verification/manual-mods-install/README.md)。光影独立可选，原有配置可保留；复制 JAR 不会自动安装 Complementary 或启用矿石高亮。
 

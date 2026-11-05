@@ -7,3 +7,5 @@
 工作日志 `.local/tbm-dev`。复用本地 Java 25 `.local/logistics-art/runtime/jre.bundle/Contents/Home`。新增原生套件使用独立 16×10×16 模板，避免越界污染邻接测试。资源从已确认资产生成，原始概念和几何不改。
 
 本轮 684 全量 IC2 原生、33 最终 JAR 盾构专项、12 JUnit、完整十一模组客户端五格水域及正常 JVM 重启通过。独立代码四轮、视觉两轮最终通过。详细修复、失败记录、截图、边界与复现入口见 [验证](../verification/tunnel-boring-local25/README.md)。默认 F8 避开 Xaero 路标，保持生产资源与原模型同源。
+
+功能与验证提交 `d14fa6a0`；完整包 `Minecraft26.3-Mods-Boring-local25.zip` 已按既有十一模组直接复制规则生成，其他十个 JAR 保持字节一致。新清单、包哈希与干净安装结果见验证目录 `release.json`。本地提交，不推送、不更新旧下载首页。
