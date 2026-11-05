@@ -2,7 +2,7 @@
 
 更新：2026-11-05。入口：[离线 HTML 策划稿](index.html)。基于用户对 v1 造型过大、过于精细的反馈制作，本目录保留概念评审稿，实际模型另在下述预览中维护，玩法尚未实现。
 
-实际建模已推进至 [model-v2 Web Preview](../model-preview/index.html)，源文件与验证见 [资源说明](../../../../mods/ic2/art/tunnel-boring/README.md)。下述 v2.2 网格保留概念试排；实际模型车身为 3×2.5625 格，严格逐轮双评审见 [model-v2 记录](../../../verification/tunnel-boring-model-v2/README.md)。
+实际建模已推进至 [model-v3 Web Preview](../model-preview/index.html)，源文件与验证见 [资源说明](../../../../mods/ic2/art/tunnel-boring/README.md)。下述 v2.2 网格保留概念试排；实际模型车身为 3×2.5625 格，当前盾头实际宽高为 3×3／4×4／5×5 格，原图矮盾头已被用户纠正；见[盾头记录](../../../verification/tunnel-boring-head-sizes/README.md)。严格逐轮双评审见 [model-v2 记录](../../../verification/tunnel-boring-model-v2/README.md)。
 
 ## 当前方向
 

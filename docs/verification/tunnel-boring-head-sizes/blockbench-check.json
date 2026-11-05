@@ -1,0 +1,25 @@
+{
+  "version": "5.2.2",
+  "format": "modded_entity",
+  "cubes": 618,
+  "heads": [
+    {
+      "name": "head_3",
+      "visible": true
+    },
+    {
+      "name": "head_4",
+      "visible": false
+    },
+    {
+      "name": "head_5",
+      "visible": false
+    }
+  ],
+  "textureErrors": [
+    0
+  ],
+  "warnings": [],
+  "errors": [],
+  "javaExport": true
+}

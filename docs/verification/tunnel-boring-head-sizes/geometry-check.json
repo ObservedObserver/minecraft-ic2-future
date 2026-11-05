@@ -1,0 +1,70 @@
+{
+  "revision": "model-v3-heads-r1",
+  "baseline": "d6af1679",
+  "unchangedNonHeadCuboids": 414,
+  "headVariants": {
+    "head_3": {
+      "blocks": 3,
+      "width": 48,
+      "height": 48,
+      "bounds": [
+        [
+          -24,
+          0,
+          -28
+        ],
+        [
+          24,
+          48,
+          -20
+        ]
+      ]
+    },
+    "head_4": {
+      "blocks": 4,
+      "width": 64,
+      "height": 64,
+      "bounds": [
+        [
+          -32,
+          0,
+          -28
+        ],
+        [
+          32,
+          64,
+          -20
+        ]
+      ]
+    },
+    "head_5": {
+      "blocks": 5,
+      "width": 80,
+      "height": 80,
+      "bounds": [
+        [
+          -40,
+          0,
+          -28
+        ],
+        [
+          40,
+          80,
+          -20
+        ]
+      ]
+    }
+  },
+  "bodyBounds": [
+    [
+      -24,
+      0,
+      -20
+    ],
+    [
+      24,
+      37,
+      21
+    ]
+  ]
+}

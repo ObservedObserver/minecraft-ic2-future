@@ -1,5 +1,7 @@
 # 盾构机 model-v2 严格还原度迭代
 
+> 历史还原度记录：用户随后明确盾头规格必须等于实体宽高，旧矮头已由 [model-v3 三档盾头](../tunnel-boring-head-sizes/README.md) 替换。以下尺寸和截图记录当时版本，不是当前盾头规格。
+
 2026-11-05；基线 `1cf13ddf`。用户明确否定 model-v1 的还原度，要求整体车型和每款模块重新严格评审，每轮不过继续修改。原概念图片保持不变。
 
 [实际预览](../../design/tunnel-boring-art/model-preview/index.html) · [Blockbench 工程](../../../mods/ic2/art/tunnel-boring/TunnelBoringMachine.bbmodel) · [资源说明](../../../mods/ic2/art/tunnel-boring/README.md)

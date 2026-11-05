@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "revision": "model-v3-heads-r1",
+      "focus": "all",
+      "headSize": 3,
+      "rear": "cargo",
+      "active": [
+        "body",
+        "head_3",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "cargo",
+        "pilot"
+      ],
+      "view": "front",
+      "yaw": -2.35,
+      "pitch": 0.5,
+      "distance": 9.5,
+      "cuboids": 423
+    },
+    {
+      "revision": "model-v3-heads-r1",
+      "focus": "all",
+      "headSize": 3,
+      "rear": "generator",
+      "active": [
+        "body",
+        "head_3",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "generator",
+        "pilot"
+      ],
+      "view": "front",
+      "yaw": -2.35,
+      "pitch": 0.5,
+      "distance": 9.5,
+      "cuboids": 432
+    },
+    {
+      "revision": "model-v3-heads-r1",
+      "focus": "all",
+      "headSize": 4,
+      "rear": "cargo",
+      "active": [
+        "body",
+        "head_4",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "cargo",
+        "pilot"
+      ],
+      "view": "front",
+      "yaw": -2.35,
+      "pitch": 0.5,
+      "distance": 9.5,
+      "cuboids": 423
+    },
+    {
+      "revision": "model-v3-heads-r1",
+      "focus": "all",
+      "headSize": 4,
+      "rear": "generator",
+      "active": [
+        "body",
+        "head_4",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "generator",
+        "pilot"
+      ],
+      "view": "front",
+      "yaw": -2.35,
+      "pitch": 0.5,
+      "distance": 9.5,
+      "cuboids": 432
+    },
+    {
+      "revision": "model-v3-heads-r1",
+      "focus": "all",
+      "headSize": 5,
+      "rear": "cargo",
+      "active": [
+        "body",
+        "head_5",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "cargo",
+        "pilot"
+      ],
+      "view": "front",
+      "yaw": -2.35,
+      "pitch": 0.5,
+      "distance": 9.5,
+      "cuboids": 423
+    },
+    {
+      "revision": "model-v3-heads-r1",
+      "focus": "all",
+      "headSize": 5,
+      "rear": "generator",
+      "active": [
+        "body",
+        "head_5",
+        "water",
+        "battery",
+        "cooling",
+        "lining",
+        "generator",
+        "pilot"
+      ],
+      "view": "front",
+      "yaw": -2.35,
+      "pitch": 0.5,
+      "distance": 9.5,
+      "cuboids": 432
+    }
+  ],
+  "singleHead": true,
+  "modules": 6,
+  "widths": [
+    390,
+    1580
+  ],
+  "pageErrors": [],
+  "webglError": 0
+}

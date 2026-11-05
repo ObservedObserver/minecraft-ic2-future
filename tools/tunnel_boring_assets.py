@@ -13,6 +13,7 @@ PALETTE={
 MATERIALS=list(PALETTE)
 SIZE=512
 CUBES=[]
+HEAD_GROUPS={f'head_{n}':n for n in [3,4,5]}
 
 def cube(group,name,a,b,mat):
  assert all(b[i]>a[i] for i in range(3)),name
@@ -56,20 +57,25 @@ def body():
  c('console',(-5,22,-14),(5,27,-8),'darksteel')
  c('console_switch',(-2,26,-14.5),(2,28,-13.5),'gold_light')
 
-def head():
- c=lambda n,a,b,m:cube('head',n,a,b,m)
- c('backplate',(-21,1,-23),(21,30,-20),'ivory')
- c('cutting_plate',(-20,1,-26),(20,29,-23),'steel')
- # A dark stepped cutter embedded in the face, surrounded by grey plate.
- c('hub_vertical',(-3,6,-26),(3,24,-25),'charcoal')
- c('hub_left',(-8,11,-26),(-3,18,-25),'charcoal')
- c('hub_right',(3,10,-26),(8,17,-25),'charcoal')
- c('hub_step_left',(-5,8,-26),(-3,11,-25),'charcoal')
- c('hub_step_right',(3,17,-26),(5,21,-25),'charcoal')
- for x in [-16,16]:
-  for y in [5,25]:
-   c(f'tooth_mount_{x}_{y}',(x-4,y-4,-25),(x+4,y+4,-23),'gold')
-   c(f'tooth_{x}_{y}',(x-3,y-3,-28),(x+3,y+3,-24),'silver')
+def head(blocks):
+ # Exact physical width/height, with the lower edge on the vehicle's floor.
+ # All sizes meet the same body plane Z=-20; the body itself never scales.
+ group=f'head_{blocks}';size=16*blocks;half=size//2
+ c=lambda n,a,b,m:cube(group,n,a,b,m)
+ c('backplate',(-half,0,-23),(half,size,-20),'ivory')
+ c('cutting_plate',(-half+1,1,-26),(half-1,size-1,-23),'steel')
+ c('mount_interface',(-6,18,-21),(6,30,-20),'darksteel')
+ r=size//4;stem=size//12;mid=size//2
+ c('hub_vertical',(-stem,mid-r,-26),(stem,mid+r,-25),'charcoal')
+ c('hub_left',(-r,mid-stem,-26),(-stem,mid+stem,-25),'charcoal')
+ c('hub_right',(stem,mid-stem-1,-26),(r,mid+stem-1,-25),'charcoal')
+ c('hub_step_left',(-stem-2,mid-r+3,-26),(-stem,mid-stem,-25),'charcoal')
+ c('hub_step_right',(stem,mid+stem-1,-26),(stem+2,mid+r-3,-25),'charcoal')
+ tooth=blocks;mount=tooth+1;edge=mount+1
+ for x in [-half+edge,half-edge]:
+  for y in [edge,size-edge]:
+   c(f'tooth_mount_{x}_{y}',(x-mount,y-mount,-25),(x+mount,y+mount,-23),'gold')
+   c(f'tooth_{x}_{y}',(x-tooth,y-tooth,-28),(x+tooth,y+tooth,-24),'silver')
 
 def module(group,x,z,kind):
  # Interfaces fit the carrier, shells retain their individual proportions.
@@ -232,7 +238,7 @@ def solid_boxes():
  CUBES[:]=result
 
 def geometry():
- CUBES.clear();body();head()
+ CUBES.clear();body()
  # Driver left is -X when facing -Z.
  module('water',-14,-10,'water');module('battery',-14,7,'battery')
  module('cooling',14,-10,'cooling');module('lining',14,7,'lining')
@@ -242,20 +248,21 @@ def geometry():
    a,b=e['from'],e['to'];e['from']=[a[2]-13,a[1],13-b[0]];e['to']=[b[2]-13,b[1],13-a[0]]
   if e['group']=='generator':
    a,b=e['from'],e['to'];e['from']=[-b[0],a[1],28-b[2]];e['to']=[-a[0],b[1],28-a[2]]
+ for blocks in [3,4,5]:head(blocks)
  solid_boxes()
- u=v=row=0;patches={}
- for i,e in enumerate(CUBES):
-  w,h,d=[e['to'][j]-e['from'][j] for j in range(3)]
-  pw,ph=math.ceil(2*(w+d))+2,math.ceil(h+d)+2
+ # Pack tall UV rectangles first; dimensions remain one pixel per model unit.
+ keys={tuple([e['material']]+[e['to'][i]-e['from'][i] for i in range(3)]) for e in CUBES}
+ patches={};u=v=row=0
+ for key in sorted(keys,key=lambda k:(-(k[2]+k[3]),-2*(k[1]+k[3]),k)):
+  _,w,h,d=key;pw,ph=math.ceil(2*(w+d))+2,math.ceil(h+d)+2
   if u+pw>SIZE:u=0;v+=row;row=0
   assert v+ph<=SIZE,'Atlas overflow'
-  key=(e['material'],w,h,d)
-  if key in patches:pu,pv=patches[key]
-  else:pu,pv=u,v;patches[key]=(u,v);row=max(row,ph);u+=pw
-  saved_u,saved_v=u,v;u,v=pu,pv
+  patches[key]=(u,v);row=max(row,ph);u+=pw
+ for i,e in enumerate(CUBES):
+  w,h,d=[e['to'][j]-e['from'][j] for j in range(3)]
+  u,v=patches[(e['material'],w,h,d)]
   uv={'north':[u+d,v+d,u+d+w,v+d+h],'east':[u,v+d,u+d,v+d+h],'south':[u+2*d+w,v+d,u+2*d+2*w,v+d+h],'west':[u+d+w,v+d,u+2*d+w,v+d+h],'up':[u+d+w,v+d,u+d,v],'down':[u+d+2*w,v,u+d+w,v+d]}
   e.update({'uv_offset':[u,v],'faces':{k:{'uv':value,'texture':0} for k,value in uv.items()},'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,f'tbm/{e["group"]}/{i}/{e["name"]}'))})
-  u,v=saved_u,saved_v
  return CUBES
 
 def texture():
@@ -305,13 +312,13 @@ def build():
  cubes=geometry();ART.mkdir(parents=True,exist_ok=True);PREVIEW.mkdir(parents=True,exist_ok=True)
  tex=texture();(ART/'tunnel_boring.png').write_bytes(tex);url='data:image/png;base64,'+base64.b64encode(tex).decode()
  groups=list(dict.fromkeys(e['group'] for e in cubes))
- model={'revision':'model-v2-r4','units_per_block':16,'front_axis':'-Z','body_bounds':[[min(e['from'][i] for e in cubes if e['group'] not in ['head','pilot']) for i in range(3)],[max(e['to'][i] for e in cubes if e['group'] not in ['head','pilot']) for i in range(3)]],'default_groups':[g for g in groups if g not in ['generator','pilot']], 'groups':groups,'texture_size':[SIZE,SIZE],'cubes':cubes}
+ model={'revision':'model-v3-heads-r1','units_per_block':16,'front_axis':'-Z','body_bounds':[[min(e['from'][i] for e in cubes if e['group'] not in {*HEAD_GROUPS,'pilot'}) for i in range(3)],[max(e['to'][i] for e in cubes if e['group'] not in {*HEAD_GROUPS,'pilot'}) for i in range(3)]],'default_groups':[g for g in groups if g not in ['generator','pilot','head_4','head_5']], 'groups':groups,'head_variants':{g:{'blocks':n,'width':n*16,'height':n*16,'bounds':[[-n*8,0,-28],[n*8,n*16,-20]]} for g,n in HEAD_GROUPS.items()},'texture_size':[SIZE,SIZE],'cubes':cubes}
  write_json(ART/'geometry.json',model)
  bb={'meta':{'format_version':'4.10','model_format':'modded_entity','box_uv':True},'name':'TunnelBoringMachine','model_identifier':'tunnel_boring_machine','modded_entity_version':'1.17','modded_entity_flip_y':True,'resolution':{'width':SIZE,'height':SIZE},'elements':[], 'outliner':[], 'textures':[{'name':'tunnel_boring.png','id':'0','uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'tbm/texture')),'width':SIZE,'height':SIZE,'uv_width':SIZE,'uv_height':SIZE,'source':url,'relative_path':'tunnel_boring.png','mode':'bitmap','visible':True,'saved':True}]}
  for e in cubes:
   bb['elements'].append({k:e[k] for k in ['name','from','to','faces','uv_offset','uuid']}|{'type':'cube','box_uv':True,'origin':[0,0,0],'rotation':[0,0,0],'inflate':0,'autouv':0,'color':groups.index(e['group'])%8})
  for group in groups:
-  bb['outliner'].append({'name':group,'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'tbm/group/'+group)),'origin':[0,0,0],'rotation':[0,0,0],'export':group!='pilot','visibility':group!='generator','isOpen':True,'children':[e['uuid'] for e in cubes if e['group']==group]})
+  bb['outliner'].append({'name':group,'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'tbm/group/'+group)),'origin':[0,0,0],'rotation':[0,0,0],'export':group!='pilot','visibility':group not in ['generator','head_4','head_5'],'isOpen':True,'children':[e['uuid'] for e in cubes if e['group']==group]})
  write_json(ART/'TunnelBoringMachine.bbmodel',bb)
  java=['// Generated by tools/tunnel_boring_assets.py. Art-stage model layer; not registered.','package ic2.art.tunnelboring;','','import net.minecraft.client.model.geom.PartPose;','import net.minecraft.client.model.geom.builders.CubeListBuilder;','import net.minecraft.client.model.geom.builders.LayerDefinition;','import net.minecraft.client.model.geom.builders.MeshDefinition;','','public final class TunnelBoringModelLayer {','  public static LayerDefinition create() {','    var mesh = new MeshDefinition();','    var root = mesh.getRoot();']
  f=lambda n:f'{float(n):.4f}F'
@@ -323,10 +330,10 @@ def build():
    x,y,z=e['from'];X,Y,Z=e['to'];u,v=e['uv_offset']
    java.append(f'      .texOffs({u}, {v}).addBox({", ".join(f(n) for n in [-X,-Y,z,X-x,Y-y,Z-z])})')
   java.append('      , PartPose.offset(0.0F, 24.0F, 0.0F));')
- java+=['    return LayerDefinition.create(mesh, 512, 512);','  }','  public static net.minecraft.client.model.geom.ModelPart bakeDefault() {', '    var root = create().bakeRoot();', '    root.getChild("generator").visible = false;', '    return root;', '  }', '  private TunnelBoringModelLayer() {}','}']
+ java+=['    return LayerDefinition.create(mesh, 512, 512);','  }','  public static net.minecraft.client.model.geom.ModelPart bakeDefault() {', '    var root = create().bakeRoot();', '    root.getChild("generator").visible = false;', '    selectHead(root, 3);', '    return root;', '  }', '  public static void selectHead(net.minecraft.client.model.geom.ModelPart root, int blocks) {', '    if (blocks < 3 || blocks > 5) throw new IllegalArgumentException("Head size must be 3, 4 or 5");', '    for (int size = 3; size <= 5; size++) root.getChild("head_" + size).visible = size == blocks;', '  }', '  private TunnelBoringModelLayer() {}','}']
  (ART/'TunnelBoringModelLayer.java').write_text('\n'.join(java)+'\n')
  (PREVIEW/'assets.js').write_text('window.TBM_ASSETS='+json.dumps(model|{'texture':url},ensure_ascii=False,separators=(',',':'))+';\n')
- write_json(ART/'manifest.json',{'revision':'model-v2-r4','cubes':len(cubes),'parts':{g:sum(e['group']==g for e in cubes) for g in groups},'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ART.iterdir() if p.name in ['geometry.json','TunnelBoringMachine.bbmodel','TunnelBoringModelLayer.java','tunnel_boring.png']}})
+ write_json(ART/'manifest.json',{'revision':'model-v3-heads-r1','cubes':len(cubes),'parts':{g:sum(e['group']==g for e in cubes) for g in groups},'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ART.iterdir() if p.name in ['geometry.json','TunnelBoringMachine.bbmodel','TunnelBoringModelLayer.java','tunnel_boring.png']}})
  print(f'Built {len(cubes)} cuboids, {len(groups)} groups, 512px atlas; Blockbench, Java layer and same-source preview.')
 
 def exposed_coplanar_overlaps(cubes):
@@ -355,20 +362,25 @@ def check():
  model=json.loads((ART/'geometry.json').read_text());assert model['cubes']==geometry(), 'Stale geometry; rebuild';bb=json.loads((ART/'TunnelBoringMachine.bbmodel').read_text());assert len(bb['elements'])==len(model['cubes'])
  for e in model['cubes']:
   assert all(e['to'][i]-e['from'][i]>=1-1e-7 for i in range(3)),e['name']
-  if e['group'] not in ['head','pilot']:
+  if e['group'] not in {*HEAD_GROUPS,'pilot'}:
    assert -24.01<=e['from'][0] and e['to'][0]<=24.01,e['name']
    assert -20.01<=e['from'][2] and e['to'][2]<=21.01,e['name']
   for f in e['faces'].values():assert all(0<=v<=SIZE for v in f['uv']),e['name']
- for g in ['cargo','generator']:
-  active=[e for e in model['cubes'] if e['group'] not in ({'cargo','generator'}-{g}) and e['group']!='pilot']
-  overlaps=exposed_coplanar_overlaps(active);assert not overlaps,overlaps
-  bounds=[[min(e['from'][i] for e in active) for i in range(3)],[max(e['to'][i] for e in active) for i in range(3)]]
-  # Body incl installed modules <=3 x3; the forward cutting component is separate.
-  body_parts=[e for e in active if e['group']!='head']
-  body_bounds=[[min(e['from'][i] for e in body_parts) for i in range(3)],[max(e['to'][i] for e in body_parts) for i in range(3)]]
-  assert all(body_bounds[1][i]-body_bounds[0][i]<=48 for i in [0,2]),body_bounds
-  for a,b in itertools.combinations(active,2):
-   assert not all(min(a['to'][i],b['to'][i])-max(a['from'][i],b['from'][i])>0 for i in range(3)),(a['group'],a['name'],b['group'],b['name'])
+ for head_group,blocks in HEAD_GROUPS.items():
+  parts=[e for e in model['cubes'] if e['group']==head_group]
+  bounds=[[min(e['from'][i] for e in parts) for i in range(3)],[max(e['to'][i] for e in parts) for i in range(3)]]
+  assert bounds==[[-blocks*8,0,-28],[blocks*8,blocks*16,-20]],(head_group,bounds)
+  assert model['head_variants'][head_group]['bounds']==bounds
+  for rear in ['cargo','generator']:
+   inactive=({'cargo','generator'}-{rear})|(set(HEAD_GROUPS)-{head_group})|{'pilot'}
+   active=[e for e in model['cubes'] if e['group'] not in inactive]
+   overlaps=exposed_coplanar_overlaps(active);assert not overlaps,overlaps
+   body_parts=[e for e in active if e['group'] not in HEAD_GROUPS]
+   body_bounds=[[min(e['from'][i] for e in body_parts) for i in range(3)],[max(e['to'][i] for e in body_parts) for i in range(3)]]
+   assert all(body_bounds[1][i]-body_bounds[0][i]<=48 for i in [0,2]),body_bounds
+   for a,b in itertools.combinations(active,2):
+    assert not all(min(a['to'][i],b['to'][i])-max(a['from'][i],b['from'][i])>0 for i in range(3)),(a['group'],a['name'],b['group'],b['name'])
+ assert set(e['name'] for e in bb['outliner'] if e['visibility'] and e['name'] in HEAD_GROUPS)=={'head_3'}
  manifest=json.loads((ART/'manifest.json').read_text())
  for name,digest in manifest['files'].items():assert hashlib.sha256((ART/name).read_bytes()).hexdigest()==digest,name
  embedded=json.loads((PREVIEW/'assets.js').read_text().removeprefix('window.TBM_ASSETS=').strip().removesuffix(';'))
@@ -377,6 +389,6 @@ def check():
  assert bb['textures'][0]['source']==embedded['texture']
  for a,b in zip(bb['elements'],model['cubes']):
   assert all(a[k]==b[k] for k in ['from','to','faces','uv_offset','uuid']),b['name']
- print('Checked fresh geometry, minimum Box UV size, UV bounds, exposed coplanar overlaps and 3x3 bounds in both configurations; game integration not tested.')
+ print('Checked fresh geometry, minimum Box UV size, UV bounds, exposed coplanar overlaps exact 3/4/5-block heads and 3x3 body bounds across six configurations; game integration not tested.')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('command',choices=['build','check']);a=p.parse_args();build() if a.command=='build' else check()
