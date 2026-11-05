@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ic2:wooden_storage_box",
+      "required": false
+    },
+    {
+      "id": "ic2:bronze_storage_box",
+      "required": false
+    },
+    {
+      "id": "ic2:iron_storage_box",
+      "required": false
+    },
+    {
+      "id": "ic2:steel_storage_box",
+      "required": false
+    },
+    {
+      "id": "ic2:iridium_storage_box",
+      "required": false
+    },
+    "minecraft:bundle",
+    "minecraft:shulker_box"
+  ]
+}

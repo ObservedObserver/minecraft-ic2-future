@@ -16,7 +16,12 @@ if ([string]::IsNullOrWhiteSpace($GameDir)) {
 if (-not (Test-Path -LiteralPath $GameDir -PathType Container)) { throw 'GameDir must be an existing Minecraft instance directory.' }
 $GameDir = (Resolve-Path -LiteralPath $GameDir).Path
 $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'mods-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if (@($manifest.mods).Count -ne 10) { throw 'Expected the complete ten-mod package.' }
+# Legacy manifests contain ten mods; new bundles declare their complete count.
+$expectedCount = 10
+if ($manifest.PSObject.Properties.Name -contains 'mod_count') { $expectedCount = [int]$manifest.mod_count }
+if ($expectedCount -lt 1 -or @($manifest.mods).Count -ne $expectedCount) { throw 'Incomplete mod package: manifest count mismatch.' }
+$uniqueFiles = @($manifest.mods | ForEach-Object { $_.file } | Select-Object -Unique)
+if ($uniqueFiles.Count -ne $expectedCount) { throw 'Duplicate mod paths in manifest.' }
 foreach ($mod in $manifest.mods) {
  if ($mod.file -notmatch '^mods/[^/\\]+\.jar$') { throw 'Invalid mod path in manifest.' }
  $source = Join-Path $PSScriptRoot $mod.file
@@ -108,7 +113,7 @@ try {
  $newModsInstalled = $true
  $result = [ordered]@{ package = $manifest.package; installed = (Get-Date -Format o); mods = @($manifest.mods.file); shaderPack = 'ComplementaryReimagined_r5.9.3-IC2OreGlow.zip'; oreMappingVerified = $true; backup = $backup }
  [IO.File]::WriteAllText((Join-Path $backup 'installation.json'), ($result | ConvertTo-Json -Depth 5), $utf8)
- Write-Host '安装完成：十个模组、光影和 IC2 矿石高亮均已配置，可启动游戏。'
+ Write-Host ('安装完成：' + $expectedCount + ' 个模组、光影和 IC2 矿石高亮均已配置，可启动游戏。')
  Write-Host ('Backup: ' + $backup)
 } catch {
  if ($newModsInstalled) { Remove-Item -LiteralPath $modsDir -Recurse -Force }

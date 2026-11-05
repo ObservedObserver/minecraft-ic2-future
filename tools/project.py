@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
     "ic2": ROOT / "mods/ic2",
     "logistics": ROOT / "mods/logistics",
+    "packaging": ROOT / "mods/packaging",
     "teacraft": ROOT / "mods/teacraft",
     "twilightforest": ROOT / "mods/twilightforest",
     "validation": ROOT / "validation/twilightforest",
@@ -95,7 +96,7 @@ def main():
     verify.add_argument("location", type=Path, help="Historical ZIP or extracted mods directory")
     for name in ["build", "test", "gametest", "client", "gradle"]:
         item = sub.add_parser(name)
-        choices = ["ic2", "logistics", "teacraft"] if name == "gametest" else list(PROJECTS)
+        choices = ["ic2", "logistics", "packaging", "teacraft"] if name == "gametest" else list(PROJECTS)
         if name in {"build", "test"}:
             choices += ["all"]
         item.add_argument("target", choices=choices)

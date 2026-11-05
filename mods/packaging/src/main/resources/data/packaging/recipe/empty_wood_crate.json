@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "NCN",
+    " N "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "packaging:empty_wood_crate",
+    "count": 1
+  }
+}
