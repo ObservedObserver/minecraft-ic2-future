@@ -1,0 +1,71 @@
+{
+  "time": 9383,
+  "source": "file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/packaging-local1/final-install%20%E4%B8%AD%E6%96%87/mods/packaging-neoforge-26.3.0-local.1.jar",
+  "inventory": [
+    {
+      "slot": 0,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 1,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 2,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 3,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 4,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 5,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 6,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "slot": 7,
+      "id": "minecraft:cobblestone",
+      "count": 64
+    }
+  ],
+  "blocks": [
+    {
+      "facing": "SOUTH",
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:cobblestone]=minecraft:cobblestone}, count=1, components={}], count=1024]",
+      "pos": "2, 201, 0"
+    },
+    {
+      "facing": "SOUTH",
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:coal]=minecraft:coal}, count=1, components={}], count=128]",
+      "pos": "0, 203, 0"
+    },
+    {
+      "facing": "SOUTH",
+      "cargo": "Cargo[item=ItemStackTemplate[item=Reference{ResourceKey[minecraft:item / minecraft:iron_ingot]=minecraft:iron_ingot}, count=1, components={}], count=900]",
+      "pos": "2, 203, 0"
+    }
+  ],
+  "chest": {
+    "slot": 0,
+    "id": "packaging:iron_crate",
+    "count": 1,
+    "cargoItem": "minecraft:iron_ingot",
+    "cargoCount": 1024
+  },
+  "clientMenu": "net.minecraft.world.inventory.InventoryMenu"
+}

@@ -1,0 +1,19 @@
+{
+  "freshElevenModInstall": true,
+  "preservedTenExistingJars": true,
+  "shaderEnabledAndOreMapping": true,
+  "cases": {
+    "legacy-ten": {
+      "exitCode": 0,
+      "untouchedOnFailure": null
+    },
+    "count-mismatch": {
+      "exitCode": 1,
+      "untouchedOnFailure": true
+    },
+    "duplicate": {
+      "exitCode": 1,
+      "untouchedOnFailure": true
+    }
+  }
+}

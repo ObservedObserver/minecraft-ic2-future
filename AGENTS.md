@@ -10,7 +10,7 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-2026-11-03 最新完整十模组包为 local24，包含 IC2 local24 / TeaCraft 1.4.19-local.2 / 暮色 local6，以及其余七个固定版本模组，当前 `pack/mods.lock.json` 对应此包。无线节点配对失败恢复、中继本地输出、可选自身区块常载及完整包验证见 [local24 记录](docs/verification/wireless-local24/README.md)。
+2026-11-04 最新完整包为 Packaging-local1，在 local24 十模组基础上加入打包模组 local1，共十一个模组；`pack/mods.lock.json` 对应此包，验证见[打包模组交付记录](docs/verification/packaging-local1/README.md)。原 local24 清单归档 `pack/history/mods-full-local24.lock.json`，旧 ZIP 不变。local24 包含 IC2 local24 / TeaCraft 1.4.19-local.2 / 暮色 local6，以及其余七个固定版本模组。无线节点配对失败恢复、中继本地输出、可选自身区块常载及完整包验证见 [local24 记录](docs/verification/wireless-local24/README.md)。
 
 此前完整十模组包为 local23-r2，统一纳入 IC2 local23 / TeaCraft 1.4.19-local.1 / 暮色 local6 / Iris 1.11.7 / Sodium 0.9.3-beta.1，此包清单已归档至 `pack/history/mods-full-local23-r2.lock.json`。r2 增加 Windows 双击统一安装入口，安装十个模组并从官方取得、适配和启用矿石高亮光影，不再仅随包附一个需另跑的工具。见 [r2 交付与干净安装验证](docs/verification/pack-local23-glow/README.md)，组合玩法见 [r1 记录](docs/verification/pack-local23/README.md)。原 r1 及其他历史清单保留于 `pack/history`。PowerShell 安装逻辑和干净实例夜景已在 macOS 实测，Windows 原生界面与显卡、完整 Boss 流程仍未实测。
 
@@ -90,7 +90,9 @@ IC2 矿石光影于 2026-11-03 确认采用简单登记方案：Complementary Re
 
 ### 其他整合内容
 
-打包模组目前为策划阶段，见 [玩法与概念图 v0.2](docs/design/packaging/README.md)。用户确认轻量、前期易获取、只装同种物品、解包后壳不可复用的仓储方向；2026-11-04 明确偏好木箱，用铁粒代表钉子而不增加钉子物品，并提出集装箱质感的铁箱作为后期耗铁方向。当前提案取消纸档，木箱 8 组、普通箱子 + 4 铁粒；铁箱 16 组、空木质包装箱 + 8 铁锭。两档是否同时进入首版、具体数值、整箱拆出与一格放置均待评审，不能记成已实现或已确认配方。木铁概念图与提示词在 `docs/design/packaging/art-v2`，纸包装 v0.1 文档与 art-v1 图片仅作历史。尚无 `mods/packaging` 工程，授权范围仍为策划与美术，不加入发布清单。设计时需考虑当前 IC2 木质储物箱已有 27 格且可带内容搬运，不擅自削弱已有箱子来制造需求。
+打包模组 `mods/packaging` 已获用户授权并实现 local1，见[使用](mods/packaging/README.md)、[玩法与美术](docs/design/packaging/README.md)、[验证](docs/verification/packaging-local1/README.md)。木箱 8 组、普通箱子 + 4 铁粒；铁箱 16 组、空木箱 + 8 铁锭，均为已接受的首版试玩值。只装同 ID 与完整组件相同的可堆叠物品，整箱拆出后消耗外壳，空间不足保持原箱，不补装、不部分取出、不升级封箱。空壳 64 堆叠，封箱 1；放置成一格与正常拆除保留内容，无 ticking 或库存能力。大标签为 12×12 像素，内容图标使用原版展示框 FIXED 与 0.5 缩放，正面外侧取光，32 格外停止图标绘制。`python3 tools/packaging_assets.py build/check` 管理生产资源。历史 art-v2 概念图的小标签已被取代，不反向覆盖生产模型。
+
+打包模组独立运行不依赖 IC2；拒绝将便携容器打包，也禁止封箱进入原版潜影盒、收纳袋。可选 IC2 Mixin 仅拦截其储物箱 `InvSlot.accepts` 中的本模组封箱，原有 27 格、配方、普通物品与带内容搬运保留；不能用此兼容点宣称所有第三方容器已适配。物品组件保存完整模板与总数，菜单先在独立库存副本上检查全部结果，服务端校验来源与方块身份、防重复请求。构建 `./dev build packaging`，原生回归 `./dev gametest packaging`（`packaging:*`）；独立 `src/gameTest` 不进入生产 JAR。local1 的 32 项原生用例、整合客户端菜单、保存重启和干净安装见验证记录。专属拆箱粒子、音效、多人长期负载和跨区块崩溃原子性尚未验收。
 
 盾构机仍处于策划阶段，见 [盾构机策划](docs/design/tunnel-boring-machine.md)。用户明确以玩家驾驶和模块组合为核心，提出可换电池与钻头、吸水与冷凝升级模块，以及消耗自备建材铺设管壁的搭建模式，期望组合完成海底隧道，偏好缺口补壁用于采矿。2026-11-01 纠正造型与比例：车身规模控制在 3×3 以内，简化为少量方块与粗像素，仅前端灵活扩展，例如 3×3、4×4、5×5；v1 的精细长车身和整车逐级放大方案不再作为当前设计。插盒共享安装接口，但不同功能必须通过顶面、侧面及外壳轮廓体现，不能仅换正面图案；具体外壳为 v2.1 评审提案。当前美术提案见 [HTML v2.1](docs/design/tunnel-boring-art/v2/index.html)。这些是目标玩法，不是已实现功能；具体尺寸、配方、运行成本、槽位和默认模式尚未定案。初稿“一律遇水或岩浆停机”已被模块化处理方向取代，不能继续当作最终约束；前端封闭、缺料停机与保存重启仍需实际验证。
 

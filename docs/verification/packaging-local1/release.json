@@ -1,0 +1,14 @@
+{
+  "source_commit": "abdc6c2663bb14ee4e99125dc3ee4fb9af6650e9",
+  "package": "Minecraft26.3-Full-Packaging-local1.zip",
+  "bytes": 52571211,
+  "sha256": "7ec1939c5c9a9c78bc5de40cd12f2488f1047f96817cc8092c66f6cb134fa380",
+  "packaging_jar": {
+    "file": "mods/packaging-neoforge-26.3.0-local.1.jar",
+    "bytes": 47457,
+    "sha256": "c9f392703f4ce9e1bb812d3a814ee39b076171d6da5c0c040dba6c71186f846b"
+  },
+  "base_ten_jars_unchanged": true,
+  "final_client_jar_sha256": "c9f392703f4ce9e1bb812d3a814ee39b076171d6da5c0c040dba6c71186f846b",
+  "no_test_probe_in_delivery": true
+}
