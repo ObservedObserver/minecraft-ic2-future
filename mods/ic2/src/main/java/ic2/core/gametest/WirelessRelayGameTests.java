@@ -197,13 +197,16 @@ public final class WirelessRelayGameTests {
   public static void realGridRunsThroughTwoRelaysIntoBatbox(GameTestHelper h) {
     var n = chain(h);
     h.setBlock(new BlockPos(0, 1, 1), Ic2Blocks.CREATIVE_GENERATOR);
-    h.setBlock(new BlockPos(1, 1, 2), Ic2Blocks.BATBOX);
+    // Since local24 a relay can feed adjacent local loads directly. The old position
+    // touched relay #2 and drained its buffer before the final wireless hop.
+    // Put the load only below RX so this fixture actually exercises both relays.
+    h.setBlock(new BlockPos(0, 0, 2), Ic2Blocks.BATBOX);
     h.runAtTickTime(
         40,
         () -> {
           var load =
               (ic2.core.block.wiring.tileentity.TileEntityElectricBlock)
-                  h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(1, 1, 2)));
+                  h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(0, 0, 2)));
           h.assertTrue(
               load.getComponent(ic2.core.block.comp.Energy.class).getEnergy() > 0,
               "native tick and grid delivered to load; nodes="

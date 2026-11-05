@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite><testsuite time="3.922" timestamp="2026-11-05T15:07:05.545119Z"><testcase classname="ic2:gametest/boring16x10x16" name="ic2:boringmachinegametests.liningusesbricksindeepslate" time="0.15"><failure message="(-4170157, 4, -1571518) brick lining in deepslate: material on tick 0"/></testcase></testsuite></testsuite>

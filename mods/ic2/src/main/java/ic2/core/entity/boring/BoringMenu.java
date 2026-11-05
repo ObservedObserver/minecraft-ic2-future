@@ -13,7 +13,7 @@ public final class BoringMenu extends AbstractContainerMenu {
   public final BoringMachineEntity machine;
 
   public BoringMenu(int id, Inventory player) {
-    this(id, player, null, new SimpleContainer(SIZE), new SimpleContainerData(4));
+    this(id, player, null, new SimpleContainer(SIZE), new SimpleContainerData(5));
   }
 
   public BoringMenu(int id, Inventory player, BoringMachineEntity machine) {
@@ -29,6 +29,7 @@ public final class BoringMenu extends AbstractContainerMenu {
               case 1 -> machine.liningMode;
               case 2 -> machine.cargoEnd() - CARGO;
               case 3 -> machine.headSize();
+              case 4 -> machine.speedGear;
               default -> 0;
             };
           }
@@ -36,7 +37,7 @@ public final class BoringMenu extends AbstractContainerMenu {
           public void set(int i, int value) {}
 
           public int getCount() {
-            return 4;
+            return 5;
           }
         });
   }
@@ -104,6 +105,10 @@ public final class BoringMenu extends AbstractContainerMenu {
     if (id == 2) {
       p.closeContainer();
       p.startRiding(machine);
+      return true;
+    }
+    if (id == 3) {
+      machine.speedGear = (machine.speedGear + 1) % 3;
       return true;
     }
     return false;

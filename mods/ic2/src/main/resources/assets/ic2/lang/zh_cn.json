@@ -1412,7 +1412,7 @@
   "boring.ic2.equipment": "请装入盾头、电池和钻头",
   "boring.ic2.energy": "电量不足，正在等待供电",
   "boring.ic2.seal": "前方需要管壁施工模块封闭",
-  "boring.ic2.material": "密封建材不足或不适用",
+  "boring.ic2.material": "管壁建材不足，请补充所选材料",
   "boring.ic2.unloaded": "前方区块尚未就绪",
   "boring.ic2.occupied": "施工空间被实体占用",
   "boring.ic2.protected": "保护区域、容器或不可破坏方块",
@@ -1440,5 +1440,12 @@
   "boring.ic2.slot.material_slot": "建材",
   "boring.ic2.slot.fuel": "燃料",
   "boring.ic2.cache": "待处理矿物过多，请先返回并清空货仓",
-  "boring.ic2.rear_seal": "入水前请封好车身四周，并接通干燥矿道"
+  "boring.ic2.rear_seal": "入水前请封好车身四周，并接通干燥矿道",
+  "boring.ic2.material_invalid": "建材不适用，需完整、不下落的非容器方块",
+  "item.ic2.boring_head_7": "7×7 碳纤维盾头",
+  "boring.ic2.gear.0": "常速 1×",
+  "boring.ic2.gear.1": "快速 2×",
+  "boring.ic2.gear.2": "高速 4×",
+  "boring.ic2.head_broken": "盾头已损坏，请更换新盾头",
+  "boring.ic2.finish_step": "请完成当前移动或退回原位后再转向／换头"
 }

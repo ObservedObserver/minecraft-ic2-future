@@ -1412,7 +1412,7 @@
   "boring.ic2.equipment": "Install a shield, battery and drill",
   "boring.ic2.energy": "Waiting for energy",
   "boring.ic2.seal": "Lining required to seal the opening",
-  "boring.ic2.material": "Insufficient or unsuitable lining material",
+  "boring.ic2.material": "Insufficient lining material; replenish the selected block",
   "boring.ic2.unloaded": "Waiting for loaded chunks",
   "boring.ic2.occupied": "An entity occupies the work area",
   "boring.ic2.protected": "Protected block, container or forbidden area",
@@ -1440,5 +1440,12 @@
   "boring.ic2.slot.material_slot": "Wall",
   "boring.ic2.slot.fuel": "Fuel",
   "boring.ic2.cache": "Too many pending blocks; return and empty cargo",
-  "boring.ic2.rear_seal": "Enclose the existing body tunnel before entering water"
+  "boring.ic2.rear_seal": "Enclose the existing body tunnel before entering water",
+  "boring.ic2.material_invalid": "Use a full block without fluids, gravity or a block entity",
+  "item.ic2.boring_head_7": "7×7 carbon-fibre boring shield",
+  "boring.ic2.gear.0": "Normal 1x",
+  "boring.ic2.gear.1": "Fast 2x",
+  "boring.ic2.gear.2": "Turbo 4x",
+  "boring.ic2.head_broken": "Shield broken; install a new shield",
+  "boring.ic2.finish_step": "Finish or reverse the current step before turning or changing shields"
 }

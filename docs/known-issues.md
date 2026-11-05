@@ -1,5 +1,11 @@
 # 已知问题与验证边界
 
+## 盾构机 local27 与本轮回归边界
+
+管壁、耐久、七格盾头与连续行走已实现，见[说明](design/tunnel-boring-implementation.md)和[验证](verification/boring-lining-local27/README.md)。704 项全量、53 项最终 JAR 专项及十一模组半程保存重启通过。Windows、启用光影、多人长期运行、七格长距离跨区块与异常崩溃原子性未验收，仍没有履带／刀盘旋转动画。
+
+全量过程中既有 `WirelessLoadingGameTests.sameChunkOwnersSurviveValidationAndReleaseIndependently` 的最后原生票据断言失败一次；该项独立和相同源码后续完整 702 项通过，未定位当次并发／区块状态来源，未跳过或修改断言。另一个无线链测试的负载同时贴着中继与接收端，旧 local26 JAR 也会失败；本轮只纠正测试负载位置，没有修改无线生产逻辑。另一次全量在既有作物收获火把花产物断言失败，相同作物源码和断言在最终完整704项通过；具体来源未定位，报告亦保留。本轮原始失败报告均保留在验证目录。
+
 ## 盾构机 local25 首版边界
 
 已实现的玩法及本轮验收见[说明](design/tunnel-boring-implementation.md)与[验证](verification/tunnel-boring-local25/README.md)。当前按格移动，无连续履带／刀盘动画和 XP 收集；大盾头遮挡第一人称。水域施工要求封闭干燥起步段及未打开的前壁，不能直接在已经进水的岸边启动。发电盒实机组合、Windows、启用光影、多人长期压力及任意第三方事件副作用仍未验收，不承诺跨区块崩溃原子保存。

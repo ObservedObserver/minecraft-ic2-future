@@ -1,0 +1,7 @@
+{
+  "samples": 96,
+  "moving_samples": 81,
+  "maximum_tick_distance": 0.027303049957481562,
+  "mean_moving_distance": 0.017957899305555556,
+  "monotonic": true
+}

@@ -616,7 +616,77 @@ public final class TunnelBoringModelLayer {
       .texOffs(482, 303).addBox(-38.0000F, -78.0000F, -24.0000F, 10.0000F, 10.0000F, 1.0000F)
       .texOffs(376, 286).addBox(-38.0000F, -78.0000F, -28.0000F, 10.0000F, 10.0000F, 4.0000F)
       , PartPose.offset(0.0F, 24.0F, 0.0F));
-    return LayerDefinition.create(mesh, 512, 512);
+    root.addOrReplaceChild("head_7", CubeListBuilder.create()
+      .texOffs(368, 350).addBox(6.0000F, -112.0000F, -23.0000F, 50.0000F, 112.0000F, 3.0000F)
+      .texOffs(368, 350).addBox(-56.0000F, -112.0000F, -23.0000F, 50.0000F, 112.0000F, 3.0000F)
+      .texOffs(386, 467).addBox(-6.0000F, -18.0000F, -23.0000F, 12.0000F, 18.0000F, 3.0000F)
+      .texOffs(0, 467).addBox(-6.0000F, -112.0000F, -23.0000F, 12.0000F, 82.0000F, 3.0000F)
+      .texOffs(120, 554).addBox(-6.0000F, -30.0000F, -23.0000F, 12.0000F, 12.0000F, 2.0000F)
+      .texOffs(476, 350).addBox(28.0000F, -111.0000F, -26.0000F, 11.0000F, 110.0000F, 3.0000F)
+      .texOffs(32, 467).addBox(39.0000F, -95.0000F, -26.0000F, 16.0000F, 78.0000F, 3.0000F)
+      .texOffs(82, 554).addBox(54.0000F, -111.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(82, 554).addBox(39.0000F, -111.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(40.0000F, -96.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(40.0000F, -111.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(82, 554).addBox(54.0000F, -17.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(82, 554).addBox(39.0000F, -17.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(40.0000F, -2.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(40.0000F, -17.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(242, 467).addBox(11.0000F, -47.0000F, -26.0000F, 17.0000F, 46.0000F, 3.0000F)
+      .texOffs(330, 467).addBox(9.0000F, -31.0000F, -26.0000F, 2.0000F, 30.0000F, 3.0000F)
+      .texOffs(48, 554).addBox(9.0000F, -47.0000F, -25.0000F, 2.0000F, 16.0000F, 2.0000F)
+      .texOffs(196, 467).addBox(9.0000F, -111.0000F, -26.0000F, 19.0000F, 46.0000F, 3.0000F)
+      .texOffs(418, 467).addBox(9.0000F, -65.0000F, -25.0000F, 19.0000F, 18.0000F, 2.0000F)
+      .texOffs(476, 350).addBox(-39.0000F, -111.0000F, -26.0000F, 11.0000F, 110.0000F, 3.0000F)
+      .texOffs(32, 467).addBox(-55.0000F, -95.0000F, -26.0000F, 16.0000F, 78.0000F, 3.0000F)
+      .texOffs(82, 554).addBox(-40.0000F, -111.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(82, 554).addBox(-55.0000F, -111.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(-54.0000F, -96.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(-54.0000F, -111.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(82, 554).addBox(-40.0000F, -17.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(82, 554).addBox(-55.0000F, -17.0000F, -26.0000F, 1.0000F, 16.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(-54.0000F, -2.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(184, 554).addBox(-54.0000F, -17.0000F, -26.0000F, 14.0000F, 1.0000F, 1.0000F)
+      .texOffs(284, 467).addBox(-28.0000F, -46.0000F, -26.0000F, 19.0000F, 45.0000F, 3.0000F)
+      .texOffs(154, 467).addBox(-28.0000F, -111.0000F, -26.0000F, 17.0000F, 47.0000F, 3.0000F)
+      .texOffs(330, 467).addBox(-11.0000F, -111.0000F, -26.0000F, 2.0000F, 30.0000F, 3.0000F)
+      .texOffs(0, 554).addBox(-11.0000F, -81.0000F, -25.0000F, 2.0000F, 17.0000F, 2.0000F)
+      .texOffs(418, 467).addBox(-28.0000F, -64.0000F, -25.0000F, 19.0000F, 18.0000F, 2.0000F)
+      .texOffs(342, 467).addBox(-9.0000F, -28.0000F, -26.0000F, 18.0000F, 27.0000F, 3.0000F)
+      .texOffs(342, 467).addBox(-9.0000F, -111.0000F, -26.0000F, 18.0000F, 27.0000F, 3.0000F)
+      .texOffs(72, 467).addBox(-9.0000F, -84.0000F, -25.0000F, 18.0000F, 56.0000F, 2.0000F)
+      .texOffs(72, 303).addBox(-6.0000F, -30.0000F, -21.0000F, 12.0000F, 12.0000F, 1.0000F)
+      .texOffs(114, 467).addBox(-9.0000F, -84.0000F, -26.0000F, 18.0000F, 56.0000F, 1.0000F)
+      .texOffs(462, 467).addBox(9.0000F, -65.0000F, -26.0000F, 19.0000F, 18.0000F, 1.0000F)
+      .texOffs(462, 467).addBox(-28.0000F, -64.0000F, -26.0000F, 19.0000F, 18.0000F, 1.0000F)
+      .texOffs(74, 554).addBox(9.0000F, -47.0000F, -26.0000F, 2.0000F, 16.0000F, 1.0000F)
+      .texOffs(58, 554).addBox(-11.0000F, -81.0000F, -26.0000F, 2.0000F, 17.0000F, 1.0000F)
+      .texOffs(66, 554).addBox(54.0000F, -17.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(66, 554).addBox(39.0000F, -17.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(40.0000F, -2.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(40.0000F, -17.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(88, 554).addBox(40.0000F, -16.0000F, -24.0000F, 14.0000F, 14.0000F, 1.0000F)
+      .texOffs(10, 554).addBox(40.0000F, -16.0000F, -28.0000F, 14.0000F, 14.0000F, 4.0000F)
+      .texOffs(66, 554).addBox(54.0000F, -111.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(66, 554).addBox(39.0000F, -111.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(40.0000F, -96.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(40.0000F, -111.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(88, 554).addBox(40.0000F, -110.0000F, -24.0000F, 14.0000F, 14.0000F, 1.0000F)
+      .texOffs(10, 554).addBox(40.0000F, -110.0000F, -28.0000F, 14.0000F, 14.0000F, 4.0000F)
+      .texOffs(66, 554).addBox(-40.0000F, -17.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(66, 554).addBox(-55.0000F, -17.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(-54.0000F, -2.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(-54.0000F, -17.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(88, 554).addBox(-54.0000F, -16.0000F, -24.0000F, 14.0000F, 14.0000F, 1.0000F)
+      .texOffs(10, 554).addBox(-54.0000F, -16.0000F, -28.0000F, 14.0000F, 14.0000F, 4.0000F)
+      .texOffs(66, 554).addBox(-40.0000F, -111.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(66, 554).addBox(-55.0000F, -111.0000F, -25.0000F, 1.0000F, 16.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(-54.0000F, -96.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(150, 554).addBox(-54.0000F, -111.0000F, -25.0000F, 14.0000F, 1.0000F, 2.0000F)
+      .texOffs(88, 554).addBox(-54.0000F, -110.0000F, -24.0000F, 14.0000F, 14.0000F, 1.0000F)
+      .texOffs(10, 554).addBox(-54.0000F, -110.0000F, -28.0000F, 14.0000F, 14.0000F, 4.0000F)
+      , PartPose.offset(0.0F, 24.0F, 0.0F));
+    return LayerDefinition.create(mesh, 512, 1024);
   }
   public static net.minecraft.client.model.geom.ModelPart bakeDefault() {
     var root = create().bakeRoot();
@@ -625,8 +695,8 @@ public final class TunnelBoringModelLayer {
     return root;
   }
   public static void selectHead(net.minecraft.client.model.geom.ModelPart root, int blocks) {
-    if (blocks < 3 || blocks > 5) throw new IllegalArgumentException("Head size must be 3, 4 or 5");
-    for (int size = 3; size <= 5; size++) root.getChild("head_" + size).visible = size == blocks;
+    if (blocks != 3 && blocks != 4 && blocks != 5 && blocks != 7) throw new IllegalArgumentException("Head size must be 3, 4, 5 or 7");
+    for (int size : new int[] {3, 4, 5, 7}) root.getChild("head_" + size).visible = size == blocks;
   }
   private TunnelBoringModelLayer() {}
 }

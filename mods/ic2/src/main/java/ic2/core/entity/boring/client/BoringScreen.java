@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
-  private Button mode;
+  private Button mode, gear;
 
   public BoringScreen(BoringMenu menu, Inventory inventory, Component title) {
     super(menu, inventory, title, 256, 240);
@@ -21,15 +21,17 @@ public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
     mode =
         addRenderableWidget(
             Button.builder(Component.empty(), b -> send(0))
-                .bounds(leftPos + 8, topPos + 56, 116, 20)
+                .bounds(leftPos + 8, topPos + 56, 86, 20)
                 .build());
+    gear = addRenderableWidget(Button.builder(Component.empty(), b -> send(3))
+        .bounds(leftPos + 96, topPos + 56, 60, 20).build());
     addRenderableWidget(
         Button.builder(Component.translatable("boring.ic2.turn"), b -> send(1))
-            .bounds(leftPos + 128, topPos + 56, 56, 20)
+                .bounds(leftPos + 158, topPos + 56, 42, 20)
             .build());
     addRenderableWidget(
         Button.builder(Component.translatable("boring.ic2.ride"), b -> send(2))
-            .bounds(leftPos + 188, topPos + 56, 60, 20)
+                .bounds(leftPos + 202, topPos + 56, 46, 20)
             .build());
     updateMode();
   }
@@ -42,6 +44,8 @@ public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
   private void updateMode() {
     if (mode != null)
       mode.setMessage(Component.translatable("boring.ic2.mode." + menu.data.get(1)));
+    if (gear != null)
+      gear.setMessage(Component.translatable("boring.ic2.gear." + menu.data.get(4)));
   }
 
   @Override

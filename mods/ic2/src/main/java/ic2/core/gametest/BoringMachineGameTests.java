@@ -41,7 +41,7 @@ public final class BoringMachineGameTests {
     m.inventory.setItem(
         HEAD,
         new ItemStack(
-            size == 3
+            size == 7 ? Ic2Items.BORING_HEAD_7 : size == 3
                 ? Ic2Items.BORING_HEAD_3
                 : size == 4 ? Ic2Items.BORING_HEAD_4 : Ic2Items.BORING_HEAD_5));
     m.inventory.setItem(BATTERY, new ItemStack(Ic2Items.ENERGY_CRYSTAL));
@@ -60,6 +60,220 @@ public final class BoringMachineGameTests {
         r.m.level().setBlock(r.m.cell(x, y, d), block.defaultBlockState(), 2 | 16);
   }
 
+  /** Existing transaction tests now wait for the paid, continuous travel to finish. */
+  private static boolean advance(Rig r) {
+    boolean committed = BoringWork.advance(r.m, r.p);
+    int ticks = 0;
+    while (committed && r.m.inTransit() && ++ticks < 10000) {
+      r.m.input(r.p, 1);
+      r.m.tick();
+    }
+    if (r.m.inTransit()) throw new AssertionError("Travel did not finish: " + r.m.status());
+    if (committed) r.m.input(r.p, 0);
+    return committed;
+  }
+
+  @GameTest(template = ROOM)
+  public static void heldInputKeepsUniformSpeedAcrossStepBoundary(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);layer(r,Blocks.STONE,4);
+    var origin=r.m.position();var start=r.m.anchor();double previous=0;
+    for(int i=0;i<80;i++){
+      r.m.input(r.p,1);r.m.tick();double distance=r.m.position().distanceTo(origin);
+      h.assertTrue(Math.abs(distance-previous-.025)<1e-7,"no movement gap or teleport at grid boundary");
+      previous=distance;
+    }
+    h.assertTrue(r.m.anchor().equals(start.north(2)),"two completed grid cells");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),18,"two real opening layers");
+    h.assertTrue(r.m.energy==64056,"two fully paid steps");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void shieldsHaveIncreasingDurabilityAndSevenCutsFortyNine(GameTestHelper h) {
+    Item[] heads={Ic2Items.BORING_HEAD_3,Ic2Items.BORING_HEAD_4,Ic2Items.BORING_HEAD_5,Ic2Items.BORING_HEAD_7};
+    int[] maximum={8192,32768,131072,524288};
+    for(int i=0;i<heads.length;i++)h.assertValueEqual(new ItemStack(heads[i]).getMaxDamage(),maximum[i],"shield capacity");
+    var r=rig(h,7);layer(r,Blocks.STONE,3);
+    h.assertValueEqual(r.m.headSize(),7,"real seven-block opening");
+    h.assertTrue(advance(r),"seven-block excavation: "+r.m.status());
+    h.assertValueEqual(count(r.m,Items.COBBLESTONE),49,"49 actual mined blocks");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),49,"wear follows actual blocks");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void smoothTravelClearsFirstAndPausesAtFractionalPosition(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);
+    var origin=r.m.position();var grid=r.m.anchor();var opening=r.m.cell(0,1,3);
+    h.assertTrue(BoringWork.advance(r.m,r.p),"construction prepared");
+    h.assertTrue(h.getLevel().getBlockState(opening).isAir(),"front cleared before vehicle movement");
+    h.assertTrue(r.m.position().equals(origin)&&r.m.anchor().equals(grid),"no one-block teleport");
+    double last=0;
+    for(int i=1;i<=4;i++){
+      r.m.input(r.p,1);r.m.tick();double distance=r.m.position().distanceTo(origin);
+      h.assertTrue(Math.abs(distance-last-.025)<1e-7,"uniform 1/40-block server steps");last=distance;
+    }
+    double energy=r.m.energy;int wear=r.m.inventory.getItem(HEAD).getDamageValue();var paused=r.m.position();
+    r.m.input(r.p,0);for(int i=0;i<10;i++)r.m.tick();
+    h.assertTrue(r.m.position().equals(paused)&&r.m.inTransit(),"release stops at exact fractional position");
+    h.assertTrue(r.m.energy==energy&&r.m.inventory.getItem(HEAD).getDamageValue()==wear,"pause neither spends nor repeats work");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void speedGearsIncreaseStepCostAndWear(GameTestHelper h) {
+    int[] ticks={40,20,10},wear={9,14,18},cost={740,1480,2960};
+    for(int gear=0;gear<3;gear++){
+      var r=rig(h,3);r.m.speedGear=gear;layer(r,Blocks.STONE,3);
+      h.assertTrue(BoringWork.advance(r.m,r.p),"gear preparation");
+      h.assertValueEqual(r.m.travelTicks(),ticks[gear],"gear travel duration");
+      h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),wear[gear],"extra per-block wear");
+      h.assertTrue(r.m.energy==65536-cost[gear],"per-step energy multiplier");
+      r.p.stopRiding();r.m.discard();r.p.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void shieldBreaksAndStopsAfterLastCut(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);var origin=r.m.position();
+    var head=r.m.inventory.getItem(HEAD);head.setDamageValue(head.getMaxDamage()-1);
+    h.assertTrue(BoringWork.advance(r.m,r.p),"last cut commits");
+    h.assertTrue(r.m.inventory.getItem(HEAD).isEmpty(),"broken shield disappears like a tool");
+    h.assertTrue(!r.m.inTransit()&&r.m.position().equals(origin),"break stops the machine before travel");
+    h.assertValueEqual(count(r.m,Items.COBBLESTONE),9,"last cut drops retained");
+    h.assertTrue(!BoringWork.advance(r.m,r.p),"cannot work again without a shield");
+    h.assertValueEqual(count(r.m,Items.COBBLESTONE),9,"no duplicate last-cut drops");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void failedStepDoesNotWearShieldOrBeginTravel(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);r.m.speedGear=2;r.m.energy=2959;
+    r.m.inventory.getItem(HEAD).setDamageValue(123);
+    h.assertTrue(!BoringWork.advance(r.m,r.p),"one EU short rejects entire turbo step");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),123,"no wear on failed work");
+    h.assertTrue(!r.m.inTransit()&&r.m.energy==2959,"no travel or energy spend");
+    h.assertTrue(h.getLevel().getBlockState(r.m.cell(0,1,3)).is(Blocks.STONE),"unmined face retained");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void reversePartialTravelDoesNotRepeatMiningOrWear(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);var origin=r.m.position();
+    h.assertTrue(BoringWork.advance(r.m,r.p),"prepare cut");
+    for(int i=0;i<5;i++){r.m.input(r.p,1);r.m.tick();}
+    double energy=r.m.energy;
+    for(int i=0;i<5;i++){r.m.input(r.p,-1);r.m.tick();}
+    h.assertTrue(!r.m.inTransit()&&r.m.position().equals(origin),"uniform reverse returns to origin");
+    h.assertTrue(r.m.energy==energy-20,"reversal pays movement energy once");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),9,"reverse does not wear shield");
+    h.assertValueEqual(count(r.m,Items.COBBLESTONE),9,"mining not repeated");
+    h.assertTrue(advance(r),"re-enter already excavated opening");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),9,"air travel does not wear shield");
+    h.assertValueEqual(count(r.m,Items.COBBLESTONE),9,"no duplicated drops on retry");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void partialTravelSaveRestoresWithoutDrivingOrRepaying(GameTestHelper h) {
+    var r=rig(h,3);r.m.speedGear=1;layer(r,Blocks.STONE,3);
+    h.assertTrue(BoringWork.advance(r.m,r.p),"prepare paid step");
+    for(int i=0;i<5;i++){r.m.input(r.p,1);r.m.tick();}
+    var position=r.m.position();double energy=r.m.energy;int damage=r.m.inventory.getItem(HEAD).getDamageValue();
+    var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,h.getLevel().registryAccess());r.m.save(out);
+    r.p.stopRiding();r.m.discard();
+    var restored=new BoringMachineEntity(Ic2Entities.BORING_MACHINE,h.getLevel());
+    restored.load(TagValueInput.create(ProblemReporter.DISCARDING,h.getLevel().registryAccess(),out.buildResult()));
+    h.getLevel().addFreshEntity(restored);
+    for(int i=0;i<10;i++)restored.tick();
+    h.assertTrue(restored.position().equals(position)&&restored.inTransit(),"fractional position retained, no auto-drive");
+    h.assertValueEqual(restored.speedGear,1,"gear persisted");
+    r.p.startRiding(restored);
+    while(restored.inTransit()){restored.input(r.p,1);restored.tick();}
+    h.assertTrue(restored.energy==energy,"paid excavation not charged twice after load");
+    h.assertValueEqual(restored.inventory.getItem(HEAD).getDamageValue(),damage,"wear not charged twice after load");
+    h.assertValueEqual(count(restored,Items.COBBLESTONE),9,"drops persisted exactly once");
+    restored.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void obstructionPausesPaidTravelWithoutMiningIt(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);
+    h.assertTrue(BoringWork.advance(r.m,r.p),"prepared opening");
+    var blocked=r.m.cell(0,1,3);h.getLevel().setBlock(blocked,Blocks.IRON_BLOCK.defaultBlockState(),2|16);
+    var position=r.m.position();double energy=r.m.energy;
+    for(int i=0;i<40;i++){r.m.input(r.p,1);r.m.tick();}
+    var stopped=r.m.position();r.m.input(r.p,1);r.m.tick();
+    h.assertTrue(r.m.position().equals(stopped)&&stopped.distanceTo(position)<1&&r.m.inTransit(),"new obstacle stops travel before collision");
+    h.assertTrue(r.m.energy==energy,"blocked travel spends no additional EU");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),9,"no additional head wear");
+    h.assertTrue(h.getLevel().getBlockState(blocked).is(Blocks.IRON_BLOCK),"obstruction is not silently mined");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void gearChangeDoesNotAlterAnAlreadyPaidStep(GameTestHelper h) {
+    var r=rig(h,3);r.m.speedGear=2;layer(r,Blocks.STONE,3);
+    h.assertTrue(BoringWork.advance(r.m,r.p),"turbo preparation");
+    for(int i=0;i<3;i++){r.m.input(r.p,1);r.m.tick();}
+    var position=r.m.position();double energy=r.m.energy;r.m.speedGear=0;
+    r.m.input(r.p,-1);r.m.tick();
+    h.assertValueEqual(r.m.travelTicks(),10,"original travel speed locked for the paid step");
+    h.assertTrue(Math.abs(r.m.position().distanceTo(position)-.1)<1e-7,"uniform original speed");
+    h.assertTrue(r.m.energy==energy-80,"reversal cost uses original turbo gear");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),18,"gear changes do not re-wear head");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void cancellingBeforeTravelDoesNotChargeAReversal(GameTestHelper h) {
+    var r=rig(h,3);layer(r,Blocks.STONE,3);var origin=r.m.position();
+    h.assertTrue(BoringWork.advance(r.m,r.p),"paid opening at zero travel progress");double energy=r.m.energy;
+    r.m.input(r.p,-1);r.m.tick();
+    h.assertTrue(!r.m.inTransit()&&r.m.position().equals(origin),"cancel remains at original grid");
+    h.assertTrue(r.m.energy==energy,"zero-distance cancellation is not a reversal fee");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(),9,"completed opening still paid exactly once");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void removingEvenShieldPreservesMountAlignment(GameTestHelper h) {
+    var r=rig(h,4);r.p.stopRiding();var original=r.m.position();
+    h.assertTrue(r.m.canChange(HEAD,ItemStack.EMPTY),"head removal allowed on the grid");
+    r.m.inventory.setItem(HEAD,ItemStack.EMPTY);
+    h.assertTrue(r.m.position().equals(original),"removal does not shift the chassis sideways");
+    h.assertValueEqual(r.m.headSize(),4,"empty mount preserves previous even alignment");
+    r.m.discard();h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void oldHeadStackWithoutComponentsLoadsAtFullDurability(GameTestHelper h) {
+    var data=new net.minecraft.nbt.CompoundTag();data.putString("id","ic2:boring_head_3");data.putInt("count",1);
+    var ops=h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+    var stack=ItemStack.CODEC.parse(ops,data).getOrThrow();
+    h.assertTrue(stack.is(Ic2Items.BORING_HEAD_3),"old item ID preserved");
+    h.assertValueEqual(stack.getMaxDamage(),8192,"new default durability component");
+    h.assertValueEqual(stack.getDamageValue(),0,"old head starts unworn");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void sevenHeadRecipeUsesEightCarbonPlatesAndFiveHead(GameTestHelper h) {
+    var slots=new java.util.ArrayList<ItemStack>();
+    for(int i=0;i<9;i++)slots.add(new ItemStack(i==4?Ic2Items.BORING_HEAD_5:Ic2Items.CARBON_PLATE));
+    var input=net.minecraft.world.item.crafting.CraftingInput.of(3,3,slots);
+    var recipe=h.getLevel().getServer().getRecipeManager()
+        .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,input,h.getLevel()).orElseThrow();
+    var result=recipe.value().assemble(input);
+    h.assertTrue(result.is(Ic2Items.BORING_HEAD_7)&&result.getCount()==1,"loaded recipe produces one seven-head");
+    h.assertValueEqual(result.getMaxDamage(),524288,"crafted head has top durability");
+    h.assertValueEqual(result.getDamageValue(),0,"crafted head is unworn");
+    slots.set(0,ItemStack.EMPTY);
+    h.assertTrue(!recipe.value().matches(net.minecraft.world.item.crafting.CraftingInput.of(3,3,slots),h.getLevel()),"cannot omit a carbon plate");
+    h.succeed();
+  }
+
   private static int count(BoringMachineEntity m, Item item) {
     int total = 0;
     for (int i = CARGO; i < SIZE; i++)
@@ -71,7 +285,7 @@ public final class BoringMachineGameTests {
     var r = rig(h, n);
     layer(r, Blocks.STONE, 3);
     var start = r.m.anchor();
-    h.assertTrue(BoringWork.advance(r.m, r.p), "advance: " + r.m.status());
+    h.assertTrue(advance(r), "advance: " + r.m.status());
     h.assertTrue(r.m.anchor().equals(start.north()), "exactly one world block");
     h.assertValueEqual(count(r.m, Items.COBBLESTONE), n * n, "exact head area drops");
     h.assertTrue(
@@ -109,7 +323,7 @@ public final class BoringMachineGameTests {
     layer(r, Blocks.STONE, 3);
     r.m.energy = 0;
     var before = r.m.anchor();
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "must wait");
+    h.assertTrue(!advance(r), "must wait");
     h.assertTrue(r.m.anchor().equals(before), "no movement");
     h.assertTrue(h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.STONE), "no excavation");
     r.m.discard();
@@ -122,7 +336,7 @@ public final class BoringMachineGameTests {
     layer(r, Blocks.DIAMOND_ORE, 3);
     for (int i = CARGO; i < SIZE; i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
     double eu = r.m.energy;
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "full cargo");
+    h.assertTrue(!advance(r), "full cargo");
     h.assertTrue(r.m.energy == eu, "no energy spent");
     h.assertTrue(
         h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.DIAMOND_ORE), "ore retained");
@@ -136,11 +350,11 @@ public final class BoringMachineGameTests {
     layer(r, Blocks.STONE, 3);
     var p = r.m.cell(1, 1, 3);
     h.getLevel().setBlockAndUpdate(p, Blocks.CHEST.defaultBlockState());
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "container rejected");
+    h.assertTrue(!advance(r), "container rejected");
     h.assertTrue(
         h.getLevel().getBlockState(r.m.cell(-1, 0, 3)).is(Blocks.STONE), "no partial digging");
     h.getLevel().setBlockAndUpdate(p, Blocks.BEDROCK.defaultBlockState());
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "bedrock rejected");
+    h.assertTrue(!advance(r), "bedrock rejected");
     r.m.discard();
     h.succeed();
   }
@@ -156,7 +370,7 @@ public final class BoringMachineGameTests {
         };
     NeoForge.EVENT_BUS.addListener(listener);
     try {
-      h.assertTrue(!BoringWork.advance(r.m, r.p), "cancelled event");
+      h.assertTrue(!advance(r), "cancelled event");
       h.assertTrue(h.getLevel().getBlockState(target).is(Blocks.STONE), "protected terrain intact");
       h.assertTrue(r.m.energy == 65536, "no cost");
     } finally {
@@ -178,7 +392,7 @@ public final class BoringMachineGameTests {
         1);
     r.m.inventory.setItem(DRILL, drill);
     layer(r, Blocks.DIAMOND_ORE, 3);
-    h.assertTrue(BoringWork.advance(r.m, r.p), "mine silk");
+    h.assertTrue(advance(r), "mine silk");
     h.assertValueEqual(count(r.m, Items.DIAMOND_ORE), 9, "silk ore");
     h.assertValueEqual(count(r.m, Items.DIAMOND), 0, "no duplicate fortune");
     h.assertTrue(ElectricItem.manager.getCharge(drill) == 0, "drill charge not double spent");
@@ -194,13 +408,15 @@ public final class BoringMachineGameTests {
     var start = r.m.anchor();
     r.m.input(r.p, 1);
     r.m.tick();
-    h.assertTrue(r.m.anchor().equals(start.north()), "input drives");
+    var stopped = r.m.position();
+    h.assertTrue(r.m.anchor().equals(start) && stopped.distanceTo(r.m.positionFor(start, 3, r.m.getDirection())) > 0, "input starts fractional travel");
     for (int i = 0; i < 90; i++) r.m.tick();
-    h.assertTrue(r.m.anchor().equals(start.north()), "expired input cannot drive again");
+    stopped = r.m.position();
+    h.assertTrue(r.m.anchor().equals(start) && r.m.inTransit(), "lease expires partway through the step");
     r.p.stopRiding();
     r.m.input(r.p, 1);
     r.m.tick();
-    h.assertTrue(r.m.anchor().equals(start.north()), "dismounted driver ignored");
+    h.assertTrue(r.m.position().equals(stopped), "dismounted driver ignored");
     r.m.discard();
     h.succeed();
   }
@@ -223,10 +439,139 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void liningUsesBricksInDeepslate(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r);
+    r.m.liningMode = 2;
+    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.BRICKS, 64));
+    for (int x = -2; x <= 2; x++)
+      for (int y = -1; y <= 3; y++)
+        h.getLevel().setBlock(r.m.cell(x, y, 3), Blocks.DEEPSLATE.defaultBlockState(), 2 | 16);
+    layer(r, Blocks.DEEPSLATE, 4);
+    var start = r.m.anchor();
+    var ring = r.m.cell(-2, 1, 3);
+    var opening = r.m.cell(0, 1, 3);
+    h.assertTrue(advance(r), "brick lining in deepslate: " + r.m.status());
+    h.assertTrue(r.m.anchor().equals(start.north()), "one complete step");
+    h.assertTrue(h.getLevel().getBlockState(ring).is(Blocks.BRICKS), "selected bricks form wall");
+    h.assertTrue(h.getLevel().getBlockState(opening).isAir(), "deepslate opening excavated");
+    h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 48, "sixteen wall blocks spent");
+    h.assertValueEqual(count(r.m, Items.COBBLED_DEEPSLATE), 25, "opening and old wall drops retained");
+    h.assertTrue(r.m.energy == 62876, "exact mining, placement and movement cost");
+    r.m.discard();
+    h.succeed();
+  }
+
+  private static void fullLiningTerrain(Rig r) {
+    environmental(r);
+    r.m.liningMode = 2;
+    for (int x = -2; x <= 2; x++)
+      for (int y = -1; y <= 3; y++)
+        r.m.level().setBlock(r.m.cell(x, y, 3), Blocks.DEEPSLATE.defaultBlockState(), 2 | 16);
+    layer(r, Blocks.DEEPSLATE, 4);
+  }
+
+  @GameTest(template = ROOM)
+  public static void liningAcceptsOrdinaryFullBlocks(GameTestHelper h) {
+    for (var block : new Block[] {Blocks.OAK_PLANKS, Blocks.CONCRETE.pick(DyeColor.RED), Blocks.TERRACOTTA,
+        Blocks.POLISHED_DEEPSLATE, Blocks.SANDSTONE, Blocks.WOOL.pick(DyeColor.WHITE), Ic2Blocks.REINFORCED_STONE,
+        Blocks.GLASS, Blocks.STONE_BRICKS}) {
+      var r = rig(h, 3);
+      fullLiningTerrain(r);
+      r.m.inventory.setItem(MATERIAL, new ItemStack(block, 64));
+      var wall = r.m.cell(-2, 1, 3);
+      h.assertTrue(advance(r), "full-block material " + block + ": " + r.m.status());
+      h.assertTrue(h.getLevel().getBlockState(wall).is(block), "selected block actually placed");
+      h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 48, "no free wall blocks");
+      h.assertValueEqual(count(r.m, Items.COBBLED_DEEPSLATE), 25, "terrain drops retained");
+      r.p.stopRiding();
+      r.m.discard();
+      r.p.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void liningRejectsUnsafeBlocksWithoutSpending(GameTestHelper h) {
+    for (var block : new Block[] {Blocks.STONE_SLAB, Blocks.STONE_BRICK_STAIRS, Blocks.GRAVEL,
+        Blocks.SAND, Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE), Blocks.CHEST, Blocks.SHULKER_BOX,
+        Blocks.OAK_TRAPDOOR, Blocks.IRON_BARS}) {
+      var r = rig(h, 3);
+      fullLiningTerrain(r);
+      int initial = Math.min(64, new ItemStack(block).getMaxStackSize());
+      r.m.inventory.setItem(MATERIAL, new ItemStack(block, initial));
+      var start = r.m.anchor();
+      var wall = r.m.cell(-2, 1, 3);
+      h.assertTrue(!advance(r), "unsafe material rejected " + block);
+      h.assertTrue(r.m.status().equals("material_invalid"), "specific invalid-material reason");
+      h.assertTrue(r.m.anchor().equals(start) && r.m.energy == 65536, "no movement or EU spend");
+      h.assertTrue(h.getLevel().getBlockState(wall).is(Blocks.DEEPSLATE), "no partial wall writes");
+      h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), initial, "no material spend");
+      h.assertValueEqual(count(r.m, Items.COBBLED_DEEPSLATE), 0, "no premature mining drops");
+      r.p.stopRiding();
+      r.m.discard();
+      r.p.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void liningEmptyAndShortMaterialsHaveShortageReason(GameTestHelper h) {
+    var r = rig(h, 3);
+    fullLiningTerrain(r);
+    r.m.inventory.setItem(MATERIAL, ItemStack.EMPTY);
+    h.assertTrue(!advance(r), "empty material rejected");
+    h.assertTrue(r.m.status().equals("material"), "empty material is shortage");
+    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 15));
+    h.assertTrue(!advance(r), "one missing material blocks entire step");
+    h.assertTrue(r.m.status().equals("material"), "valid concrete is shortage, not unsuitable");
+    h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 15, "no partial consumption");
+    h.assertTrue(r.m.energy == 65536, "no partial EU consumption");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void newLiningRefillsOnlyMatchingCargo(GameTestHelper h) {
+    var r = rig(h, 3);
+    fullLiningTerrain(r);
+    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 1));
+    r.m.inventory.setItem(CARGO, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 64));
+    r.m.inventory.setItem(CARGO + 1, new ItemStack(Items.BRICKS, 7));
+    h.assertTrue(advance(r), "concrete refills from cargo");
+    h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 49, "65 input minus 16 placed");
+    h.assertValueEqual(count(r.m, Items.CONCRETE.pick(DyeColor.RED)), 0, "remaining concrete moved into selection");
+    h.assertValueEqual(count(r.m, Items.BRICKS), 7, "other materials not consumed");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM, timeoutTicks = 100)
+  public static void concreteLiningSealsSeaAfterFluidTicks(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r);
+    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 64));
+    for (int d = 3; d <= 5; d++)
+      for (int x = -3; x <= 3; x++)
+        for (int y = 0; y < 5; y++)
+          h.getLevel().setBlock(r.m.cell(x, y, d), Blocks.WATER.defaultBlockState(), 2 | 16);
+    var dry = r.m.cell(0, 1, 3);
+    var cap = r.m.cell(0, 1, 4);
+    h.assertTrue(advance(r), "concrete sea step: " + r.m.status());
+    r.p.stopRiding();
+    h.runAfterDelay(45, () -> {
+      h.assertTrue(h.getLevel().getFluidState(dry).isEmpty(), "dry after natural fluid ticks");
+      h.assertTrue(h.getLevel().getBlockState(cap).is(Blocks.CONCRETE.pick(DyeColor.RED)), "paid concrete cap persists");
+      r.m.discard();
+      h.succeed();
+    });
+  }
+
+  @GameTest(template = ROOM)
   public static void waterWithoutModulesLeavesWorldIntact(GameTestHelper h) {
     var r = rig(h, 3);
     layer(r, Blocks.WATER, 3);
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "no modules");
+    h.assertTrue(!advance(r), "no modules");
     h.assertTrue(h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.WATER), "water retained");
     r.m.discard();
     h.succeed();
@@ -243,7 +588,7 @@ public final class BoringMachineGameTests {
           h.getLevel().setBlock(r.m.cell(x, y, d), Blocks.WATER.defaultBlockState(), 2 | 16);
     var dry = r.m.cell(0, 1, 3);
     var cap = r.m.cell(0, 1, 4);
-    h.assertTrue(BoringWork.advance(r.m, r.p), "water advance " + r.m.status());
+    h.assertTrue(advance(r), "water advance " + r.m.status());
     h.assertTrue(
         h.getLevel().getBlockState(cap).is(Blocks.STONE_BRICKS), "paid physical front seal");
     r.p.stopRiding();
@@ -267,7 +612,7 @@ public final class BoringMachineGameTests {
     var cap = r.m.cell(0, 1, 4);
     var dry = r.m.cell(0, 1, 3);
     h.getLevel().setBlock(r.m.cell(2, 1, 4), Blocks.WATER.defaultBlockState(), 2 | 16);
-    h.assertTrue(BoringWork.advance(r.m, r.p), "seal dry cavity");
+    h.assertTrue(advance(r), "seal dry cavity");
     h.getLevel()
         .scheduleTick(r.m.cell(2, 1, 3), net.minecraft.world.level.material.Fluids.WATER, 1);
     h.runAfterDelay(
@@ -287,7 +632,7 @@ public final class BoringMachineGameTests {
     environmental(r);
     r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 1));
     layer(r, Blocks.WATER, 3);
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "missing material");
+    h.assertTrue(!advance(r), "missing material");
     h.assertTrue(
         h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.WATER), "water not opened");
     h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 1, "no partial spend");
@@ -301,9 +646,9 @@ public final class BoringMachineGameTests {
     environmental(r);
     layer(r, Blocks.LAVA, 3);
     r.m.inventory.setItem(DRILL, new ItemStack(Ic2Items.DRILL));
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "basic drill cannot mine cooled source");
+    h.assertTrue(!advance(r), "basic drill cannot mine cooled source");
     r.m.inventory.setItem(DRILL, new ItemStack(Ic2Items.DIAMOND_DRILL));
-    h.assertTrue(BoringWork.advance(r.m, r.p), "diamond drill handles source " + r.m.status());
+    h.assertTrue(advance(r), "diamond drill handles source " + r.m.status());
     h.assertValueEqual(count(r.m, Items.OBSIDIAN), 9, "lava source conserves cooled product");
     r.m.discard();
     h.succeed();
@@ -377,7 +722,7 @@ public final class BoringMachineGameTests {
     layer(r, Blocks.STONE, 4);
     var target = r.m.cell(0, 1, 3);
     h.getLevel().setBlock(target, Blocks.WATER.defaultBlockState(), 2 | 16);
-    h.assertTrue(BoringWork.advance(r.m, r.p), "naturally enclosed water: " + r.m.status());
+    h.assertTrue(advance(r), "naturally enclosed water: " + r.m.status());
     h.assertTrue(h.getLevel().getFluidState(target).isEmpty(), "water removed");
     r.m.discard();
     h.succeed();
@@ -389,7 +734,7 @@ public final class BoringMachineGameTests {
     layer(r, Blocks.STONE, 3);
     var gravel = r.m.cell(0, 3, 3);
     h.getLevel().setBlock(gravel, Blocks.GRAVEL.defaultBlockState(), 2 | 16);
-    h.assertTrue(BoringWork.advance(r.m, r.p), "dig support");
+    h.assertTrue(advance(r), "dig support");
     r.p.stopRiding();
     h.runAfterDelay(
         30,
@@ -409,7 +754,7 @@ public final class BoringMachineGameTests {
     r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 1));
     r.m.inventory.setItem(9, new ItemStack(Items.STONE_BRICKS, 64));
     layer(r, Blocks.WATER, 3);
-    h.assertTrue(BoringWork.advance(r.m, r.p), "cargo material supply: " + r.m.status());
+    h.assertTrue(advance(r), "cargo material supply: " + r.m.status());
     h.assertTrue(
         count(r.m, Items.STONE_BRICKS) + r.m.inventory.getItem(MATERIAL).getCount() < 65,
         "cargo materials consumed");
@@ -508,7 +853,7 @@ public final class BoringMachineGameTests {
     r.m.inventory.setItem(DRILL, new ItemStack(Ic2Items.IRIDIUM_DRILL));
     layer(r, Blocks.DIAMOND_ORE, 3);
     for (int i = CARGO; i < SIZE; i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "full cargo caches a roll");
+    h.assertTrue(!advance(r), "full cargo caches a roll");
     var out =
         TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess());
     r.m.save(out);
@@ -556,7 +901,7 @@ public final class BoringMachineGameTests {
         };
     NeoForge.EVENT_BUS.addListener(listener);
     try {
-      h.assertTrue(!BoringWork.advance(r.m, r.p), "changed input rejected");
+      h.assertTrue(!advance(r), "changed input rejected");
       h.assertTrue(r.m.anchor().equals(start), "no movement");
       h.assertTrue(
           h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.WATER), "no free drainage");
@@ -579,7 +924,7 @@ public final class BoringMachineGameTests {
         };
     NeoForge.EVENT_BUS.addListener(listener);
     try {
-      h.assertTrue(!BoringWork.advance(r.m, r.p), "changed support rejected");
+      h.assertTrue(!advance(r), "changed support rejected");
       h.assertTrue(
           h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.STONE),
           "no digging after invalidation");
@@ -597,7 +942,7 @@ public final class BoringMachineGameTests {
     layer(r, Blocks.WATER, 3);
     var gap = r.m.cell(2, 1, 2);
     h.getLevel().setBlock(gap, Blocks.AIR.defaultBlockState(), 2 | 16);
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "open rear must stop");
+    h.assertTrue(!advance(r), "open rear must stop");
     h.assertTrue(r.m.status().equals("rear_seal"), "specific rear seal reason");
     h.assertTrue(h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.WATER), "front retained");
     r.m.discard();
@@ -617,7 +962,7 @@ public final class BoringMachineGameTests {
           h.getLevel().setBlock(r.m.cell(x, y, d), Blocks.WATER.defaultBlockState(), 2 | 16);
     var start = r.m.anchor();
     for (int i = 0; i < 4; i++)
-      h.assertTrue(BoringWork.advance(r.m, r.p), "continuous sea step " + i + ": " + r.m.status());
+      h.assertTrue(advance(r), "continuous sea step " + i + ": " + r.m.status());
     h.assertTrue(r.m.anchor().equals(start.north(4)), "four consecutive sea steps");
     h.assertTrue(!r.m.inventory.getItem(MATERIAL).isEmpty(), "selection refilled");
     r.m.discard();
@@ -648,7 +993,7 @@ public final class BoringMachineGameTests {
         r.m.cell(-1, 0, 3),
         new BoringWork.Loot(
             Blocks.STONE.defaultBlockState(), r.m.inventory.getItem(DRILL).copy(), drops));
-    h.assertTrue(!BoringWork.advance(r.m, r.p), "loot callback invalidates commit");
+    h.assertTrue(!advance(r), "loot callback invalidates commit");
     h.assertValueEqual(count(r.m, Items.DIAMOND), 0, "external removal never restored");
     h.assertTrue(
         h.getLevel().getBlockState(r.m.cell(-1, 0, 3)).is(Blocks.STONE), "terrain unchanged");
@@ -673,7 +1018,7 @@ public final class BoringMachineGameTests {
         };
     NeoForge.EVENT_BUS.addListener(listener);
     try {
-      h.assertTrue(!BoringWork.advance(r.m, r.p), "occupied cap rejects commit");
+      h.assertTrue(!advance(r), "occupied cap rejects commit");
       h.assertTrue(h.getLevel().getBlockState(target).isAir(), "no suffocation block");
     } finally {
       NeoForge.EVENT_BUS.unregister(listener);

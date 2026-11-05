@@ -18,6 +18,7 @@ public final class BoringParts {
       SIZE = 36;
 
   public static int headSize(ItemStack stack) {
+    if (stack.is(Ic2Items.BORING_HEAD_7)) return 7;
     if (stack.is(Ic2Items.BORING_HEAD_4)) return 4;
     if (stack.is(Ic2Items.BORING_HEAD_5)) return 5;
     return 3;
@@ -28,7 +29,8 @@ public final class BoringParts {
       case HEAD ->
           s.is(Ic2Items.BORING_HEAD_3)
               || s.is(Ic2Items.BORING_HEAD_4)
-              || s.is(Ic2Items.BORING_HEAD_5);
+              || s.is(Ic2Items.BORING_HEAD_5)
+              || s.is(Ic2Items.BORING_HEAD_7);
       case BATTERY ->
           s.is(Ic2Items.RE_BATTERY)
               || s.is(Ic2Items.ADVANCED_RE_BATTERY)

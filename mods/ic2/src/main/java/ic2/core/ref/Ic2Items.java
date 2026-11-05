@@ -1567,9 +1567,10 @@ public final class Ic2Items {
                           IC2.getIdentifier("terraformer")))
                   .rarity(Rarity.UNCOMMON)));
   public static final Item BORING_MACHINE = register("boring_machine", new ic2.core.entity.boring.BoringMachineItem(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_machine"))).stacksTo(1)));
-  public static final Item BORING_HEAD_3 = register("boring_head_3", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_3"))).stacksTo(1)));
-  public static final Item BORING_HEAD_4 = register("boring_head_4", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_4"))).stacksTo(1)));
-  public static final Item BORING_HEAD_5 = register("boring_head_5", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_5"))).stacksTo(1)));
+  public static final Item BORING_HEAD_3 = register("boring_head_3", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_3"))).durability(8192)));
+  public static final Item BORING_HEAD_4 = register("boring_head_4", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_4"))).durability(32768)));
+  public static final Item BORING_HEAD_5 = register("boring_head_5", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_5"))).durability(131072)));
+  public static final Item BORING_HEAD_7 = register("boring_head_7", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_head_7"))).durability(524288)));
   public static final Item BORING_WATER = register("boring_water", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_water"))).stacksTo(1)));
   public static final Item BORING_COOLING = register("boring_cooling", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_cooling"))).stacksTo(1)));
   public static final Item BORING_LINING = register("boring_lining", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_lining"))).stacksTo(1)));
@@ -5462,6 +5463,7 @@ public final class Ic2Items {
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_3);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_4);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_5);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_HEAD_7);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_WATER);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_COOLING);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_LINING);

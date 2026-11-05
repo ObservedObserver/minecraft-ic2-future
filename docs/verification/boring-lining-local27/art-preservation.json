@@ -1,0 +1,21 @@
+{
+  "existing_cuboids_unchanged": 618,
+  "old_uv_coordinates_unchanged": true,
+  "old_nontransparent_pixels_unchanged": true,
+  "texture_size": [
+    512,
+    1024
+  ],
+  "head_7_bounds": [
+    [
+      -56,
+      0,
+      -28
+    ],
+    [
+      56,
+      112,
+      -20
+    ]
+  ]
+}

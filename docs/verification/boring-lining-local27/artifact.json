@@ -1,0 +1,12 @@
+{
+  "file": "ic2-neoforge-26.3.0-local.27.jar",
+  "bytes": 9158770,
+  "sha256": "1b65baeab5497d29b4e3f9ed2f8989f967b410bcce7d025814688270e34398bb",
+  "final_jar_tests_byte_identical": true,
+  "client_byte_identical": true,
+  "gametests_full": 704,
+  "boring_gametests": 53,
+  "junit": 12,
+  "visual_review": "PASS",
+  "client_restart": "PASS"
+}

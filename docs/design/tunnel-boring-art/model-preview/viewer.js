@@ -28,28 +28,28 @@ function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b)
 function draw(b,matrix,tex,mode=gl.TRIANGLES){gl.uniformMatrix4fv(loc.matrix,false,matrix);gl.bindTexture(gl.TEXTURE_2D,tex);gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);for(const [n,size,offset]of [['position',3,0],['uv',2,12],['shade',1,20]]){gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],size,gl.FLOAT,false,24,offset);}gl.drawArrays(mode,0,b.count);}
 function solid(rgba){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(rgba));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);return t;}
 const white=solid([175,181,165,255]),gold=solid([182,136,30,255]),shadow=solid([70,71,62,40]);
-const meshes={};for(const g of A.groups){const data=[];for(const e of A.cubes.filter(c=>c.group===g)){for(const [face,def]of Object.entries(e.faces)){const p=vertices(e,face),[u0,v0,u1,v1]=def.uv.map(v=>v/512),uv=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]],light={up:1,down:.48,north:.84,south:.8,west:.72,east:.93}[face];for(const i of [0,1,2,0,2,3])data.push(...p[i],...uv[i],light);}}meshes[g]=buffer(data);}
+const meshes={};for(const g of A.groups){const data=[];for(const e of A.cubes.filter(c=>c.group===g)){for(const [face,def]of Object.entries(e.faces)){const p=vertices(e,face),[u0,v0,u1,v1]=def.uv.map((v,i)=>v/A.texture_size[i%2]),uv=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]],light={up:1,down:.48,north:.84,south:.8,west:.72,east:.93}[face];for(const i of [0,1,2,0,2,3])data.push(...p[i],...uv[i],light);}}meshes[g]=buffer(data);}
 const gridData=[];for(let i=-4;i<=4;i++)for(const p of [[i,-.015,-4],[i,-.015,4],[-4,-.015,i],[4,-.015,i]])gridData.push(...p,0,0,1);const grid=buffer(gridData);
 const boundary=[];for(const [a,b] of [[[-1.5,0,-1.46875],[1.5,0,-1.46875]],[[1.5,0,-1.46875],[1.5,0,1.53125]],[[1.5,0,1.53125],[-1.5,0,1.53125]],[[-1.5,0,1.53125],[-1.5,0,-1.46875]]])for(const p of [a,b])boundary.push(p[0],.01,p[2],0,0,1);const bounds=buffer(boundary);
 const shadowData=[];for(const p of [[-1.4,-.008,-1.6],[-1.4,-.008,1.3],[1.4,-.008,1.3],[-1.4,-.008,-1.6],[1.4,-.008,1.3],[1.4,-.008,-1.6]])shadowData.push(...p,0,0,1);const shadowBuffer=buffer(shadowData);
-let yaw=2.4,pitch=.47,distance=9.5,target=[0,2.5,-.1],drag=null,texture;
+let yaw=2.4,pitch=.47,distance=12.5,target=[0,3.5,-.1],drag=null,texture;
 const el=id=>document.getElementById(id),selected=id=>el(id).value;
 const headGroup=()=>`head_${selected('head-size')}`;
 const names={all:'整机',shield:'可换盾头',water:'吸水盒',battery:'电池盒',cooling:'冷凝盒',lining:'施工盒',cargo:'扩展货仓',generator:'燃料发电盒'};
-const headGrids={};for(const n of [3,4,5]){const data=[];for(let i=0;i<=n;i++)for(const p of [[-n/2+i,0,-1.755],[-n/2+i,n,-1.755],[-n/2,i,-1.755],[n/2,i,-1.755]])data.push(...p,0,0,1);headGrids[n]=buffer(data);}
+const headGrids={};for(const n of [3,4,5,7]){const data=[];for(let i=0;i<=n;i++)for(const p of [[-n/2+i,0,-1.755],[-n/2+i,n,-1.755],[-n/2,i,-1.755],[n/2,i,-1.755]])data.push(...p,0,0,1);headGrids[n]=buffer(data);}
 function reset(){
  drag=null;const focus=selected('focus'),n=+selected('head-size'),group=focus==='shield'?headGroup():focus;
  // Shared camera scale makes swapping heads an honest size comparison.
- distance=['all','shield'].includes(focus)?9.5:2.2;
+ distance=['all','shield'].includes(focus)?12.5:2.2;
  const cubes=A.cubes.filter(c=>c.group===group);
- target=['all','shield'].includes(focus)?[0,2.5,focus==='shield'?-1.5:-.1]:[0,1,2].map(i=>(Math.min(...cubes.map(x=>x.from[i]))+Math.max(...cubes.map(x=>x.to[i])))/32);
+ target=['all','shield'].includes(focus)?[0,3.5,focus==='shield'?-1.5:-.1]:[0,1,2].map(i=>(Math.min(...cubes.map(x=>x.from[i]))+Math.max(...cubes.map(x=>x.to[i])))/32);
  ({front:()=>{yaw=-2.35;pitch=.5;},rear:()=>{yaw=-.8;pitch=.43;},other:()=>{yaw=.85;pitch=.42;},cold:()=>{yaw=2.35;pitch=.5;},straight:()=>{yaw=Math.PI;pitch=0;},side:()=>{yaw=-Math.PI/2;pitch=.1;},top:()=>{yaw=Math.PI;pitch=1.56;}}[selected('viewpoint')])();
  const moduleOrder={battery:[0,0],water:[1,0],cooling:[2,0],lining:[0,1],generator:[1,1],cargo:[2,1]};
  const ref=el('reference-image'),wrap=el('reference-crop');
  if(['all','shield'].includes(focus)){ref.src='../v2/assets/assembly-v2-2.jpg';wrap.className='';ref.style.transform='';}
  else{const [col,row]=moduleOrder[focus];ref.src='../v2/assets/module-shells-v2-1.jpg';wrap.className='module-crop';ref.style.transform=`translate(${-col*100/3}%,${-row*50}%)`;}
  el('reference-link').href=ref.src;
- el('reference-caption').textContent=['all','shield'].includes(focus)?'旧概念用于材质与插盒风格对照。盾头宽高已按当前要求改为真实 3 / 4 / 5 格，不再沿用图中的矮盾头。':'已确认插盒概念 · '+names[focus]+' · 点击查看完整原图';
+ el('reference-caption').textContent=['all','shield'].includes(focus)?'旧概念用于材质与插盒风格对照。盾头宽高已按当前要求改为真实 3 / 4 / 5 / 7 格，不再沿用图中的矮盾头。':'已确认插盒概念 · '+names[focus]+' · 点击查看完整原图';
  el('legend').textContent=names[focus]+' · 盾头 '+n+' × '+n+' 格 · 车身 3 × 2.5625 格';
  el('head-measure').textContent=n+' × '+n+' 格';
  el('head-units').textContent='实际宽 '+n*16+'、高 '+n*16+' 模型单位；16 单位 = 1 格。';

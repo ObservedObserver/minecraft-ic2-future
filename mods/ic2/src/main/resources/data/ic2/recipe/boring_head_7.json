@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CCC",
+    "CHC",
+    "CCC"
+  ],
+  "key": {
+    "C": "ic2:carbon_plate",
+    "H": "ic2:boring_head_5"
+  },
+  "result": {
+    "id": "ic2:boring_head_7",
+    "count": 1
+  }
+}

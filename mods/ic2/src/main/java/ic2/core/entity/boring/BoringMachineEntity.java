@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
 
-/** A server-owned, cardinal, grid-step vehicle. It never requests chunk tickets. */
+/** Server-owned cardinal construction, followed by continuous travel. Never requests tickets. */
 public final class BoringMachineEntity extends Entity {
   private static final EntityDataAccessor<Integer> HEAD_DATA =
       SynchedEntityData.defineId(BoringMachineEntity.class, EntityDataSerializers.INT);
@@ -40,7 +40,11 @@ public final class BoringMachineEntity extends Entity {
   private UUID owner;
   private BlockPos anchor = BlockPos.ZERO;
   private boolean loading;
-  private int command, lease, cooldown, fuelTicks;
+  private int command, lease, fuelTicks;
+  private BlockPos travelTarget;
+  private int travelTicks, travelProgress, travelGear, travelSign = 1;
+  private boolean travelForward;
+  public int speedGear;
   public int liningMode = 1;
   public double energy;
   public static final double BUFFER = 65536;
@@ -76,6 +80,20 @@ public final class BoringMachineEntity extends Entity {
 
   public BlockPos anchor() {
     return anchor;
+  }
+
+  public boolean inTransit() { return travelTarget != null; }
+
+  public int travelTicks() { return travelTicks; }
+
+  public int travelProgress() { return travelProgress; }
+
+  public int workEnergy(int base) {
+    return (int) Math.ceil(base * IC2Config.balance.boring.gearEnergy[speedGear].get());
+  }
+
+  public int headWear(int minedBlocks) {
+    return (int) Math.ceil(minedBlocks * IC2Config.balance.boring.gearWear[speedGear].get());
   }
 
   public boolean owns(Player p) {
@@ -123,13 +141,14 @@ public final class BoringMachineEntity extends Entity {
   }
 
   private void syncParts() {
-    int size = BoringParts.headSize(inventory.getItem(HEAD));
+    // A broken/removed shield preserves the mount's alignment until another size is installed.
+    int size = has(HEAD) ? BoringParts.headSize(inventory.getItem(HEAD)) : headSize();
     entityData.set(HEAD_DATA, size);
     int bits = 0;
     for (int i = 0; i <= REAR; i++) if (has(i)) bits |= 1 << i;
     if (inventory.getItem(REAR).is(Ic2Items.BORING_GENERATOR)) bits |= 128;
     entityData.set(PARTS_DATA, bits);
-    setPos(positionFor(anchor, size, getDirection()));
+    if (!inTransit()) setPos(positionFor(anchor, size, getDirection()));
     command = lease = 0;
   }
 
@@ -189,7 +208,16 @@ public final class BoringMachineEntity extends Entity {
   }
 
   public boolean fits(BlockPos at, int size, Direction facing, boolean ground) {
-    for (var box : shapes(at, size, facing)) {
+    return fitsPosition(positionFor(at, size, facing), size, facing, ground);
+  }
+
+  private List<AABB> shapesAt(Vec3 pos, int size, Direction facing) {
+    Vec3 offset = pos.subtract(positionFor(anchor, size, facing));
+    return shapes(anchor, size, facing).stream().map(box -> box.move(offset)).toList();
+  }
+
+  private boolean fitsPosition(Vec3 at, int size, Direction facing, boolean ground) {
+    for (var box : shapesAt(at, size, facing)) {
       if (!loaded(box)
           || !level().getWorldBorder().isWithinBounds(box)
           || !level().noCollision(this, box.deflate(.001))) return false;
@@ -203,11 +231,11 @@ public final class BoringMachineEntity extends Entity {
           .isEmpty()) return false;
     }
     if (ground) {
-      var floor = shapes(at, size, facing).getFirst();
+      var floor = shapesAt(at, size, facing).getFirst();
       for (var pos :
           BlockPos.betweenClosed(
-              BlockPos.containing(floor.minX, at.getY() - 1, floor.minZ),
-              BlockPos.containing(floor.maxX - 1e-5, at.getY() - 1, floor.maxZ - 1e-5)))
+              BlockPos.containing(floor.minX, at.y - 1, floor.minZ),
+              BlockPos.containing(floor.maxX - 1e-5, at.y - 1, floor.maxZ - 1e-5)))
         if (!level().hasChunkAt(pos)
             || !level().getBlockState(pos).isFaceSturdy(level(), pos, Direction.UP)) return false;
     }
@@ -220,13 +248,18 @@ public final class BoringMachineEntity extends Entity {
     loading = false;
   }
 
+  void refreshWorkParts() {
+    if (!has(HEAD)) entityData.set(PARTS_DATA, parts() & ~1);
+  }
+
   public boolean clearForPlacement() {
     return fits(anchor, 3, getDirection(), true);
   }
 
   public boolean canChange(int slot, ItemStack stack) {
     if (isVehicle()) return false;
-    if (slot == HEAD) return fits(anchor, BoringParts.headSize(stack), getDirection(), true);
+    if (slot == HEAD && inTransit()) return false;
+    if (slot == HEAD) return stack.isEmpty() || fits(anchor, BoringParts.headSize(stack), getDirection(), true);
     if (slot == REAR && !stack.is(Ic2Items.BORING_CARGO))
       for (int i = 18; i < SIZE; i++) if (!inventory.getItem(i).isEmpty()) return false;
     return true;
@@ -246,7 +279,6 @@ public final class BoringMachineEntity extends Entity {
     super.tick();
     setDeltaMovement(Vec3.ZERO);
     if (level().isClientSide()) return;
-    if (cooldown > 0) cooldown--;
     if (!(getControllingPassenger() instanceof Player p)
         || !owns(p)
         || p.containerMenu != p.inventoryMenu
@@ -260,20 +292,16 @@ public final class BoringMachineEntity extends Entity {
       return;
     }
     charge();
-    if (cooldown == 0) {
+    if (!inTransit()) {
       boolean moved = command > 0 ? BoringWork.advance(this, p) : reverse(p);
-      if (moved) {
-        cooldown =
-            IC2Config.balance.boring.stepTicks.get()
-                * headSize()
-                * headSize()
-                * (inventory.getItem(DRILL).is(Ic2Items.IRIDIUM_DRILL)
-                    ? 1
-                    : inventory.getItem(DRILL).is(Ic2Items.DIAMOND_DRILL) ? 2 : 3)
-                / 9;
-        status("running");
-      }
+      if (!moved) { sendStatus(p); return; }
+      if (!inTransit()) { command = lease = 0; status("head_broken"); sendStatus(p); return; }
     }
+    travel();
+    sendStatus(p);
+  }
+
+  private void sendStatus(Player p) {
     if (tickCount % 10 == 0)
       p.sendOverlayMessage(
           Component.translatable(
@@ -303,7 +331,7 @@ public final class BoringMachineEntity extends Entity {
 
   private boolean reverse(Player p) {
     var dest = anchor.relative(getDirection().getOpposite());
-    int cost = IC2Config.balance.boring.moveEnergy.get();
+    int cost = workEnergy(IC2Config.balance.boring.moveEnergy.get());
     if (energy < cost) {
       status("energy");
       return false;
@@ -318,12 +346,51 @@ public final class BoringMachineEntity extends Entity {
   }
 
   void advanceAnchor(BlockPos dest) {
-    anchor = dest.immutable();
-    setPos(positionFor(anchor, headSize(), getDirection()));
+    if (inTransit()) throw new IllegalStateException("A construction step is already in progress");
+    travelTarget = dest.immutable();
+    travelForward = dest.equals(anchor.relative(getDirection()));
+    travelProgress = 0;
+    travelSign = 1;
+    travelGear = speedGear;
+    int drillFactor = inventory.getItem(DRILL).is(Ic2Items.IRIDIUM_DRILL) ? 1
+        : inventory.getItem(DRILL).is(Ic2Items.DIAMOND_DRILL) ? 2 : 3;
+    travelTicks = Math.max(4, (int) Math.ceil((double) IC2Config.balance.boring.stepTicks.get()
+        * headSize() * headSize() * drillFactor / 9 / IC2Config.balance.boring.gearSpeed[speedGear].get()));
+  }
+
+  private void travel() {
+    int sign = command == (travelForward ? 1 : -1) ? 1 : -1;
+    int progress = Math.clamp(travelProgress + sign, 0, travelTicks);
+    Vec3 from = positionFor(anchor, headSize(), getDirection());
+    Vec3 to = positionFor(travelTarget, headSize(), getDirection());
+    Vec3 next = from.lerp(to, (double) progress / travelTicks);
+    if (!fitsPosition(next, headSize(), getDirection(), true)) { status("space"); return; }
+    if (progress == 0 && travelProgress == 0) {
+      travelTarget = null; // Cancelling before any travel is not a paid reversal.
+      status("idle");
+      return;
+    }
+    if (sign != travelSign) {
+      int cost = (int) Math.ceil(IC2Config.balance.boring.moveEnergy.get()
+          * IC2Config.balance.boring.gearEnergy[travelGear].get());
+      if (energy < cost) { status("energy"); return; }
+      energy -= cost;
+      travelSign = sign;
+    }
+    travelProgress = progress;
+    setPos(next);
+    status("running");
+    if (progress == travelTicks || progress == 0) {
+      if (progress == travelTicks) anchor = travelTarget;
+      travelTarget = null;
+      travelProgress = 0;
+      if (!has(HEAD)) { command = lease = 0; status("head_broken"); }
+    }
   }
 
   public boolean turn(Player p) {
     if (!editable(p)) return false;
+    if (inTransit()) { status("finish_step"); return false; }
     var dir = getDirection().getClockWise();
     // Turning requires the full swept square, not just the destination silhouette.
     Vec3 center = positionFor(anchor, headSize(), getDirection());
@@ -430,6 +497,11 @@ public final class BoringMachineEntity extends Entity {
   }
 
   @Override
+  protected InterpolationHandler createInterpolationHandler() {
+    return LinearInterpolationHandler.create(this, 2);
+  }
+
+  @Override
   public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
     super.onSyncedDataUpdated(key);
     if (key == HEAD_DATA) setBoundingBox(makeBoundingBox(position()));
@@ -488,6 +560,15 @@ public final class BoringMachineEntity extends Entity {
     out.putDouble("Energy", energy);
     out.putInt("Fuel", fuelTicks);
     out.putInt("Lining", liningMode);
+    out.putInt("Gear", speedGear);
+    out.putInt("MountSize", headSize());
+    if (inTransit()) {
+      out.store("TravelTarget", BlockPos.CODEC, travelTarget);
+      out.putInt("TravelTicks", travelTicks);
+      out.putInt("TravelProgress", travelProgress);
+      out.putInt("TravelSign", travelSign);
+      out.putInt("TravelGear", travelGear);
+    }
     var items = out.childrenList("Items");
     for (int i = 0; i < SIZE; i++)
       if (!inventory.getItem(i).isEmpty()) {
@@ -514,6 +595,9 @@ public final class BoringMachineEntity extends Entity {
     energy = Double.isFinite(savedEnergy) ? Math.clamp(savedEnergy, 0, BUFFER) : 0;
     fuelTicks = Math.clamp(in.getIntOr("Fuel", 0), 0, 1000000);
     liningMode = Math.clamp(in.getIntOr("Lining", 1), 0, 2);
+    speedGear = Math.clamp(in.getIntOr("Gear", 0), 0, 2);
+    int mount = in.getIntOr("MountSize", 3);
+    entityData.set(HEAD_DATA, mount == 4 || mount == 5 || mount == 7 ? mount : 3);
     for (var child : in.childrenListOrEmpty("Items")) {
       int slot = child.getIntOr("Slot", -1);
       if (slot >= 0 && slot < SIZE)
@@ -522,8 +606,18 @@ public final class BoringMachineEntity extends Entity {
     lootCache.clear();
     for (var child : in.childrenListOrEmpty("PendingLoot")) BoringWork.Loot.load(child, lootCache);
     loading = false;
+    travelTarget = in.read("TravelTarget", BlockPos.CODEC).orElse(null);
+    if (travelTarget != null && (!travelTarget.equals(anchor.relative(getDirection()))
+        && !travelTarget.equals(anchor.relative(getDirection().getOpposite())))) travelTarget = null;
+    travelTicks = Math.clamp(in.getIntOr("TravelTicks", 4), 4, 1000000);
+    travelProgress = Math.clamp(in.getIntOr("TravelProgress", 0), 0, travelTicks);
+    travelSign = in.getIntOr("TravelSign", 1) == -1 ? -1 : 1;
+    travelGear = Math.clamp(in.getIntOr("TravelGear", speedGear), 0, 2);
+    travelForward = travelTarget != null && travelTarget.equals(anchor.relative(getDirection()));
     syncParts();
-    command = lease = cooldown = 0;
+    if (inTransit()) setPos(positionFor(anchor, headSize(), getDirection()).lerp(
+        positionFor(travelTarget, headSize(), getDirection()), (double) travelProgress / travelTicks));
+    command = lease = 0;
     status("idle");
   }
 }

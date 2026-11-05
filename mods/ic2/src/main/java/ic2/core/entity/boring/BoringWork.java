@@ -23,9 +23,6 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
 /** Preflight a complete step, then seal before excavating. No async work or chunk loads. */
 public final class BoringWork {
-  public static final TagKey<Block> LINING_BLOCKS =
-      TagKey.create(Registries.BLOCK, ic2.core.IC2.getIdentifier("boring_lining"));
-
   public record Loot(BlockState state, ItemStack tool, List<ItemStack> drops) {
     void save(ValueOutput out, BlockPos pos) {
       out.store("Pos", BlockPos.CODEC, pos);
@@ -61,8 +58,9 @@ public final class BoringWork {
   private final BlockPos start;
   private final Direction facing;
   private final int mode;
+  private final int gear;
   private final List<AABB> destinationBoxes;
-  private int materials, cost;
+  private int materials, cost, cutBlocks;
   private String failure;
 
   private BoringWork(BoringMachineEntity m, Player player) {
@@ -74,6 +72,7 @@ public final class BoringWork {
     start = m.anchor();
     facing = m.getDirection();
     mode = m.liningMode;
+    gear = m.speedGear;
     destinationBoxes = m.shapes(start.relative(facing), m.headSize(), facing);
     // Loot uses the installed mode. An unenchanted newly crafted iridium drill starts in Fortune
     // III.
@@ -88,6 +87,7 @@ public final class BoringWork {
 
   public static boolean advance(BoringMachineEntity machine, Player player) {
     if (machine.level().isClientSide()
+        || machine.inTransit()
         || !machine.owns(player)
         || machine.getControllingPassenger() != player
         || player.isSpectator()
@@ -170,8 +170,7 @@ public final class BoringWork {
     if (lining) {
       var stack = m.inventory.getItem(MATERIAL);
       if (stack.getItem() instanceof BlockItem item) {
-        var state = item.getBlock().defaultBlockState();
-        if (state.is(LINING_BLOCKS) && sealed(state, m.anchor())) material = state;
+        material = item.getBlock().defaultBlockState();
       }
       // Surrounding ring is outside the head's net opening: 16 / 20 / 24 blocks.
       for (int x = lo - 1; x <= hi + 1; x++)
@@ -180,8 +179,7 @@ public final class BoringWork {
             var p = m.cell(x, y, 3);
             var current = state(p);
             if (!sealed(current, p) || m.liningMode == 2) {
-              if (material == null) return fail("material");
-              if (!current.equals(material) && !change(p, material, true)) return false;
+              if (!line(p, material)) return false;
             }
           }
       {
@@ -191,8 +189,7 @@ public final class BoringWork {
           for (int y = 0; y < n; y++) {
             var p = m.cell(x, y, 4);
             if (!sealed(state(p), p)) {
-              if (material == null) return fail("material");
-              if (!change(p, material, true)) return false;
+              if (!line(p, material)) return false;
             }
           }
       }
@@ -212,7 +209,7 @@ public final class BoringWork {
           m.inventory.getItem(slot), m.inventory.getItem(MATERIAL)))
         available += m.inventory.getItem(slot).getCount();
     if (materials > available) return fail("material");
-    cost += IC2Config.balance.boring.moveEnergy.get();
+    cost = m.workEnergy(cost + IC2Config.balance.boring.moveEnergy.get());
     if (m.energy < cost) return fail("energy");
     var destination = m.anchor().relative(m.getDirection());
     // Validate the future body, head and ground against the planned world, including non-cubic
@@ -245,6 +242,16 @@ public final class BoringWork {
     return changes.containsKey(p) ? changes.get(p).after : state(p);
   }
 
+  private boolean line(BlockPos pos, BlockState material) {
+    if (material == null)
+      return fail(m.inventory.getItem(MATERIAL).isEmpty() ? "material" : "material_invalid");
+    // Evaluate real placement positions, not the machine anchor or the surrounding rock type.
+    // Full collision includes glass; fluids, falling blocks and block entities remain forbidden.
+    if (!sealed(material, pos) || !material.canSurvive(level, pos))
+      return fail("material_invalid");
+    return change(pos, material, true);
+  }
+
   private boolean change(BlockPos pos, BlockState after, boolean placing) {
     var before = state(pos);
     if (before.equals(after)) return true;
@@ -271,6 +278,7 @@ public final class BoringWork {
       if (mined.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(mined))
         return fail("drill");
       cost += IC2Config.balance.boring.blockEnergy.get();
+      if (!placing) cutBlocks++;
     }
     if (placing) {
       materials++;
@@ -358,10 +366,25 @@ public final class BoringWork {
           applied.add(c);
         }
     for (var c : changes.values()) m.lootCache.remove(c.pos);
+    // Only the actual excavated opening wears the shield, not air/fluid clearance or wall work.
+    // Work and its copied inventory commit together; a rejected step never consumes durability.
+    int wear = m.headWear(cutBlocks);
+    var head = contents[HEAD];
+    if (wear > 0) {
+      long damage = (long) head.getDamageValue() + wear;
+      if (damage >= head.getMaxDamage()) head.shrink(1);
+      else head.setDamageValue((int) damage);
+    }
     // Do not call the container's structural change listener while driving.
     m.energy -= cost;
     m.replaceAfterWork(contents);
-    m.advanceAnchor(m.anchor().relative(m.getDirection()));
+    m.refreshWorkParts();
+    if (m.has(HEAD)) m.advanceAnchor(m.anchor().relative(m.getDirection()));
+    else {
+      m.status("head_broken");
+      level.playSound(null, m.blockPosition(), net.minecraft.sounds.SoundEvents.ITEM_BREAK.value(),
+          net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+    }
     for (var c : changes.values()) {
       level.updateNeighborsAt(c.pos, c.after.getBlock());
       c.before.updateIndirectNeighbourShapes(level, c.pos, 3, 511);
@@ -375,6 +398,7 @@ public final class BoringWork {
     if (!start.equals(m.anchor())
         || facing != m.getDirection()
         || mode != m.liningMode
+        || gear != m.speedGear
         || m.getControllingPassenger() != player
         || !m.owns(player)
         || m.isRemoved()) return fail("changed");

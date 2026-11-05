@@ -10,7 +10,9 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-2026-11-05 最新完整包为 `Minecraft26.3-Mods-RecipeBook-local26.zip`，IC2 local26／TeaCraft 1.4.19-local.3／打包 local3 补齐 151 个配方的原料发现条件，其余八个 JAR 保持 Boring-local25 字节；独立物流 local4 另补齐 8 个，仍不自动加入完整包。直接复制全部 11 个 JAR，移出旧版，不用 CMD。当前锁定清单对应本包，旧清单在 `pack/history/mods-boring-local25.lock.json`，见[验证交付](docs/verification/recipe-discovery-local26/README.md)。随后按用户新授权更新[局域网首页](http://192.168.1.6:8778/)，最新完整包置顶，并提供独立物流 local4；现场完整 HTTP 下载与哈希核对见[托管记录](docs/verification/recipe-discovery-local26-lan/README.md)。
+2026-11-05 最新完整包为 `Minecraft26.3-Mods-Boring-local27.zip`，IC2 local27 增加完整管壁建材、递增盾头耐久、碳板七格盾头、真实连续行走和三档速度／耗电／磨损。其余十个 JAR 保持 local26 字节，独立物流仍单独交付。直接复制全部 11 个 JAR，移出旧版，不用 CMD。当前锁对应本包，旧锁为 `pack/history/mods-recipebook-local26.lock.json`；验证与局域网 HTTP 交付见[local27 记录](docs/verification/boring-lining-local27/README.md)，[下载首页](http://192.168.1.6:8778/)完整包置顶。
+
+此前配方书包为 `Minecraft26.3-Mods-RecipeBook-local26.zip`，IC2 local26／TeaCraft 1.4.19-local.3／打包 local3 补齐 151 个配方的原料发现条件；独立物流 local4 另补齐 8 个。历史[验证](docs/verification/recipe-discovery-local26/README.md)及[托管](docs/verification/recipe-discovery-local26-lan/README.md)保留。
 
 普通公开配方同时维护原版配方书解锁进度。`python3 tools/recipe_discovery.py build/check` 管理缺失的原料发现资源，`./dev check` 已接入覆盖检查；保留已有规则，机器加工、隐藏与特殊动态配方按实际 RecipeType、`isSpecial` 和 display 入口判定，不因 JEI 可见就强行登记。暮色 `UncraftingRecipe` 继承了虚假的木棍 display，但类型为专用拆解配方，原版合成入口不能执行，不把它当作普通配方书遗漏。新配方类型须扩展审计并实际加载验证。此次只增加进度与版本元数据，Java 类和原配方文件字节不变。
 
@@ -107,6 +109,12 @@ local2 增加无电打包台／拆包台。打包顶部物资、四侧空壳、�
 玩家右击驾驶，持续 W／S 前进倒车，F8 停车装配（B 与 Xaero 冲突），潜行右击装配、潜行左击拆回。只允许所有者，输入租约到期／失焦／界面／下车停机，不保存驾驶指令、不常载、不寻路。每步整体预检资源、掉落容量、保护事件与施工空间，掉落求值后再复核完整库存／世界／实体，防回调覆盖；不能删去后一次复核。失败的时运缓存保存，不因倒车或转向重抽；拆回保留缓冲／燃料余时。
 
 默认缺口补壁，另有关闭／完整衬砌；水域入口需已有封闭干燥起步段和未打开的前壁，先封外圈与前盖再挖。前盖为付费普通方块，停机和拆机仍保留。材料槽从货仓同组件建材续料。后位发电／扩展货仓二选一，扩展槽未空不可拔掉。684 全量原生、33 最终 JAR 专项、12 JUnit 与十一模组客户端连续五格水域／JVM 重启已验；发电盒实机组合、Windows、启用光影及多人长期负载未验。旧策划保留历史，不覆盖当前行为。
+
+local27 按用户新要求扩展盾构机，当前行为覆盖上面的 local25 首版限制。管壁去掉十方块白名单与旧 `boring_lining` 标签，按真实位置检查完整碰撞、无流体、非下落、无方块实体且可存活；材料不足和不适用分别提示。四款 3／4／5／7 头的耐久为 8192／32768／131072／524288，7×7 用周围8碳板加中心5×5头合成。按主开挖面实际固体计磨损，纯流体、空气、外围换壁和倒车不磨头。用户明确选择耗尽像工具一样损坏消失；最后一次施工结果与掉落保留，车在原格停机换新头，不新增损坏头或维修玩法。
+
+local27 为先原子施工、后真实逐 tick 匀速移动，不可退回每格瞬移或纯渲染假滑动。常速／快速／高速倍率1／2／4，每步EU同倍率，每块磨损1／1.5／2并每步向上取整；数值在 `balance.boringMachine.normal/fast/turbo`。小数位置、相邻目标、行走进度／时长和该步档位均保存，驾驶命令不保存，重载原地停机，不重复施工或扣费。途中可反向退回起点，真正反转只另付一次该步档位移动费；换档影响下一步。途中禁止换头／转向，完成当前格或倒回原位后操作。空头保留安装口的奇偶对齐，重新安装才变更规格。头坏则停在施工前原格，不进入行走。新障碍只让车停下，不自动开采；每小步仍检查加载、碰撞与承重，禁止新增常载或自动驾驶。
+
+七格头只扩大盾头，不放大车身。原618立方体、UV、UUID与全部旧不透明像素保留；图集扩为512×1024，新68立方体七格头经独立严格视觉复审通过。生产物品UV须分别按图集宽／高归一化，不可继续两个轴都除512。704全量、53最终JAR专项、12JUnit与完整十一模组半程JVM重启见[local27验证](docs/verification/boring-lining-local27/README.md)，不能沿用local25数字。旧无线链测试的负载贴着中继导致本地输出绕路，本轮仅修测试布局，未改无线生产逻辑；另一次共享票据断言失败与后续通过都保留，不能只记绿结果。
 
 独立物流模组在 `mods/logistics`，用户已授权从美术阶段推进功能。当前 local3 已有 NeoForge 工程、三档传送带／分拣器、事务式库存搬运、精确组件过滤、红石暂停、持久化、配置扳手、两点连续铺设及客户端路径预览。名称使用低速／中速／高速和 `low`、`medium`、`high` ID，不绑定材料；速度和配方仍为试玩默认。使用见 [物流说明](mods/logistics/README.md)，本次验收边界见 [local1 记录](docs/verification/logistics-local1/README.md)。构建用 `./dev build logistics`，原生测试用 `./dev gametest logistics` 并检查 `logistics:*` 报告，不能只运行原版 always_pass。没有改动已交付八模组清单。 local2 修复快速 Shift＋滚轮读取上一 tick 蹲下状态、误切快捷栏的问题，客户端改读即时 keyShift 映射，按原版累计滚轮轴选择方向；服务端回显相对准星目标的高度偏移。实际输入证据见 [local2 记录](docs/verification/logistics-input-local2/README.md)。
 

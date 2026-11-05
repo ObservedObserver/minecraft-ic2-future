@@ -2,9 +2,9 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十一模组包 `Minecraft26.3-Mods-RecipeBook-local26.zip` 更新 IC2 至 local26、TeaCraft 至 1.4.19-local.3、打包模组至 local3，补齐 151 个配方的材料解锁条件，获得相关材料即可在原版配方书发现。其余八个 JAR 与 Boring-local25 包相同，盾构机等累计功能保留。解压后把 `mods` 内全部 JAR 复制到实例 `mods` 文件夹，移出同模组旧版；不需要 CMD，光影单独管理。见[本次修复与验证](docs/verification/recipe-discovery-local26/README.md)。独立物流 local4 另补齐 8 个配方，仍单独交付。历史[盾构机包](docs/verification/tunnel-boring-local25/README.md)、[Packaging-local2](docs/verification/packaging-local2/README.md) 和 [local24](docs/verification/wireless-local24/README.md) 保留。后续默认优先交付完整包。
+最新完整十一模组包 `Minecraft26.3-Mods-Boring-local27.zip` 更新 IC2 至 local27，放开适用完整管壁建材，增加盾头耐久、7×7 碳纤维盾头、真实连续行走和三档速度／耗电／磨损。其余十个 JAR 与 local26 字节一致，配方书及此前累计修复保留。解压后把 `mods` 内全部 JAR 复制到实例 `mods` 文件夹，移出同模组旧版；不需要 CMD，光影单独管理。见[使用](docs/design/tunnel-boring-implementation.md)和[验证交付](docs/verification/boring-lining-local27/README.md)。独立物流仍单独交付。历史[配方书包](docs/verification/recipe-discovery-local26/README.md)、[盾构机首版](docs/verification/tunnel-boring-local25/README.md)与其他历史记录保留。后续默认优先交付完整包。
 
-局域网下载首页：[192.168.1.6:8778](http://192.168.1.6:8778/)，最新完整包置顶；现场下载核对见[托管记录](docs/verification/recipe-discovery-local26-lan/README.md)。提供下载的电脑需保持开机和局域网连接。
+局域网下载首页：[192.168.1.6:8778](http://192.168.1.6:8778/)，最新完整包置顶；现场下载核对见[托管记录](docs/verification/boring-lining-local27/README.md)。提供下载的电脑需保持开机和局域网连接。
 
 IC2、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 

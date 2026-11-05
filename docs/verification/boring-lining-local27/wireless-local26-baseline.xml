@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite><testsuite time="4.674" timestamp="2026-11-05T15:43:15.429963Z"><testcase classname="ic2:gametest/empty3x3x3" name="ic2:wirelessrelaygametests.realgridrunsthroughtworelaysintobatbox" time="0.037"><failure message="(12007667, 4, 11519133) both relays forwarded on tick 40"/></testcase></testsuite></testsuite>
