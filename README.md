@@ -41,6 +41,7 @@ docs/provenance/           上游基线、导入时的逐文件哈希与来源
 - [仓库整理与核对结果](docs/consolidation.md)
 - [物流模组试玩与美术资源](mods/logistics/README.md)
 - [特斯拉远程输电线圈：local19 使用与实现](docs/design/wireless-power-implementation.md)
+- [打包模组：玩法与概念美术提案，待评审](docs/design/packaging/README.md)
 - [原作者与许可](NOTICE.md)
 
 旧任务目录继续保留作历史资料；后续维护以本仓库为准。这里只创建了本地 Git 仓库，没有配置推送目标。
