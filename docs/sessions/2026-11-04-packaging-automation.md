@@ -9,3 +9,7 @@
 已完成：工作站库存、标准事务能力、菜单、比较器、掉落与保存；实际 Claude Opus 5.5 美术交付已集成，并补充只读缓冲样本。完整构建、56 项最终 JAR GameTests、十一模组真实客户端手持／机器操作／连续漏斗、最终 JAR 保存退出与重启、中文缩放和英文菜单均通过。证据在 `docs/verification/packaging-local2`。客户端均正常退出，探针从测试实例移除；生产源在本次提交固定，下一步生成完整 copy-JAR 包并更新锁定清单。
 
 过程中测试工具曾选到旧 local1 测试 JAR（仅 32 项），已改精确版本复制并通过 56 项数量守卫；中英文资源切换截图等待重载遮罩结束。未改其他模组源码或独立物流，未推送远端。
+
+交付完成：生产源码提交 `699d866e`，完整包 `.local/releases/Minecraft26.3-Mods-Packaging-local2.zip`，另提供独立 local2 JAR。清单与哈希见 `docs/verification/packaging-local2/release.json` 和 `pack/mods.lock.json`；旧清单已归档。最终候选与 JAR 回归、客户端和新解压复制结果的字节一致。当前没有本任务运行中的游戏客户端；原始日志、世界和临时资源在忽略目录 `.local/packaging-local2`。
+
+子代理完成后已释放本任务独立 worktree 以节省空间；四个原始交付文件归档在 `.local/packaging-local2/opus-source.zip`，主分支保留集成后的源文件、模型调用记录和美术说明。

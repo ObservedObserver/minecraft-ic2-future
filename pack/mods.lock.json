@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Packaging-local1.zip",
+  "package": "Minecraft26.3-Mods-Packaging-local2.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -55,9 +55,9 @@
       "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
     },
     {
-      "file": "mods/packaging-neoforge-26.3.0-local.1.jar",
-      "bytes": 47457,
-      "sha256": "c9f392703f4ce9e1bb812d3a814ee39b076171d6da5c0c040dba6c71186f846b"
+      "file": "mods/packaging-neoforge-26.3.0-local.2.jar",
+      "bytes": 86730,
+      "sha256": "501fcde5c3314f48ab17503673e6e83a16d58b0e8469846fcc6138e9cab0937c"
     }
   ],
   "new_mod_sources": [
@@ -296,10 +296,10 @@
     "ic2": "26.3.0-local.24",
     "twilightforest": "4.9-local.6",
     "teacraft": "1.4.19-local.2",
-    "packaging": "26.3.0-local.1"
+    "packaging": "26.3.0-local.2"
   },
-  "scope": "Complete eleven-mod JAR bundle; copy all JARs to mods. No installer or shader changes.",
-  "source_commit": "abdc6c2663bb14ee4e99125dc3ee4fb9af6650e9",
+  "scope": "Complete eleven-mod copy-JAR bundle; packaging local2 automation and art v3; the other ten JARs unchanged.",
+  "source_commit": "699d866e25789112c74aab1ce581a2123319c2b4",
   "release_date": "2026-11-04",
   "shader": {
     "bundled": false,
@@ -310,7 +310,7 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 2,
+  "packaging_revision": 1,
   "installation": {
     "method": "copy_jars_to_mods",
     "required_files": "mods/*.jar",
@@ -320,10 +320,10 @@
   },
   "mod_count": 11,
   "packaging": {
-    "version": "26.3.0-local.1",
+    "version": "26.3.0-local.2",
     "source": "mods/packaging",
-    "build": "original independent NeoForge module; optional IC2 portable-storage nesting guard"
+    "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI"
   },
-  "package_bytes": 52561264,
-  "package_sha256": "d85310e2ccb73da8d22e65941d35d258c82d6480bd2fa00fa3da57d0e68dbea5"
+  "package_bytes": 52596404,
+  "package_sha256": "123b52f487d8b3eac8dcb5a93fd45469b4e88b0184744a040703364139d80b2e"
 }

@@ -1,0 +1,28 @@
+{
+  "package": "Minecraft26.3-Mods-Packaging-local2.zip",
+  "bytes": 52596404,
+  "sha256": "123b52f487d8b3eac8dcb5a93fd45469b4e88b0184744a040703364139d80b2e",
+  "source_commit": "699d866e25789112c74aab1ce581a2123319c2b4",
+  "packaging_jar": {
+    "file": "mods/packaging-neoforge-26.3.0-local.2.jar",
+    "bytes": 86730,
+    "sha256": "501fcde5c3314f48ab17503673e6e83a16d58b0e8469846fcc6138e9cab0937c"
+  },
+  "unchanged_mods": 10,
+  "installed_files": [
+    "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+    "mods/ic2-neoforge-26.3.0-local.24.jar",
+    "mods/iris-neoforge-1.11.7+mc26.3.jar",
+    "mods/jei-26.3-neoforge-31.16.0.90.jar",
+    "mods/libIPN-neoforge-26.3-6.9.0.jar",
+    "mods/packaging-neoforge-26.3.0-local.2.jar",
+    "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+    "mods/tea-craft-neoforge-26.3-1.4.19-local.2.jar",
+    "mods/twilightforest-26.3-4.9-local.6-universal.jar",
+    "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+    "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar"
+  ],
+  "final_jars_match_client_and_native_tests": true,
+  "scripts_or_extra_configuration_required": false,
+  "probe_in_release": false
+}

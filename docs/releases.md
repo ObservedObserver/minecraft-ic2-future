@@ -2,11 +2,11 @@
 
 用户已明确要求以后优先交付完整整合包。每次交付应汇总已集成模组中已完成并验收的更新，统一打包，不默认让用户逐个替换 JAR。独立 JAR 只作附加下载或用户明确要求时提供。下载首页将最新完整包置顶，保留简短的 IP 与端口入口。
 
-`pack/mods.lock.json` 记录当前 `Minecraft26.3-Mods-Packaging-local1.zip`。解压后，把其中 `mods` 文件夹内全部 11 个 JAR 复制到已安装 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25 的实例 `mods` 文件夹。更新时移出同一模组旧版，避免同时加载两个版本。不需要额外配置、资源包、数据包、CMD 或 PowerShell。
+`pack/mods.lock.json` 记录当前 `Minecraft26.3-Mods-Packaging-local2.zip`。解压后，把其中 `mods` 文件夹内全部 11 个 JAR 复制到已安装 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25 的实例 `mods` 文件夹。更新时移出同一模组旧版，避免同时加载两个版本。不需要额外配置、资源包、数据包、CMD 或 PowerShell。
 
-用户已在 Windows 测试旧 CMD 并反馈无法执行，因此不再把脚本作为默认安装入口。当前包只改变交付方式，全部 JAR 与原 Packaging-local1 完整包相同；完整性和实际文件复制核对见[记录](verification/manual-mods-install/README.md)。光影独立可选，原有配置可保留；复制 JAR 不会自动安装 Complementary 或启用矿石高亮。
+用户已在 Windows 测试旧 CMD 并反馈无法执行，因此不再把脚本作为默认安装入口。当前包升级打包模组至 local2，增加漏斗工作站与新材质／简化 UI；其他十个 JAR 保持原样。完整构建、56 项最终 JAR 原生用例、实际十一模组客户端、保存重启和复制安装核对见[local2 记录](verification/packaging-local2/README.md)。此前仅调整安装方式的记录保留于[直接复制安装](verification/manual-mods-install/README.md)。光影独立可选，原有配置可保留；复制 JAR 不会自动安装 Complementary 或启用矿石高亮。
 
-原脚本版清单归档 `pack/history/mods-packaging-local1-installer.lock.json`，其 ZIP 和历史验证保持原样。local24 清单仍在 `pack/history/mods-full-local24.lock.json`。本轮仅本地交付，未改写此前局域网服务。
+local1 复制包清单归档 `pack/history/mods-packaging-local1.lock.json`。原脚本版清单归档 `pack/history/mods-packaging-local1-installer.lock.json`，其 ZIP 和历史验证保持原样。local24 清单仍在 `pack/history/mods-full-local24.lock.json`。本轮仅本地交付，未改写此前局域网服务。
 
 2026-11-03 的历史包在 `.local/releases/Minecraft26.3-Full-local24.zip`，无线功能、实际客户端与保存重启、干净安装和下载校验见 [local24 交付记录](verification/wireless-local24/README.md)。此前 r2 的安装验证见 [r2 记录](verification/pack-local23-glow/README.md)，其清单归档为 `pack/history/mods-full-local23-r2.lock.json`，旧 ZIP 保持原样。不含启动器或游戏本体。该历史包曾提供 `安装整合包.cmd`，用于复制模组及自动配置光影；用户现已反馈 Windows 无法执行，停止推荐此入口。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
 
