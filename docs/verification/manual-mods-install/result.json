@@ -1,0 +1,26 @@
+{
+  "package": "Minecraft26.3-Mods-Packaging-local1.zip",
+  "bytes": 52561264,
+  "sha256": "d85310e2ccb73da8d22e65941d35d258c82d6480bd2fa00fa3da57d0e68dbea5",
+  "all_11_jars_unchanged": true,
+  "copy_only_instance_files": [
+    "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+    "mods/ic2-neoforge-26.3.0-local.24.jar",
+    "mods/iris-neoforge-1.11.7+mc26.3.jar",
+    "mods/jei-26.3-neoforge-31.16.0.90.jar",
+    "mods/libIPN-neoforge-26.3-6.9.0.jar",
+    "mods/packaging-neoforge-26.3.0-local.1.jar",
+    "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+    "mods/tea-craft-neoforge-26.3-1.4.19-local.2.jar",
+    "mods/twilightforest-26.3-4.9-local.6-universal.jar",
+    "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+    "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar"
+  ],
+  "scripts_in_bundle": false,
+  "packaging_jar": {
+    "file": "mods/packaging-neoforge-26.3.0-local.1.jar",
+    "bytes": 47457,
+    "sha256": "c9f392703f4ce9e1bb812d3a814ee39b076171d6da5c0c040dba6c71186f846b"
+  },
+  "checks": "ZIP/JAR integrity, all hashes, copied files, packaged metadata/recipes/localization; no new game run, unchanged validated binaries"
+}

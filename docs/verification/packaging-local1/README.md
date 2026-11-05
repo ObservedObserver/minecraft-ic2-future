@@ -1,5 +1,7 @@
 # 打包模组 local1 验证与交付
 
+交付方式已于同日按用户反馈改为[直接复制 JAR](../manual-mods-install/README.md)。用户确认旧 CMD 在 Windows 无法执行，停止推荐此入口。以下保留当时的功能与脚本版验证；全部 JAR 在新包中保持不变，旧锁定清单见 `pack/history/mods-packaging-local1-installer.lock.json`。
+
 日期：2026-11-04。源码提交 `abdc6c26`，Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。用户接受木、铁两档方案并授权开发，要求内容标签与原版物品展示框具有相近大小。
 
 ## 实现与检查范围

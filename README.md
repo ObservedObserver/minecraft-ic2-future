@@ -2,7 +2,7 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十一模组包 Packaging-local1 在 local24 基础上加入木、铁两档打包模组，内容标签采用物品展示框比例；IC2 local24、TeaCraft 1.4.19-local.2 和其他原有模组保持不变。Windows 双击入口统一安装模组、光影和矿石高亮，见[打包模组交付与验证](docs/verification/packaging-local1/README.md)。历史 [local24](docs/verification/wireless-local24/README.md) 保留。后续默认优先交付完整包。
+最新完整十一模组包 Minecraft26.3-Mods-Packaging-local1 在 local24 基础上加入木、铁两档打包模组，内容标签采用物品展示框比例；IC2 local24、TeaCraft 1.4.19-local.2 和其他原有模组保持不变。解压后把 `mods` 内全部 JAR 复制到实例 `mods` 文件夹即可，不需要 CMD；光影单独管理。见[直接复制安装说明与核对](docs/verification/manual-mods-install/README.md)。原[功能验证](docs/verification/packaging-local1/README.md)保留。历史 [local24](docs/verification/wireless-local24/README.md) 保留。后续默认优先交付完整包。
 
 IC2、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 

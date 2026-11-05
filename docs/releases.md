@@ -2,13 +2,15 @@
 
 用户已明确要求以后优先交付完整整合包。每次交付应汇总已集成模组中已完成并验收的更新，统一打包，不默认让用户逐个替换 JAR。独立 JAR 只作附加下载或用户明确要求时提供。下载首页将最新完整包置顶，保留简短的 IP 与端口入口。
 
-`pack/mods.lock.json` 记录 2026-11-04 的完整十一模组包 Packaging-local1：原 local24 十个 JAR 不变，新增打包模组 `26.3.0-local.1`。完整包位于 `.local/releases/Minecraft26.3-Full-Packaging-local1.zip`，大标签、客户端封拆箱、保存重启、最终 ZIP 干净安装及哈希见[交付记录](verification/packaging-local1/README.md)。旧 local24 清单归档为 `pack/history/mods-full-local24.lock.json`。
+`pack/mods.lock.json` 记录当前 `Minecraft26.3-Mods-Packaging-local1.zip`。解压后，把其中 `mods` 文件夹内全部 11 个 JAR 复制到已安装 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25 的实例 `mods` 文件夹。更新时移出同一模组旧版，避免同时加载两个版本。不需要额外配置、资源包、数据包、CMD 或 PowerShell。
 
-安装器根据清单 `mod_count` 核对完整数量与唯一文件路径，兼容旧十模组清单；当前包双击入口统一安装十一个模组和光影适配。本轮仅本地交付，未启动或改写此前局域网服务。
+用户已在 Windows 测试旧 CMD 并反馈无法执行，因此不再把脚本作为默认安装入口。当前包只改变交付方式，全部 JAR 与原 Packaging-local1 完整包相同；完整性和实际文件复制核对见[记录](verification/manual-mods-install/README.md)。光影独立可选，原有配置可保留；复制 JAR 不会自动安装 Complementary 或启用矿石高亮。
 
-2026-11-03 的历史包在 `.local/releases/Minecraft26.3-Full-local24.zip`，无线功能、实际客户端与保存重启、干净安装和下载校验见 [local24 交付记录](verification/wireless-local24/README.md)。此前 r2 的安装验证见 [r2 记录](verification/pack-local23-glow/README.md)，其清单归档为 `pack/history/mods-full-local23-r2.lock.json`，旧 ZIP 保持原样。不含启动器或游戏本体。Windows 用户解压后双击 `安装整合包.cmd` 并选择实际实例目录，统一安装十个模组、官方光影及六种矿石的高亮适配。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
+原脚本版清单归档 `pack/history/mods-packaging-local1-installer.lock.json`，其 ZIP 和历史验证保持原样。local24 清单仍在 `pack/history/mods-full-local24.lock.json`。本轮仅本地交付，未改写此前局域网服务。
 
-完整交付验证必须从解压包的安装入口执行，检查最后选中的光影、矿石 ID 和有效选项，再启动该安装结果。不能用已经适配过的光影目录证明新交付包安装完整。r1 清单归档为 `pack/history/mods-full-local23-r1.lock.json`。
+2026-11-03 的历史包在 `.local/releases/Minecraft26.3-Full-local24.zip`，无线功能、实际客户端与保存重启、干净安装和下载校验见 [local24 交付记录](verification/wireless-local24/README.md)。此前 r2 的安装验证见 [r2 记录](verification/pack-local23-glow/README.md)，其清单归档为 `pack/history/mods-full-local23-r2.lock.json`，旧 ZIP 保持原样。不含启动器或游戏本体。该历史包曾提供 `安装整合包.cmd`，用于复制模组及自动配置光影；用户现已反馈 Windows 无法执行，停止推荐此入口。旧 `mods` 和本次修改的光影配置自动备份，保留世界和其他配置。Complementary 不内嵌再分发，由安装入口从官方取得并在本机生成适配副本。
+
+当前交付验证以解压并复制 JAR 的结果为准；若另行交付光影适配，再单独验证光影、矿石 ID 和有效选项，不以已有配置冒充新安装验证。r1 清单归档为 `pack/history/mods-full-local23-r1.lock.json`。
 
 此前十模组 local21 光影包保持原样，旧锁定清单为 `pack/history/mods-iris-local21.lock.json`，原交付记录见 [local21 光影包](verification/pack-iris-local6/README.md)。
 

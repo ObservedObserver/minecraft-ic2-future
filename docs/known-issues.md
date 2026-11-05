@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## Windows CMD 安装入口不可用反馈
+
+2026-11-04 用户确认此前在 Windows 测试 CMD 无法执行。具体失败原因尚未定位；按用户要求改为直接复制全部 JAR 到实例 `mods` 文件夹，停止推荐脚本入口。此前 macOS PowerShell 检查不代表 Windows 可用。模组自身没有脚本前置，光影单独可选。见[交付调整](verification/manual-mods-install/README.md)。
+
 ## 打包模组 local1 验证边界
 
 原生回归与当前十一模组客户端封拆箱、保存重启通过，防嵌套已覆盖原版潜影盒、收纳袋和当前 IC2 便携储物箱。其他第三方容器若绕过标准能力／插槽规则，需要独立适配。Windows 原生界面、多人长期压力、大仓库帧率与跨区块崩溃原子性未验证；专属拆箱粒子和音效尚未加入。完整包依然受下述暮色独立专服问题限制。见[local1 验证](verification/packaging-local1/README.md)。

@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Full-Packaging-local1.zip",
+  "package": "Minecraft26.3-Mods-Packaging-local1.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -298,7 +298,7 @@
     "teacraft": "1.4.19-local.2",
     "packaging": "26.3.0-local.1"
   },
-  "scope": "Complete eleven-mod client pack: local24 base plus single-use wooden/iron cargo crates; unified Windows installer and ore glow.",
+  "scope": "Complete eleven-mod JAR bundle; copy all JARs to mods. No installer or shader changes.",
   "source_commit": "abdc6c2663bb14ee4e99125dc3ee4fb9af6650e9",
   "release_date": "2026-11-04",
   "shader": {
@@ -308,14 +308,15 @@
     "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/Bqen1mJX/ComplementaryReimagined_r5.9.3.zip",
     "sha256": "fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38",
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
-    "local_ore_glow_installer": "Install-IC2OreGlow.ps1"
+    "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 1,
+  "packaging_revision": 2,
   "installation": {
-    "windows_entry": "安装整合包.cmd",
-    "script": "Install-Modpack.ps1",
-    "includes_mods_and_shader_configuration": true,
-    "official_shader_download_or_verified_local_reuse": true
+    "method": "copy_jars_to_mods",
+    "required_files": "mods/*.jar",
+    "requires_script": false,
+    "requires_extra_mod_configuration": false,
+    "includes_mods_and_shader_configuration": false
   },
   "mod_count": 11,
   "packaging": {
@@ -323,6 +324,6 @@
     "source": "mods/packaging",
     "build": "original independent NeoForge module; optional IC2 portable-storage nesting guard"
   },
-  "package_sha256": "7ec1939c5c9a9c78bc5de40cd12f2488f1047f96817cc8092c66f6cb134fa380",
-  "package_bytes": 52571211
+  "package_bytes": 52561264,
+  "package_sha256": "d85310e2ccb73da8d22e65941d35d258c82d6480bd2fa00fa3da57d0e68dbea5"
 }
