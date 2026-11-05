@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-RecipeBook-local26.zip",
+  "package": "Minecraft26.3-Mods-Boring-local27.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.26.jar",
-      "bytes": 9127146,
-      "sha256": "9c427c04d3bf584fa6c5bbb73167224dc0d1311684f992a184cd0c2166b93d16"
+      "file": "mods/ic2-neoforge-26.3.0-local.27.jar",
+      "bytes": 9158770,
+      "sha256": "1b65baeab5497d29b4e3f9ed2f8989f967b410bcce7d025814688270e34398bb"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -293,13 +293,13 @@
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.26",
+    "ic2": "26.3.0-local.27",
     "twilightforest": "4.9-local.6",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3"
   },
-  "scope": "Complete eleven-mod copy-JAR bundle; material-based recipe-book discovery for IC2 local26, TeaCraft local3 and Packaging local3; other eight JARs unchanged.",
-  "source_commit": "110f2029bf50c48ee690b51656c4649031e5fc90",
+  "scope": "Complete eleven-mod copy-JAR bundle; IC2 local27 unrestricted suitable lining blocks, durable shields, carbon 7x7 shield, continuous travel and three speed gears; other ten JARs unchanged.",
+  "source_commit": "63468c09bf8d79edb6489638ed6cafd3efc8ab51",
   "release_date": "2026-11-05",
   "shader": {
     "bundled": false,
@@ -324,6 +324,6 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "package_bytes": 52771264,
-  "package_sha256": "660722ec86ed160821c87604e181f6de5ae0dad96dd2d3f788b877582ab83c37"
+  "package_bytes": 52800732,
+  "package_sha256": "5ac535db607de3679ad891f8a709625d13d33ac704f70f617faf909f5d8a7c31"
 }

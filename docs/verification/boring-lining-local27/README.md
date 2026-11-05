@@ -77,4 +77,6 @@ python3 docs/verification/boring-lining-local27/client-test.py
 
 完整包 `Minecraft26.3-Mods-Boring-local27.zip`，只替换 IC2，另外十个 JAR 与 local26 字节相同。按标准流程复制全部 11 个 JAR，移出旧版，无 CMD。旧清单归档 `pack/history/mods-recipebook-local26.lock.json`；ZIP、干净解压、最终客户端 JAR 对照与 SHA-256 见[交付记录](release.json)。
 
+随后复用 `192.168.1.6:8778` 的既有下载监听器，将新包硬链接到 `.local/packaging-lan/public` 并原子更新首页，最新完整包置顶。通过 LAN IP、关闭代理完整下载 52,800,732 字节，HTTP 200，SHA-256 为 `5ac535db607de3679ad891f8a709625d13d33ac704f70f617faf909f5d8a7c31`，与交付 ZIP 一致。首页、独立物流与校验文件的全部链接也为 HTTP 200；[下载记录](download.json)、[页面源](index.html)。入口为 [192.168.1.6:8778](http://192.168.1.6:8778/)，服务 Mac 需保持开机联网，Windows 对端未操作。没有修改公网端口映射或系统防火墙。
+
 Windows 原生、启用光影、多人长期压力、7×7 长距离跨区块与异常崩溃原子保存未验收。原有完整包暮色独立专服问题仍在；独立 IC2 GameTestServer 通过不能替代完整包专服验证。未新增履带或刀盘旋转动画，平滑的是车辆真实移动。电池槽支持范围沿用上一版，没有顺带开放快捷栏充电型电池。

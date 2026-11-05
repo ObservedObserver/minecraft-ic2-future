@@ -1,0 +1,36 @@
+{
+  "verified_at": "2026-11-05T08:10:39.708885-08:00",
+  "homepage": "http://192.168.1.6:8778/",
+  "listener_pid": 35428,
+  "public": ".local/packaging-lan/public",
+  "verification_client": "Serving Mac through LAN IPv4 with proxies disabled",
+  "windows_peer_tested": false,
+  "downloads": [
+    {
+      "url": "http://192.168.1.6:8778/",
+      "status": 200,
+      "bytes": 2942,
+      "latest_package_first": true
+    },
+    {
+      "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Boring-local27.zip",
+      "status": 200,
+      "bytes": 52800732,
+      "sha256": "5ac535db607de3679ad891f8a709625d13d33ac704f70f617faf909f5d8a7c31"
+    },
+    {
+      "url": "http://192.168.1.6:8778/logistics-neoforge-26.3.0-local.4.jar",
+      "status": 200,
+      "bytes": 169917,
+      "sha256": "4b4e3b7357b52b0f0d53b58850c44be3a5cc5c75b9d4b6d0f05d87b2f4a735e9"
+    },
+    {
+      "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+      "status": 200,
+      "bytes": 526,
+      "sha256": "52618a53056f16e379bd7b6032447e7137bb8c2da9c8c5e1717b3c41eea7b9ab"
+    }
+  ],
+  "all_internal_checksums_verified": true,
+  "production_jar_count": 11
+}
