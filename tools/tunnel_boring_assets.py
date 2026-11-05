@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Cuboid source, Blockbench modded entity, Java layer and shared WebGL preview."""
-import argparse, base64, hashlib, itertools, json, struct, uuid, zlib
+import argparse, base64, hashlib, itertools, json, math, struct, uuid, zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ART=ROOT/'mods/ic2/art/tunnel-boring'
 PREVIEW=ROOT/'docs/design/tunnel-boring-art/model-preview'
 PALETTE={
  'ivory':'d7c9af','ivory_light':'eee2c9','ivory_shadow':'b9ab94','gold':'dbaa28','gold_light':'f2c64a',
- 'charcoal':'353638','track':'303134','steel':'777979','slab':'a2a3a1','darksteel':'505255',
- 'ice':'8fcee8','teal':'178d9c','sponge':'e4bd36','copper':'c88451','wood':'986337','leather':'40413f',
- 'green':'73ad28','orange':'e87419','skin':'b58158','shirt':'279997','pants':'42476a','hair':'503623','black':'202628','screen':'8ca1a0','silver':'b4b8b8'}
+ 'charcoal':'353638','track':'303134','steel':'6d6c69','slab':'a2a3a1','darksteel':'505255',
+ 'ice':'8fcee8','teal':'178d9c','sponge':'e4bd36','sponge_dark':'a57418','copper':'c88451','wood':'986337','leather':'40413f',
+ 'green':'73ad28','orange':'e87419','ember':'ee7d14','skin':'b58158','shirt':'279997','pants':'42476a','hair':'503623','black':'202628','screen':'8ca1a0','silver':'b4b8b8'}
 MATERIALS=list(PALETTE)
 SIZE=512
 CUBES=[]
@@ -20,104 +20,155 @@ def cube(group,name,a,b,mat):
 
 def body():
  c=lambda n,a,b,m:cube('body',n,a,b,m)
- # 44 x 40 units = 2.75 x 2.5 blocks. Nose points towards -Z.
- c('belly',(-18,5,-20),(18,10,20),'charcoal')
- c('floor',(-15,10,-19),(15,14,19),'ivory_shadow')
+ # The carrier is narrower than the tracks. Body width 48; rear lid reaches Z=21.
+ c('belly',(-17,5,-19),(17,11,19),'charcoal')
+ c('floor',(-14,11,-19),(14,15,19),'ivory_shadow')
  for side in [-1,1]:
-  x=side*18
-  c(f'track_{side}',(x-3.75,1,-17),(x+3.75,9,17),'track')
-  c(f'track_upper_{side}',(x-3.5,9,-16),(x+3.5,11,16),'track')
-  c(f'track_lower_{side}',(x-3.5,0,-16),(x+3.5,1,16),'track')
-  for z in [-15,15]: c(f'track_end_{side}_{z}',(x-3.5,2,z-3),(x+3.5,8,z+3),'track')
-  c(f'low_sill_{side}',(x-4,11,-20),(x+4,18,20),'ivory')
-  c(f'inner_rim_{side}',(side*7-1,18,-18),(side*7+1,24,13),'ivory_light')
-  for z in [-18,18]:
-   c(f'corner_{side}_{z}',(x-3.5,18,z-2),(x+3.5,25,z+2),'ivory_light')
-   c(f'corner_cap_{side}_{z}',(x-3,25,z-2),(x+3,27,z+2),'gold')
-  for z in [-10,10]:
-   ox=side*22
-   a,b=(ox-.2,3,z-2),(ox+.2,7,z+2)
-   # Outward plaques are inset inside the 44-unit body bounds.
-   if side==1:a=(21,3,z-2);b=(22,7,z+2)
-   else:a=(-22,3,z-2);b=(-21,7,z+2)
+  x=side*18.75
+  for y0,y1,l in [(0,1,16),(1,2,17),(2,3,18),(3,10,19),(10,11,18),(11,12,17),(12,13,16)]:
+   c(f'track_{side}_{y0}',(x-5.25,y0,-l),(x+5.25,y1,l),'track')
+  # Plaques stand proud of a continuous dark belt, within the body bounds.
+  for z in [-11,11]:
+   a,b=(-24,4,z-2),(-23,9,z+2)
+   if side>0:a,b=(23,4,z-2),(24,9,z+2)
    c(f'track_gold_{side}_{z}',a,b,'gold')
- c('rear_sill',(-14,11,18),(14,17,20),'ivory')
- c('front_bulkhead',(-14,14,-19.75),(14,26.75,-17),'ivory_light')
- c('seat_base',(-5,14,1),(5,18,8),'leather')
+  x=side*14
+  c(f'carrier_{side}',(x-6,13,-20),(x+6,18,20),'ivory')
+  c(f'inner_wall_{side}',(side*7-1,18,-18),(side*7+1,27,7),'ivory_light')
+  # Low outer cradle with stepped end cheeks; no fence-like corner posts.
+  ox=side*20
+  c(f'outer_lower_{side}',(ox-1,18,-19),(ox+1,21,19),'ivory')
+  for z in [-18,17]:
+   c(f'outer_cheek_{side}_{z}',(ox-1,21,z-2),(ox+1,25,z+2),'ivory_light')
+  c(f'front_shoulder_{side}',(x-6,18,-20),(x+6,24,-18),'ivory')
+ for side in [-1,1]:
+  x=side*14
+  c('rear_mount_cheek',(x-7,18,14),(x+7,26,20),'ivory')
+  ox=side*19
+  c('rear_mount_cap',(ox-2,26,17),(ox+2,28,20),'gold')
+ c('cooling_riser',(8,18,-19),(20,25,-1),'ivory_shadow')
+ c('rear_sill',(-8,13,18),(8,20,20),'ivory')
+ c('front_bulkhead',(-8,15,-20),(8,28,-18),'ivory_light')
+ c('seat_base',(-5,15,1),(5,18,8),'leather')
  c('seat_cushion',(-5,18,0),(5,20,7),'charcoal')
- c('seat_back',(-5,20,5),(5,31,8),'leather')
- c('console_stem',(-3,14,-12),(3,22,-8),'charcoal')
- c('console',(-5,22,-14),(5,26,-7),'darksteel')
- c('console_switch',(-1.5,25.6,-12),(1.5,26.6,-9),'gold_light')
+ c('seat_back',(-5,20,4),(5,31,6),'leather')
+ c('console_stem',(-3,15,-12),(3,22,-8),'charcoal')
+ c('console',(-5,22,-14),(5,27,-8),'darksteel')
+ c('console_switch',(-2,26,-14.5),(2,28,-13.5),'gold_light')
 
 def head():
  c=lambda n,a,b,m:cube('head',n,a,b,m)
- c('backplate',(-22,2,-23),(22,38,-20),'ivory')
- c('rim_left',(-24,9,-26),(-20,31,-22),'ivory_light')
- c('rim_right',(20,9,-26),(24,31,-22),'ivory_light')
- c('rim_top',(-20,36,-26),(20,40,-22),'ivory_light')
- c('rim_bottom',(-20,0,-26),(20,4,-22),'ivory_light')
- c('cutting_plate',(-20,4,-25),(20,36,-23),'steel')
- # Large stepped cross, modeled in relief. No circular mesh or fine teeth.
- c('hub_vertical',(-6,9,-27),(6,31,-25),'darksteel')
- c('hub_left',(-12,15,-27),(-6,25,-25),'darksteel')
- c('hub_right',(6,15,-27),(12,25,-25),'darksteel')
- c('hub_center',(-4,17,-28),(4,23,-27),'charcoal')
- for x in [-21,21]:
-  for y in [5,35]:
-   c(f'tooth_mount_{x}_{y}',(x-3,y-4,-26.5),(x+3,y+4,-22),'gold')
-   c(f'tooth_{x}_{y}',(x-2.5,y-3,-28),(x+2.5,y+3,-24.5),'ivory_light')
+ c('backplate',(-21,1,-23),(21,30,-20),'ivory')
+ c('cutting_plate',(-20,1,-26),(20,29,-23),'steel')
+ # A dark stepped cutter embedded in the face, surrounded by grey plate.
+ c('hub_vertical',(-3,6,-26),(3,24,-25),'charcoal')
+ c('hub_left',(-8,11,-26),(-3,18,-25),'charcoal')
+ c('hub_right',(3,10,-26),(8,17,-25),'charcoal')
+ c('hub_step_left',(-5,8,-26),(-3,11,-25),'charcoal')
+ c('hub_step_right',(3,17,-26),(5,21,-25),'charcoal')
+ for x in [-16,16]:
+  for y in [5,25]:
+   c(f'tooth_mount_{x}_{y}',(x-4,y-4,-25),(x+4,y+4,-23),'gold')
+   c(f'tooth_{x}_{y}',(x-3,y-3,-28),(x+3,y+3,-24),'silver')
 
 def module(group,x,z,kind):
- # Shared cartridge envelope 12 x 12 x 13. Faces point outward on shoulder slots.
- def c(n,a,b,m):cube(group,n,(x+a[0],18+a[1],z+a[2]),(x+b[0],18+b[1],z+b[2]),m)
- c('socket',(-6,0,-6),(6,1,6),'charcoal')
- for xx in [-5,5]:c(f'rail_{xx}',(xx-.6,1,-4.5),(xx+.6,2,4.5),'darksteel')
+ # Interfaces fit the carrier, shells retain their individual proportions.
+ mount_y=25 if kind=='cooling' else 20
+ def c(n,a,b,m):cube(group,n,(x+a[0],mount_y+a[1],z+a[2]),(x+b[0],mount_y+b[1],z+b[2]),m)
+ def cap(xx,zz,y=7):c('gold_upper',(xx-1,y,zz-1),(xx+1,y+3,zz+1),'gold')
  if kind=='water':
-  c('water_channel',(-6,1,-6),(6,4,6),'teal')
-  c('sponge',(-5,4,-5),(5,11,5),'sponge')
-  for xx in [-5.5,5.5]:c('cradle', (xx-.5,4,-5),(xx+.5,5.5,5),'ivory_light')
-  for zz in [-5.5,5.5]:c('end_cradle',(-6,4,zz-.5),(6,6,zz+.5),'ivory')
+  c('channel',(-6,0,-9),(6,3,9),'teal')
+  c('sponge',(-4.5,3,-8.5),(4.5,9,8.5),'sponge')
+  for xx in [-5.25,5.25]:
+   c('cream_lower_cheek',(xx-.75,3,-6.5),(xx+.75,6,7.5),'ivory')
+   c('cream_step_cheek',(xx-.75,6,-1),(xx+.75,9,7.5),'ivory_light')
+  for xx in [-5,5]:
+   for zz in [-8,8]:
+    c('channel_corner',(xx-1,3,zz-1),(xx+1,5,zz+1),'teal')
+    cap(xx,zz,5 if zz<0 else 6)
  elif kind=='battery':
-  for xx in [-3.2,3.2]:
-   c('cell',(xx-2.6,1,-5),(xx+2.6,11,5),'charcoal')
-   c('terminal',(xx-1.6,11,-4),(xx+1.6,12.5,-1),'copper')
-  c('band_top',(-6,11,-.8),(6,12,1),'ivory_light')
+  c('socket',(-6,0,-7),(6,1,7),'charcoal')
+  for xx in [-3.25,3.25]:
+   c('cell',(xx-2.75,1,-6.5),(xx+2.75,10,6.5),'charcoal')
+   c('terminal_plinth',(xx-2,10,-6),(xx+2,11,-2),'charcoal')
+   c('rear_cell_top',(xx-2,10,3),(xx+2,12,6.5),'charcoal')
+   c('terminal',(xx-1.5,11,-5.5),(xx+1.5,12.5,-3),'copper')
+  c('band_top',(-6,11,-1.5),(6,12.5,3),'ivory_light')
   for xx in [-5.5,5.5]:
-   c('band_side',(xx-.5,2,-.8),(xx+.5,11,1),'ivory_light')
-   c('status',(xx-.55,5,2.5),(xx+.55,7,4),'green')
+   c('band_side',(xx-.5,1,-1.5),(xx+.5,11,3),'ivory_light')
+   c('band_return',(xx-.5,1,-5),(xx+.5,3,-1.5),'ivory')
+   for zz in [3.5,5.5]:c('status',(xx-.6,5,zz-.5),(xx+.6,7,zz+.5),'green')
+  for xx in [-5,5]:
+   for zz in [-6,6]:
+    cap(xx,zz,8)
+    c('gold_foot',(xx-1,0,zz-1),(xx+1,2,zz+1),'gold')
  elif kind=='cooling':
-  c('ice_core',(-4.8,1,-5.8),(4.8,10,5.8),'ice')
-  for zz in [-4,0,4]:
-   c('rib_top',(-6,10,zz-1),(6,12,zz+1),'charcoal')
-   for xx in [-5,5]:c('rib_side',(xx-1,1,zz-1),(xx+1,10,zz+1),'charcoal')
+  c('ice_core',(-5,0,-8),(5,10,8),'ice')
+  # Broad, stepped shoulders approximate the draft's chamfer with native boxes.
+  for zz in [-4,2,7]:
+   for xx in [-5.5,5.5]:c('rib_vertical',(xx-.5,0,zz-1.5),(xx+.5,8,zz+1.5),'charcoal')
+   for xx in [-5,5]:c('rib_shoulder',(xx-1,8,zz-1.5),(xx+1,10,zz+1.5),'charcoal')
+   c('rib_crown',(-5,10,zz-1.5),(5,12,zz+1.5),'charcoal')
+  for xx in [-5,5]:
+   c('front_post',(xx-1,0,-9),(xx+1,7,-7),'charcoal')
+   cap(xx,-8,7);cap(xx,8,9)
+   c('gold_foot',(xx-1,0,-9),(xx+1,2,-7),'gold')
  elif kind=='lining':
-  c('tray',(-6,1,-6),(6,3,6),'charcoal')
-  for xx in [-5.5,5.5]:c('guide',(xx-.5,3,-5),(xx+.5,10,5),'charcoal')
-  for i in range(3):
-   c(f'slab_{i}',(-5,3+i*2.6,-5+i*1.3),(5,5.2+i*2.6,5-i*.3),'slab')
-  c('pusher',(-5,3,-6),(5,6,-5),'ivory_light')
+  c('tray',(-6,0,-8),(6,3,8),'charcoal')
+  for xx in [-5.5,5.5]:
+   c('side_guide',(xx-.5,3,-7),(xx+.5,5,7),'charcoal')
+   c('rear_guide',(xx-.5,5,5),(xx+.5,10,8),'charcoal')
+   if xx>0:c('long_guide',(xx-.5,5,-2),(xx+.5,10,5),'charcoal')
+  for i in range(3):c(f'panel_{i}',(-5,3+i*2,-6+i),(5,5+i*2,7),'slab')
+  c('front_pusher',(-4,0,-8.5),(4,4,-7.5),'ivory_light')
+  for xx in [-5,5]:
+   cap(xx,-7,3);cap(xx,7,7)
  elif kind=='cargo':
-  c('case',(-5.7,1,-5),(5.7,9,5.5),'wood')
-  c('lid',(-6,9,-5.8),(6,11,5.8),'ivory_light')
-  c('top_latch',(-1,10,-5.5),(1,11.4,5.95),'ivory')
-  for yy in [3.3,6.2]:c('drawer_seam',(-5.8,yy-.5,4.7),(5.8,yy+.5,5.7),'charcoal')
-  c('handle_recess',(-2.8,4.7,4.8),(2.8,7.3,5.8),'black')
-  c('handle',(-2,4.8,5),(2,5.8,6),'darksteel')
-  c('latch',(-1.2,7,5),(1.2,10,6),'gold')
+  c('wood_case',(-7,0,-6),(7,8,6),'wood')
+  c('lid',(-8,8,-7),(8,10,7),'ivory_light')
+  c('top_strap',(-2,10,-7),(2,11,7),'ivory')
+  c('front_strap',(-1.5,6,5),(1.5,10,7),'ivory_light')
+  c('latch',(-1,4,5),(2,7,7),'gold')
+  c('key_cut',(0,5,6),(1,6,8),'charcoal');CUBES[-1]['void']=True
+  c('key_recess',(0,5,5),(1,6,6),'copper')
+  c('drawer_seam',(-6,3,5),(6,4,6),'charcoal')
+  for xx in [-6.5,6.5]:
+   for zz in [-5,5]:
+    c('corner_post',(xx-1,0,zz-1),(xx+1,8,zz+1),'charcoal')
+    cap(xx,zz,5)
+    c('gold_foot',(xx-1,0,zz-1),(xx+1,2,zz+1),'gold')
+  # Grey rim is flush with the wood; the black opening is one unit behind it.
+  for side in [-1,1]:
+   xx=side*6.5
+   c('handle_back',(xx-.5,3,-2),(xx+.5,6,2),'black')
+   for yy in [3,5]:c('handle_rail',(xx-.5,yy,-2),(xx+.5,yy+1,2),'darksteel')
+   for zz in [-2,1]:c('handle_end',(xx-.5,4,zz),(xx+.5,5,zz+1),'darksteel')
  elif kind=='generator':
-  c('low_chamber',(-6,1,-5),(6,7,0),'charcoal')
-  c('fire_frame_left',(-4.5,1,-6),(-3.5,7,-5),'charcoal')
-  c('fire_frame_right',(3.5,1,-6),(6,7,-5),'charcoal')
-  c('fire_frame_base',(-3.5,1,-6),(3.5,2,-5),'charcoal')
-  c('fire_frame_top',(-3.5,5.8,-6),(3.5,7,-5),'charcoal')
-  c('high_chamber',(-6,1,0),(6,13,6),'charcoal')
-  c('fire',(-3.5,2,-6),(3.5,5.8,-5),'orange')
-  for xx in [-6,6]:
-   for yy in [6,9.5]:c('vent',(xx-.05 if xx<0 else xx-.95,yy,1),(xx+.95 if xx<0 else xx+.05,yy+1.5,5),'orange')
-  c('heatshield',(-6.3,1,-6),(-4.5,8,-3.5),'silver')
- for xx in [-5.4,5.4]:
-  for zz in [-4.8,4.8]:c('corner_clip',(xx-.8,2,zz-.8),(xx+.8,5,zz+.8),'gold')
+  c('low_chamber',(-6,0,-5),(6,7,0),'charcoal')
+  # Furnace front is recessed behind a one-unit frame.
+  c('fire_back',(-4,1,-5),(3,6,-4),'orange')
+  c('fire_left',(-6,0,-6),(-4,7,-5),'charcoal')
+  c('fire_right',(3,0,-6),(6,7,-5),'charcoal')
+  c('fire_bottom',(-4,0,-6),(3,1,-5),'charcoal')
+  c('fire_top',(-4,6,-6),(3,7,-5),'charcoal')
+  c('high_chamber',(-5,0,0),(5,13,6),'charcoal')
+  # Vent faces point sideways; the glowing strips sit behind the surrounding rim.
+  for xx in [-5.5,5.5]:
+   c('vent_wall',(xx-.5,0,0),(xx+.5,4,6),'charcoal')
+   c('vent_middle',(xx-.5,6,0),(xx+.5,8,6),'charcoal')
+   c('vent_top',(xx-.5,10,0),(xx+.5,13,6),'charcoal')
+   for zz in [0,5]:c('vent_jamb',(xx-.5,4,zz),(xx+.5,10,zz+1),'charcoal')
+   for yy in [4,8]:
+    ix=-4.5 if xx<0 else 4.5
+    c('hot_vent',(ix-.5,yy,1),(ix+.5,yy+2,5),'ember')
+  for yy in [8,11]:
+   c('outward_cut',(0,yy,-1),(5,yy+1,1),'charcoal');CUBES[-1]['void']=True
+   c('outward_vent',(0,yy,1),(5,yy+1,2),'ember')
+  c('silver_side',(4.5,0,-6),(6.5,8,0),'silver')
+  c('silver_top',(3,7,-6),(4.5,8,0),'silver')
+  for xx in [-5,5]:
+   cap(xx,-5,5)
+   c('gold_foot',(xx-1,0,-6),(xx+1,2,-4),'gold')
 
 def pilot():
  c=lambda n,a,b,m:cube('pilot',n,a,b,m)
@@ -134,39 +185,116 @@ def pilot():
  for x in [-2.5,1]:c('eyes',(x,34,-2.08),(x+1.5,35,-1.08),'black')
 
 
+def carve(a,b):
+ """Subtract a later solid from an earlier one, retaining integer native boxes."""
+ lo=[max(a['from'][i],b['from'][i]) for i in range(3)]
+ hi=[min(a['to'][i],b['to'][i]) for i in range(3)]
+ if any(hi[i]<=lo[i] for i in range(3)):return [a]
+ parts=[];left=a['from'][:];right=a['to'][:]
+ for axis in range(3):
+  if left[axis]<lo[axis]:
+   end=right[:];end[axis]=lo[axis];parts.append(a|{'from':left[:],'to':end});left[axis]=lo[axis]
+  if right[axis]>hi[axis]:
+   start=left[:];start[axis]=hi[axis];parts.append(a|{'from':start,'to':right[:]});right[axis]=hi[axis]
+ return parts
+
+def solid_boxes():
+ # One model unit is one texture pixel. Integer cuts prevent sub-pixel Box UVs.
+ # Later solids replace earlier material; openings are cut before native export.
+ source=[]
+ for e in CUBES:
+  a=[round(v) for v in e['from']];b=[max(a[i]+1,round(e['to'][i])) for i in range(3)]
+  source.append(e|{'from':a,'to':b})
+  if e['group']=='water' and e['name']=='sponge':
+   sponge_parts=[source.pop()]
+   holes=[];floors=[]
+   for xx in [-17,-15,-12]:
+    for zz in [-17,-14,-11,-8,-5]:
+     holes.append({'from':[xx,28,zz],'to':[xx+1,30,zz+1]})
+     floors.append(e|{'name':'pore_floor','from':[xx,27,zz],'to':[xx+1,28,zz+1],'material':'sponge_dark'})
+    for yy in [24,27]:
+     holes.append({'from':[xx,yy,-19],'to':[xx+1,yy+1,-17]})
+     floors.append(e|{'name':'pore_back','from':[xx,yy,-17],'to':[xx+1,yy+1,-16],'material':'sponge_dark'})
+   for hole in holes:sponge_parts=[part for old in sponge_parts for part in carve(old,hole)]
+   source.extend(sponge_parts+floors)
+ result=[]
+ for group in dict.fromkeys(e['group'] for e in source):
+  parts=[]
+  for e in [v for v in source if v['group']==group]:
+   parts=[p for a in parts for p in carve(a,e)]
+   if not e.get('void'):parts.append(e)
+  if group=='body':
+   for g in ['water','battery','cooling','lining','cargo','generator']:
+    members=[e for e in source if e['group']==g]
+    opening={'from':[min(e['from'][i] for e in members) for i in range(3)],'to':[max(e['to'][i] for e in members) for i in range(3)]}
+    parts=[p for a in parts for p in carve(a,opening)]
+  result.extend(parts)
+ CUBES[:]=result
+
 def geometry():
  CUBES.clear();body();head()
- # Driver left is +X, right is -X. Front is -Z.
- module('water',15,-10,'water');module('battery',15,5,'battery')
- module('cooling',-15,-10,'cooling');module('lining',-15,5,'lining')
- module('cargo',0,14,'cargo');module('generator',0,14,'generator');pilot()
+ # Driver left is -X when facing -Z.
+ module('water',-14,-10,'water');module('battery',-14,7,'battery')
+ module('cooling',14,-10,'cooling');module('lining',14,7,'lining')
+ module('cargo',0,13,'cargo');module('generator',0,14,'generator');pilot()
  for e in CUBES:
+  if e['group']=='cargo':
+   a,b=e['from'],e['to'];e['from']=[a[2]-13,a[1],13-b[0]];e['to']=[b[2]-13,b[1],13-a[0]]
   if e['group']=='generator':
    a,b=e['from'],e['to'];e['from']=[-b[0],a[1],28-b[2]];e['to']=[-a[0],b[1],28-a[2]]
+ solid_boxes()
+ u=v=row=0;patches={}
  for i,e in enumerate(CUBES):
-  mi=MATERIALS.index(e['material']);u=(mi%4)*128;v=(mi//4)*64
   w,h,d=[e['to'][j]-e['from'][j] for j in range(3)]
+  pw,ph=math.ceil(2*(w+d))+2,math.ceil(h+d)+2
+  if u+pw>SIZE:u=0;v+=row;row=0
+  assert v+ph<=SIZE,'Atlas overflow'
+  key=(e['material'],w,h,d)
+  if key in patches:pu,pv=patches[key]
+  else:pu,pv=u,v;patches[key]=(u,v);row=max(row,ph);u+=pw
+  saved_u,saved_v=u,v;u,v=pu,pv
   uv={'north':[u+d,v+d,u+d+w,v+d+h],'east':[u,v+d,u+d,v+d+h],'south':[u+2*d+w,v+d,u+2*d+2*w,v+d+h],'west':[u+d+w,v+d,u+2*d+w,v+d+h],'up':[u+d+w,v+d,u+d,v],'down':[u+d+2*w,v,u+d+w,v+d]}
   e.update({'uv_offset':[u,v],'faces':{k:{'uv':value,'texture':0} for k,value in uv.items()},'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,f'tbm/{e["group"]}/{i}/{e["name"]}'))})
+  u,v=saved_u,saved_v
  return CUBES
 
 def texture():
  data=bytearray(SIZE*SIZE*4)
- for mi,(name,hexcol) in enumerate(PALETTE.items()):
-  base=tuple(bytes.fromhex(hexcol));ox=(mi%4)*128;oy=(mi//4)*64
-  for y in range(64):
-   for x in range(128):
-    # Deliberate coarse low-contrast patches, not fine noise.
-    n=((x//3)*31+(y//3)*67+(x//3)*(y//3)*13+mi*11)%13
-    shift=[-9,-6,-4,-2,0,0,0,0,2,3,4,6,8][n]
-    col=[max(0,min(255,b+shift)) for b in base]
-    if name=='sponge' and x%3==1 and y%3==1:col=[max(0,a-65) for a in base]
-    if name=='ice':
-     if (x//2+y//2)%5==0:col=[min(255,b+38) for b in base]
-     elif (x//2-y//2)%5==0:col=[max(0,b-22) for b in base]
-    if name=='track':col=[max(0,min(255,b+shift//2)) for b in base]
-    if name=='wood' and y%6==0:col=[max(0,b-24) for b in base]
-    idx=((oy+y)*SIZE+ox+x)*4;data[idx:idx+4]=bytes(col+[255])
+ for e in CUBES:
+  name=e['material'];base=tuple(bytes.fromhex(PALETTE[name]))
+  for face,f in e['faces'].items():
+   u0,v0,u1,v1=f['uv'];left,right=sorted([u0,u1]);top,bottom=sorted([v0,v1])
+   for yy in range(math.floor(top),math.ceil(bottom)):
+    for xx in range(math.floor(left),math.ceil(right)):
+     x,y=xx-int(left),yy-int(top);w,h=right-left,bottom-top
+     n=(x//2*31+y//2*67+x//2*(y//2)*13)%17
+     shift=[-12,-8,-5,-3,0,0,0,0,0,1,2,3,4,6,8,11,14][n]
+     if name in ['ivory','ivory_light','ivory_shadow']:shift=shift//2
+     if name in ['charcoal','track','leather']:shift=shift//3
+     if w>=4 and h>=4 and name not in ['track','charcoal','steel','sponge']:
+      if y==0:shift+=14
+      if x==0:shift+=7
+      if y>=h-1:shift-=20
+      if x>=w-1:shift-=12
+     col=[max(0,min(255,b+shift)) for b in base]
+     if name in ['gold','gold_light','copper']:
+      if y==0:col=[min(255,b+35) for b in base]
+      elif x==0:col=[min(255,b+22) for b in base]
+     if name=='sponge':col=[max(0,min(255,b+shift//3)) for b in base]
+     if name=='ice':
+      colors=[(211,243,253),(155,216,242),(133,204,234),(125,194,226),(141,207,235),(146,210,237),(120,188,223),(140,205,232),(150,211,238),(134,202,232),(144,208,236)]
+      col=list(colors[(x//2*3+y//3*7+x//2*(y//3))%len(colors)])
+      if x%7==2 and y%6 in [1,2]:col=[222,247,253]
+     if name=='slab' and face not in ['up','down'] and y>=h-1:col=[123,124,122]
+     if name=='wood' and y%4==3:col=[max(0,b-28) for b in base]
+     if name=='orange':
+      t=y/max(1,h-1);center=1-abs((x+.5)/max(1,w)*2-1)
+      col=[212,64,7]
+      if t>.35-center*.35:col=[255,114,8]
+      if t>.8-center*.5:col=[255,182,19]
+      if t>.95-center*.3:col=[255,226,66]
+      if x in [0,int(w)-1]:col=[164,49,8]
+     idx=(yy*SIZE+xx)*4;data[idx:idx+4]=bytes(col+[255])
  def chunk(k,d):return struct.pack('>I',len(d))+k+d+struct.pack('>I',zlib.crc32(k+d)&0xffffffff)
  raw=b''.join(b'\0'+data[y*SIZE*4:(y+1)*SIZE*4] for y in range(SIZE))
  return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',SIZE,SIZE,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw,9))+chunk(b'IEND',b'')
@@ -177,7 +305,7 @@ def build():
  cubes=geometry();ART.mkdir(parents=True,exist_ok=True);PREVIEW.mkdir(parents=True,exist_ok=True)
  tex=texture();(ART/'tunnel_boring.png').write_bytes(tex);url='data:image/png;base64,'+base64.b64encode(tex).decode()
  groups=list(dict.fromkeys(e['group'] for e in cubes))
- model={'revision':'model-v1-r5','units_per_block':16,'front_axis':'-Z','body_bounds':[[-22,0,-20],[22,31,20]],'default_groups':[g for g in groups if g not in ['generator','pilot']], 'groups':groups,'texture_size':[SIZE,SIZE],'cubes':cubes}
+ model={'revision':'model-v2-r4','units_per_block':16,'front_axis':'-Z','body_bounds':[[min(e['from'][i] for e in cubes if e['group'] not in ['head','pilot']) for i in range(3)],[max(e['to'][i] for e in cubes if e['group'] not in ['head','pilot']) for i in range(3)]],'default_groups':[g for g in groups if g not in ['generator','pilot']], 'groups':groups,'texture_size':[SIZE,SIZE],'cubes':cubes}
  write_json(ART/'geometry.json',model)
  bb={'meta':{'format_version':'4.10','model_format':'modded_entity','box_uv':True},'name':'TunnelBoringMachine','model_identifier':'tunnel_boring_machine','modded_entity_version':'1.17','modded_entity_flip_y':True,'resolution':{'width':SIZE,'height':SIZE},'elements':[], 'outliner':[], 'textures':[{'name':'tunnel_boring.png','id':'0','uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'tbm/texture')),'width':SIZE,'height':SIZE,'uv_width':SIZE,'uv_height':SIZE,'source':url,'relative_path':'tunnel_boring.png','mode':'bitmap','visible':True,'saved':True}]}
  for e in cubes:
@@ -198,7 +326,7 @@ def build():
  java+=['    return LayerDefinition.create(mesh, 512, 512);','  }','  public static net.minecraft.client.model.geom.ModelPart bakeDefault() {', '    var root = create().bakeRoot();', '    root.getChild("generator").visible = false;', '    return root;', '  }', '  private TunnelBoringModelLayer() {}','}']
  (ART/'TunnelBoringModelLayer.java').write_text('\n'.join(java)+'\n')
  (PREVIEW/'assets.js').write_text('window.TBM_ASSETS='+json.dumps(model|{'texture':url},ensure_ascii=False,separators=(',',':'))+';\n')
- write_json(ART/'manifest.json',{'revision':'model-v1-r5','cubes':len(cubes),'parts':{g:sum(e['group']==g for e in cubes) for g in groups},'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ART.iterdir() if p.name in ['geometry.json','TunnelBoringMachine.bbmodel','TunnelBoringModelLayer.java','tunnel_boring.png']}})
+ write_json(ART/'manifest.json',{'revision':'model-v2-r4','cubes':len(cubes),'parts':{g:sum(e['group']==g for e in cubes) for g in groups},'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ART.iterdir() if p.name in ['geometry.json','TunnelBoringMachine.bbmodel','TunnelBoringModelLayer.java','tunnel_boring.png']}})
  print(f'Built {len(cubes)} cuboids, {len(groups)} groups, 512px atlas; Blockbench, Java layer and same-source preview.')
 
 def exposed_coplanar_overlaps(cubes):
@@ -228,15 +356,27 @@ def check():
  for e in model['cubes']:
   assert all(e['to'][i]-e['from'][i]>=1-1e-7 for i in range(3)),e['name']
   if e['group'] not in ['head','pilot']:
-   assert -22.01<=e['from'][0] and e['to'][0]<=22.01,e['name']
-   assert -20.01<=e['from'][2] and e['to'][2]<=20.01,e['name']
+   assert -24.01<=e['from'][0] and e['to'][0]<=24.01,e['name']
+   assert -20.01<=e['from'][2] and e['to'][2]<=21.01,e['name']
   for f in e['faces'].values():assert all(0<=v<=SIZE for v in f['uv']),e['name']
  for g in ['cargo','generator']:
   active=[e for e in model['cubes'] if e['group'] not in ({'cargo','generator'}-{g}) and e['group']!='pilot']
   overlaps=exposed_coplanar_overlaps(active);assert not overlaps,overlaps
   bounds=[[min(e['from'][i] for e in active) for i in range(3)],[max(e['to'][i] for e in active) for i in range(3)]]
-  # Body incl installed modules <=3 x3; front part is separate.
-  assert bounds[1][0]-bounds[0][0]<=48.01 and bounds[1][2]-bounds[0][2]<=48.01,bounds
+  # Body incl installed modules <=3 x3; the forward cutting component is separate.
+  body_parts=[e for e in active if e['group']!='head']
+  body_bounds=[[min(e['from'][i] for e in body_parts) for i in range(3)],[max(e['to'][i] for e in body_parts) for i in range(3)]]
+  assert all(body_bounds[1][i]-body_bounds[0][i]<=48 for i in [0,2]),body_bounds
+  for a,b in itertools.combinations(active,2):
+   assert not all(min(a['to'][i],b['to'][i])-max(a['from'][i],b['from'][i])>0 for i in range(3)),(a['group'],a['name'],b['group'],b['name'])
+ manifest=json.loads((ART/'manifest.json').read_text())
+ for name,digest in manifest['files'].items():assert hashlib.sha256((ART/name).read_bytes()).hexdigest()==digest,name
+ embedded=json.loads((PREVIEW/'assets.js').read_text().removeprefix('window.TBM_ASSETS=').strip().removesuffix(';'))
+ assert {k:v for k,v in embedded.items() if k!='texture'}==model
+ assert base64.b64decode(embedded['texture'].split(',')[1])==(ART/'tunnel_boring.png').read_bytes()
+ assert bb['textures'][0]['source']==embedded['texture']
+ for a,b in zip(bb['elements'],model['cubes']):
+  assert all(a[k]==b[k] for k in ['from','to','faces','uv_offset','uuid']),b['name']
  print('Checked fresh geometry, minimum Box UV size, UV bounds, exposed coplanar overlaps and 3x3 bounds in both configurations; game integration not tested.')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('command',choices=['build','check']);a=p.parse_args();build() if a.command=='build' else check()

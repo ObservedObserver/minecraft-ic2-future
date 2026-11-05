@@ -1,0 +1,14 @@
+{
+  "revision": "model-v2-r4",
+  "individualModules": 6,
+  "rearExclusivity": true,
+  "toggles": true,
+  "dragAndWheel": true,
+  "widths": [
+    1580,
+    390
+  ],
+  "horizontalOverflow": false,
+  "webglError": 0,
+  "pageErrors": []
+}

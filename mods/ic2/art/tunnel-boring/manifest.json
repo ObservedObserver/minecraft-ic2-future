@@ -1,21 +1,21 @@
 {
-  "revision": "model-v1-r5",
-  "cubes": 162,
+  "revision": "model-v2-r4",
+  "cubes": 477,
   "parts": {
-    "body": 36,
-    "head": 18,
-    "water": 13,
-    "battery": 16,
-    "cooling": 17,
-    "lining": 14,
-    "cargo": 15,
-    "generator": 19,
-    "pilot": 14
+    "body": 78,
+    "head": 63,
+    "water": 79,
+    "battery": 58,
+    "cooling": 38,
+    "lining": 20,
+    "cargo": 50,
+    "generator": 59,
+    "pilot": 32
   },
   "files": {
-    "geometry.json": "91b3436a35e286981fec2187300c5bf23508bcf5bb3bba52e4bac6c243441f41",
-    "TunnelBoringModelLayer.java": "8960eeafcea14ed05edcfb4f92e74b58f5c3fb80d0384bd187a2e9d3210d900d",
-    "tunnel_boring.png": "dc3bb190588b9d39b0f293a3689cafbf7c4b5102d81dcdda90f8ab1a09d28ce9",
-    "TunnelBoringMachine.bbmodel": "37fa1e7c89f2f3d1e361dc55519d8d148c90d129e3192b84252cfbb50403c6e3"
+    "geometry.json": "2b34af8bcf6ca4239e8e606d9d344c557a315209a2ad35871e5868ab3f7c21a4",
+    "TunnelBoringModelLayer.java": "cfac0c5fc2ecc8247463aaa3dda0b15955351a16947cd090fc5655e871b9d5f8",
+    "tunnel_boring.png": "dcaaf1d47e9e04aa744099a31efc68a1ebfa482ba656bd0798192847bf141b6e",
+    "TunnelBoringMachine.bbmodel": "e2f235eb61b1330ca610760cb57e46022d912214788756c82ef177daa35312fd"
   }
 }
