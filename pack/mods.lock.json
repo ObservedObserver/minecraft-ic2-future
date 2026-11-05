@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Boring-local25.zip",
+  "package": "Minecraft26.3-Mods-RecipeBook-local26.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.25.jar",
-      "bytes": 9062832,
-      "sha256": "57c42cab8b9a9c8c9f407633e060f36795efc01cee0d9efe6eaece04358b39e5"
+      "file": "mods/ic2-neoforge-26.3.0-local.26.jar",
+      "bytes": 9127146,
+      "sha256": "9c427c04d3bf584fa6c5bbb73167224dc0d1311684f992a184cd0c2166b93d16"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -35,9 +35,9 @@
       "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
     },
     {
-      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.2.jar",
-      "bytes": 809245,
-      "sha256": "f972b7f093fcaab348444818238ee1e8e0a5b66c74ad3e721d3991c560b86a20"
+      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+      "bytes": 815361,
+      "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3"
     },
     {
       "file": "mods/twilightforest-26.3-4.9-local.6-universal.jar",
@@ -55,9 +55,9 @@
       "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
     },
     {
-      "file": "mods/packaging-neoforge-26.3.0-local.2.jar",
-      "bytes": 86730,
-      "sha256": "501fcde5c3314f48ab17503673e6e83a16d58b0e8469846fcc6138e9cab0937c"
+      "file": "mods/packaging-neoforge-26.3.0-local.3.jar",
+      "bytes": 89046,
+      "sha256": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b"
     }
   ],
   "new_mod_sources": [
@@ -286,20 +286,20 @@
     }
   ],
   "teacraft": {
-    "version": "1.4.19-local.2",
+    "version": "1.4.19-local.3",
     "origin": "https://github.com/heiheids/tea-craft",
     "commit": "cc4bc481463ebf3a497dfdec388a810e3e473605",
-    "build": "locally maintained mature-bush harvest and server-authoritative kiln ignition/countdown fixes; original non-commercial license retained",
+    "build": "locally maintained mature-bush harvest and server-authoritative kiln ignition/countdown fixes; original non-commercial license retained; material-based recipe-book unlock advancements",
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.25",
+    "ic2": "26.3.0-local.26",
     "twilightforest": "4.9-local.6",
-    "teacraft": "1.4.19-local.2",
-    "packaging": "26.3.0-local.2"
+    "teacraft": "1.4.19-local.3",
+    "packaging": "26.3.0-local.3"
   },
-  "scope": "Complete eleven-mod copy-JAR bundle; IC2 local25 modular player-driven boring machine; other ten JARs unchanged.",
-  "source_commit": "d14fa6a05f3c28c7def2877f4bcf2862b81b7f53",
+  "scope": "Complete eleven-mod copy-JAR bundle; material-based recipe-book discovery for IC2 local26, TeaCraft local3 and Packaging local3; other eight JARs unchanged.",
+  "source_commit": "110f2029bf50c48ee690b51656c4649031e5fc90",
   "release_date": "2026-11-05",
   "shader": {
     "bundled": false,
@@ -320,10 +320,10 @@
   },
   "mod_count": 11,
   "packaging": {
-    "version": "26.3.0-local.2",
+    "version": "26.3.0-local.3",
     "source": "mods/packaging",
-    "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI"
+    "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "package_bytes": 52726110,
-  "package_sha256": "3a261a5e82bfad525144f7b2fb05ceb7dadd69749d124c75740ec6af1ea66db9"
+  "package_bytes": 52771264,
+  "package_sha256": "660722ec86ed160821c87604e181f6de5ae0dad96dd2d3f788b877582ab83c37"
 }
