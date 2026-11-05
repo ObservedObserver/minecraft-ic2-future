@@ -35,7 +35,7 @@ for i, recipe in enumerate(data['recipes'], 1):
 
 template = (ROOT / 'source.html').read_text()
 template = template.replace('@@RECIPES@@', '\n'.join(cards))
-for token, filename in [('MACHINE', 'machine-concept.jpg'), ('MODULES', 'module-shells-v2-1.jpg')]:
+for token, filename in [('MACHINE', 'assembly-v2-2.jpg'), ('MODULES', 'module-shells-v2-1.jpg')]:
     encoded = base64.b64encode((ROOT / 'assets' / filename).read_bytes()).decode()
     template = template.replace('@@' + token + '@@', 'data:image/jpeg;base64,' + encoded)
 assert not re.search(r'@@[A-Z]+@@', template)

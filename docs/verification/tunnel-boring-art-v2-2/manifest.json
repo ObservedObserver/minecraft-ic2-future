@@ -1,0 +1,26 @@
+{
+  "index.html": {
+    "bytes": 930222,
+    "sha256": "845dcb5aac37f1d0a701d5dcd52977ce210d4496f155e8351ef26cc489b8f680"
+  },
+  "source.html": {
+    "bytes": 42887,
+    "sha256": "24fd66519fe65d0e99e569fca87eeadf0af5ec08848640af5cae5409dbac10f9"
+  },
+  "assets/assembly-v2-2.jpg": {
+    "bytes": 323216,
+    "sha256": "a72541308c8cebc8a5ff8902e75c45d4b015b18db0720a4b83d6314bcabe4259"
+  },
+  "assembly-v2-2-prompt.json": {
+    "bytes": 4700,
+    "sha256": "51cd2df24d2cbdebf5dd69b6cf6348dbe7e04f53324d8a48af3acd6c9b11c7d7"
+  },
+  "assets/module-shells-v2-1.jpg": {
+    "bytes": 334491,
+    "sha256": "6babd280038d8e89f37ed3b265a143898f0f938d797069df769c8ceb13f33968"
+  },
+  "recipes.json": {
+    "bytes": 3880,
+    "sha256": "5ef9c4b01a644857705b50248ddcb235270a2108533c7247d75d566652c7fa8a"
+  }
+}

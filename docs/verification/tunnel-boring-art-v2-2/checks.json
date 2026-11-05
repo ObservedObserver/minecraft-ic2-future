@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": [
+        {
+          "loaded": true,
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "loaded": true,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "recipes": 8
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "images": [
+        {
+          "loaded": true,
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "loaded": true,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "recipes": 8
+    }
+  ],
+  "errors": [],
+  "unchanged": {
+    "assets/machine-concept.jpg": "15b095debfff702b285d535db72935c1d07d7dba0d4fee6a5793cceabf20f380",
+    "assets/module-shells-v2-1.jpg": "6babd280038d8e89f37ed3b265a143898f0f938d797069df769c8ceb13f33968",
+    "recipes.json": "5ef9c4b01a644857705b50248ddcb235270a2108533c7247d75d566652c7fa8a"
+  },
+  "script_unchanged": true,
+  "plan": {
+    "units_per_block": 60,
+    "body_blocks": [
+      2,
+      2.5
+    ],
+    "combined_envelope_blocks": [
+      3,
+      3
+    ],
+    "module_slots": 5,
+    "plan_overlap": false,
+    "all_slots_inside_body": true
+  },
+  "scope": "2D document and concept art only"
+}
