@@ -10,7 +10,7 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-2026-11-05 最新完整包为 `Minecraft26.3-Mods-RecipeBook-local26.zip`，IC2 local26／TeaCraft 1.4.19-local.3／打包 local3 补齐 151 个配方的原料发现条件，其余八个 JAR 保持 Boring-local25 字节；独立物流 local4 另补齐 8 个，仍不自动加入完整包。直接复制全部 11 个 JAR，移出旧版，不用 CMD。当前锁定清单对应本包，旧清单在 `pack/history/mods-boring-local25.lock.json`，见[验证交付](docs/verification/recipe-discovery-local26/README.md)。本轮本地交付，旧 LAN 首页未更新。
+2026-11-05 最新完整包为 `Minecraft26.3-Mods-RecipeBook-local26.zip`，IC2 local26／TeaCraft 1.4.19-local.3／打包 local3 补齐 151 个配方的原料发现条件，其余八个 JAR 保持 Boring-local25 字节；独立物流 local4 另补齐 8 个，仍不自动加入完整包。直接复制全部 11 个 JAR，移出旧版，不用 CMD。当前锁定清单对应本包，旧清单在 `pack/history/mods-boring-local25.lock.json`，见[验证交付](docs/verification/recipe-discovery-local26/README.md)。随后按用户新授权更新[局域网首页](http://192.168.1.6:8778/)，最新完整包置顶，并提供独立物流 local4；现场完整 HTTP 下载与哈希核对见[托管记录](docs/verification/recipe-discovery-local26-lan/README.md)。
 
 普通公开配方同时维护原版配方书解锁进度。`python3 tools/recipe_discovery.py build/check` 管理缺失的原料发现资源，`./dev check` 已接入覆盖检查；保留已有规则，机器加工、隐藏与特殊动态配方按实际 RecipeType、`isSpecial` 和 display 入口判定，不因 JEI 可见就强行登记。暮色 `UncraftingRecipe` 继承了虚假的木棍 display，但类型为专用拆解配方，原版合成入口不能执行，不把它当作普通配方书遗漏。新配方类型须扩展审计并实际加载验证。此次只增加进度与版本元数据，Java 类和原配方文件字节不变。
 

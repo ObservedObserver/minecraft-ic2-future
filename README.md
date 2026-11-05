@@ -4,6 +4,8 @@
 
 最新完整十一模组包 `Minecraft26.3-Mods-RecipeBook-local26.zip` 更新 IC2 至 local26、TeaCraft 至 1.4.19-local.3、打包模组至 local3，补齐 151 个配方的材料解锁条件，获得相关材料即可在原版配方书发现。其余八个 JAR 与 Boring-local25 包相同，盾构机等累计功能保留。解压后把 `mods` 内全部 JAR 复制到实例 `mods` 文件夹，移出同模组旧版；不需要 CMD，光影单独管理。见[本次修复与验证](docs/verification/recipe-discovery-local26/README.md)。独立物流 local4 另补齐 8 个配方，仍单独交付。历史[盾构机包](docs/verification/tunnel-boring-local25/README.md)、[Packaging-local2](docs/verification/packaging-local2/README.md) 和 [local24](docs/verification/wireless-local24/README.md) 保留。后续默认优先交付完整包。
 
+局域网下载首页：[192.168.1.6:8778](http://192.168.1.6:8778/)，最新完整包置顶；现场下载核对见[托管记录](docs/verification/recipe-discovery-local26-lan/README.md)。提供下载的电脑需保持开机和局域网连接。
+
 IC2、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 
 ```text

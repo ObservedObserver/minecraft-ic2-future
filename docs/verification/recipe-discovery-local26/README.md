@@ -59,4 +59,4 @@ python3 docs/verification/recipe-discovery-local26/client-test.py
 
 完整包为 `.local/releases/Minecraft26.3-Mods-RecipeBook-local26.zip`。把其中 `mods` 内全部 11 个 JAR 复制进实例，移出同模组旧版。无需 CMD、PowerShell、附加数据包或配置。不含启动器、游戏本体或光影，保留旧存档。旧材料可重新拾取或移动以触发发现；配方书“仅显示可合成”筛选继续生效。用户说明见[使用说明](使用说明.md)。
 
-旧清单保存在 `pack/history/mods-boring-local25.lock.json`，旧包保持原样。新包仅替换 IC2、TeaCraft、打包三个 JAR，其余八个 JAR 与旧包字节一致，许可与说明随包保留。独立物流 local4 JAR 另存 `.local/releases/logistics-neoforge-26.3.0-local.4.jar`。本次仅本地交付，没有推送或更新局域网下载服务。
+旧清单保存在 `pack/history/mods-boring-local25.lock.json`，旧包保持原样。新包仅替换 IC2、TeaCraft、打包三个 JAR，其余八个 JAR 与旧包字节一致，许可与说明随包保留。独立物流 local4 JAR 另存 `.local/releases/logistics-neoforge-26.3.0-local.4.jar`。本次构建先作本地交付，没有推送；随后按用户新授权更新局域网下载服务，见[独立托管记录](../recipe-discovery-local26-lan/README.md)。

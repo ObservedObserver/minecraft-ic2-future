@@ -1,0 +1,37 @@
+{
+  "verified_at": "2026-11-05T06:49:44.437213-08:00",
+  "homepage": "http://192.168.1.6:8778/",
+  "source_commit": "5867d83a11e8c9d24fe49e035ffb1618c9c49199",
+  "listener_pid": 35428,
+  "bind_address": "192.168.1.6",
+  "port": 8778,
+  "public": ".local/packaging-lan/public",
+  "verification_client": "Serving Mac via LAN IPv4 with proxy disabled",
+  "windows_peer_tested": false,
+  "downloads": [
+    {
+      "url": "http://192.168.1.6:8778/",
+      "status": 200,
+      "bytes": 2363,
+      "latest_package_first": true
+    },
+    {
+      "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-RecipeBook-local26.zip",
+      "status": 200,
+      "bytes": 52771264,
+      "sha256": "660722ec86ed160821c87604e181f6de5ae0dad96dd2d3f788b877582ab83c37"
+    },
+    {
+      "url": "http://192.168.1.6:8778/logistics-neoforge-26.3.0-local.4.jar",
+      "status": 200,
+      "bytes": 169917,
+      "sha256": "4b4e3b7357b52b0f0d53b58850c44be3a5cc5c75b9d4b6d0f05d87b2f4a735e9"
+    },
+    {
+      "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+      "status": 200,
+      "bytes": 422,
+      "sha256": "629f4995222d92c8f59a6e2aae656ff64387200a7108d3411aff0cdd572a4f0b"
+    }
+  ]
+}
