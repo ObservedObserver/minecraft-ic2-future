@@ -16,6 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
     "ic2": ROOT / "mods/ic2",
+    "infrastructure": ROOT / "mods/infrastructure",
     "logistics": ROOT / "mods/logistics",
     "packaging": ROOT / "mods/packaging",
     "teacraft": ROOT / "mods/teacraft",
@@ -100,7 +101,7 @@ def main():
     verify.add_argument("location", type=Path, help="Historical ZIP or extracted mods directory")
     for name in ["build", "test", "gametest", "client", "gradle"]:
         item = sub.add_parser(name)
-        choices = ["ic2", "logistics", "packaging", "teacraft"] if name == "gametest" else list(PROJECTS)
+        choices = ["ic2", "infrastructure", "logistics", "packaging", "teacraft"] if name == "gametest" else list(PROJECTS)
         if name in {"build", "test"}:
             choices += ["all"]
         item.add_argument("target", choices=choices)
@@ -115,6 +116,8 @@ def main():
     targets = list(PROJECTS) if args.target == "all" else [args.target]
     extra = args.extra[1:] if args.extra[:1] == ["--"] else args.extra
     for target in targets:
+        if target == "infrastructure":
+            gradle("ic2", ["assemble"], [x for x in extra if x == "--offline"])
         if target == "validation":
             prerequisites = [":asm:classes"]
             if args.command == "test" or (args.command == "gradle" and "test" in extra):
@@ -143,7 +146,7 @@ def main():
                 if option.startswith("-Pic2TestReport="):
                     report = option.split("=", 1)[1]
             cases = list(ET.parse(PROJECTS[target] / report).getroot().iter("testcase"))
-            cases = [c for c in cases if c.get("name", "").startswith(target + ":")]
+            cases = [c for c in cases if c.get("name", "").startswith(("ic2_infrastructure" if target == "infrastructure" else target) + ":")]
             if not cases or any(c.find("failure") is not None or c.find("error") is not None for c in cases):
                 raise SystemExit(f"No passing {target} suite in the report; vanilla always_pass is insufficient.")
             print(f"Verified {len(cases)} {target} GameTests in the actual XML report.")

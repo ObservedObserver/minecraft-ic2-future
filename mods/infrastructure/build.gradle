@@ -1,0 +1,58 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = 'dev.ic2.infrastructure'
+base { archivesName = 'ic2-infrastructure' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories { mavenCentral() }
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge {
+    version = '26.3.0.83'
+    mods {
+        ic2_infrastructure { sourceSet sourceSets.main }
+        ic2_infrastructure_tests { sourceSet sourceSets.gameTest }
+    }
+    runs {
+        client { client(); loadedMods = [mods.ic2_infrastructure] }
+        server { server(); programArgument '--nogui'; loadedMods = [mods.ic2_infrastructure] }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.ic2_infrastructure, mods.ic2_infrastructure_tests]
+            programArguments.addAll '--tests', 'ic2_infrastructure:*', '--report', file('build/reports/gametest.xml').absolutePath
+        }
+        configureEach { gameDirectory = layout.projectDirectory.dir("run-${name}") }
+    }
+}
+processResources { inputs.property 'version', project.version; filesMatching('META-INF/neoforge.mods.toml') { expand version:project.version } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('gameTestJar', Jar) {
+    from sourceSets.gameTest.output
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('test-libs')
+}
+
+// The workspace helper builds this exact IC2 version first. Never include IC2 classes in this JAR.
+def ic2Properties = new Properties()
+file('../ic2/gradle.properties').withInputStream { ic2Properties.load(it) }
+dependencies {
+    implementation files("../ic2/build/libs/ic2-neoforge-${ic2Properties.mod_version}.jar")
+}
+tasks.register('runtimeManifest') {
+    doLast {
+        file('build/runtime.json').text = groovy.json.JsonOutput.toJson([
+            classpath: sourceSets.main.runtimeClasspath.files.collect { it.absolutePath }
+        ])
+    }
+}
+tasks.named('jar', Jar) {
+    from('LICENSE')
+    from('NOTICE.md')
+}

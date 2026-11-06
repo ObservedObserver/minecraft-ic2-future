@@ -90,7 +90,6 @@ public final class Ic2GameTests {
     NativeEntityHookGameTests.class,
     NativeBlockHookGameTests.class,
     UpgradeGameTests.class,
-    BoringMachineGameTests.class,
     WirelessPowerGameTests.class,
     WirelessPairingGameTests.class,
     WirelessLoadingGameTests.class,

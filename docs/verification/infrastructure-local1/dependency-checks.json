@@ -1,0 +1,34 @@
+{
+  "addon": {
+    "passed": 71,
+    "exit": 0
+  },
+  "missing-ic2": {
+    "rejected": true,
+    "exit": 1,
+    "evidence": [
+      "[21:31:15] [main/ERROR] [ne.ne.fm.lo.FMLLoader/]: Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "Currently, ic2 is not installed",
+      "\t- Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "\t  Currently, ic2 is not installed",
+      "\t- Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "\t  Currently, ic2 is not installed",
+      "\t- Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "\t  Currently, ic2 is not installed"
+    ]
+  },
+  "old-ic2": {
+    "rejected": true,
+    "exit": 1,
+    "evidence": [
+      "[21:31:16] [main/ERROR] [ne.ne.fm.lo.FMLLoader/]: Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "Currently, ic2 is 26.3.0-local.28",
+      "\t- Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "\t  Currently, ic2 is 26.3.0-local.28",
+      "\t- Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "\t  Currently, ic2 is 26.3.0-local.28",
+      "\t- Mod ic2_infrastructure requires ic2 26.3.0-local.29 or above, and below 26.4",
+      "\t  Currently, ic2 is 26.3.0-local.28"
+    ]
+  }
+}

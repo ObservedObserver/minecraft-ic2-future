@@ -13,6 +13,8 @@
 ```sh
 ./dev check
 ./dev build ic2
+./dev build infrastructure
+./dev gametest infrastructure
 ./dev build twilightforest
 ./dev test ic2
 ./dev test twilightforest
@@ -26,7 +28,7 @@
 ./dev gametest packaging
 ```
 
-`build all` 按顺序组装 IC2、物流、打包、茶工艺、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
+`build all` 按顺序组装 IC2、IC2 Infrastructure、物流、打包、茶工艺、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
 
 `test all` 按顺序运行各工程的 JUnit 任务，打包与茶工艺当前没有 JUnit 用例，其交互回归使用 GameTests。独立验证工程先构建暮色森林的 ASM 类并执行 `runClientData`，再加载真实迁移代码，检查数据生成输出与随包资源一致；不依赖旧任务目录残留的生成文件。
 
@@ -87,3 +89,9 @@ git log --oneline -- mods/ic2
 `./dev build teacraft` 完整编译 TeaCraft 本地维护版；`./dev gametest teacraft` 加载独立 `src/gameTest` 测试模组并检查 `teacraft:*` XML 报告；`./dev client teacraft` 启动隔离开发客户端。生产 JAR 不含该测试源码集。来源、许可和安装方式见 [TeaCraft 说明](../mods/teacraft/README.md)。
 
 持续向 TeaCraft 作者报告问题和提交 PR 时，使用独立上游仓库与每个修复自己的工作树，见 [上游贡献流程](upstream/teacraft/README.md)。整合包首次源码导入提交不直接提交给作者；通用修复验证后按补丁同步回本目录。
+
+## IC2 基建工业扩展
+
+`mods/infrastructure` 为独立的 IC2 Infrastructure 工程，模组 ID 为 `ic2_infrastructure`。`./dev build/gametest/client infrastructure` 会先构建 IC2，然后引用其当前版本 JAR；扩展不内嵌 IC2，IC2 不反向引用扩展。`gametest infrastructure` 必须检查 `ic2_infrastructure:*` 报告，测试源码集不进入生产 JAR。
+
+盾构机模型和贴图源已移至 `mods/infrastructure/art/tunnel-boring`，原有两个美术生成命令不变。普通配方发现工具也覆盖该工程。拆分后的 IC2 单独回归与扩展回归分别执行；旧内置盾构机不迁移，但 IC2 其他注册与数据必须保留。

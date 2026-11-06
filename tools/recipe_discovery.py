@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODS = ("ic2", "twilightforest", "teacraft", "packaging", "logistics")
+MODS = ("infrastructure", "ic2", "twilightforest", "teacraft", "packaging", "logistics")
 BOOK_TYPES = {
     "minecraft:crafting_shaped", "minecraft:crafting_shapeless",
     "minecraft:smelting", "minecraft:blasting", "minecraft:smoking",

@@ -7,7 +7,7 @@
 
 当前概念美术、尺寸示意、模块试装与基础配方提案见 [HTML 策划稿 v2.2](tunnel-boring-art/v2/index.html)，可单文件离线打开；[资产与构建说明](tunnel-boring-art/v2/README.md)记录提示词和维护方法。v1 的大车身和精细外挂方案已被用户纠正，仅保留作历史资料。v2.1 插盒外壳已获认可，v2.2 装车布局与具体配方待评审，不代表游戏功能已实现。
 
-2026-11-05 按用户授权进入实际建模。用户否定 model-v1 还原度后，完成 model-v2 四轮严格迭代，两位独立评审分别复核整车与六款插盒，最终均通过。[Web Preview](tunnel-boring-art/model-preview/index.html) 可旋转整机、单看插盒并对照原稿、替换后位模块；[模型与导出](../../mods/ic2/art/tunnel-boring/README.md)包含 Blockbench、PNG 与 Java 模型层。车身含模块为 3×2.5625 格，基础前端加入后为 3×3.0625 格；前端宽 2.625、高 1.8125 格，开挖断面仍待实现。最终 Blockbench 实际导入零警告/错误，未编译 Java 层或加载游戏。见[逐轮评审和验证](../verification/tunnel-boring-model-v2/README.md)。
+2026-11-05 按用户授权进入实际建模。用户否定 model-v1 还原度后，完成 model-v2 四轮严格迭代，两位独立评审分别复核整车与六款插盒，最终均通过。[Web Preview](tunnel-boring-art/model-preview/index.html) 可旋转整机、单看插盒并对照原稿、替换后位模块；[模型与导出](../../mods/infrastructure/art/tunnel-boring/README.md)包含 Blockbench、PNG 与 Java 模型层。车身含模块为 3×2.5625 格，基础前端加入后为 3×3.0625 格；前端宽 2.625、高 1.8125 格，开挖断面仍待实现。最终 Blockbench 实际导入零警告/错误，未编译 Java 层或加载游戏。见[逐轮评审和验证](../verification/tunnel-boring-model-v2/README.md)。
 
 2026-11-05 用户进一步明确：**3×3、4×4、5×5 盾头必须分别具有实际对应宽高**，不能只把该数值标成开挖覆盖范围。当前 [model-v3 预览](tunnel-boring-art/model-preview/index.html) 已提供三档真实模型及规格切换，分别为 48×48、64×64、80×80 模型单位；车身保持 3×2.5625 格。以此取代上段 model-v2 的矮盾头尺寸。三档共用接口、预览底边对齐并横向居中，保留大盾头遮挡。模型尺寸已落实，实际采矿与更换功能仍未实现；4×4 世界格点对齐与驾驶视角需在实装时验证。见[本轮验证](../verification/tunnel-boring-head-sizes/README.md)。
 

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IRI",
+    "EGE",
+    "IMI"
+  ],
+  "key": {
+    "E": "ic2:circuit",
+    "G": "ic2:generator",
+    "I": "ic2:iron_plate",
+    "M": "ic2:electric_motor",
+    "R": "ic2:rubber"
+  },
+  "result": {
+    "id": "ic2_infrastructure:boring_generator",
+    "count": 1
+  }
+}

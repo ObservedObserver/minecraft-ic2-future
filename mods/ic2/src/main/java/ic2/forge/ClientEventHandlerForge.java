@@ -50,7 +50,6 @@ public final class ClientEventHandlerForge {
     if (player != null && !net.minecraft.client.Minecraft.getInstance().isPaused()) {
       ic2.compat.InventoryCompat.tickClient(player);
     }
-    ic2.core.entity.boring.client.BoringClient.tick();
     DeferredSoundOps.flush();
   }
 

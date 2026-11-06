@@ -10,6 +10,8 @@
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
+当前开发已将盾构机拆分为 **IC2 Infrastructure**，工程 `mods/infrastructure`，模组 ID `ic2_infrastructure`，IC2 local29 + 扩展 local1。用户明确接受旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 注册、数据和普通已铺管壁必须保留。扩展为可选安装，但安装时客户端与服务端都依赖新版 IC2。所有后续基建载具在该扩展中开发，不再向 IC2 本体加入盾构机入口。美术源现为 `mods/infrastructure/art/tunnel-boring`，生成命令不变，冻结几何与像素不改。`./dev build/gametest/client infrastructure` 先构建 IC2；独立测试源集不进生产 JAR。玩法继续保留下文 local28 约束。见[说明](mods/infrastructure/README.md)与[拆分验证](docs/verification/infrastructure-local1/README.md)。
+
 2026-11-05 最新完整包为 `Minecraft26.3-Mods-Boring-local28.zip`，IC2 local28 增加三 Tab、独立扩容仓库和有人自动驾驶，其余十个 JAR 保持 local27 字节。完整 11 个 JAR 直接复制，旧版移出，无 CMD。721 全量、70 最终 JAR 专项、12 JUnit、实际十一模组 UI／输入／旧车升级／170 槽与半程保存重启，以及完整 HTTP 下载校验见[local28 验证交付](docs/verification/boring-storage-local28/README.md)。当前锁对应本包，旧锁为 `pack/history/mods-boring-local27.lock.json`；[LAN 首页](http://192.168.1.6:8778/)已置顶 local28。
 
 此前完整包为 `Minecraft26.3-Mods-Boring-local27.zip`，IC2 local27 增加完整管壁建材、递增盾头耐久、碳板七格盾头、真实连续行走和三档速度／耗电／磨损。其余十个 JAR 保持 local26 字节，独立物流仍单独交付。直接复制全部 11 个 JAR，移出旧版，不用 CMD。当前锁对应本包，旧锁为 `pack/history/mods-recipebook-local26.lock.json`；验证与局域网 HTTP 交付见[local27 记录](docs/verification/boring-lining-local27/README.md)，[下载首页](http://192.168.1.6:8778/)完整包置顶。

@@ -20,7 +20,6 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.sound.SoundEngineLoadEvent;
 
 public final class ClientModEventHandlerForge {
-  @SubscribeEvent public void boringKeys(RegisterKeyMappingsEvent event) { event.register(ic2.core.entity.boring.client.BoringClient.MENU); event.register(ic2.core.entity.boring.client.BoringClient.AUTOMATIC); }
   @SubscribeEvent
   public void onClientPayloads(
       net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent event) {

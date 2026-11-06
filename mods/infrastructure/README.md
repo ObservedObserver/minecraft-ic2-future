@@ -1,0 +1,41 @@
+# IC2 Infrastructure
+
+可选安装的 IC2 基建工业扩展，首个载具为模块化盾构机。后续工程载具在此项目中扩展。当前版本 `26.3.0-local.1`，依赖本仓库维护的 IC2 Refactored `26.3.0-local.29`，运行环境为 Minecraft 26.3、NeoForge 26.3.0.83、Java 25。
+
+## 安装与存档
+
+同时安装新版 IC2 和 `ic2-infrastructure-26.3.0-local.1.jar`。不想使用基建载具时，可以省略扩展 JAR，IC2 可独立运行。多人游戏的服务端与客户端均须安装扩展。缺少 IC2 或仍使用内置盾构机的 local28 时，加载器会提示依赖不满足。
+
+本次按用户确认不做旧盾构机迁移。旧 `ic2:boring_*` 物品、车辆及车内库存不会转换到新扩展；IC2 其他物品、机器与数据不改名、不迁移。已有普通方块管壁保留。需要保留旧车内的 IC2 电池、钻头、矿物或建材时，先用旧版本取出。以后卸载扩展也会移除扩展的车辆、模块及车内物资。
+
+本轮将盾构机注册到 `ic2_infrastructure` 命名空间，具有独立的创造模式分类、配方、中文／英文文本、按键、网络、实体、菜单及配置。没有把 IC2 本体打进扩展 JAR，也不要求 IC2 反向依赖扩展。
+
+## 玩法
+
+完整沿用原 local28 玩法，见[盾构机使用与实现](../../docs/design/tunnel-boring-implementation.md)。车身保持原尺寸，盾头支持 3／4／5／7 格；电池、电钻仍使用 IC2 物品。保留独立货仓和管壁材料仓、三档速度、盾头耐久、补壁及有人自动驾驶。
+
+潜行右击装配，右击驾驶。W 前进，S 取消自动并倒车，F7 切换自动驾驶，F8 停车装配。自动驾驶必须有所有者在座，界面、失焦、下车或施工失败后关闭，补料不会自行重启。不常载、不寻路。
+
+试玩数值位于 `config/ic2_infrastructure-local.toml` 的 `balance.boringMachine`，修改后重启。旧 IC2 配置中的盾构机自定义值不自动复制；默认数值与 local28 相同。
+
+## 开发
+
+```sh
+./dev build infrastructure -- --offline
+./dev gametest infrastructure -- --offline
+./dev client infrastructure
+python3 tools/tunnel_boring_assets.py check
+python3 tools/tunnel_boring_runtime_assets.py check
+python3 tools/recipe_discovery.py check
+```
+
+首次构建移除 `--offline`。`./dev` 先构建当前 IC2，再以该精确版本的 JAR 作为依赖构建扩展。独立 Gradle 工程直接构建前，须先执行 `./dev build ic2`；不要随意引用旧版缓存 JAR。
+
+- `src/main/java/dev/ic2/infrastructure`：模组注册、配置及载具实现。
+- `src/gameTest`：独立测试模组，不进入生产 JAR。
+- `art/tunnel-boring`：定稿建模源；生成器输出本模组运行资源。
+- `build/libs/ic2-infrastructure-<version>.jar`：生产 JAR。
+
+新增载具拥有自己的实体、配方与资源，公共注册和配置放在模组根包；不提前增加尚无实际用途的通用载具框架。依赖 IC2 的现有电力 API、物品及燃料行为，当前只承诺本仓库维护版本兼容。
+
+拆分验证、产物和存档边界见[验证记录](../../docs/verification/infrastructure-local1/README.md)。来源和许可见 [NOTICE](NOTICE.md) 与 [LICENSE](LICENSE)。

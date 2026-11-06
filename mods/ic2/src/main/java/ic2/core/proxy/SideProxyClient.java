@@ -97,7 +97,6 @@ public final class SideProxyClient implements SideProxy {
 
   @Override
   public void preInit() {
-    envProxy.registerScreen(Ic2ScreenHandlers.BORING_MACHINE, ic2.core.entity.boring.client.BoringScreen::new);
     envProxy.registerScreen(Ic2ScreenHandlers.DYNAMIC_BE, DynamicGui::create);
     envProxy.registerScreen(Ic2ScreenHandlers.DYNAMIC_ITEM, DynamicGui::create);
     envProxy.registerScreen(
@@ -171,7 +170,6 @@ public final class SideProxyClient implements SideProxy {
     this.registerRotorProvider(Ic2BlockEntities.WATER_KINETIC_GENERATOR);
     this.registerRotorProvider(Ic2BlockEntities.WIND_GENERATOR);
     this.registerRotorProvider(Ic2BlockEntities.WATER_GENERATOR);
-    envProxy.registerEntityRenderer(Ic2Entities.BORING_MACHINE, ic2.core.entity.boring.client.BoringRenderer::new);
     envProxy.registerEntityRenderer(Ic2Entities.ITNT, ExplosiveBlockRenderer::new);
     envProxy.registerEntityRenderer(Ic2Entities.NUKE, ExplosiveBlockRenderer::new);
     envProxy.registerEntityRenderer(Ic2Entities.LASER_BULLET, LaserBulletEntityRenderer::new);

@@ -1,5 +1,10 @@
 # 已知问题与验证边界
 
+## IC2 Infrastructure local1 拆分边界
+
+盾构机已独立为 IC2 Infrastructure，依赖 IC2 local29。按用户确认不迁移旧 `ic2:boring_*` 车辆、物品及车内物资，旧版本取出需要保留的电池／钻头／材料后再升级。其他 IC2 注册与普通已铺管壁保持；旧世界单独 IC2、加扩展及卸扩展加载已实测，见[验证](verification/infrastructure-local1/README.md)。旧盾构自定义配置不自动复制，新配置为 `ic2_infrastructure-local.toml`。本轮 651 本体、71 扩展最终 JAR、12 JUnit 和十二模组 UI／保存重启通过。Windows、光影和多人长期压力未验；下文 local28 的“旧车可升级”仅指拆分前的历史升级。
+
+
 ## 盾构机 local28 验证边界
 
 三 Tab、独立扩容仓库及有人自动驾驶已实现，721 全量／70 最终 JAR 专项／12 JUnit 和十一模组客户端旧版升级、真实界面与半程 JVM 重启通过，见[本轮记录](verification/boring-storage-local28/README.md)。Windows 原生、启用光影、多人长期运行及异常崩溃原子保存未实测；没有潜影盒自动打包。旧车可正常升级，但新增仓储槽不能回退给不认识这些槽位的旧版 JAR。

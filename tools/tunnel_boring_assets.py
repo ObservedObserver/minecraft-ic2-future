@@ -3,7 +3,7 @@
 import argparse, base64, hashlib, itertools, json, math, struct, uuid, zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-ART=ROOT/'mods/ic2/art/tunnel-boring'
+ART=ROOT/'mods/infrastructure/art/tunnel-boring'
 PREVIEW=ROOT/'docs/design/tunnel-boring-art/model-preview'
 PALETTE={
  'ivory':'d7c9af','ivory_light':'eee2c9','ivory_shadow':'b9ab94','gold':'dbaa28','gold_light':'f2c64a',

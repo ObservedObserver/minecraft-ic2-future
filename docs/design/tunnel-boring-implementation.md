@@ -1,6 +1,8 @@
 # 盾构机使用与实现
 
-IC2 `26.3.0-local.28`。保留 model-v3、四款盾头、耐久、三档速度及连续行走，增加三个 Tab、独立扩容仓库和有人驾驶时的自动前进。数值为可调整的试玩默认值。本页描述实际实现；早期策划中的设想不自动成为已实现能力。
+IC2 Infrastructure `26.3.0-local.1`，依赖 IC2 `26.3.0-local.29`。保留 model-v3、四款盾头、耐久、三档速度及连续行走，增加三个 Tab、独立扩容仓库和有人驾驶时的自动前进。数值为可调整的试玩默认值。本页描述实际实现；早期策划中的设想不自动成为已实现能力。
+
+安装与旧存档处理见[扩展说明](../../mods/infrastructure/README.md)。IC2 其他物品和机器保留原注册，普通管壁方块不受影响。
 
 ## 装配和操作
 
@@ -93,16 +95,16 @@ IC2 `26.3.0-local.28`。保留 model-v3、四款盾头、耐久、三档速度�
 | 发电 | 10 EU/t，燃料持续时间沿用燃料燃烧 tick |
 | 车载缓冲 | 65,536 EU |
 
-上述各项施工费与移动费合计后，再乘档位 EU 倍率。速度、EU 和额外磨损倍率分别在 `balance.boringMachine.normal/fast/turbo` 配置，重启生效。电池决定供电吞吐，钻头决定基准行走时间；大断面消耗更多、速度更慢。不另外扣钻头内部电量。停机不放电、不烧燃料；底盘拆回保留缓冲和未用完的燃烧时间，已完成的施工不回退。当前不收集经验球。
+配置文件为 `config/ic2_infrastructure-local.toml`。上述各项施工费与移动费合计后，再乘档位 EU 倍率。速度、EU 和额外磨损倍率分别在 `balance.boringMachine.normal/fast/turbo` 配置，重启生效。电池决定供电吞吐，钻头决定基准行走时间；大断面消耗更多、速度更慢。不另外扣钻头内部电量。停机不放电、不烧燃料；底盘拆回保留缓冲和未用完的燃烧时间，已完成的施工不回退。当前不收集经验球。
 
-十一种合成配方在 JEI／工作台可用，均有原版配方书原料发现条件；底盘保持空车。生产 JSON 由 `python3 tools/tunnel_boring_runtime_assets.py build/check` 管理，精确材料与数量以 `mods/ic2/src/main/resources/data/ic2/recipe/boring_*.json` 为准。
+十一种合成配方在 JEI／工作台可用，均有原版配方书原料发现条件；底盘保持空车。生产 JSON 由 `python3 tools/tunnel_boring_runtime_assets.py build/check` 管理，精确材料与数量以 `mods/infrastructure/src/main/resources/data/ic2_infrastructure/recipe/boring_*.json` 为准。
 
 ## 维护约束
 
 实体保存所有权、整数锚点、朝向、170 槽物品及耐久等组件、独立材料选择、缓冲 EU、燃料余时、管壁模式、所选档位、已付费步骤的起终点／锁定档位／时长／小数进度和待结算掉落；驾驶命令不保存，重载后停在原处。只允许相邻正向或反向目标，拒绝异常存档中的任意长距离终点。满仓失败的时运掉落缓存不会因倒车、转向或正常保存重启重抽。
 
-local28 保留旧槽 0 至 35 的编号，货仓扩至 9 至 116，旧建材槽 7 作为第一格备料，其余 53 格为 117 至 169。槽号用整数保存。旧存档首次载入时，以旧槽 7 建材建立选择，并把旧货仓内同组件的建材迁入备料仓；容量不够的部分留在货仓。新版写入 StorageVersion=2，不重复迁移。正常升级不会删除旧物品。不要把新版扩容后的存档降回旧 JAR，旧版不认识新增槽位。
+车辆内部仍沿用 local28 的库存格式。local28 保留旧槽 0 至 35 的编号，货仓扩至 9 至 116，旧建材槽 7 作为第一格备料，其余 53 格为 117 至 169。槽号用整数保存。旧存档首次载入时，以旧槽 7 建材建立选择，并把旧货仓内同组件的建材迁入备料仓；容量不够的部分留在货仓。新版写入 StorageVersion=2，不重复迁移。这段是车辆内部格式兼容，不代表从 IC2 本体迁移。拆分后旧 `ic2:boring_*` 物品、实体及车内物资不转换，新 ID 为 `ic2_infrastructure:boring_*`。不要把新版扩容后的存档降回旧 JAR，旧版不认识新增槽位。
 
 每步先验证全部位置、权限、资源和掉落容量，发送真实 NeoForge 破坏／放置事件，再复核；掉落求值后再次核对完整库存、世界依赖和施工格占位，避免可重入回调覆盖外部变化。地形写入失败回退已经写入的格子。正常完成才扣物资／EU、移动并通知邻块。
 
-不承诺任意第三方回调、副作用方块、多人长期压力或异常崩溃时跨区块原子保存。本轮验收见[local28 验证](../verification/boring-storage-local28/README.md)。连续行走与盾头历史验收见[local27 验证](../verification/boring-lining-local27/README.md)，[local25 首版记录](../verification/tunnel-boring-local25/README.md)保留历史。
+不承诺任意第三方回调、副作用方块、多人长期压力或异常崩溃时跨区块原子保存。拆分与可选安装验收见[扩展验证](../verification/infrastructure-local1/README.md)，原 local28 玩法验收见[local28 验证](../verification/boring-storage-local28/README.md)。连续行走与盾头历史验收见[local27 验证](../verification/boring-lining-local27/README.md)，[local25 首版记录](../verification/tunnel-boring-local25/README.md)保留历史。

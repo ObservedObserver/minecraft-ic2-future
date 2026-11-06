@@ -10,7 +10,6 @@ public final class Ic2Network {
   private Ic2Network() {}
 
   public static void register(RegisterPayloadHandlersEvent event) {
-    event.registrar("1").playToServer(ic2.core.entity.boring.BoringInput.TYPE,ic2.core.entity.boring.BoringInput.CODEC,ic2.core.entity.boring.BoringInput::handle);
     event
         .registrar("1")
         .optional()

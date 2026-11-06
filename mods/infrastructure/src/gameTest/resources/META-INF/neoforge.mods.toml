@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="AGPL-3.0-only"
+[[mods]]
+modId="ic2_infrastructure_tests"
+version="1.0.0"
+displayName="IC2 Infrastructure tests"
+[[dependencies.ic2_infrastructure_tests]]
+modId="ic2_infrastructure"
+type="required"
+versionRange="[26.3.0-local.1,)"
+ordering="AFTER"
+side="BOTH"
