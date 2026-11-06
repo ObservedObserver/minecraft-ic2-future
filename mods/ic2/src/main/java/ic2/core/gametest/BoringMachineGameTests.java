@@ -53,6 +53,11 @@ public final class BoringMachineGameTests {
     return new Rig(m, p);
   }
 
+  private static void material(Rig r, ItemStack stack) {
+    r.m.inventory.setItem(MATERIAL, stack);
+    r.m.selectMaterial(stack);
+  }
+
   private static void layer(Rig r, Block block, int d) {
     int n = r.m.headSize(), lo = -(n - 1) / 2;
     for (int x = lo; x < lo + n; x++)
@@ -276,7 +281,7 @@ public final class BoringMachineGameTests {
 
   private static int count(BoringMachineEntity m, Item item) {
     int total = 0;
-    for (int i = CARGO; i < SIZE; i++)
+    for (int i = CARGO; i < CARGO_LIMIT; i++)
       if (m.inventory.getItem(i).is(item)) total += m.inventory.getItem(i).getCount();
     return total;
   }
@@ -334,7 +339,7 @@ public final class BoringMachineGameTests {
   public static void fullCargoChangesNothing(GameTestHelper h) {
     var r = rig(h, 3);
     layer(r, Blocks.DIAMOND_ORE, 3);
-    for (int i = CARGO; i < SIZE; i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
+    for (int i = CARGO; i < CARGO_LIMIT; i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
     double eu = r.m.energy;
     h.assertTrue(!advance(r), "full cargo");
     h.assertTrue(r.m.energy == eu, "no energy spent");
@@ -435,7 +440,7 @@ public final class BoringMachineGameTests {
     r.m.inventory.setItem(WATER, new ItemStack(Ic2Items.BORING_WATER));
     r.m.inventory.setItem(COOLING, new ItemStack(Ic2Items.BORING_COOLING));
     r.m.inventory.setItem(LINING, new ItemStack(Ic2Items.BORING_LINING));
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 64));
+    material(r, new ItemStack(Items.STONE_BRICKS, 64));
   }
 
   @GameTest(template = ROOM)
@@ -443,7 +448,7 @@ public final class BoringMachineGameTests {
     var r = rig(h, 3);
     environmental(r);
     r.m.liningMode = 2;
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.BRICKS, 64));
+    material(r, new ItemStack(Items.BRICKS, 64));
     for (int x = -2; x <= 2; x++)
       for (int y = -1; y <= 3; y++)
         h.getLevel().setBlock(r.m.cell(x, y, 3), Blocks.DEEPSLATE.defaultBlockState(), 2 | 16);
@@ -478,7 +483,7 @@ public final class BoringMachineGameTests {
         Blocks.GLASS, Blocks.STONE_BRICKS}) {
       var r = rig(h, 3);
       fullLiningTerrain(r);
-      r.m.inventory.setItem(MATERIAL, new ItemStack(block, 64));
+      material(r, new ItemStack(block, 64));
       var wall = r.m.cell(-2, 1, 3);
       h.assertTrue(advance(r), "full-block material " + block + ": " + r.m.status());
       h.assertTrue(h.getLevel().getBlockState(wall).is(block), "selected block actually placed");
@@ -499,7 +504,7 @@ public final class BoringMachineGameTests {
       var r = rig(h, 3);
       fullLiningTerrain(r);
       int initial = Math.min(64, new ItemStack(block).getMaxStackSize());
-      r.m.inventory.setItem(MATERIAL, new ItemStack(block, initial));
+      material(r, new ItemStack(block, initial));
       var start = r.m.anchor();
       var wall = r.m.cell(-2, 1, 3);
       h.assertTrue(!advance(r), "unsafe material rejected " + block);
@@ -519,10 +524,10 @@ public final class BoringMachineGameTests {
   public static void liningEmptyAndShortMaterialsHaveShortageReason(GameTestHelper h) {
     var r = rig(h, 3);
     fullLiningTerrain(r);
-    r.m.inventory.setItem(MATERIAL, ItemStack.EMPTY);
+    material(r, ItemStack.EMPTY);
     h.assertTrue(!advance(r), "empty material rejected");
     h.assertTrue(r.m.status().equals("material"), "empty material is shortage");
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 15));
+    material(r, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 15));
     h.assertTrue(!advance(r), "one missing material blocks entire step");
     h.assertTrue(r.m.status().equals("material"), "valid concrete is shortage, not unsuitable");
     h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 15, "no partial consumption");
@@ -532,14 +537,14 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
-  public static void newLiningRefillsOnlyMatchingCargo(GameTestHelper h) {
+  public static void liningConsumesOnlyMatchingDedicatedSupply(GameTestHelper h) {
     var r = rig(h, 3);
     fullLiningTerrain(r);
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 1));
-    r.m.inventory.setItem(CARGO, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 64));
+    material(r, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 1));
+    r.m.inventory.setItem(SUPPLY, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 64));
     r.m.inventory.setItem(CARGO + 1, new ItemStack(Items.BRICKS, 7));
-    h.assertTrue(advance(r), "concrete refills from cargo");
-    h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 49, "65 input minus 16 placed");
+    h.assertTrue(advance(r), "concrete consumes dedicated supply");
+    h.assertValueEqual(r.m.materialCount(), 49, "65 input minus 16 placed");
     h.assertValueEqual(count(r.m, Items.CONCRETE.pick(DyeColor.RED)), 0, "remaining concrete moved into selection");
     h.assertValueEqual(count(r.m, Items.BRICKS), 7, "other materials not consumed");
     r.m.discard();
@@ -550,7 +555,7 @@ public final class BoringMachineGameTests {
   public static void concreteLiningSealsSeaAfterFluidTicks(GameTestHelper h) {
     var r = rig(h, 3);
     environmental(r);
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 64));
+    material(r, new ItemStack(Items.CONCRETE.pick(DyeColor.RED), 64));
     for (int d = 3; d <= 5; d++)
       for (int x = -3; x <= 3; x++)
         for (int y = 0; y < 5; y++)
@@ -630,7 +635,7 @@ public final class BoringMachineGameTests {
   public static void missingMaterialsDoesNotOpenSea(GameTestHelper h) {
     var r = rig(h, 3);
     environmental(r);
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 1));
+    material(r, new ItemStack(Items.STONE_BRICKS, 1));
     layer(r, Blocks.WATER, 3);
     h.assertTrue(!advance(r), "missing material");
     h.assertTrue(
@@ -688,9 +693,9 @@ public final class BoringMachineGameTests {
   public static void cargoModuleCannotBeRemovedWithOverflow(GameTestHelper h) {
     var r = rig(h, 3);
     r.p.stopRiding();
-    r.m.inventory.setItem(30, new ItemStack(Items.DIAMOND));
+    r.m.inventory.setItem(CARGO + 54, new ItemStack(Items.DIAMOND));
     h.assertTrue(!r.m.canChange(REAR, ItemStack.EMPTY), "occupied extension cannot be hidden");
-    r.m.inventory.setItem(30, ItemStack.EMPTY);
+    r.m.inventory.setItem(CARGO + 54, ItemStack.EMPTY);
     h.assertTrue(r.m.canChange(REAR, ItemStack.EMPTY), "empty extension removable");
     r.m.discard();
     h.succeed();
@@ -748,15 +753,15 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
-  public static void supplyCanUseMatchingMaterialFromCargo(GameTestHelper h) {
+  public static void supplyCanConsumeMultipleDedicatedSlots(GameTestHelper h) {
     var r = rig(h, 5);
     environmental(r);
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 1));
-    r.m.inventory.setItem(9, new ItemStack(Items.STONE_BRICKS, 64));
+    material(r, new ItemStack(Items.STONE_BRICKS, 1));
+    r.m.inventory.setItem(SUPPLY, new ItemStack(Items.STONE_BRICKS, 64));
     layer(r, Blocks.WATER, 3);
     h.assertTrue(advance(r), "cargo material supply: " + r.m.status());
     h.assertTrue(
-        count(r.m, Items.STONE_BRICKS) + r.m.inventory.getItem(MATERIAL).getCount() < 65,
+        r.m.materialCount() < 65,
         "cargo materials consumed");
     r.m.discard();
     h.succeed();
@@ -852,7 +857,7 @@ public final class BoringMachineGameTests {
     var r = rig(h, 3);
     r.m.inventory.setItem(DRILL, new ItemStack(Ic2Items.IRIDIUM_DRILL));
     layer(r, Blocks.DIAMOND_ORE, 3);
-    for (int i = CARGO; i < SIZE; i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
+    for (int i = CARGO; i < CARGO_LIMIT; i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
     h.assertTrue(!advance(r), "full cargo caches a roll");
     var out =
         TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess());
@@ -897,7 +902,7 @@ public final class BoringMachineGameTests {
     var start = r.m.anchor();
     Consumer<net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent> listener =
         e -> {
-          if (e.getEntity() == r.p) r.m.inventory.setItem(MATERIAL, ItemStack.EMPTY);
+          if (e.getEntity() == r.p) material(r, ItemStack.EMPTY);
         };
     NeoForge.EVENT_BUS.addListener(listener);
     try {
@@ -953,9 +958,9 @@ public final class BoringMachineGameTests {
   public static void continuousSeaStepsRefillSupplySelection(GameTestHelper h) {
     var r = rig(h, 3);
     environmental(r);
-    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 14));
-    r.m.inventory.setItem(9, new ItemStack(Items.STONE_BRICKS, 64));
-    r.m.inventory.setItem(10, new ItemStack(Items.STONE_BRICKS, 64));
+    material(r, new ItemStack(Items.STONE_BRICKS, 14));
+    r.m.inventory.setItem(SUPPLY, new ItemStack(Items.STONE_BRICKS, 64));
+    r.m.inventory.setItem(SUPPLY + 1, new ItemStack(Items.STONE_BRICKS, 64));
     for (int d = 3; d <= 8; d++)
       for (int x = -2; x <= 2; x++)
         for (int y = 0; y <= 3; y++)
@@ -964,7 +969,7 @@ public final class BoringMachineGameTests {
     for (int i = 0; i < 4; i++)
       h.assertTrue(advance(r), "continuous sea step " + i + ": " + r.m.status());
     h.assertTrue(r.m.anchor().equals(start.north(4)), "four consecutive sea steps");
-    h.assertTrue(!r.m.inventory.getItem(MATERIAL).isEmpty(), "selection refilled");
+    h.assertTrue(!r.m.liningMaterial().isEmpty(), "selection persists independently of empty first slot");
     r.m.discard();
     h.succeed();
   }
@@ -1027,4 +1032,256 @@ public final class BoringMachineGameTests {
     }
     h.succeed();
   }
+  @GameTest(template = ROOM)
+  public static void independentStorageHasPromisedCapacities(GameTestHelper h) {
+    var r = rig(h, 3); r.p.stopRiding();
+    h.assertValueEqual(r.m.cargoEnd() - CARGO, 108, "extended cargo");
+    r.m.inventory.setItem(REAR, new ItemStack(Ic2Items.BORING_GENERATOR));
+    h.assertValueEqual(r.m.cargoEnd() - CARGO, 54, "generator retains base cargo");
+    h.assertValueEqual(r.m.supplyCapacity(), 0, "no installed lining module");
+    r.m.inventory.setItem(LINING, new ItemStack(Ic2Items.BORING_LINING));
+    h.assertValueEqual(r.m.supplyCapacity(), 27, "ordinary supply");
+    r.m.inventory.setItem(LINING, new ItemStack(Ic2Items.BORING_LINING_ADVANCED));
+    h.assertValueEqual(r.m.supplyCapacity(), 54, "advanced supply");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void cargoDoesNotSubstituteForIndependentLiningStock(GameTestHelper h) {
+    var r = rig(h, 3); fullLiningTerrain(r);
+    material(r, new ItemStack(Items.BRICKS, 15));
+    r.m.inventory.setItem(CARGO, new ItemStack(Items.BRICKS, 64));
+    h.assertTrue(!advance(r) && r.m.status().equals("material"), "dedicated supply is one short");
+    h.assertValueEqual(r.m.inventory.getItem(CARGO).getCount(), 64, "cargo stock untouched");
+    h.assertValueEqual(r.m.materialCount(), 15, "supply rollback");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void materialChoiceSurvivesDepletionAndRefill(GameTestHelper h) {
+    var r = rig(h, 3); fullLiningTerrain(r); material(r, new ItemStack(Items.BRICKS, 16));
+    h.assertTrue(advance(r), "exactly one lining ring");
+    h.assertValueEqual(r.m.materialCount(), 0, "all physical bricks consumed");
+    h.assertTrue(r.m.liningMaterial().is(Items.BRICKS), "empty stock retains sample");
+    r.m.inventory.setItem(SUPPLY + 10, new ItemStack(Items.BRICKS, 45));
+    h.assertValueEqual(r.m.materialCount(), 45, "refill anywhere in supply is recognized");
+    h.assertTrue(r.m.inventory.getItem(MATERIAL).isEmpty(), "no fabricated real selection item");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void liningDowngradeAndRemovalProtectAllStoredItems(GameTestHelper h) {
+    var r = rig(h, 3); r.p.stopRiding();
+    r.m.inventory.setItem(LINING, new ItemStack(Ic2Items.BORING_LINING_ADVANCED));
+    r.m.inventory.setItem(supplySlot(53), new ItemStack(Items.BRICKS, 12));
+    h.assertTrue(!r.m.canChange(LINING, new ItemStack(Ic2Items.BORING_LINING)), "last advanced slot prevents downgrade");
+    h.assertTrue(!r.m.canChange(LINING, ItemStack.EMPTY), "cannot hide stored supply");
+    r.m.inventory.setItem(supplySlot(53), ItemStack.EMPTY);
+    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.BRICKS, 3));
+    h.assertTrue(r.m.canChange(LINING, new ItemStack(Ic2Items.BORING_LINING)), "base slots survive downgrade");
+    h.assertTrue(!r.m.canChange(LINING, ItemStack.EMPTY), "base stock prevents removal");
+    r.m.inventory.setItem(MATERIAL, ItemStack.EMPTY);
+    h.assertTrue(r.m.canChange(LINING, ItemStack.EMPTY), "remembered sample does not obstruct removal");
+    r.m.discard(); h.succeed();
+  }
+
+  private static BoringMenu menu(Rig r) {
+    r.p.stopRiding(); r.p.setPos(r.m.position().add(0, 0, 3));
+    var menu = new BoringMenu(7, r.p.getInventory(), r.m);
+    r.p.containerMenu = menu; return menu;
+  }
+
+  @GameTest(template = ROOM)
+  public static void hiddenTabAndPageRejectAllDirectInventoryClicks(GameTestHelper h) {
+    var r = rig(h, 3); r.m.inventory.setItem(CARGO, new ItemStack(Items.DIAMOND, 17));
+    r.m.inventory.setItem(CARGO + 27, new ItemStack(Items.EMERALD, 19)); var menu = menu(r);
+    for (var input : net.minecraft.world.inventory.ContainerInput.values())
+      menu.clicked(CARGO, 0, input, r.p);
+    h.assertValueEqual(r.m.inventory.getItem(CARGO).getCount(), 17, "assembly cannot touch hidden cargo");
+    h.assertTrue(menu.getCarried().isEmpty(), "hidden clicks create no carried stack");
+    menu.clickMenuButton(r.p, 11);
+    menu.clicked(CARGO + 27, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(menu.getCarried().isEmpty(), "next page is inaccessible");
+    menu.clicked(CARGO, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertValueEqual(menu.getCarried().getCount(), 17, "visible cargo works");
+    menu.clicked(CARGO, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    menu.clickMenuButton(r.p, 21);
+    menu.clicked(CARGO + 27, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertValueEqual(menu.getCarried().getCount(), 19, "next page opens intentionally");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void sampleSelectionNeverConsumesOrDuplicatesCarriedItems(GameTestHelper h) {
+    var r = rig(h, 3); environmental(r); var menu = menu(r); menu.clickMenuButton(r.p, 12);
+    var bricks = new ItemStack(Items.BRICKS, 23);
+    menu.setCarried(bricks.copy());
+    menu.clicked(BoringMenu.SAMPLE, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertValueEqual(menu.getCarried().getCount(), 23, "selection consumes nothing");
+    h.assertTrue(r.m.liningMaterial().is(Items.BRICKS), "new selection saved");
+    h.assertValueEqual(r.m.inventory.getItem(MATERIAL).getCount(), 64, "old stock remains physical");
+    menu.setCarried(ItemStack.EMPTY);
+    for (var input : net.minecraft.world.inventory.ContainerInput.values())
+      menu.clicked(BoringMenu.SAMPLE, 0, input, r.p);
+    h.assertTrue(menu.getCarried().isEmpty(), "sample is not obtainable by any click type");
+    h.assertTrue(menu.quickMoveStack(r.p, BoringMenu.SAMPLE).isEmpty(), "sample cannot shift transfer");
+    menu.clicked(BoringMenu.SAMPLE, 1, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(r.m.liningMaterial().isEmpty(), "right click clears selection only");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void shiftTransferRoutesOnlyToVisibleWarehouse(GameTestHelper h) {
+    var r = rig(h, 3); environmental(r); var menu = menu(r);
+    int playerSlot = BoringMenu.PLAYER;
+    r.p.getInventory().setItem(9, new ItemStack(Items.BRICKS, 37));
+    h.assertTrue(menu.quickMoveStack(r.p, playerSlot).isEmpty(), "assembly does not silently fill warehouses");
+    menu.clickMenuButton(r.p, 11); menu.clickMenuButton(r.p, 21);
+    h.assertTrue(!menu.quickMoveStack(r.p, playerSlot).isEmpty(), "shift fills viewed cargo page");
+    h.assertValueEqual(r.m.inventory.getItem(CARGO + 27).getCount(), 37, "page two destination");
+    h.assertTrue(r.m.inventory.getItem(CARGO).isEmpty(), "page one unaffected");
+    r.p.getInventory().setItem(9, new ItemStack(Items.BRICKS, 23));
+    menu.clickMenuButton(r.p, 12);
+    h.assertTrue(!menu.quickMoveStack(r.p, playerSlot).isEmpty(), "shift into independent supply");
+    h.assertValueEqual(r.m.inventory.getItem(SUPPLY).getCount(), 23, "separate supply slot");
+    h.assertValueEqual(r.m.inventory.getItem(CARGO + 27).getCount(), 37, "cargo unchanged by supply input");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void oldInventoryMigrationConservesComponentsAndAllItems(GameTestHelper h) {
+    var r = rig(h, 3); environmental(r); material(r, new ItemStack(Items.BRICKS, 12));
+    var named = new ItemStack(Items.BRICKS, 5);
+    named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("keep"));
+    r.m.inventory.setItem(CARGO, new ItemStack(Items.BRICKS, 64));
+    r.m.inventory.setItem(CARGO + 1, named.copy());
+    r.m.inventory.setItem(35, new ItemStack(Items.DIAMOND, 41));
+    var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess()); r.m.save(out);
+    var tag = out.buildResult(); tag.remove("StorageVersion"); tag.remove("LiningMaterial");
+    var restored = new BoringMachineEntity(Ic2Entities.BORING_MACHINE, h.getLevel());
+    restored.load(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), tag));
+    h.assertValueEqual(restored.materialCount(), 76, "old selection and matching cargo migrated once");
+    h.assertTrue(restored.inventory.getItem(CARGO).isEmpty(), "migrated original removed");
+    h.assertTrue(ItemStack.matches(restored.inventory.getItem(CARGO + 1), named), "different components remain cargo");
+    h.assertValueEqual(restored.inventory.getItem(35).getCount(), 41, "last legacy cargo slot retained");
+    var again = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess()); restored.save(again);
+    restored.load(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), again.buildResult()));
+    h.assertValueEqual(restored.materialCount(), 76, "migration not repeated after new save");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void expandedStorageSavesHighSlotIdsAndEmptySelectionStock(GameTestHelper h) {
+    var r = rig(h, 3); r.m.inventory.setItem(LINING, new ItemStack(Ic2Items.BORING_LINING_ADVANCED));
+    r.m.inventory.setItem(CARGO_LIMIT - 1, new ItemStack(Items.DIAMOND, 17));
+    r.m.inventory.setItem(supplySlot(53), new ItemStack(Items.BRICKS, 31));
+    r.m.selectMaterial(new ItemStack(Items.OAK_PLANKS));
+    r.m.toggleAutomatic(r.p);
+    var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess()); r.m.save(out);
+    var restored = new BoringMachineEntity(Ic2Entities.BORING_MACHINE, h.getLevel());
+    restored.load(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), out.buildResult()));
+    h.assertValueEqual(restored.inventory.getItem(CARGO_LIMIT - 1).getCount(), 17, "last cargo retained");
+    h.assertValueEqual(restored.inventory.getItem(supplySlot(53)).getCount(), 31, "slot above byte range retained");
+    h.assertTrue(restored.liningMaterial().is(Items.OAK_PLANKS) && restored.materialCount() == 0, "empty selected material remembered");
+    h.assertTrue(!restored.automatic(), "automatic command never restored");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticDrivingContinuesWithNeutralHeartbeat(GameTestHelper h) {
+    var r = rig(h, 3); layer(r, Blocks.STONE, 3); layer(r, Blocks.STONE, 4); var start = r.m.anchor();
+    r.m.toggleAutomatic(r.p);
+    for (int i = 0; i < 80; i++) { r.m.input(r.p, 0); r.m.tick(); }
+    h.assertTrue(r.m.automatic() && r.m.anchor().equals(start.north(2)), "no held W needed for consecutive steps");
+    h.assertValueEqual(count(r.m, Items.COBBLESTONE), 18, "each face collected once");
+    r.m.toggleAutomatic(r.p); var position = r.m.position();
+    for (int i = 0; i < 10; i++) { r.m.input(r.p, 0); r.m.tick(); }
+    h.assertTrue(!r.m.automatic() && position.equals(r.m.position()), "toggle off stops and stays stopped");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticLeaseExpiryAndReverseCancelCruise(GameTestHelper h) {
+    var r = rig(h, 3); layer(r, Blocks.STONE, 3); r.m.toggleAutomatic(r.p);
+    for (int i = 0; i < 9; i++) r.m.tick();
+    h.assertTrue(!r.m.automatic(), "lease expiry turns automatic off");
+    var position = r.m.position(); r.m.input(r.p, 0); r.m.tick();
+    h.assertTrue(r.m.position().equals(position), "neutral reconnection never restarts");
+    r.m.toggleAutomatic(r.p); r.m.input(r.p, -1); r.m.tick();
+    h.assertTrue(!r.m.automatic() && r.m.position().z > position.z, "reverse cancels and returns smoothly");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticFullCargoStopsUntilExplicitRestart(GameTestHelper h) {
+    var r = rig(h, 3); layer(r, Blocks.STONE, 3);
+    for (int i = CARGO; i < r.m.cargoEnd(); i++) r.m.inventory.setItem(i, new ItemStack(Items.DIRT, 64));
+    r.m.toggleAutomatic(r.p); r.m.tick();
+    h.assertTrue(!r.m.automatic() && r.m.status().equals("cargo"), "full cargo ends auto mode");
+    h.assertTrue(r.m.energy == 65536 && r.m.inventory.getItem(HEAD).getDamageValue() == 0, "failed work spends nothing");
+    r.m.inventory.setItem(CARGO, ItemStack.EMPTY); var position = r.m.position();
+    for (int i = 0; i < 10; i++) { r.m.input(r.p, 0); r.m.tick(); }
+    h.assertTrue(position.equals(r.m.position()), "clearing cargo does not restart");
+    r.m.toggleAutomatic(r.p); r.m.tick();
+    h.assertTrue(r.m.automatic() && !r.m.position().equals(position), "explicit restart works");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticMaterialShortagePreservesWorldAndSelection(GameTestHelper h) {
+    var r = rig(h, 3); fullLiningTerrain(r); material(r, new ItemStack(Items.BRICKS, 15));
+    var wall = r.m.cell(-2, 1, 3); r.m.toggleAutomatic(r.p); r.m.tick();
+    h.assertTrue(!r.m.automatic() && r.m.status().equals("material"), "supply shortage turns auto off");
+    h.assertTrue(h.getLevel().getBlockState(wall).is(Blocks.DEEPSLATE), "no partial lining");
+    h.assertValueEqual(r.m.materialCount(), 15, "no partial consumption");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticBrokenHeadKeepsFinalLootAndStops(GameTestHelper h) {
+    var r = rig(h, 3); layer(r, Blocks.STONE, 3); var position = r.m.position();
+    r.m.inventory.getItem(HEAD).setDamageValue(8191); r.m.toggleAutomatic(r.p); r.m.tick();
+    h.assertTrue(!r.m.automatic() && r.m.status().equals("head_broken"), "broken head turns auto off");
+    h.assertTrue(r.m.position().equals(position) && r.m.inventory.getItem(HEAD).isEmpty(), "head disappears before travel");
+    h.assertValueEqual(count(r.m, Items.COBBLESTONE), 9, "final drops retained");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticEnergyEquipmentAndObstaclesStop(GameTestHelper h) {
+    for (int reason = 0; reason < 3; reason++) {
+      var r = rig(h, 3); layer(r, reason == 2 ? Blocks.BEDROCK : Blocks.STONE, 3);
+      if (reason == 0) r.m.energy = 0;
+      if (reason == 1) r.m.inventory.setItem(DRILL, ItemStack.EMPTY);
+      var position = r.m.position(); r.m.toggleAutomatic(r.p); r.m.tick();
+      h.assertTrue(!r.m.automatic() && position.equals(r.m.position()), "failed precondition stops cruise " + reason);
+      h.assertTrue(r.m.status().equals(reason == 0 ? "energy" : reason == 1 ? "equipment" : "protected"), "visible stop reason");
+      r.p.stopRiding(); r.m.discard(); r.p.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticDismountAndOpenMenuCancelImmediately(GameTestHelper h) {
+    var r = rig(h, 3); layer(r, Blocks.STONE, 3); r.m.toggleAutomatic(r.p); r.m.tick();
+    r.p.stopRiding(); var position = r.m.position(); r.m.tick();
+    h.assertTrue(!r.m.automatic() && position.equals(r.m.position()), "dismounted machine remains stationary");
+    r.p.startRiding(r.m); r.m.toggleAutomatic(r.p); r.m.open(r.p);
+    h.assertTrue(!r.m.automatic() && !r.m.isVehicle(), "original menu entry stops and dismounts");
+    h.assertTrue(r.p.containerMenu instanceof BoringMenu, "original menu entry retained");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void checkboxBoardStartsAutomaticAndStatusLinksSelectTab(GameTestHelper h) {
+    var r = rig(h, 3); var menu = menu(r);
+    r.m.status("material"); menu.clickMenuButton(r.p, 5);
+    h.assertValueEqual(menu.tab(), 2, "material warning opens supply tab");
+    r.m.status("cargo"); menu.clickMenuButton(r.p, 5);
+    h.assertValueEqual(menu.tab(), 1, "cargo warning opens cargo tab");
+    menu.clickMenuButton(r.p, 10); menu.clickMenuButton(r.p, 4); menu.clickMenuButton(r.p, 2);
+    h.assertTrue(r.m.automatic() && r.m.getControllingPassenger() == r.p, "checkbox and boarding enable automatic driving");
+    r.m.discard(); h.succeed();
+  }
+
 }

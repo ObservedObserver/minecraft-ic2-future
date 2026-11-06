@@ -20,6 +20,8 @@ public record BoringInput(int action) implements CustomPacketPayload {
     var p = ctx.player();
     if (p.getVehicle() instanceof BoringMachineEntity machine && machine.owns(p)) {
       if (packet.action == 2) machine.open(p);
+      else if (packet.action == 3) machine.stopDriving();
+      else if (packet.action == 4) machine.toggleAutomatic(p);
       else if (packet.action >= -1 && packet.action <= 1) machine.input(p, packet.action);
     }
   }

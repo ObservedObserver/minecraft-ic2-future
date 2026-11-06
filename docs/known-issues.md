@@ -1,5 +1,11 @@
 # 已知问题与验证边界
 
+## 盾构机 local28 验证边界
+
+三 Tab、独立扩容仓库及有人自动驾驶已实现，721 全量／70 最终 JAR 专项／12 JUnit 和十一模组客户端旧版升级、真实界面与半程 JVM 重启通过，见[本轮记录](verification/boring-storage-local28/README.md)。Windows 原生、启用光影、多人长期运行及异常崩溃原子保存未实测；没有潜影盒自动打包。旧车可正常升级，但新增仓储槽不能回退给不认识这些槽位的旧版 JAR。
+
+既有无线 `sameChunkOwnersSurviveValidationAndReleaseIndependently` 最后区块票据断言在本轮首次全量再次失败；独立及随后同源码 721 项通过，未修改该用例或无线生产逻辑。原失败保留，具体并发／区块状态来源仍未定位。
+
 ## 盾构机 local27 与本轮回归边界
 
 管壁、耐久、七格盾头与连续行走已实现，见[说明](design/tunnel-boring-implementation.md)和[验证](verification/boring-lining-local27/README.md)。704 项全量、53 项最终 JAR 专项及十一模组半程保存重启通过。Windows、启用光影、多人长期运行、七格长距离跨区块与异常崩溃原子性未验收，仍没有履带／刀盘旋转动画。

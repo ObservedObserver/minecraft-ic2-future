@@ -1,0 +1,11 @@
+import groovy.json.JsonOutput
+allprojects { p ->
+    afterEvaluate {
+        tasks.register('liningRuntimeManifest') {
+            doLast {
+                new File(System.getProperty('lining.runtime.output')).text = JsonOutput.prettyPrint(
+                    JsonOutput.toJson([classpath: p.sourceSets.main.runtimeClasspath.files.collect { it.absolutePath }]))
+            }
+        }
+    }
+}

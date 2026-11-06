@@ -52,7 +52,7 @@ public final class BoringWork {
   private final Player player;
   private final ServerLevel level;
   private final LinkedHashMap<BlockPos, Change> changes = new LinkedHashMap<>();
-  private final ItemStack tool;
+  private final ItemStack tool, materialSelection;
   private final ItemStack[] installed = new ItemStack[SIZE];
   private final Map<BlockPos, BlockState> observed = new HashMap<>();
   private final BlockPos start;
@@ -68,6 +68,7 @@ public final class BoringWork {
     this.player = player;
     level = (ServerLevel) m.level();
     tool = m.inventory.getItem(DRILL).copy();
+    materialSelection = m.liningMaterial();
     for (int i = 0; i < SIZE; i++) installed[i] = m.inventory.getItem(i).copy();
     start = m.anchor();
     facing = m.getDirection();
@@ -168,7 +169,7 @@ public final class BoringWork {
     }
     BlockState material = null;
     if (lining) {
-      var stack = m.inventory.getItem(MATERIAL);
+      var stack = materialSelection;
       if (stack.getItem() instanceof BlockItem item) {
         material = item.getBlock().defaultBlockState();
       }
@@ -203,11 +204,7 @@ public final class BoringWork {
     for (int x = lo; x <= hi; x++)
       for (int y = 0; y < n; y++)
         if (!change(m.cell(x, y, 3), Blocks.AIR.defaultBlockState(), false)) return false;
-    int available = m.inventory.getItem(MATERIAL).getCount();
-    for (int slot = CARGO; slot < m.cargoEnd(); slot++)
-      if (ItemStack.isSameItemSameComponents(
-          m.inventory.getItem(slot), m.inventory.getItem(MATERIAL)))
-        available += m.inventory.getItem(slot).getCount();
+    int available = m.materialCount();
     if (materials > available) return fail("material");
     cost = m.workEnergy(cost + IC2Config.balance.boring.moveEnergy.get());
     if (m.energy < cost) return fail("energy");
@@ -244,7 +241,7 @@ public final class BoringWork {
 
   private boolean line(BlockPos pos, BlockState material) {
     if (material == null)
-      return fail(m.inventory.getItem(MATERIAL).isEmpty() ? "material" : "material_invalid");
+      return fail(materialSelection.isEmpty() ? "material" : "material_invalid");
     // Evaluate real placement positions, not the machine anchor or the surrounding rock type.
     // Full collision includes glass; fluids, falling blocks and block entities remain forbidden.
     if (!sealed(material, pos) || !material.canSurvive(level, pos))
@@ -314,13 +311,14 @@ public final class BoringWork {
     var contents = new ItemStack[SIZE];
     for (int i = 0; i < SIZE; i++) contents[i] = m.inventory.getItem(i).copy();
     int needed = materials;
-    for (int i = 0; i < SIZE && needed > 0; i++)
-      if ((i == MATERIAL || i >= CARGO && i < m.cargoEnd())
-          && ItemStack.isSameItemSameComponents(contents[i], m.inventory.getItem(MATERIAL))) {
+    for (int index = 0; index < m.supplyCapacity() && needed > 0; index++) {
+      int i = supplySlot(index);
+      if (ItemStack.isSameItemSameComponents(contents[i], materialSelection)) {
         int take = Math.min(needed, contents[i].getCount());
         contents[i].shrink(take);
         needed -= take;
       }
+    }
     if (needed != 0) return fail("material");
     for (var c : changes.values())
       if (!c.mined.isAir()) {
@@ -334,21 +332,14 @@ public final class BoringWork {
                   c.mined, tool.copy(), Block.getDrops(c.mined, level, c.pos, null, player, tool));
           m.lootCache.put(c.pos, loot);
         }
-        for (var drop : loot.drops) if (!insert(contents, drop, m.cargoEnd())) return fail("cargo");
-      }
-    // Preserve a real selection stack by moving matching surplus from cargo back into the supply
-    // slot.
-    if (!installed[MATERIAL].isEmpty())
-      for (int i = CARGO; i < m.cargoEnd(); i++)
-        if (ItemStack.isSameItemSameComponents(contents[i], installed[MATERIAL])) {
-          int amount = Math.min(contents[i].getCount(), 64 - contents[MATERIAL].getCount());
-          if (amount > 0) {
-            if (contents[MATERIAL].isEmpty())
-              contents[MATERIAL] = installed[MATERIAL].copyWithCount(amount);
-            else contents[MATERIAL].grow(amount);
-            contents[i].shrink(amount);
-          }
+        for (var drop : loot.drops) {
+          var remainder = drop.copy();
+          // Recovered matching building materials replenish their dedicated store first.
+          if (ItemStack.isSameItemSameComponents(remainder, materialSelection))
+            insertSupply(contents, remainder);
+          if (!insert(contents, remainder, m.cargoEnd())) return fail("cargo");
         }
+      }
     if (!unchanged()) return false;
     // Seals are written first without neighbor callbacks; failures restore the complete old
     // terrain.
@@ -399,6 +390,7 @@ public final class BoringWork {
         || facing != m.getDirection()
         || mode != m.liningMode
         || gear != m.speedGear
+        || !ItemStack.matches(materialSelection, m.liningMaterial())
         || m.getControllingPassenger() != player
         || !m.owns(player)
         || m.isRemoved()) return fail("changed");
@@ -419,6 +411,21 @@ public final class BoringWork {
               m, new AABB(c.pos), e -> e.isAlive() && !m.hasPassenger(e) && !e.isSpectator())
           .isEmpty()) return fail("occupied");
     return true;
+  }
+
+  private void insertSupply(ItemStack[] contents, ItemStack stack) {
+    for (int pass = 0; pass < 2; pass++)
+      for (int index = 0; index < m.supplyCapacity() && !stack.isEmpty(); index++) {
+        int slot = supplySlot(index); var dst = contents[slot];
+        if (pass == 0 ? !dst.isEmpty() && ItemStack.isSameItemSameComponents(dst, stack) : dst.isEmpty()) {
+          int amount = Math.min(stack.getCount(), Math.min(64, stack.getMaxStackSize()) - dst.getCount());
+          if (amount > 0) {
+            if (dst.isEmpty()) contents[slot] = stack.copyWithCount(amount);
+            else dst.grow(amount);
+            stack.shrink(amount);
+          }
+        }
+      }
   }
 
   private static boolean insert(ItemStack[] contents, ItemStack original, int end) {

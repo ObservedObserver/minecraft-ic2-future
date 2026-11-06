@@ -1574,6 +1574,7 @@ public final class Ic2Items {
   public static final Item BORING_WATER = register("boring_water", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_water"))).stacksTo(1)));
   public static final Item BORING_COOLING = register("boring_cooling", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_cooling"))).stacksTo(1)));
   public static final Item BORING_LINING = register("boring_lining", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_lining"))).stacksTo(1)));
+  public static final Item BORING_LINING_ADVANCED = register("boring_lining_advanced", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_lining_advanced"))).stacksTo(1)));
   public static final Item BORING_CARGO = register("boring_cargo", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_cargo"))).stacksTo(1)));
   public static final Item BORING_GENERATOR = register("boring_generator", new Item(new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("boring_generator"))).stacksTo(1)));
   public static final Item WIRELESS_POWER_COIL = register("wireless_power_coil", new ItemBlockIc2(Ic2Blocks.WIRELESS_POWER_COIL, new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, IC2.getIdentifier("wireless_power_coil")))));
@@ -5467,6 +5468,7 @@ public final class Ic2Items {
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_WATER);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_COOLING);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_LINING);
+    addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_LINING_ADVANCED);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_CARGO);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> BORING_GENERATOR);
     addToCreativeTab(Ic2ItemGroupType.MACHINES, () -> WIRELESS_POWER_COIL);

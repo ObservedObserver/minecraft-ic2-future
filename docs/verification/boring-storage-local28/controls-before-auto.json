@@ -1,0 +1,6 @@
+{
+  "active": true,
+  "screen": "ic2.core.entity.boring.client.BoringScreen",
+  "up": false,
+  "down": false
+}

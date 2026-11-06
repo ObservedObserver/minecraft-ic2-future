@@ -1,0 +1,42 @@
+{
+  "ic2_jar": "mods/ic2/build/libs/ic2-neoforge-26.3.0-local.28.jar",
+  "bytes": 9173852,
+  "sha256": "630d1b792d9a41d0bb190f3c9a9337ade4923bd517d4931dbcf450cc65ae42cb",
+  "gametest": {
+    "gametest-final-jar.xml": {
+      "cases": 70,
+      "failures": 0,
+      "errors": 0
+    },
+    "loading-isolated.xml": {
+      "cases": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    "gametest-full.xml": {
+      "cases": 721,
+      "failures": 0,
+      "errors": 0
+    },
+    "TEST-ic2.core.energy.EnergyBridgeMathTest.xml": {
+      "cases": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    "TEST-ic2.core.block.wireless.WirelessActivityTest.xml": {
+      "cases": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    "TEST-ic2.core.model.ModelGuardTest.xml": {
+      "cases": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "gametest-full-first.xml": {
+      "cases": 721,
+      "failures": 1,
+      "errors": 0
+    }
+  }
+}

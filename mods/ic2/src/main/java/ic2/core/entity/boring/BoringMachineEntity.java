@@ -29,12 +29,22 @@ public final class BoringMachineEntity extends Entity {
       SynchedEntityData.defineId(BoringMachineEntity.class, EntityDataSerializers.INT);
   private static final EntityDataAccessor<String> STATUS =
       SynchedEntityData.defineId(BoringMachineEntity.class, EntityDataSerializers.STRING);
+  private static final EntityDataAccessor<Boolean> AUTOMATIC =
+      SynchedEntityData.defineId(BoringMachineEntity.class, EntityDataSerializers.BOOLEAN);
+  private ItemStack liningMaterial = ItemStack.EMPTY;
   public final SimpleContainer inventory =
       new SimpleContainer(SIZE) {
         @Override
         public void setChanged() {
           super.setChanged();
-          if (!level().isClientSide() && !loading) syncParts();
+          if (!level().isClientSide() && !loading) {
+            if (liningMaterial.isEmpty())
+              for (int i = 0; i < 54; i++) {
+                var stack = getItem(supplySlot(i));
+                if (!stack.isEmpty()) { liningMaterial = stack.copyWithCount(1); break; }
+              }
+            syncParts();
+          }
         }
       };
   private UUID owner;
@@ -60,6 +70,7 @@ public final class BoringMachineEntity extends Entity {
     b.define(HEAD_DATA, 3);
     b.define(PARTS_DATA, 0);
     b.define(STATUS, "idle");
+    b.define(AUTOMATIC, false);
   }
 
   public int headSize() {
@@ -105,7 +116,55 @@ public final class BoringMachineEntity extends Entity {
   }
 
   public int cargoEnd() {
-    return inventory.getItem(REAR).is(Ic2Items.BORING_CARGO) ? SIZE : 18;
+    return CARGO + (inventory.getItem(REAR).is(Ic2Items.BORING_CARGO) ? 108 : 54);
+  }
+
+  public int supplyCapacity() {
+    return inventory.getItem(LINING).is(Ic2Items.BORING_LINING_ADVANCED) ? 54 : has(LINING) ? 27 : 0;
+  }
+
+  public ItemStack liningMaterial() { return liningMaterial.copy(); }
+
+  public void selectMaterial(ItemStack stack) {
+    if (stack.isEmpty() || stack.getItem() instanceof BlockItem)
+      liningMaterial = stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(1);
+  }
+
+  public int materialCount() {
+    int count = 0;
+    for (int i = 0; i < supplyCapacity(); i++) {
+      var stack = inventory.getItem(supplySlot(i));
+      if (ItemStack.isSameItemSameComponents(stack, liningMaterial)) count += stack.getCount();
+    }
+    return count;
+  }
+
+  public int cargoUsed() {
+    int used = 0;
+    for (int i = CARGO; i < cargoEnd(); i++) if (!inventory.getItem(i).isEmpty()) used++;
+    return used;
+  }
+
+  public boolean automatic() { return entityData.get(AUTOMATIC); }
+
+  public void stopDriving() {
+    entityData.set(AUTOMATIC, false);
+    command = lease = 0;
+    if (status().equals("running")) status("idle");
+  }
+
+  public void toggleAutomatic(Player p) {
+    if (!validDriver(p)) return;
+    boolean enabled = !automatic();
+    entityData.set(AUTOMATIC, enabled);
+    command = enabled ? 1 : 0;
+    lease = 8;
+    status(enabled ? "running" : "idle");
+  }
+
+  private boolean validDriver(Player p) {
+    return getControllingPassenger() == p && owns(p) && p.isAlive()
+        && p.containerMenu == p.inventoryMenu && !p.isSpectator();
   }
 
   public boolean editable(Player p) {
@@ -149,7 +208,7 @@ public final class BoringMachineEntity extends Entity {
     if (inventory.getItem(REAR).is(Ic2Items.BORING_GENERATOR)) bits |= 128;
     entityData.set(PARTS_DATA, bits);
     if (!inTransit()) setPos(positionFor(anchor, size, getDirection()));
-    command = lease = 0;
+    stopDriving();
   }
 
   public BlockPos cell(int lateral, int height, int forward) {
@@ -261,16 +320,19 @@ public final class BoringMachineEntity extends Entity {
     if (slot == HEAD && inTransit()) return false;
     if (slot == HEAD) return stack.isEmpty() || fits(anchor, BoringParts.headSize(stack), getDirection(), true);
     if (slot == REAR && !stack.is(Ic2Items.BORING_CARGO))
-      for (int i = 18; i < SIZE; i++) if (!inventory.getItem(i).isEmpty()) return false;
+      for (int i = CARGO + 54; i < CARGO_LIMIT; i++) if (!inventory.getItem(i).isEmpty()) return false;
+    if (slot == LINING) {
+      int capacity = stack.is(Ic2Items.BORING_LINING_ADVANCED) ? 54 : stack.is(Ic2Items.BORING_LINING) ? 27 : 0;
+      for (int i = capacity; i < 54; i++) if (!inventory.getItem(supplySlot(i)).isEmpty()) return false;
+    }
     return true;
   }
 
   public void input(Player p, int direction) {
-    if (getControllingPassenger() != p
-        || !owns(p)
-        || p.containerMenu != p.inventoryMenu
-        || p.isSpectator()) return;
-    command = Math.max(-1, Math.min(1, direction));
+    if (!validDriver(p)) return;
+    if (direction < 0) entityData.set(AUTOMATIC, false);
+    if (direction == 0 && !automatic() && status().equals("running")) status("idle");
+    command = direction == 0 && automatic() ? 1 : Math.max(-1, Math.min(1, direction));
     lease = 8;
   }
 
@@ -279,25 +341,22 @@ public final class BoringMachineEntity extends Entity {
     super.tick();
     setDeltaMovement(Vec3.ZERO);
     if (level().isClientSide()) return;
-    if (!(getControllingPassenger() instanceof Player p)
-        || !owns(p)
-        || p.containerMenu != p.inventoryMenu
-        || lease-- <= 0) {
-      command = 0;
-      status("idle");
+    if (!(getControllingPassenger() instanceof Player p) || !validDriver(p) || lease-- <= 0) {
+      stopDriving();
       return;
     }
-    if (command == 0) {
-      status("idle");
-      return;
-    }
+    if (command == 0) { sendStatus(p); return; }
     charge();
     if (!inTransit()) {
       boolean moved = command > 0 ? BoringWork.advance(this, p) : reverse(p);
-      if (!moved) { sendStatus(p); return; }
-      if (!inTransit()) { command = lease = 0; status("head_broken"); sendStatus(p); return; }
+      if (!moved) {
+        if (automatic()) stopDriving();
+        sendStatus(p); return;
+      }
+      if (!inTransit()) { stopDriving(); status("head_broken"); sendStatus(p); return; }
     }
     travel();
+    if (automatic() && !status().equals("running")) stopDriving();
     sendStatus(p);
   }
 
@@ -305,7 +364,9 @@ public final class BoringMachineEntity extends Entity {
     if (tickCount % 10 == 0)
       p.sendOverlayMessage(
           Component.translatable(
-              "boring.ic2.hud", (int) energy, Component.translatable("boring.ic2." + status())));
+              "boring.ic2.hud", (int) energy, Component.translatable("boring.ic2." + status()),
+              materialCount(), cargoUsed(), cargoEnd() - CARGO,
+              Component.translatable(automatic() ? "boring.ic2.auto.running" : "boring.ic2.auto.manual")));
   }
 
   private void charge() {
@@ -416,7 +477,7 @@ public final class BoringMachineEntity extends Entity {
 
   public void open(Player p) {
     if (!owns(p)) return;
-    command = lease = 0;
+    stopDriving();
     if (p.getVehicle() == this) p.stopRiding();
     p.openMenu(
         new SimpleMenuProvider(
@@ -559,6 +620,8 @@ public final class BoringMachineEntity extends Entity {
     out.putInt("Facing", getDirection().get2DDataValue());
     out.putDouble("Energy", energy);
     out.putInt("Fuel", fuelTicks);
+    out.putInt("StorageVersion", 2);
+    if (!liningMaterial.isEmpty()) out.store("LiningMaterial", ItemStack.CODEC, liningMaterial);
     out.putInt("Lining", liningMode);
     out.putInt("Gear", speedGear);
     out.putInt("MountSize", headSize());
@@ -603,6 +666,27 @@ public final class BoringMachineEntity extends Entity {
       if (slot >= 0 && slot < SIZE)
         inventory.setItem(slot, child.read("Stack", ItemStack.CODEC).orElse(ItemStack.EMPTY));
     }
+    liningMaterial = in.read("LiningMaterial", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+    if (in.getIntOr("StorageVersion", 1) < 2) {
+      liningMaterial = inventory.getItem(MATERIAL).copyWithCount(1);
+      // Retain all old cargo IDs. Move matching building supplies into the new dedicated store.
+      if (has(LINING) && !liningMaterial.isEmpty())
+        for (int slot = CARGO; slot < 36; slot++) {
+          var stack = inventory.getItem(slot);
+          if (ItemStack.isSameItemSameComponents(stack, liningMaterial))
+            for (int i = 0; i < supplyCapacity() && !stack.isEmpty(); i++) {
+              int target = supplySlot(i); var dst = inventory.getItem(target);
+              if (dst.isEmpty() || ItemStack.isSameItemSameComponents(dst, stack)) {
+                int amount = Math.min(stack.getCount(), Math.min(64, stack.getMaxStackSize()) - dst.getCount());
+                if (amount > 0) {
+                  if (dst.isEmpty()) inventory.setItem(target, stack.copyWithCount(amount));
+                  else dst.grow(amount);
+                  stack.shrink(amount);
+                }
+              }
+            }
+        }
+    }
     lootCache.clear();
     for (var child : in.childrenListOrEmpty("PendingLoot")) BoringWork.Loot.load(child, lootCache);
     loading = false;
@@ -617,7 +701,7 @@ public final class BoringMachineEntity extends Entity {
     syncParts();
     if (inTransit()) setPos(positionFor(anchor, headSize(), getDirection()).lerp(
         positionFor(travelTarget, headSize(), getDirection()), (double) travelProgress / travelTicks));
-    command = lease = 0;
+    stopDriving();
     status("idle");
   }
 }
