@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Boring-local27.zip",
+  "package": "Minecraft26.3-Mods-Boring-local28.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.27.jar",
-      "bytes": 9158770,
-      "sha256": "1b65baeab5497d29b4e3f9ed2f8989f967b410bcce7d025814688270e34398bb"
+      "file": "mods/ic2-neoforge-26.3.0-local.28.jar",
+      "bytes": 9173852,
+      "sha256": "630d1b792d9a41d0bb190f3c9a9337ade4923bd517d4931dbcf450cc65ae42cb"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -293,13 +293,13 @@
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.27",
+    "ic2": "26.3.0-local.28",
     "twilightforest": "4.9-local.6",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3"
   },
-  "scope": "Complete eleven-mod copy-JAR bundle; IC2 local27 unrestricted suitable lining blocks, durable shields, carbon 7x7 shield, continuous travel and three speed gears; other ten JARs unchanged.",
-  "source_commit": "63468c09bf8d79edb6489638ed6cafd3efc8ab51",
+  "scope": "Complete eleven-mod copy-JAR bundle; IC2 local28 tabbed assembly/cargo/lining UI, independent 54/108 cargo and 27/54 lining storage, legacy inventory migration and attended automatic driving. Other ten JARs unchanged.",
+  "source_commit": "0f7b8895a73debdbb5ceb046c180bd511ee1b3aa",
   "release_date": "2026-11-05",
   "shader": {
     "bundled": false,
@@ -324,6 +324,6 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "package_bytes": 52800732,
-  "package_sha256": "5ac535db607de3679ad891f8a709625d13d33ac704f70f617faf909f5d8a7c31"
+  "package_bytes": 52832937,
+  "package_sha256": "c73201aad8f05774bb898fdd9d86994fdf7626c60a13d51c3e40f385d8c670ce"
 }

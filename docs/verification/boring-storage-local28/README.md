@@ -63,3 +63,11 @@ python3 docs/verification/boring-storage-local28/client-test.py
 ## 边界
 
 Windows 原生、启用光影、多人长期负载及异常崩溃原子性未实测。完整包仍受暮色已知独立专服问题限制。正常升级保持旧物品；新版扩容存档不能降回不认识新增槽位的旧版 JAR。未来的潜影盒自动打包尚未实现。
+
+## 完整包与 LAN 交付
+
+源码提交为 2026-11-05, feat(ic2): add tabbed boring storage and attended auto drive。完整包 `Minecraft26.3-Mods-Boring-local28.zip`，52,832,937 字节，SHA-256 `c73201aad8f05774bb898fdd9d86994fdf7626c60a13d51c3e40f385d8c670ce`。IC2 JAR 为 9,173,852 字节，SHA-256 `630d1b792d9a41d0bb190f3c9a9337ade4923bd517d4931dbcf450cc65ae42cb`；与最终 JAR GameTest 和客户端加载的文件一致。[产物](artifact.json)、[打包结果](release.json)。
+
+其他十个 JAR 与 local27 逐字节一致。ZIP 完整性、11 个内部 JAR 哈希、内部 SHA256SUMS、中文路径干净解压并复制全部 JAR、`./dev verify-release` 均通过。没有测试探针、脚本安装器、游戏本体或玩家存档，保留原许可。当前锁更新，local27 锁原样归档 `pack/history/mods-boring-local27.lock.json`；历史 ZIP 未改。
+
+复用监听 PID 35428 的 `192.168.1.6:8778`，硬链接新 ZIP 到 `.local/packaging-lan/public` 并原子更新首页和校验文件。通过 LAN IP、关闭代理完整 HTTP GET 52,832,937 字节，200 且 SHA-256 与交付一致。首页／物流单独 JAR／校验文件也均 200；[下载记录](download.json)、[页面](index.html)。[局域网首页](http://192.168.1.6:8778/)将最新完整包置顶，提供服务的 Mac 须开机联网；没有修改路由器、防火墙或公网映射。仅本机经 LAN 地址取回，未在 Windows 对端操作。

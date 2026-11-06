@@ -1,0 +1,33 @@
+{
+  "checked_utc": "2026-11-06T02:09:04.362927+00:00",
+  "base_url": "http://192.168.1.6:8778/",
+  "existing_listener_pid": 35428,
+  "public_directory": ".local/packaging-lan/public",
+  "complete_http_download_verified": true,
+  "checks": [
+    {
+      "url": "http://192.168.1.6:8778/",
+      "status": 200,
+      "bytes": 2935,
+      "sha256": "70c6c6a65fea321ce6b8827ba564134e2a722fe963c5cb536365370849286558"
+    },
+    {
+      "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Boring-local28.zip",
+      "status": 200,
+      "bytes": 52832937,
+      "sha256": "c73201aad8f05774bb898fdd9d86994fdf7626c60a13d51c3e40f385d8c670ce"
+    },
+    {
+      "url": "http://192.168.1.6:8778/logistics-neoforge-26.3.0-local.4.jar",
+      "status": 200,
+      "bytes": 169917,
+      "sha256": "4b4e3b7357b52b0f0d53b58850c44be3a5cc5c75b9d4b6d0f05d87b2f4a735e9"
+    },
+    {
+      "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+      "status": 200,
+      "bytes": 630,
+      "sha256": "27581cb76b91911d4971b5c92fe03480753d5d2defc3d76d95e8213b8783f3c3"
+    }
+  ]
+}
