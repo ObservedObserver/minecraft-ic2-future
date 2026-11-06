@@ -12,7 +12,9 @@
 
 当前开发已将盾构机拆分为 **IC2 Infrastructure**，工程 `mods/infrastructure`，模组 ID `ic2_infrastructure`，IC2 local29 + 扩展 local1。用户明确接受旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 注册、数据和普通已铺管壁必须保留。扩展为可选安装，但安装时客户端与服务端都依赖新版 IC2。所有后续基建载具在该扩展中开发，不再向 IC2 本体加入盾构机入口。美术源现为 `mods/infrastructure/art/tunnel-boring`，生成命令不变，冻结几何与像素不改。`./dev build/gametest/client infrastructure` 先构建 IC2；独立测试源集不进生产 JAR。玩法继续保留下文 local28 约束。见[说明](mods/infrastructure/README.md)与[拆分验证](docs/verification/infrastructure-local1/README.md)。
 
-2026-11-05 最新完整包为 `Minecraft26.3-Mods-Boring-local28.zip`，IC2 local28 增加三 Tab、独立扩容仓库和有人自动驾驶，其余十个 JAR 保持 local27 字节。完整 11 个 JAR 直接复制，旧版移出，无 CMD。721 全量、70 最终 JAR 专项、12 JUnit、实际十一模组 UI／输入／旧车升级／170 槽与半程保存重启，以及完整 HTTP 下载校验见[local28 验证交付](docs/verification/boring-storage-local28/README.md)。当前锁对应本包，旧锁为 `pack/history/mods-boring-local27.lock.json`；[LAN 首页](http://192.168.1.6:8778/)已置顶 local28。
+最新完整包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29、可选扩展 local1 和其他十个原样 JAR。复制 12 个 JAR，省略扩展则为 11 个。当前锁已更新，local28 锁原样归档；651 本体、71 扩展最终 JAR、12 JUnit、十二模组真实 UI／半程重启、旧存档与卸扩展验证，以及 LAN 完整 HTTP 下载校验见[拆分交付](docs/verification/infrastructure-local1/README.md)。当前 LAN 地址为 http://10.32.3.188:8778/，新完整包已置顶。旧 192.168.1.6 地址因本机换网已不可取回；未停止旧服务，在当前地址启动本任务服务。
+
+2026-11-05 此前完整包为 `Minecraft26.3-Mods-Boring-local28.zip`，IC2 local28 增加三 Tab、独立扩容仓库和有人自动驾驶，其余十个 JAR 保持 local27 字节。完整 11 个 JAR 直接复制，旧版移出，无 CMD。721 全量、70 最终 JAR 专项、12 JUnit、实际十一模组 UI／输入／旧车升级／170 槽与半程保存重启，以及完整 HTTP 下载校验见[local28 验证交付](docs/verification/boring-storage-local28/README.md)。当前锁对应本包，旧锁为 `pack/history/mods-boring-local27.lock.json`；[LAN 首页](http://192.168.1.6:8778/)已置顶 local28。
 
 此前完整包为 `Minecraft26.3-Mods-Boring-local27.zip`，IC2 local27 增加完整管壁建材、递增盾头耐久、碳板七格盾头、真实连续行走和三档速度／耗电／磨损。其余十个 JAR 保持 local26 字节，独立物流仍单独交付。直接复制全部 11 个 JAR，移出旧版，不用 CMD。当前锁对应本包，旧锁为 `pack/history/mods-recipebook-local26.lock.json`；验证与局域网 HTTP 交付见[local27 记录](docs/verification/boring-lining-local27/README.md)，[下载首页](http://192.168.1.6:8778/)完整包置顶。
 

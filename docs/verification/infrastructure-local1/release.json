@@ -1,0 +1,83 @@
+{
+  "package": ".local/releases/Minecraft26.3-Mods-Infrastructure-local1.zip",
+  "bytes": 52806171,
+  "sha256": "1c3c4fe2505bf699f662580f88f95e3a334838fe4bf7677af81e0bfa6ca0c070",
+  "mod_count": 12,
+  "unchanged_other_jars": [
+    "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+    "mods/iris-neoforge-1.11.7+mc26.3.jar",
+    "mods/jei-26.3-neoforge-31.16.0.90.jar",
+    "mods/libIPN-neoforge-26.3-6.9.0.jar",
+    "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+    "mods/tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+    "mods/twilightforest-26.3-4.9-local.6-universal.jar",
+    "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+    "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar",
+    "mods/packaging-neoforge-26.3.0-local.3.jar"
+  ],
+  "source_commit": "09cd673b0ad910ea25cba79a1a841f346370eb50",
+  "zip_integrity": true,
+  "chinese_path_extract_and_copy": true,
+  "mods": [
+    {
+      "file": "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+      "bytes": 1444212,
+      "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
+    },
+    {
+      "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
+      "bytes": 2804761,
+      "sha256": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93"
+    },
+    {
+      "file": "mods/jei-26.3-neoforge-31.16.0.90.jar",
+      "bytes": 4738735,
+      "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133"
+    },
+    {
+      "file": "mods/libIPN-neoforge-26.3-6.9.0.jar",
+      "bytes": 7774399,
+      "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c"
+    },
+    {
+      "file": "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+      "bytes": 1209577,
+      "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
+    },
+    {
+      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+      "bytes": 815361,
+      "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3"
+    },
+    {
+      "file": "mods/twilightforest-26.3-4.9-local.6-universal.jar",
+      "bytes": 26378807,
+      "sha256": "676e35831d49fc5b91e7748a2c5f717ed70afc9d83d295ebf8481078e94bf279"
+    },
+    {
+      "file": "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+      "bytes": 2179362,
+      "sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112"
+    },
+    {
+      "file": "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar",
+      "bytes": 1453922,
+      "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    },
+    {
+      "file": "mods/packaging-neoforge-26.3.0-local.3.jar",
+      "bytes": 89046,
+      "sha256": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b"
+    },
+    {
+      "file": "mods/ic2-neoforge-26.3.0-local.29.jar",
+      "bytes": 8970120,
+      "sha256": "fa4b8aa2d62a8df8e62b816ed0dad7aa5f6956e50dc80bb69d25bd18c0879439"
+    },
+    {
+      "file": "mods/ic2-infrastructure-26.3.0-local.1.jar",
+      "bytes": 198289,
+      "sha256": "7d450c65df220ae38850fe0a7c29cf99310192aa309f31dcb90c70c3673ae941"
+    }
+  ]
+}

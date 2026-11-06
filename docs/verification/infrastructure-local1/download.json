@@ -1,0 +1,38 @@
+[
+  {
+    "url": "http://10.32.3.188:8778/",
+    "status": 200,
+    "bytes": 3283,
+    "sha256": "97f34eb3d6c8b5d6dabd01c60b099959e96e0cd5df5fe9b961f464ab19074373"
+  },
+  {
+    "url": "http://10.32.3.188:8778/Minecraft26.3-Mods-Infrastructure-local1.zip",
+    "status": 200,
+    "bytes": 52806171,
+    "sha256": "1c3c4fe2505bf699f662580f88f95e3a334838fe4bf7677af81e0bfa6ca0c070"
+  },
+  {
+    "url": "http://10.32.3.188:8778/ic2-neoforge-26.3.0-local.29.jar",
+    "status": 200,
+    "bytes": 8970120,
+    "sha256": "fa4b8aa2d62a8df8e62b816ed0dad7aa5f6956e50dc80bb69d25bd18c0879439"
+  },
+  {
+    "url": "http://10.32.3.188:8778/ic2-infrastructure-26.3.0-local.1.jar",
+    "status": 200,
+    "bytes": 198289,
+    "sha256": "7d450c65df220ae38850fe0a7c29cf99310192aa309f31dcb90c70c3673ae941"
+  },
+  {
+    "url": "http://10.32.3.188:8778/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 944,
+    "sha256": "460dadcc0dbe88bf396f049efffc67c487063c6d4ede5ee6b086c5f48b2218cf"
+  },
+  {
+    "url": "http://10.32.3.188:8778/logistics-neoforge-26.3.0-local.4.jar",
+    "status": 200,
+    "bytes": 169917,
+    "sha256": "4b4e3b7357b52b0f0d53b58850c44be3a5cc5c75b9d4b6d0f05d87b2f4a735e9"
+  }
+]

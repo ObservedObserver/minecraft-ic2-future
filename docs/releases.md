@@ -2,7 +2,9 @@
 
 用户已明确要求以后优先交付完整整合包。每次交付应汇总已集成模组中已完成并验收的更新，统一打包，不默认让用户逐个替换 JAR。独立 JAR 只作附加下载或用户明确要求时提供。下载首页将最新完整包置顶，保留简短的 IP 与端口入口。
 
-当前 `pack/mods.lock.json` 对应 `Minecraft26.3-Mods-Boring-local28.zip`：IC2 local28 三 Tab、独立扩容货仓／管壁仓及有人自动驾驶，其余十个 JAR 与 local27 保持字节一致。完整复制 11 个 JAR，无 CMD；旧锁为 `pack/history/mods-boring-local27.lock.json`。完整构建、721 全量、70 最终 JAR、12 JUnit、十一模组真实界面／生产输入、旧 local27 存档升级、170 槽与半程 JVM 保存重启，以及中文路径干净解压／复制和 LAN 完整下载校验见[交付记录](verification/boring-storage-local28/README.md)。最新完整包已在[局域网首页](http://192.168.1.6:8778/)置顶。独立物流没有加入本包。
+当前 `pack/mods.lock.json` 对应 `Minecraft26.3-Mods-Infrastructure-local1.zip`：IC2 local29 + IC2 Infrastructure local1，其他十个 JAR 与 local28 字节相同。完整复制 12 个 JAR，不需要载具时可省略扩展。旧盾构机 ID 与车内物资不迁移，其他 IC2 内容保留。651 本体、71 扩展最终 JAR、12 JUnit、十二模组 UI／半程保存重启、旧世界单独 IC2／加扩展／卸扩展、完整下载与哈希校验见[拆分交付](verification/infrastructure-local1/README.md)。旧锁归档 `pack/history/mods-boring-local28.lock.json`，历史 ZIP 不变。[LAN 首页](http://10.32.3.188:8778/)已置顶完整包，另提供扩展和匹配 IC2 本体的单独下载。
+
+历史 `pack/history/mods-boring-local28.lock.json` 对应 `Minecraft26.3-Mods-Boring-local28.zip`：IC2 local28 三 Tab、独立扩容货仓／管壁仓及有人自动驾驶，其余十个 JAR 与 local27 保持字节一致。完整复制 11 个 JAR，无 CMD；旧锁为 `pack/history/mods-boring-local27.lock.json`。完整构建、721 全量、70 最终 JAR、12 JUnit、十一模组真实界面／生产输入、旧 local27 存档升级、170 槽与半程 JVM 保存重启，以及中文路径干净解压／复制和 LAN 完整下载校验见[交付记录](verification/boring-storage-local28/README.md)。最新完整包已在[局域网首页](http://192.168.1.6:8778/)置顶。独立物流没有加入本包。
 
 历史包 `Minecraft26.3-Mods-Boring-local27.zip`：IC2 local27 增加适用完整管壁建材、盾头耐久、碳纤维七格盾头、连续行走和三档速度／耗电／磨损；其他十个 JAR 与 local26 保持字节一致。直接复制 11 个 JAR，移出旧版，无 CMD。704 项全量、53 项最终 JAR 专项、十一模组实际客户端与半程保存重启、干净解压和局域网 HTTP 校验见[本轮交付](verification/boring-lining-local27/README.md)。旧清单归档 `pack/history/mods-recipebook-local26.lock.json`。完整包在[局域网首页](http://192.168.1.6:8778/)置顶，独立物流仍未加入完整包。
 

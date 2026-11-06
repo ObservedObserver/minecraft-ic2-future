@@ -26,7 +26,7 @@ IC2 升至 `26.3.0-local.29`，扩展初版为 `26.3.0-local.1`。新工程 `mod
 | 美术审计 | 5 个建模源文件逐字节保留，两个生产贴图字节相同；两个生成器检查通过 |
 | 生产 JAR 边界 | IC2 无遗留盾构类／资源；扩展无 IC2 内嵌类及测试类／测试结构；11 条配方齐全 |
 
-上述内容审计可由 [audit.py](audit.py) 重跑，哈希见[输出](extraction-audit.json)。原有 70 项盾构测试随实现移动，新加注册归属与外部 IC2 工具联动检查。原来“无组件盾头”的解码用例改用新命名空间，测试名称不再声称兼容旧 IC2 ID。没有放宽事务、库存、能源或驾驶断言。
+上述内容审计可由 [audit.py](audit.py) 重跑，哈希见[输出](extraction-audit.json)。逐文件规范化比较确认 10 个搬迁的玩法／渲染类仅变更导入、注册引用、配置归属和命名空间。原有 70 项盾构测试随实现移动，新加注册归属与外部 IC2 工具联动检查。原来“无组件盾头”的解码用例改用新命名空间，测试名称不再声称兼容旧 IC2 ID。没有放宽事务、库存、能源或驾驶断言。
 
 ## 实际客户端和保存
 
@@ -73,3 +73,11 @@ python3 docs/verification/infrastructure-local1/world-test.py
 初次源码编译按 26.3 实际 API 修正了菜单注册和 LOCAL 配置类型。验证工具曾因遗漏 tick 监听而停在标题页，修正后完成四种保存对照；临时截图代码也移除了旧版 Options 字段。这些工具调整没有改变车辆生产逻辑或测试断言。
 
 日志仍有既有 IC2 OnlyIn、离线认证／Realms、最小化窗口渲染提示及暮色退出时配置阶段回包异常，不能称为零错误日志。Windows 原生、启用光影、多人网络长期运行、崩溃原子写盘未实测；暮色独立专服问题未修复。IC2 本体与扩展的无界面 GameTest 服务进程通过，不代表完整整合包独立专服可用。
+
+## 完整包与 LAN
+
+源码提交为 2026-11-05 `refactor(infrastructure): extract boring vehicles into optional IC2 addon`。完整包 `Minecraft26.3-Mods-Infrastructure-local1.zip`，52,806,171 字节，SHA-256 `1c3c4fe2505bf699f662580f88f95e3a334838fe4bf7677af81e0bfa6ca0c070`。包含 IC2 local29、可选 IC2 Infrastructure local1，共 12 个模组；另外十个 JAR 与 local28 字节一致。独立扩展、本体哈希见[审计](extraction-audit.json)，包与全部 JAR 哈希见[发布记录](release.json)。
+
+ZIP 完整性、中文路径干净解压并复制、全部 12 个 JAR 哈希及 `./dev verify-release` 通过。包中没有测试探针、测试模组、安装脚本、开发世界或玩家存档；各组件许可保留，增加扩展 AGPL 全文与来源说明。更新当前锁，原 local28 锁与 ZIP 原样保留。
+
+复用既有 `.local/packaging-lan/public` 下载目录，放入新包、本体和扩展独立文件，首页置顶完整包并明确可选安装与旧车不迁移。首次检查旧 `192.168.1.6:8778` 地址时连接断开／超时；现场网络地址已变为 `10.32.3.188`，因此未停止旧服务，在当前地址启动本任务服务 PID 62750，端口仍为 8778。通过 LAN IP 关闭代理执行完整 HTTP GET，ZIP、本体与扩展均为 200，字节数和 SHA-256 完全一致；原独立物流和校验文件也为 200。[下载记录](download.json)、[首页快照](index.html)。未改路由器、防火墙、公网映射或其他 session 服务；没有在 Windows 对端操作。

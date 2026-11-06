@@ -2,14 +2,15 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十一模组包 `Minecraft26.3-Mods-Boring-local28.zip` 更新 IC2 至 local28，保留原盾构机界面入口，增加整车装配／核心货仓／管壁材料三个 Tab，货仓 54／108 格、独立管壁仓 27／54 格，以及玩家在座时可选的自动驾驶。F7 开关自动，S 取消并倒车，F8 停车装配；缺料、满仓、破头、缺电、受阻或失焦等关闭后须主动重启。旧库存迁移和正常保存重启已验证。其他十个 JAR 保持 local27 字节，解压后复制全部 11 个 JAR，移出同模组旧版，不需要 CMD。见[使用](docs/design/tunnel-boring-implementation.md)与[验证交付](docs/verification/boring-storage-local28/README.md)。独立物流仍单独交付，潜影盒自动打包仅未来计划。历史[local27](docs/verification/boring-lining-local27/README.md)保留。
+最新完整十二模组包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29 与可选扩展 **IC2 Infrastructure local1**。盾构机已从 IC2 拆出，后续工程载具在扩展中开发，车型和 local28 玩法保持不变。不需要载具时可以省略扩展 JAR，IC2 单独运行。其他十个 JAR 与 local28 字节一致，完整复制 12 个 JAR，无 CMD。旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。见[安装与使用](mods/infrastructure/README.md)、[验证交付](docs/verification/infrastructure-local1/README.md)。独立物流仍另行交付，潜影盒自动打包仅未来计划。历史 [local28](docs/verification/boring-storage-local28/README.md) 保留。
 
-局域网下载首页：[192.168.1.6:8778](http://192.168.1.6:8778/)，最新完整包置顶；现场下载核对见[托管记录](docs/verification/boring-storage-local28/README.md)。提供下载的电脑需保持开机和局域网连接。
+局域网下载首页：[10.32.3.188:8778](http://10.32.3.188:8778/)，最新完整包置顶；现场下载核对见[托管记录](docs/verification/infrastructure-local1/README.md)。提供下载的电脑需保持开机和局域网连接。
 
-IC2、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
+IC2、IC2 Infrastructure、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 
 ```text
 mods/ic2/                  IC2 全部源码、资源、GameTests、JUnit 与 Gradle 工程
+mods/infrastructure/       IC2 Infrastructure：可选基建载具扩展，依赖 IC2
 mods/twilightforest/        暮色森林全部源码、资源、ASM 子工程与 JUnit
 validation/twilightforest/  密度、地形、资源及原生 ASM 挂钩独立验证工程
 mods/logistics/            独立物流 local4 试玩模组：传送带、分拣器、连续铺设
