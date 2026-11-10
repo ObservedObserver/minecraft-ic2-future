@@ -1,0 +1,15 @@
+{
+  "mods/infrastructure/art/blast-quarry/quarry.png": "2a5fba31b66e119de27198e76d888022cb4701d0ba22c8d982c1bed8b041e409",
+  "mods/infrastructure/art/blast-quarry/geometry.json": "17b3b34e3551e0de10b0493186e1db3efc8d40100c77108276c3b8ba746a1805",
+  "docs/design/blast-quarry/model-preview/assets.js": "28c73574731d097c201268b428df96d13e4348499ef9885595d64a2d4b4b9aea",
+  "mods/infrastructure/art/blast-quarry/miner.bbmodel": "f46ed898abcdcb6904ea82add1c98d48bf875866b903883c71ca27edb8da56c8",
+  "mods/infrastructure/art/blast-quarry/rail.bbmodel": "0d23d70d8264a37785cb411255dd1bce4051181396bb35018f66e5acd88d9fcd",
+  "mods/infrastructure/art/blast-quarry/beam.bbmodel": "c70257bd164c6f61a69b5904a02e22a6ea76baa3af08908835a9521f183f2833",
+  "mods/infrastructure/art/blast-quarry/drive.bbmodel": "e518ab5fca041e917945748d416d221845aad210d9d7f45c95e64f0d15b4a9ef",
+  "mods/infrastructure/art/blast-quarry/saddle.bbmodel": "a0d4302dab984863f04b9ea253c63724d0818205da99bee0624f412d969859d4",
+  "mods/infrastructure/art/blast-quarry/controller.bbmodel": "49e154b91d15988567d04e38364d336e387aa1b414517d2aa91b66faf63db77f",
+  "mods/infrastructure/art/blast-quarry/end.bbmodel": "4e6ef26d17706f3dbf77052dad9d11b377b84519e9c0fdd0564ddb120e3c76f9",
+  "mods/infrastructure/art/blast-quarry/mount.bbmodel": "161b6ea08e3c31406ce2bbba139d1ede32d3b8985bccff1cc9a52faab1393d0f",
+  "mods/infrastructure/art/blast-quarry/water.bbmodel": "881726b21ccb6343e82445120a8750b7fe5c4b2fed839b53cb0ed3eace2203f8",
+  "mods/infrastructure/art/blast-quarry/cooling.bbmodel": "b931941b2183411eba379612d7da424465a26f234d8193ae66dda5f88727063d"
+}
