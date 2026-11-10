@@ -2,9 +2,11 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十二模组包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29 与可选扩展 **IC2 Infrastructure local1**。盾构机已从 IC2 拆出，后续工程载具在扩展中开发，车型和 local28 玩法保持不变。不需要载具时可以省略扩展 JAR，IC2 单独运行。其他十个 JAR 与 local28 字节一致，完整复制 12 个 JAR，无 CMD。旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。见[安装与使用](mods/infrastructure/README.md)、[验证交付](docs/verification/infrastructure-local1/README.md)。独立物流仍另行交付，潜影盒自动打包仅未来计划。历史 [local28](docs/verification/boring-storage-local28/README.md) 保留。
+最新完整十四模组包 `Minecraft26.3-Mods-Utilities-local1.zip` 增加可选客户端“生活与战斗助手”：自动钓鱼、自动攻击、自动吃饭，右 Shift 打开中文菜单，默认全部关闭。汇入已验收的暮色 local7 夜间视觉补丁，保留 IC2 local31 等十二个原样 JAR。退出游戏，移出同模组旧版，复制全部 14 个 JAR；助手与基建扩展分别可省略，无 CMD。见 [助手使用](mods/client-utilities/README.md)与[验证交付](docs/verification/client-utilities-local1/README.md)。独立物流仍另行交付。
 
-局域网下载首页：[10.32.3.188:8778](http://10.32.3.188:8778/)，最新完整包置顶；现场下载核对见[托管记录](docs/verification/infrastructure-local1/README.md)。提供下载的电脑需保持开机和局域网连接。
+此前完整十二模组包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29 与可选扩展 **IC2 Infrastructure local1**。盾构机已从 IC2 拆出，后续工程载具在扩展中开发，车型和 local28 玩法保持不变。不需要载具时可以省略扩展 JAR，IC2 单独运行。其他十个 JAR 与 local28 字节一致，完整复制 12 个 JAR，无 CMD。旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。见[安装与使用](mods/infrastructure/README.md)、[验证交付](docs/verification/infrastructure-local1/README.md)。独立物流仍另行交付，潜影盒自动打包仅未来计划。历史 [local28](docs/verification/boring-storage-local28/README.md) 保留。
+
+局域网下载首页：[192.168.1.6:8778](http://192.168.1.6:8778/)，最新完整包置顶，下载字节与哈希已核对。提供下载的电脑需保持开机并与玩家处于同一局域网。
 
 IC2、IC2 Infrastructure、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 

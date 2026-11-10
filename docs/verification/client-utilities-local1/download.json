@@ -1,0 +1,32 @@
+[
+  {
+    "url": "http://192.168.1.6:8778/",
+    "status": 200,
+    "bytes": 6158,
+    "sha256": "3419f6dbc2ea70140eeb374dc45b82c29d81b15e07cccd2953c8dfee97dc9810"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Utilities-local1.zip",
+    "status": 200,
+    "bytes": 70116355,
+    "sha256": "9a138e76e13daf6e3a7d92d86d46ad75c157f6de74c31ce8cc7b76a932c0db3b"
+  },
+  {
+    "url": "http://192.168.1.6:8778/client-utilities-neoforge-26.3.0-local.1.jar",
+    "status": 200,
+    "bytes": 41584,
+    "sha256": "f26a6050bf96d978025cfbbb4716875ee27bc0dbfede814bed35cd4d56f75737"
+  },
+  {
+    "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 1771,
+    "sha256": "038c6688843476a0e73b9bae90696dc79aaeee43f3a69285bda6197076f7ef4e"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Biome-local31.zip",
+    "status": 200,
+    "bytes": 69986314,
+    "sha256": "e907d1bc4ab238ee4fe3c8c1f43131658687eef61ae2f8b0ad47dfbfec6fe51b"
+  }
+]

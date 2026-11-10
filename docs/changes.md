@@ -1,5 +1,11 @@
 # 累计修改与版本
 
+## 2026-11-10：生活与战斗助手 local1
+
+新增独立可选客户端模组 `mods/client-utilities`，包含自动钓鱼、自动攻击、自动吃饭及右 Shift 中文菜单。统一进食/攻击/钓鱼优先级，手动操作让出控制，只保存参数；默认只攻击怪物，宠物始终保护，命名生物默认排除，纳米剑走原生伤害和耗电。X-Ray 与其他候选未加入。
+
+9 项 JUnit、十四生产模组客户端 20 个真实交互场景、8 项输入/菜单记录及 JVM 保存重启通过。自然钓鱼发现并修正水面浮动导致提前收竿，另修正重绑定使用键被自动松键覆盖。完整包 `Minecraft26.3-Mods-Utilities-local1.zip` 额外汇入已验收的暮色 local7，其余十二个 JAR 与 Biome-local31 字节相同；全装 14 个，助手和基建扩展各可单独省略。见 [使用](../mods/client-utilities/README.md)与[验证、源码及下载](verification/client-utilities-local1/README.md)。
+
 ## 2026-11-05：独立 IC2 Infrastructure local1 / IC2 local29
 
 按用户确认，将盾构机从 IC2 拆为依赖 IC2 的可选扩展 **IC2 Infrastructure**，为后续工程载具提供独立工程。11 个物品、实体、菜单、网络、按键、创造分类、配方、语言和配置归到 `ic2_infrastructure`，IC2 本体移除对应入口，其他注册不改名。model-v3 几何、贴图及 local28 玩法保持原样。

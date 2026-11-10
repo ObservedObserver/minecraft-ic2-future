@@ -95,3 +95,7 @@ git log --oneline -- mods/ic2
 `mods/infrastructure` 为独立的 IC2 Infrastructure 工程，模组 ID 为 `ic2_infrastructure`。`./dev build/gametest/client infrastructure` 会先构建 IC2，然后引用其当前版本 JAR；扩展不内嵌 IC2，IC2 不反向引用扩展。`gametest infrastructure` 必须检查 `ic2_infrastructure:*` 报告，测试源码集不进入生产 JAR。
 
 盾构机模型和贴图源已移至 `mods/infrastructure/art/tunnel-boring`，原有两个美术生成命令不变。普通配方发现工具也覆盖该工程。拆分后的 IC2 单独回归与扩展回归分别执行；旧内置盾构机不迁移，但 IC2 其他注册与数据必须保留。
+
+## 可选客户端助手
+
+工程 `mods/client-utilities`，统一入口为 `./dev build client-utilities`、`./dev test client-utilities`、`./dev client client-utilities`，目标仍为 Java 25 / NeoForge 26.3.0.83。没有服务端 GameTest 入口；纯状态与配置用 JUnit，实际行为必须在客户端走正常网络交互验收。独立临时探针与十四模组客户端复现脚本在 [验证目录](verification/client-utilities-local1/README.md)，不打进生产 JAR。浮漂咬钩只读同步状态，动作统一调度；使用键与选槽归属不能由各功能分别维护。

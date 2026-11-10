@@ -1,0 +1,10 @@
+{
+  "package": ".local/releases/Minecraft26.3-Mods-Utilities-local1.zip",
+  "bytes": 70116355,
+  "sha256": "9a138e76e13daf6e3a7d92d86d46ad75c157f6de74c31ce8cc7b76a932c0db3b",
+  "mod_count": 14,
+  "unchanged_previous_jars": 12,
+  "zip_integrity": true,
+  "chinese_path_extract_and_copy": true,
+  "production_mods_match_client_test": true
+}

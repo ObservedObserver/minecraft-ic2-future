@@ -1,0 +1,44 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = 'dev.clientutilities'
+base { archivesName = 'client-utilities-neoforge' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://repo.maven.apache.org/maven2' } }
+        filter { includeGroupByRegex 'org\\.junit.*'; includeGroup 'org.apiguardian'; includeGroup 'org.opentest4j' }
+    }
+    mavenCentral()
+}
+neoForge {
+    version = '26.3.0.83'
+    mods { client_utilities { sourceSet sourceSets.main } }
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        configureEach { gameDirectory = layout.projectDirectory.dir("run-${name}") }
+    }
+}
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'com.google.code.gson:gson:2.14.0'
+}
+test { useJUnitPlatform() }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version:project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('runtimeManifest') {
+    doLast {
+        layout.buildDirectory.file('runtime.json').get().asFile.text = groovy.json.JsonOutput.toJson(
+            [classpath: sourceSets.main.runtimeClasspath.files.collect { it.absolutePath }])
+    }
+}
+
+jar { from('LICENSE'); from('NOTICE.md') }

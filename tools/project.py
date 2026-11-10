@@ -19,6 +19,7 @@ PROJECTS = {
     "infrastructure": ROOT / "mods/infrastructure",
     "logistics": ROOT / "mods/logistics",
     "packaging": ROOT / "mods/packaging",
+    "client-utilities": ROOT / "mods/client-utilities",
     "teacraft": ROOT / "mods/teacraft",
     "twilightforest": ROOT / "mods/twilightforest",
     "validation": ROOT / "validation/twilightforest",

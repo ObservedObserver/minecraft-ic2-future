@@ -1,0 +1,32 @@
+{
+  "jar": "mods/client-utilities/build/libs/client-utilities-neoforge-26.3.0-local.1.jar",
+  "sha256": "f26a6050bf96d978025cfbbb4716875ee27bc0dbfede814bed35cd4d56f75737",
+  "bytes": 41584,
+  "entries": [
+    "META-INF/",
+    "META-INF/MANIFEST.MF",
+    "dev/",
+    "dev/clientutilities/",
+    "dev/clientutilities/ClientConfig.class",
+    "dev/clientutilities/ClientUtilities.class",
+    "dev/clientutilities/Controller$Feature.class",
+    "dev/clientutilities/Controller$Held.class",
+    "dev/clientutilities/Controller.class",
+    "dev/clientutilities/FishingCycle$Action.class",
+    "dev/clientutilities/FishingCycle.class",
+    "dev/clientutilities/SlotLease.class",
+    "dev/clientutilities/UtilitiesScreen.class",
+    "dev/clientutilities/mixin/",
+    "dev/clientutilities/mixin/FishingHookAccess.class",
+    "client_utilities.mixins.json",
+    "META-INF/neoforge.mods.toml",
+    "assets/",
+    "assets/client_utilities/",
+    "assets/client_utilities/lang/",
+    "assets/client_utilities/lang/en_us.json",
+    "assets/client_utilities/lang/zh_cn.json",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "tests_excluded": true
+}

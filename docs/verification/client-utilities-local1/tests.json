@@ -1,0 +1,17 @@
+{
+  "build": "passed",
+  "junit": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "repository_check": "passed",
+  "json_files": 11359,
+  "runtime": "Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25",
+  "production_mods": 14,
+  "scenarios": 20,
+  "ui_event_checks": 8,
+  "physical_keyboard_mouse": false,
+  "windows_native": false
+}

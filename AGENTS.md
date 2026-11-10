@@ -1,5 +1,13 @@
 # Agent 开发与维护约定
 
+## 2026-11-10 当前交付：Client Utilities local1
+
+最新完整包为 `Minecraft26.3-Mods-Utilities-local1.zip`，14 个生产 JAR；新增可选客户端助手，同时纳入已验收的暮色 local7 夜间补丁，其他 12 个与 Biome-local31 字节一致。当前锁更新，旧锁归档 `pack/history/mods-biome-local31.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。助手与 IC2 Infrastructure 分别可省略。详细记录见 [验收](docs/verification/client-utilities-local1/README.md)。以下旧包段落属于历史记录。
+
+工程 `mods/client-utilities`，`./dev build/test/client client-utilities`。右 Shift 中文菜单，只含钓鱼/攻击/吃饭，X-Ray 暂缓。仅客户端、不依赖 IC2、无自定义协议；纳米剑用 ID 白名单，走原生冷却、伤害和耗电。默认关闭，只保存参数；吃饭优先，手动切槽后不得恢复旧槽；GUI/失焦/坐乘暂停，死亡/重连/换世界关闭。钓鱼超时必须计连续离水，不能把浮漂出生时间当离水时长；NeoForge 键盘事件晚于原版设键状态，取消自动持键时必须保留玩家新按下的使用键。
+
+最终 9 项 JUnit、20 个十四模组真实交互场景、8 项游戏键鼠事件分发/菜单记录、保存重启和干净复制/HTTP 校验通过。测试探针不进生产 JAR，源码和 GPL 许可随包提供。操作系统物理键鼠/失焦专项、Windows、远程联机、所有模组食品与暮色多部件 Boss 未完整验收；不改变暮色专服既有边界。
+
 本仓库维护 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25 的整合包系列。重点是 IC2 Refactored 和暮色森林的定制源码。新 session 从本文件开始，延续已经确认的玩法与验证流程；用户本轮明确要求优先于这里的默认约定。
 
 ## 开工时先确认

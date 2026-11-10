@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GPL-3.0-only"
+[[mods]]
+modId="client_utilities"
+version="${version}"
+displayName="Client Utilities"
+authors="minecraft26-modpack contributors"
+description='''Optional client controls: fishing, combat and eating with a shared action coordinator.'''
+[[mixins]]
+config="client_utilities.mixins.json"
+[[dependencies.client_utilities]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.83,)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.client_utilities]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="CLIENT"
