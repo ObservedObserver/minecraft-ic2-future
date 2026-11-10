@@ -1,0 +1,13 @@
+dimension=twilightforest:twilight_forest
+pack=(off)
+active=false
+fallback=false
+error=Optional.empty
+sun=0.0
+moon=0.0
+sunAngle=0.25
+irisDay=true
+worldTime=0
+clock=587
+skyDarken=6
+position=(0.5, 141.0, -5.5)

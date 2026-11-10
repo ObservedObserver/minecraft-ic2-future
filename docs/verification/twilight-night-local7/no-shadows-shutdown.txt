@@ -1,0 +1,13 @@
+[08:54:38] [Render thread/INFO] [Iris/]: Profile: Custom (+1 option changed by user)
+[08:54:42] [Download-2/ERROR] [minecraft/Minecraft]: Failed to fetch user properties
+[08:54:44] [Download-1/ERROR] [mojang/RealmsClient]: Failed to fetch Realms feature flags
+[08:54:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:overworld
+[08:54:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_nether
+[08:54:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/twilightforest:twilight_forest
+[08:54:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_end
+[08:55:30] [Render thread/INFO] [Iris/]: Profile: Custom (+1 option changed by user)
+[08:55:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:overworld
+[08:55:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_nether
+[08:55:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/twilightforest:twilight_forest
+[08:55:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_end
+[08:55:44] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

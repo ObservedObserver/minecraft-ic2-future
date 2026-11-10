@@ -1,0 +1,74 @@
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: The mod ic2 uses the @OnlyIn annotation; the runtime member-stripping behaviour of this annotation is no longer present, which may lead to issues if that behaviour was relied upon
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.api.crops.CropCard.getTexturesLocation()Ljava/util/List;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.IHitSoundOverride.getBreakSoundForBlock(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/sounds/SoundEvent;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.IHitSoundOverride.getHitSoundForBlock(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/sounds/SoundEvent;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.generator.tileentity.TileEntityGenerator.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.kineticgenerator.tileentity.TileEntityWaterKineticGenerator.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.kineticgenerator.tileentity.TileEntityWindKineticGenerator.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.machine.tileentity.TileEntityIronFurnace.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.machine.tileentity.TileEntityMacerator.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.personal.TileEntityPersonalChest.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.reactor.tileentity.TileEntityNuclearReactorElectric.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.reactor.tileentity.TileEntityReactorChamberElectric.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.steam.TileEntityCokeKiln.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.storage.tank.TileEntityTank.appendItemTooltip(Lnet/minecraft/world/item/ItemStack;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.tileentity.Ic2TileEntity.hasActiveTexture()Z
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.tileentity.Ic2TileEntity.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.tileentity.TileEntityBase.handleClientDeactivation()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.tileentity.TileEntityBase.onActiveFieldUpdated()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.tileentity.TileEntityBase.syncLoopingSounds()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.tileentity.TileEntityBase.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.block.wiring.GuiChargepadBlock
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.block.wiring.tileentity.TileEntityChargePadBlock.updateEntityClient()V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.ItemBatteryChargeHotbar.showBoxableTip(Ljava/util/List;Lic2/core/item/ItemBatteryChargeHotbar$Mode;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.ItemClassicCell.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.ItemCropSeed.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.ItemHydrationCell.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.armor.jetpack.JetpackHandler.tooltip(Lnet/neoforged/neoforge/event/entity/player/ItemTooltipEvent;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.item.armor.jetpack.LayerJetpackOverride
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.resources.ItemWindRotor.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.item.tool.GuiCropAnalyzer
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.item.tool.GuiMiningFilter
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemScanner.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolCrowbar.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolWrench.getBreakSoundForBlock(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/sounds/SoundEvent;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolWrench.getHitSoundForBlock(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/sounds/SoundEvent;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolWrench.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolWrenchElectric.getBreakSoundForBlock(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/sounds/SoundEvent;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolWrenchElectric.getHitSoundForBlock(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/sounds/SoundEvent;
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.tool.ItemToolWrenchElectric.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.item.upgrade.HandHeldOre$GuiEditOre
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.item.upgrade.HandHeldValueConfig$GuiValueConfig
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.item.upgrade.ItemUpgradeModule.appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.network.NetworkManagerClient
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method ic2.core.util.Keyboard$IKeyWatcher.checkForKey(Ljava/util/Set;)V
+[08:52:04] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class ic2.core.util.KeyboardClient
+[08:52:06] [Render thread/INFO] [Iris/]: Profile: HIGH (+0 options changed by user)
+[08:52:10] [Download-2/ERROR] [minecraft/Minecraft]: Failed to fetch user properties
+[08:52:12] [Download-2/ERROR] [mojang/RealmsClient]: Failed to fetch Realms feature flags
+[08:52:16] [modloading-sync-worker/ERROR] [xa.ma.WorldMap/]: io exception while checking versions: Read timed out
+[08:52:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:overworld
+[08:52:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_nether
+[08:52:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_end
+[08:52:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/twilightforest:twilight_forest
+[08:52:59] [Render thread/INFO] [Iris/]: Profile: HIGH (+0 options changed by user)
+[08:53:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:overworld
+[08:53:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_nether
+[08:53:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/minecraft:the_end
+[08:53:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[NightWorld]'/twilightforest:twilight_forest
+[08:53:13] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: twilightforest:travellers_wings_state
+java.util.concurrent.CompletionException: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+Caused by: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+[08:53:13] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: twilightforest:travellers_wings_state
+java.util.concurrent.CompletionException: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+Caused by: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+[08:53:13] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: twilightforest:travellers_wings_state
+java.util.concurrent.CompletionException: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+Caused by: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+[08:53:13] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: twilightforest:travellers_wings_state
+java.util.concurrent.CompletionException: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+Caused by: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+[08:53:13] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: twilightforest:travellers_wings_state
+java.util.concurrent.CompletionException: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+Caused by: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+[08:53:13] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

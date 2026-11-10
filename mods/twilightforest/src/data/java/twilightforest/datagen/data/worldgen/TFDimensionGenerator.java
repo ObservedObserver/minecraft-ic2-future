@@ -70,6 +70,10 @@ public class TFDimensionGenerator {
                         .set(EnvironmentAttributes.CREAKING_ACTIVE, true)
                         .set(EnvironmentAttributes.EYEBLOSSOM_OPEN, TriState.TRUE)
                         .set(EnvironmentAttributes.STAR_BRIGHTNESS, 1.0F)
+                        // Fixed night for renderers that read celestial attributes instead of our custom sky.
+                        // Gameplay skylight stays independent; no clock or shader-specific dependency is needed.
+                        .set(EnvironmentAttributes.SUN_ANGLE, 180.0F)
+                        .set(EnvironmentAttributes.MOON_ANGLE, 0.0F)
                         .set(EnvironmentAttributes.SKY_LIGHT_LEVEL, 9.0F)
 						.set(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.35F)
                         .set(EnvironmentAttributes.SKY_LIGHT_COLOR, net.minecraft.util.ARGB.vector3fFromRGB24(ARGB.colorFromFloat(1.0F, 0.65F, 0.65F, 1.0F)))

@@ -1,0 +1,19 @@
+Data-generation log excerpt. Full log retained locally as night-datagen.log.
+
+> Task :beanificationTransformClassesIdea
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :asm:compileJava UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileDataJava
+> Task :processDataResources UP-TO-DATE
+> Task :dataClasses
+> Task :downloadAssets UP-TO-DATE
+> Task :prepareClientDataRun UP-TO-DATE
+> Task :asm:processResources UP-TO-DATE
+> Task :asm:classes UP-TO-DATE
+> Task :runClientData
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+BUILD SUCCESSFUL in 18s
+11 actionable tasks: 3 executed, 8 up-to-date

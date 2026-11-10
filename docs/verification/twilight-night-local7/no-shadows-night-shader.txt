@@ -1,0 +1,13 @@
+dimension=twilightforest:twilight_forest
+pack=ComplementaryReimagined_r5.9.3.zip
+active=true
+fallback=false
+error=Optional.empty
+sun=180.0
+moon=0.0
+sunAngle=0.75
+irisDay=false
+worldTime=0
+clock=484
+skyDarken=6
+position=(0.5, 141.0, -5.5)

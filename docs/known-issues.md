@@ -96,3 +96,8 @@ IC2 local17 客户端探针还完成真实界面配置、漏斗供料和跨区�
 2026-11-03 已在暮色 local6 修复 Iris 1.11.7 包装 `prepareModel` 后导致暮色渲染 ASM 找不到原始方法体的问题。完整十模组 macOS 隔离客户端使用 Sodium 0.9.3-beta.1 与 Complementary Reimagined r5.9.3，在主世界及暮色维度完成光影开启和关闭对照。Sodium 0.9.2 与 NeoForge 26.3.0.83 的签名冲突仍存在，不能沿用。Windows、其他光影包及完整 Boss/透明渲染流程尚未验收，见 [local6 验证](verification/iris-compat-local6/README.md)。
 
 本轮正常保存退出时，暮色 `travellers_wings_state` 的排队回包曾在 configuration 阶段访问玩家并记录异常，保存和退出完成，尚未修复。不要将此项日志写成完全无错误的验收。
+
+
+## 暮色光影昼夜参数与实时阴影，2026-11-10
+
+暮色 local7 已补齐原版太阳/月亮角，修复 Reimagined r5.9.3 + Iris 1.11.7 开启实时阴影时误用正午照明的问题。关闭实时阴影后该光影改读 worldTime，而 Iris 对固定时间维度返回 0，仍落在清晨附近，尚未覆盖。未为此加入侵入式适配。Unbound、其他版本和 Windows 尚未实测。现有退出网络异常、专服问题和 IC2 夜视仪光照大于 8 致盲规则继续保留。见 [local7 记录](verification/twilight-night-local7/README.md)。

@@ -1,0 +1,13 @@
+dimension=minecraft:overworld
+pack=ComplementaryReimagined_r5.9.3.zip
+active=true
+fallback=false
+error=Optional.empty
+sun=295.1699
+moon=475.1699
+sunAngle=0.06991637
+irisDay=true
+worldTime=840
+clock=840
+skyDarken=0
+position=(0.5, 51.29745989951468, 0.5)

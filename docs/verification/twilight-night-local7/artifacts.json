@@ -1,0 +1,29 @@
+{
+  "twilightforest-26.3-4.9-local.6-universal.jar": {
+    "bytes": 26378807,
+    "sha256": "676e35831d49fc5b91e7748a2c5f717ed70afc9d83d295ebf8481078e94bf279"
+  },
+  "twilightforest-26.3-4.9-local.7-universal.jar": {
+    "bytes": 26378820,
+    "sha256": "70e15b531dfc64ca82f5484471e91ce908b9671db69bc89956bdf393ac4138fa"
+  },
+  "ComplementaryReimagined_r5.9.3.zip": {
+    "bytes": 553397,
+    "sha256": "fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38"
+  },
+  "changed_entries": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/jarjar/metadata.json",
+    "META-INF/neoforge.mods.toml",
+    "data/twilightforest/dimension_type/twilight_forest_type.json"
+  ],
+  "added_entries": [
+    "META-INF/jarjar/twilightforest.asm-4.9-local.7.jar"
+  ],
+  "removed_entries": [
+    "META-INF/jarjar/twilightforest.asm-4.9-local.6.jar"
+  ],
+  "nested_asm_changed_entries": [
+    "META-INF/MANIFEST.MF"
+  ]
+}
