@@ -1,0 +1,391 @@
+{
+  "research_date": "2026-11-10",
+  "timezone": "America/Los_Angeles",
+  "scope": "Static implementation research and proposed port design. No game execution, implementation, rebuild, or full binary authenticity audit.",
+  "repository_baseline": "b5344229",
+  "input": {
+    "path": "/Users/observedobserver/Downloads/meteor-client-26.3-17.jar",
+    "bytes": 5082843,
+    "sha256": "9767e91e773ac5dfb27fdd29e5378e1ce41007dedd432db3a4223b3affb62e7f",
+    "metadata": {
+      "schemaVersion": 1,
+      "name": "Meteor Client",
+      "id": "meteor-client",
+      "version": "26.3-17",
+      "description": "Based utility mod.",
+      "authors": [
+        "MineGame159",
+        "squidoodly",
+        "seasnail"
+      ],
+      "contact": {
+        "homepage": "https://meteorclient.com",
+        "issues": "https://github.com/MeteorDevelopment/meteor-client/issues",
+        "sources": "https://github.com/MeteorDevelopment/meteor-client",
+        "discord": "https://meteorclient.com/discord"
+      },
+      "license": "GPL-3.0",
+      "icon": "assets/meteor-client/icon.png",
+      "environment": "client",
+      "entrypoints": {
+        "client": [
+          "meteordevelopment.meteorclient.MeteorClient"
+        ],
+        "modmenu": [
+          "meteordevelopment.meteorclient.modintegration.ModMenuIntegration"
+        ]
+      },
+      "mixins": [
+        "meteor-client.mixins.json",
+        "meteor-client-baritone.mixins.json",
+        "meteor-client-indigo.mixins.json",
+        "meteor-client-sodium.mixins.json",
+        "meteor-client-lithium.mixins.json",
+        "meteor-client-metallum.mixins.json"
+      ],
+      "accessWidener": "meteor-client.classtweaker",
+      "custom": {
+        "meteor-client:build_number": "17",
+        "meteor-client:color": "145,61,226",
+        "meteor-client:commit": "81448b4b2e3b1bae83df60e836c13109ab2d8a1d",
+        "modmenu": {
+          "links": {
+            "modmenu.discord": "https://meteorclient.com/discord"
+          }
+        },
+        "badoptimizations:cache_hooks": {
+          "lightmap": "meteordevelopment.meteorclient.modintegration.BadOptimizationsHook"
+        }
+      },
+      "depends": {
+        "java": ">=25",
+        "minecraft": "~26.3",
+        "fabricloader": ">=0.19.5"
+      },
+      "breaks": {
+        "optifabric": "*",
+        "feather": "*",
+        "origins": "*",
+        "sodium": "<0.9.1",
+        "morechathistory": "*",
+        "lithium": "<0.22.1"
+      },
+      "jars": [
+        {
+          "file": "META-INF/jars/MinecraftAuth-5.0.2.jar"
+        },
+        {
+          "file": "META-INF/jars/discord-ipc-1.1.jar"
+        },
+        {
+          "file": "META-INF/jars/fabric-api-base-2.0.6+fcdff87f5d.jar"
+        },
+        {
+          "file": "META-INF/jars/fabric-resource-loader-v1-3.0.4+ba0d6c0d5d.jar"
+        },
+        {
+          "file": "META-INF/jars/gson-1.9.2.jar"
+        },
+        {
+          "file": "META-INF/jars/httpclient-1.9.2.jar"
+        },
+        {
+          "file": "META-INF/jars/javassist-3.28.0-GA.jar"
+        },
+        {
+          "file": "META-INF/jars/netty-codec-socks-4.2.16.Final.jar"
+        },
+        {
+          "file": "META-INF/jars/netty-handler-proxy-4.2.16.Final.jar"
+        },
+        {
+          "file": "META-INF/jars/orbit-0.2.4.jar"
+        },
+        {
+          "file": "META-INF/jars/reflections-0.10.2.jar"
+        },
+        {
+          "file": "META-INF/jars/starscript-0.2.5.jar"
+        },
+        {
+          "file": "META-INF/jars/waybackauthlib-1.1.0.jar"
+        }
+      ]
+    }
+  },
+  "inspected_classes": [
+    {
+      "entry": "meteordevelopment/meteorclient/systems/modules/player/AutoFish.class",
+      "sha256": "36d6eda91ea4e8752475c92530f046eed4cdb9599420b2943d5fcb5a7714f1e7",
+      "class_major_version": 69
+    },
+    {
+      "entry": "meteordevelopment/meteorclient/systems/modules/combat/KillAura.class",
+      "sha256": "53c52d797a0624c8f18225d7e7f9817cc1a88742ed37074231c78d716116bd6c",
+      "class_major_version": 69
+    },
+    {
+      "entry": "meteordevelopment/meteorclient/systems/modules/render/Xray.class",
+      "sha256": "e26600169c45be66532637bf92d2ab396a6f17e3e65127ad247876d26fa24080",
+      "class_major_version": 69
+    },
+    {
+      "entry": "meteordevelopment/meteorclient/mixin/FishingHookAccessor.class",
+      "sha256": "be1b000553fd94b09e125f17630e5f02612800539652f7638121cf921365e00e",
+      "class_major_version": 69
+    },
+    {
+      "entry": "meteordevelopment/meteorclient/mixin/sodium/SodiumBlockRendererMixin.class",
+      "sha256": "57b63ec4524154b4db91ef24a843746d7688bedf8e2e00c2fe7f2f0c07742618",
+      "class_major_version": 69
+    },
+    {
+      "entry": "meteordevelopment/meteorclient/utils/misc/input/KeyBinds.class",
+      "sha256": "ecde1b6a23c639aad7f6e3805bac5975dc0b48b6489a1a821724025388e4d0b4",
+      "class_major_version": 69
+    }
+  ],
+  "upstream_sources": [
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/MeteorClient.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/MeteorClient.java",
+      "cached_utf8_sha256": "9cf055cf31bf1c40ee030fae05cc84d180c50eaaea6fa19bcb839ba6d72a6751"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/gui/screens/ModuleScreen.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/gui/screens/ModuleScreen.java",
+      "cached_utf8_sha256": "4d508302b3b08e84703526e43c28b3640f3403c163ff24a45fc0985eebca3597"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/gui/screens/ModulesScreen.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/gui/screens/ModulesScreen.java",
+      "cached_utf8_sha256": "2540af11fa643af3945d18fd6f54f7c14d0f481f6a68994a2f601f1f2ba0839a"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/AbstractBlockStateMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/AbstractBlockStateMixin.java",
+      "cached_utf8_sha256": "ef310592cc5934eb914f2e29a541406dd852c4fbbc6b9e4a7103b749696b669e"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/BlockMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/BlockMixin.java",
+      "cached_utf8_sha256": "e20a722573dda0b9efc7e3c8585e056a079341e3a3bc568b32d81503a05264a8"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/FishingHookAccessor.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/FishingHookAccessor.java",
+      "cached_utf8_sha256": "bb761103bed23e4569670bff05fef78e6ef16a171f16c2444a41c73e95d20805"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/FishingHookMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/FishingHookMixin.java",
+      "cached_utf8_sha256": "54e49147b6f42b0af15e4c30ccfffe729e397a955c2a91d0a4de6c3c39af40e2"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/FluidRendererMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/FluidRendererMixin.java",
+      "cached_utf8_sha256": "0c5e91371ee205322d661b3c6096ab26bb1014da55c953b8174407bec01abdb9"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/LightmapMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/LightmapMixin.java",
+      "cached_utf8_sha256": "9285eb5d94f6085280849f77cfedcda51fa9f9cd6e35a205d22a461e7a158a79"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/ModelBlockRendererMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/ModelBlockRendererMixin.java",
+      "cached_utf8_sha256": "2afa73a29b8a8e5787363bcae5379e2afd70e458e138e46a137ec6b9f05a63f9"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/VisGraphMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/VisGraphMixin.java",
+      "cached_utf8_sha256": "b9ac5eb74a100f7e3bfce6fa2e795b9392022698955b7ab20c63757fa82039b9"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/sodium/AbstractBlockRenderContextMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/sodium/AbstractBlockRenderContextMixin.java",
+      "cached_utf8_sha256": "bf0f95059a38a2d5f51c48b4b7746b9c652ebe8b3f60cc4eb01b72c9d15bdcab"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumBlockRendererMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumBlockRendererMixin.java",
+      "cached_utf8_sha256": "030fac3c476c28681b3f3e1f19927402bdd66028e203ae08970b73487e21eef9"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumChunkBuilderMeshingTaskMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumChunkBuilderMeshingTaskMixin.java",
+      "cached_utf8_sha256": "c4d93fc965788bba22420716a7330f3f40175c71194eb991978074ae9633616c"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumDefaultFluidRendererMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumDefaultFluidRendererMixin.java",
+      "cached_utf8_sha256": "1bb093d22b65fdbf5b135f4ee1bbc65ae3598b8fbd001ccdfe9d37a2e385db4a"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumLightDataAccessMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumLightDataAccessMixin.java",
+      "cached_utf8_sha256": "c17f47a10f1a9c2e243d2e3b1851dc94924d61df60b0012347e021ef2af1f672"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumWorldRendererMixin.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/mixin/sodium/SodiumWorldRendererMixin.java",
+      "cached_utf8_sha256": "7c39c1d8bd0f20490ac8fab5149e3cbf9d0d63fd9566437d52c0c0fcb5ead18c"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/systems/modules/Module.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/Module.java",
+      "cached_utf8_sha256": "fe0f24b216868936e6d8712c671b3204ab7a1d4f9cac2bf19cffac38427716ff"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/systems/modules/Modules.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/Modules.java",
+      "cached_utf8_sha256": "fd6e01ab490831311b3b8e179e0a5a623c83c92bedebc6b1785e129ec3f920a9"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/systems/modules/combat/KillAura.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/KillAura.java",
+      "cached_utf8_sha256": "45fcb944918b0afec398bb713e37204a59551a1d76dfcba9531293ee5c02de3c"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/systems/modules/player/AutoFish.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/player/AutoFish.java",
+      "cached_utf8_sha256": "13519f06c48d867c86ed702bd73b5a70ac2a2d3f37221d0002385bb06b8da296"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/systems/modules/render/Xray.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/render/Xray.java",
+      "cached_utf8_sha256": "fea1be3d1d5c2a68d8c8015784bb96b89e917c1634dd5f0bf18a7a6f8e754875"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/utils/entity/TargetUtils.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/utils/entity/TargetUtils.java",
+      "cached_utf8_sha256": "07c2d4bc7b8c8bfb33cf4e8a2ac269f46d809a6aae6bce4c952c35291aa4a845"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/utils/misc/input/KeyBinds.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/utils/misc/input/KeyBinds.java",
+      "cached_utf8_sha256": "c3e42545da4c763f6b596db05a855c1b5a5682887c716a1c093295fb91ca23cd"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/utils/player/Rotations.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/utils/player/Rotations.java",
+      "cached_utf8_sha256": "593be7f75db6f6793d63000b5c5d801c40a3823d13fc61b1851a56d08f906e6e"
+    },
+    {
+      "path": "src/main/java/meteordevelopment/meteorclient/utils/world/TickRate.java",
+      "url": "https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/utils/world/TickRate.java",
+      "cached_utf8_sha256": "c49c4a810db47f3c3f259d7f283f1a8da7da60163163d5038673200a685b9299"
+    }
+  ],
+  "static_checks": [
+    {
+      "check": "autofish_bite_and_use",
+      "method": "static javap output inspection; not runtime testing",
+      "observed_tokens": {
+        "FishingHook$FishHookState.BOBBING": true,
+        "FishingHookAccessor.meteor$hasCaughtFish": true,
+        "MultiPlayerGameMode.useItem": true
+      }
+    },
+    {
+      "check": "killaura_defaults_cooldown_attack",
+      "method": "static javap output inspection; not runtime testing",
+      "observed_tokens": {
+        "double 4.5d": true,
+        "double 3.5d": true,
+        "getAttackStrengthScale": true,
+        "MultiPlayerGameMode.attack": true
+      }
+    },
+    {
+      "check": "xray_iris_branch",
+      "method": "static javap output inspection; not runtime testing",
+      "observed_tokens": {
+        "IrisApi.isShaderPackInUse": true,
+        "getAlpha": true,
+        "LevelExtractor.allChanged": true
+      }
+    },
+    {
+      "check": "sodium_xray_mesh",
+      "method": "static javap output inspection; not runtime testing",
+      "observed_tokens": {
+        "Xray.getAlpha": true,
+        "TRANSLUCENT": true
+      }
+    }
+  ],
+  "target_environment": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.83",
+    "java": 25,
+    "sodium": "0.9.3-beta.1+mc26.3",
+    "sodium_outer_sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f",
+    "iris": "1.11.7+mc26.3"
+  },
+  "local_source_archives": [
+    {
+      "path": ".cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/442f78ee7a73c6aff52e46fdba4ef91dd9a4678d/neoforge-26.3.0.83-sources.jar",
+      "sha256": "c75e7128d914782d52e6b00b72f6288b6f172dc4b5f0b48c6f556761e04798e3"
+    },
+    {
+      "path": ".cache/gradle/caches/neoformruntime/intermediate_results/decompile_9c80eff9ed1936176470e8a3a607e330272ad264_output.jar",
+      "sha256": "239a12c9d81d6f45a822952f1debaccb10253dbe1d9e4d6fc350c7f40d31ef51"
+    }
+  ],
+  "local_api_extracts": [
+    {
+      "file": "ClientPlayerNetworkEvent.java",
+      "cached_utf8_sha256": "44525d9d153c827643780105564381ccd29dacedf436c614fe529146c57bf335"
+    },
+    {
+      "file": "ClientTickEvent.java",
+      "cached_utf8_sha256": "2a22bd9bb6d5baee251f53ae6a0da2eede8b2e73da8e84cecef6927334dad228"
+    },
+    {
+      "file": "FishingHook.java",
+      "cached_utf8_sha256": "d3eacf5f1130e6f8fb8656dd50752c48e291cf3da0fecdf082517bfe0a041fb5"
+    },
+    {
+      "file": "InputEvent.java",
+      "cached_utf8_sha256": "1715dceff8b42825e391d991b74bf8f456a8676568ff5aa078d46ad5c1701718"
+    },
+    {
+      "file": "MultiPlayerGameMode.java",
+      "cached_utf8_sha256": "4a6234a0dfddc7da201d4ae8a6dfc4262bee0d2b7879c3ec84ad3de8e0e2e04f"
+    },
+    {
+      "file": "RegisterGuiLayersEvent.java",
+      "cached_utf8_sha256": "35d6e7d7baa25fbfe19e6610b6308e5a7191d7f2105a005cdb88484c17cc126d"
+    },
+    {
+      "file": "RegisterKeyMappingsEvent.java",
+      "cached_utf8_sha256": "149323f49d11492941b266313a156b22694c41c918b5b62788fdeff59875a3b9"
+    },
+    {
+      "file": "RenderGuiEvent.java",
+      "cached_utf8_sha256": "4c74c8152b96c0d260ff1daf80a3af222c969b8bb753bd561ff85c9654b6879c"
+    },
+    {
+      "file": "RenderLevelStageEvent.java",
+      "cached_utf8_sha256": "0539f344f0e5872aa184520477b68305c083112438557311c1cf8325aebb517f"
+    },
+    {
+      "file": "Screen.java",
+      "cached_utf8_sha256": "e1b7918698a1fea24c1525b3ac7ee4c034325079938c216e32147d990a27fedd"
+    },
+    {
+      "file": "ServerGamePacketListenerImpl.java",
+      "cached_utf8_sha256": "2db2ed2c2ed9a4761eaf6ae39181d427e0a25be1ffac72e92011a3a9663eb336"
+    }
+  ],
+  "tooling": {
+    "bytecode_inspector": "javap 21.0.5; static class-file inspection only, no Java 25 code execution"
+  },
+  "limitations": [
+    "Source revision is declared by the input JAR and relevant methods were cross-checked, not a reproducible-build authenticity proof.",
+    "Sodium method presence and descriptors checked; injection sites and visuals not runtime-tested.",
+    "Minecraft API excerpts are the local vanilla 26.3 decompile; NeoForge sources/userdev checked separately.",
+    "Upstream source cache hashes describe the cached UTF-8 documents, including their stored final newlines."
+  ]
+}
