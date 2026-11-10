@@ -26,7 +26,7 @@ public final class InfrastructureTests {
     bus.addListener(InfrastructureTests::registerTests);
   }
 
-  private static final Class<?>[] SUITE = {BoringMachineGameTests.class, ExtractionGameTests.class};
+  private static final Class<?>[] SUITE = {BoringMachineGameTests.class, ExtractionGameTests.class, QuarryGameTests.class};
 
   private static Identifier id(Class<?> owner, Method method) {
     return Identifier.fromNamespaceAndPath(

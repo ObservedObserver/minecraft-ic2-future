@@ -5,10 +5,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class InfrastructureConfig {
   public static final ModConfigSpec SPEC;
   public static final Boring boring;
+  public static final Quarry quarry;
   static {
     var builder = new ModConfigSpec.Builder();
     builder.push("balance");
     boring = new Boring(builder);
+    quarry = new Quarry(builder);
     builder.pop();
     SPEC = builder.build();
   }
@@ -36,5 +38,19 @@ public final class InfrastructureConfig {
         b.pop();
       }
     }
+
+  public static final class Quarry {
+    public final ModConfigSpec.IntValue blockEnergy, fluidEnergy, tntBlocks, interval, maxSpan, capacity;
+    Quarry(ModConfigSpec.Builder b) {
+      b.comment("Blast quarry trial balance; restart after changes.").push("blastQuarry");
+      blockEnergy=b.defineInRange("euPerBlock",128,1,10000);
+      fluidEnergy=b.defineInRange("extraEuPerFluid",256,1,10000);
+      tntBlocks=b.defineInRange("blocksPerTnt",64,1,4096);
+      interval=b.defineInRange("ticksPerBlast",32,5,1200);
+      maxSpan=b.defineInRange("maximumSpan",32,3,64);
+      capacity=b.defineInRange("energyCapacity",65536,1024,10000000);
+      b.pop();
+    }
+  }
 
 }

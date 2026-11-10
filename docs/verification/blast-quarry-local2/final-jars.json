@@ -1,0 +1,18 @@
+{
+  "current": {
+    "passed": 101,
+    "sha256": {
+      "ic2-infrastructure-26.3.0-local.2.jar": "f361464b839918350dacda4adfb88d5ea084efd7c0d64db5abba97c1ea05551d",
+      "ic2-infrastructure-26.3.0-local.2-gametest.jar": "a4ee347fb2aef37bccadcc57ee552d08c48fe1f9a5e538c79fe3d27a7989632c",
+      "ic2-neoforge-26.3.0-local.31.jar": "bf358bd0be3ed229f898b4d54d7980e7f2a70d58710793e70b5622817b43178e"
+    }
+  },
+  "local30": {
+    "passed": 101,
+    "sha256": {
+      "ic2-infrastructure-26.3.0-local.2.jar": "f361464b839918350dacda4adfb88d5ea084efd7c0d64db5abba97c1ea05551d",
+      "ic2-infrastructure-26.3.0-local.2-gametest.jar": "a4ee347fb2aef37bccadcc57ee552d08c48fe1f9a5e538c79fe3d27a7989632c",
+      "ic2-neoforge-26.3.0-local.30.jar": "07656179eb98540989b3844ccaaa2175a121659ebd939e4efdced700cf0e30be"
+    }
+  }
+}

@@ -1,16 +1,20 @@
 # IC2 Infrastructure
 
-可选安装的 IC2 基建工业扩展，首个载具为模块化盾构机。后续工程载具在此项目中扩展。当前版本 `26.3.0-local.1`，依赖本仓库维护的 IC2 Refactored `26.3.0-local.29`，运行环境为 Minecraft 26.3、NeoForge 26.3.0.83、Java 25。
+可选安装的 IC2 基建工业扩展，包含模块化盾构机与 TNT 爆破矿机。后续工程载具在此项目中扩展。当前版本 `26.3.0-local.2`，依赖本仓库维护的 IC2 Refactored local29 或更新版本，运行环境为 Minecraft 26.3、NeoForge 26.3.0.83、Java 25。
 
 ## 安装与存档
 
-同时安装新版 IC2 和 `ic2-infrastructure-26.3.0-local.1.jar`。不想使用基建载具时，可以省略扩展 JAR，IC2 可独立运行。多人游戏的服务端与客户端均须安装扩展。缺少 IC2 或仍使用内置盾构机的 local28 时，加载器会提示依赖不满足。
+同时安装新版 IC2 和 `ic2-infrastructure-26.3.0-local.2.jar`。不想使用基建载具时，可以省略扩展 JAR，IC2 可独立运行。多人游戏的服务端与客户端均须安装扩展。缺少 IC2 或仍使用内置盾构机的 local28 时，加载器会提示依赖不满足。
 
 本次按用户确认不做旧盾构机迁移。旧 `ic2:boring_*` 物品、车辆及车内库存不会转换到新扩展；IC2 其他物品、机器与数据不改名、不迁移。已有普通方块管壁保留。需要保留旧车内的 IC2 电池、钻头、矿物或建材时，先用旧版本取出。以后卸载扩展也会移除扩展的车辆、模块及车内物资。
 
 本轮将盾构机注册到 `ic2_infrastructure` 命名空间，具有独立的创造模式分类、配方、中文／英文文本、按键、网络、实体、菜单及配置。没有把 IC2 本体打进扩展 JAR，也不要求 IC2 反向依赖扩展。
 
-## 玩法
+## 爆破矿机
+
+local2 增加独立 3×3 开挖和玩家搭建矩形轨道逐层开挖，消耗 TNT 与 EU，正常收集产物。复用吸水与冷凝插盒，支持漏斗补 TNT、底部取货、缺料／满仓等待及保存重启。搭建示意、首版数值和边界见[爆破矿机使用说明](../../docs/design/blast-quarry/implementation.md)，实机与最终 JAR 检查见[local2 验证](../../docs/verification/blast-quarry-local2/README.md)。
+
+## 盾构机
 
 完整沿用原 local28 玩法，见[盾构机使用与实现](../../docs/design/tunnel-boring-implementation.md)。车身保持原尺寸，盾头支持 3／4／5／7 格；电池、电钻仍使用 IC2 物品。保留独立货仓和管壁材料仓、三档速度、盾头耐久、补壁及有人自动驾驶。
 
@@ -24,6 +28,8 @@
 ./dev build infrastructure -- --offline
 ./dev gametest infrastructure -- --offline
 ./dev client infrastructure
+python3 tools/blast_quarry_assets.py check
+python3 tools/blast_quarry_runtime_assets.py check
 python3 tools/tunnel_boring_assets.py check
 python3 tools/tunnel_boring_runtime_assets.py check
 python3 tools/recipe_discovery.py check
@@ -33,6 +39,7 @@ python3 tools/recipe_discovery.py check
 
 - `src/main/java/dev/ic2/infrastructure`：模组注册、配置及载具实现。
 - `src/gameTest`：独立测试模组，不进入生产 JAR。
+- `art/blast-quarry`：已接受的爆破矿机和轨道美术源。
 - `art/tunnel-boring`：定稿建模源；生成器输出本模组运行资源。
 - `build/libs/ic2-infrastructure-<version>.jar`：生产 JAR。
 

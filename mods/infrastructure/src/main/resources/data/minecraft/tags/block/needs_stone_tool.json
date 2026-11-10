@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "ic2_infrastructure:blast_miner",
+    "ic2_infrastructure:quarry_controller",
+    "ic2_infrastructure:quarry_rail",
+    "ic2_infrastructure:quarry_beam"
+  ]
+}

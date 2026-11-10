@@ -51,6 +51,7 @@ public final class Infrastructure {
   }
 
   public Infrastructure(IEventBus bus, ModContainer container) {
+    dev.ic2.infrastructure.quarry.QuarryRegistry.register(bus);
     ITEMS.register(bus);
     ENTITIES.register(bus);
     MENUS.register(bus);

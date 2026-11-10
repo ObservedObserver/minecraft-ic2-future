@@ -1,0 +1,3 @@
+build PID 6153
+restart PID 6449
+Client UI, excavation, collection, full output, resume and JVM restart passed.

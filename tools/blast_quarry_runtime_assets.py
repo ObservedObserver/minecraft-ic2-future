@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Export approved quarry cuboids unchanged to block/item models; no art regeneration."""
+import argparse,json
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];ART=R/'mods/infrastructure/art/blast-quarry';RES=R/'mods/infrastructure/src/main/resources';NS='ic2_infrastructure'
+def jb(x):return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()
+def outputs():
+ geo=json.loads((ART/'geometry.json').read_text());out={RES/f'assets/{NS}/textures/block/quarry.png':(ART/'quarry.png').read_bytes()};transforms={}
+ def model(group,scale=1,mid=(0,0,0),shift=(8,0,8)):
+  return {'textures':{'all':f'{NS}:block/quarry','particle':f'{NS}:block/quarry'},'elements':[{'from':[round((c['from'][i]-mid[i])*scale+shift[i],5) for i in range(3)],'to':[round((c['to'][i]-mid[i])*scale+shift[i],5) for i in range(3)],'faces':{f:{'uv':[v/64 for v in face['uv']],'texture':'#all'} for f,face in c['faces'].items()}} for c in geo['cubes'] if c['group']==group]}
+ for g in geo['parts']:
+  cubes=[c for c in geo['cubes'] if c['group']==g];lo=[min(c['from'][i] for c in cubes) for i in range(3)];hi=[max(c['to'][i] for c in cubes) for i in range(3)];mid=[(a+b)/2 for a,b in zip(lo,hi)];s=14/max(b-a for a,b in zip(lo,hi));transforms[g]=[s,*[m/16 for m in mid]]
+  out[RES/f'assets/{NS}/models/item/quarry_{g}.json']=jb(model(g,s,mid,(8,8,8)))
+  out[RES/f'assets/{NS}/items/quarry_visual_{g}.json']=jb({'model':{'type':'minecraft:model','model':f'{NS}:item/quarry_{g}'}})
+ names={'blast_miner':('miner','爆破矿机','Blast Miner'),'quarry_controller':('controller','爆破轨道控制端','Quarry Controller'),'quarry_rail':('rail','爆破主轨','Quarry Rail'),'quarry_beam':('beam','爆破横梁段','Quarry Beam')}
+ for name,(g,zh,en) in names.items():
+  m=model(g);m['display']={'gui':{'rotation':[25,225,0],'scale':[.75,.75,.75]},'ground':{'scale':[.3,.3,.3],'translation':[0,3,0]}}
+  out[RES/f'assets/{NS}/models/block/{name}.json']=jb(m)
+  variants={f'facing={d}':{'model':f'{NS}:block/{name}','y':a} for d,a in [('north',0),('east',90),('south',180),('west',270)]} if name in ['blast_miner','quarry_controller'] else {'axis=x':{'model':f'{NS}:block/{name}','y':0 if g=='rail' else 90},'axis=z':{'model':f'{NS}:block/{name}','y':90 if g=='rail' else 0}}
+  out[RES/f'assets/{NS}/blockstates/{name}.json']=jb({'variants':variants})
+  out[RES/f'assets/{NS}/items/{name}.json']=jb({'model':{'type':'minecraft:model','model':f'{NS}:block/{name}'}})
+  out[RES/f'data/{NS}/loot_table/blocks/{name}.json']=jb({'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':f'{NS}:{name}'}]}]})
+ recipes={
+ 'blast_miner':(['ITI','CMC','IPI'],{'I':'minecraft:iron_ingot','T':'minecraft:tnt','C':'ic2:circuit','M':'ic2:machine','P':'minecraft:iron_pickaxe'},1),
+ 'quarry_controller':(['ICI','RMR','IHI'],{'I':'minecraft:iron_ingot','C':'ic2:circuit','R':f'{NS}:quarry_rail','M':'ic2:machine','H':'minecraft:chest'},1),
+ 'quarry_rail':(['III','CRC','III'],{'I':'minecraft:iron_ingot','C':'minecraft:copper_ingot','R':'minecraft:redstone'},8),
+ 'quarry_beam':(['III','CRC'],{'I':'minecraft:iron_ingot','C':'minecraft:copper_ingot','R':'minecraft:redstone'},6)}
+ for name,(pattern,key,count) in recipes.items():out[RES/f'data/{NS}/recipe/{name}.json']=jb({'type':'minecraft:crafting_shaped','category':'equipment','pattern':pattern,'key':key,'result':{'id':f'{NS}:{name}','count':count}})
+ text={'energy':('%s EU | 余量 %s 格','%s EU | %s blocks'), 'assembly_help':('在控制端右侧铺一列主轨，再从第一格主轨朝前铺一列横梁。两边各 3–32 格；装入矿机后点击组装。横梁回收进装置，拆除控制端返还。','Lay main rails to the right of the controller. From the first rail, lay a perpendicular beam forward. Each side: 3–32 blocks. Insert a miner, then assemble. Breaking the controller returns the beams.'), 'start':('开始','Start'),'stop':('暂停','Pause'),'assemble':('组装轨道','Assemble'),'battery':('电池','Cell'),'water':('吸水','Water'),'cooling':('冷凝','Cool'),'core':('矿机','Miner'),'depth':('Y %s → %s','Y %s → %s')}
+ statuses={'idle':('已暂停','Paused'),'running':('作业中','Working'),'energy':('等待电力','Waiting for power'),'tnt':('等待 TNT','Waiting for TNT'),'cargo':('产物仓已满','Output full'),'water':('需要吸水插盒','Install water cartridge'),'cooling':('需要冷凝插盒','Install cooling cartridge'),'fluid':('不支持此流体','Unsupported fluid'),'protected':('容器、保护或不可采掘目标','Protected / unmineable block'),'occupied':('施工空间有生物','Living entity in work area'),'unloaded':('等待区块加载','Waiting for chunks'),'changed':('现场改变，等待重试','World changed; retrying'),'track':('轨道缺失或方向错误','Check rail layout'),'core':('请安装矿机并组装','Install miner and assemble'),'complete':('已到停止高度','Target depth reached'),'inflow':('边界有流体，请先封边','Seal external fluid boundary'),'blocked':('移动空间受阻','Movement obstructed')}
+ for lang,idx in [('zh_cn',0),('en_us',1)]:
+  path=RES/f'assets/{NS}/lang/{lang}.json';data=json.loads(path.read_text());data.update({f'block.{NS}.{k}':v[idx+1] for k,v in names.items()});data.update({'quarry.'+k:v[idx] for k,v in text.items()});data.update({'quarry.status.'+k:v[idx] for k,v in statuses.items()});out[path]=jb(data)
+ for tag in ['mineable/pickaxe','needs_stone_tool']:
+  path=RES/f'data/minecraft/tags/block/{tag}.json';data=json.loads(path.read_text()) if path.exists() else {'replace':False,'values':[]};data['values']=list(dict.fromkeys(data['values']+[f'{NS}:{k}' for k in names]));out[path]=jb(data)
+ # Renderer uses the exact inverse of the item-model normalization.
+ java='package dev.ic2.infrastructure.quarry.client;\nfinal class QuarryTransforms {\n static double[] get(String part) { return switch(part) {\n'
+ for g,t in transforms.items():java+=' case "'+g+'" -> new double[]{'+','.join(str(v) for v in t)+'};\n'
+ java+=' default -> throw new IllegalArgumentException(part);\n }; }\n}\n';out[R/'mods/infrastructure/src/main/java/dev/ic2/infrastructure/quarry/client/QuarryTransforms.java']=java.encode()
+ return out
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('command',choices=['build','check']);a=p.parse_args();out=outputs()
+ for path,b in out.items():
+  if a.command=='build':path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)
+  else:assert path.exists() and path.read_bytes()==b,str(path)
+ print(a.command,len(out),'runtime assets')

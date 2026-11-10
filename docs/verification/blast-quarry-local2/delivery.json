@@ -1,0 +1,14 @@
+{
+  "jar": {
+    "file": "mods/infrastructure/build/libs/ic2-infrastructure-26.3.0-local.2.jar",
+    "bytes": 321908,
+    "sha256": "f361464b839918350dacda4adfb88d5ea084efd7c0d64db5abba97c1ea05551d"
+  },
+  "zip": {
+    "file": ".local/releases/IC2-Infrastructure-BlastQuarry-local2.zip",
+    "bytes": 271148,
+    "sha256": "060720b2c47adfe3da81aa1d88ce6dc5ae2981d34ead6d5a5ee83da0837d2c40"
+  },
+  "zip_jar_verified": true,
+  "release_lock_unchanged": true
+}

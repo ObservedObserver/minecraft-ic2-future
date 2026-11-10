@@ -1,0 +1,12 @@
+build PID 5545
+Traceback (most recent call last):
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/blast-quarry-local2/client-test.py", line 64, in <module>
+    command('quit');process.wait(timeout=70);assert process.returncode==0
+    ~~~~~~~^^^^^^^^
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/blast-quarry-local2/client-test.py", line 33, in command
+    text+=' '+str(time.monotonic_ns());(RUN/'request.txt').write_text(text);wait_file('done.json',text)
+                                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/blast-quarry-local2/client-test.py", line 24, in wait_file
+    if process.poll() is not None:raise RuntimeError('Client exited; '+str(log.name))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Client exited; /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/blast-quarry-local2/client-build.log

@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "ic2_infrastructure:block/quarry_rail",
+      "y": 0
+    },
+    "axis=z": {
+      "model": "ic2_infrastructure:block/quarry_rail",
+      "y": 90
+    }
+  }
+}
