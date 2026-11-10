@@ -1,8 +1,8 @@
 # Meteor 商店与 IC2 实用功能候选
 
-2026-11-10，补充研究。用户正在挑选功能，本页不是实施清单。X-Ray 因平衡性和工作量暂不迁移；自动钓鱼、自动攻击、快捷菜单的前轮研究见 [主报告](meteor-client-feature-study.md)。
+2026-11-10，补充研究与选择记录。用户已明确从本页候选中只增加自动吃饭，其他功能暂不需要。首版范围为自动钓鱼、自动攻击、自动吃饭和快捷菜单，见 [主报告](meteor-client-feature-study.md)。X-Ray 继续暂缓。本页其余内容保留为研究资料，不是实施清单；自动吃饭也尚未实装。
 
-## 推荐结论
+## 先前候选建议，当前仅选自动吃饭
 
 优先评估防误丢、物品高亮、自动吃饭、工厂声音屏蔽和照明检查。快捷栏补货与批量存取也很实用，但当前整合包已包含 Inventory Profiles Next，先核对其现有功能和键位，避免两套系统同时整理背包或移动物品。
 
@@ -77,7 +77,7 @@ AutoTool 有一个容易漏掉的依赖：其矿石时运判断借用 `Xray.ORES
 
 选定功能后，验收需要包含不同组件同 ID 物品、IPN 同时安装、真实服务器菜单确认、快速关闭/切换菜单、满背包、断线与切世界，以及 IC2 机器特殊槽位。涉及光照绘制时仍检查 Sodium/Iris；它的工作量比修改整个地形网格的 X-Ray 小，但不能免除实际显示验证。
 
-建议第一轮从防误丢、物品高亮、自动吃饭、机器声音屏蔽中挑选；若经常建大厂房，再加照明检查。自动补货先检查 IPN 的现有设置。容器预览与 IC2 工具适配作为下一组，交易助手单列评估。
+用户最终选择只增加自动吃饭。防误丢、物品高亮、机器声音屏蔽、照明检查、自动补货、容器预览、工具适配及交易助手等均暂不加入，不按此前推荐优先级自动扩展范围。
 
 [inventory]: https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/misc/InventoryTweaks.java
 [highlight]: https://github.com/MeteorDevelopment/meteor-client/blob/81448b4b2e3b1bae83df60e836c13109ab2d8a1d/src/main/java/meteordevelopment/meteorclient/systems/modules/render/ItemHighlight.java
