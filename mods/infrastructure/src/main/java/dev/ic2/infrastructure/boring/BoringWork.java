@@ -87,7 +87,7 @@ public final class BoringWork {
   }
 
   public static boolean advance(BoringMachineEntity machine, Player player) {
-    if (machine.level().isClientSide()
+    if (machine.contactBusy || machine.level().isClientSide()
         || machine.inTransit()
         || !machine.owns(player)
         || machine.getControllingPassenger() != player
@@ -212,10 +212,7 @@ public final class BoringWork {
     // Validate the future body, head and ground against the planned world, including non-cubic
     // blocks.
     for (var box : m.shapes(destination, n, m.getDirection())) {
-      if (!m.loaded(box)
-          || !level
-              .getEntities(m, box, e -> e.isAlive() && !m.hasPassenger(e) && !e.isSpectator())
-              .isEmpty()) return fail("occupied");
+      if (!m.loaded(box)) return fail("unloaded");
       for (var p :
           BlockPos.betweenClosed(
               BlockPos.containing(box.minX, box.minY, box.minZ),
@@ -256,9 +253,6 @@ public final class BoringWork {
         || before.getDestroySpeed(level, pos) < 0
         || !level.mayInteract(player, pos)
         || !player.mayUseItemAt(pos, Direction.UP, tool)) return fail("protected");
-    if (!level
-        .getEntities(m, new AABB(pos), e -> e.isAlive() && !m.hasPassenger(e) && !e.isSpectator())
-        .isEmpty()) return fail("occupied");
     var mined = before;
     var fluid = before.getFluidState();
     if (!fluid.isEmpty()) {
@@ -341,6 +335,8 @@ public final class BoringWork {
         }
       }
     if (!unchanged()) return false;
+    String contact = BoringContact.check(m, player, contactBoxes(), true);
+    if (contact != null) return fail(contact);
     // Seals are written first without neighbor callbacks; failures restore the complete old
     // terrain.
     var applied = new ArrayList<Change>();
@@ -400,17 +396,15 @@ public final class BoringWork {
     for (var entry : observed.entrySet())
       if (!level.hasChunkAt(entry.getKey())
           || !level.getBlockState(entry.getKey()).equals(entry.getValue())) return fail("changed");
-    for (var box : destinationBoxes)
-      if (!m.loaded(box)
-          || !level
-              .getEntities(m, box, e -> e.isAlive() && !m.hasPassenger(e) && !e.isSpectator())
-              .isEmpty()) return fail("occupied");
-    for (var c : changes.values())
-      if (!level
-          .getEntities(
-              m, new AABB(c.pos), e -> e.isAlive() && !m.hasPassenger(e) && !e.isSpectator())
-          .isEmpty()) return fail("occupied");
+    for (var box : destinationBoxes) if (!m.loaded(box)) return fail("unloaded");
+    if (BoringContact.protectedOccupant(m, contactBoxes())) return fail("occupied");
     return true;
+  }
+
+  private List<AABB> contactBoxes() {
+    var boxes = new ArrayList<>(destinationBoxes);
+    for (var c : changes.values()) boxes.add(new AABB(c.pos));
+    return boxes;
   }
 
   private void insertSupply(ItemStack[] contents, ItemStack stack) {

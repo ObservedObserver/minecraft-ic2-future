@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## 2026-11-10：暮色退出阶段的旅行者之翼网络包
+
+盾构机 local3 十四模组客户端验证完成后，第二次正常退出时出现 `twilightforest:travellers_wings_state` 调用 `ClientPayloadContext.player()` 的异常：`Cannot retrieve the client player during the configuration phase`。当时世界已保存，进程退出码 0；此前半程重启与续行断言通过。本轮未修改暮色网络代码，也未定位其复现条件。日志见[记录](verification/boring-contact-local3/twilight-exit-warning.txt)，不能将客户端功能验证通过表述为整个整合环境无日志异常。
+
 ## IC2 Infrastructure local1 拆分边界
 
 盾构机已独立为 IC2 Infrastructure，依赖 IC2 local29。按用户确认不迁移旧 `ic2:boring_*` 车辆、物品及车内物资，旧版本取出需要保留的电池／钻头／材料后再升级。其他 IC2 注册与普通已铺管壁保持；旧世界单独 IC2、加扩展及卸扩展加载已实测，见[验证](verification/infrastructure-local1/README.md)。旧盾构自定义配置不自动复制，新配置为 `ic2_infrastructure-local.toml`。本轮 651 本体、71 扩展最终 JAR、12 JUnit 和十二模组 UI／保存重启通过。Windows、光影和多人长期压力未验；下文 local28 的“旧车可升级”仅指拆分前的历史升级。

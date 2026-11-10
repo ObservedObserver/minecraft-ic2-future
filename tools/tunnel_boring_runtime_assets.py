@@ -15,6 +15,7 @@ TEXT={
 'equipment':('请装入盾头、电池和钻头','Install a shield, battery and drill'),'energy':('电量不足','Insufficient energy'),
 'rear_seal':('入水前请封好车身四周，并接通干燥矿道','Enclose the existing body tunnel before entering water'),'seal':('前方需要管壁施工模块封闭','Lining required to seal the opening'),'material':('管壁建材不足，请补充所选材料','Insufficient lining material; replenish the selected block'),
 'material_invalid':('建材不适用，需完整、不下落的非容器方块','Use a full block without fluids, gravity or a block entity'),
+'contact':('前方生物阻挡，盾头作业中','Clearing an obstructing mob'),
 'unloaded':('前方区块尚未就绪','Waiting for loaded chunks'),'occupied':('施工空间被实体占用','An entity occupies the work area'),
 'protected':('保护区域、容器或不可破坏方块','Protected block, container or forbidden area'),'water':('需要吸水插盒','Dewatering cartridge required'),
 'cooling':('需要冷凝插盒','Cooling cartridge required'),'fluid':('不支持此流体','Unsupported fluid'),'drill':('钻头无法开采目标方块','Drill cannot harvest this block'),

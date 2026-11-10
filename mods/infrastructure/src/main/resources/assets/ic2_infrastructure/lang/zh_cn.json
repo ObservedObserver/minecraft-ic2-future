@@ -105,5 +105,6 @@
   "quarry.status.inflow": "边界有流体，请先封边",
   "quarry.status.blocked": "移动空间受阻",
   "quarry.energy": "%s EU | 余量 %s 格",
-  "quarry.assembly_help": "在控制端右侧铺一列主轨，再从第一格主轨朝前铺一列横梁。两边各 3–32 格；装入矿机后点击组装。横梁回收进装置，拆除控制端返还。"
+  "quarry.assembly_help": "在控制端右侧铺一列主轨，再从第一格主轨朝前铺一列横梁。两边各 3–32 格；装入矿机后点击组装。横梁回收进装置，拆除控制端返还。",
+  "boring.ic2_infrastructure.contact": "前方生物阻挡，盾头作业中"
 }

@@ -1,0 +1,13 @@
+{
+  "jar": {
+    "file": "mods/infrastructure/build/libs/ic2-infrastructure-26.3.0-local.3.jar",
+    "bytes": 326372,
+    "sha256": "e36848767c5b7df7f00a4302422bce9cef7c583b065c9ff97b1ca25fb35770ae"
+  },
+  "zip": {
+    "file": ".local/releases/IC2-Infrastructure-Contact-local3.zip",
+    "bytes": 274738,
+    "sha256": "5803c03c4128ac8ea4235e1a0c791b9fa78e1764fea17b0ac515488907b056e6"
+  },
+  "zip_jar_matches_verified_jar": true
+}

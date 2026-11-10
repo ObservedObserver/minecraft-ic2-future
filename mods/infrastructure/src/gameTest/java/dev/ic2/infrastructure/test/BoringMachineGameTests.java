@@ -25,9 +25,9 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 public final class BoringMachineGameTests {
   private static final String ROOM = "gametest/boring16x10x16";
 
-  private record Rig(BoringMachineEntity m, ServerPlayer p) {}
+  record Rig(BoringMachineEntity m, ServerPlayer p) {}
 
-  private static Rig rig(GameTestHelper h, int size) {
+  static Rig rig(GameTestHelper h, int size) {
     for (int x = 0; x < 16; x++)
       for (int z = 0; z < 16; z++) {
         h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
@@ -53,12 +53,12 @@ public final class BoringMachineGameTests {
     return new Rig(m, p);
   }
 
-  private static void material(Rig r, ItemStack stack) {
+  static void material(Rig r, ItemStack stack) {
     r.m.inventory.setItem(MATERIAL, stack);
     r.m.selectMaterial(stack);
   }
 
-  private static void layer(Rig r, Block block, int d) {
+  static void layer(Rig r, Block block, int d) {
     int n = r.m.headSize(), lo = -(n - 1) / 2;
     for (int x = lo; x < lo + n; x++)
       for (int y = 0; y < n; y++)
@@ -66,7 +66,7 @@ public final class BoringMachineGameTests {
   }
 
   /** Existing transaction tests now wait for the paid, continuous travel to finish. */
-  private static boolean advance(Rig r) {
+  static boolean advance(Rig r) {
     boolean committed = BoringWork.advance(r.m, r.p);
     int ticks = 0;
     while (committed && r.m.inTransit() && ++ticks < 10000) {
@@ -435,7 +435,7 @@ public final class BoringMachineGameTests {
             r.m.level().setBlock(r.m.cell(x, y, d), Blocks.STONE.defaultBlockState(), 2 | 16);
   }
 
-  private static void environmental(Rig r) {
+  static void environmental(Rig r) {
     starterTunnel(r);
     r.m.inventory.setItem(WATER, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_WATER.get()));
     r.m.inventory.setItem(COOLING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_COOLING.get()));

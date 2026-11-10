@@ -1,0 +1,31 @@
+{
+  "current": {
+    "passed": 120,
+    "sha256": {
+      "ic2-infrastructure-26.3.0-local.3.jar": "e36848767c5b7df7f00a4302422bce9cef7c583b065c9ff97b1ca25fb35770ae",
+      "ic2-infrastructure-26.3.0-local.3-gametest.jar": "dece92626be539514ef2c6adfbc57b9813b9fe1568e33ef226b0c63be6ff3316",
+      "ic2-neoforge-26.3.0-local.31.jar": "bf358bd0be3ed229f898b4d54d7980e7f2a70d58710793e70b5622817b43178e"
+    }
+  },
+  "local30": {
+    "passed": 120,
+    "sha256": {
+      "ic2-infrastructure-26.3.0-local.3.jar": "e36848767c5b7df7f00a4302422bce9cef7c583b065c9ff97b1ca25fb35770ae",
+      "ic2-infrastructure-26.3.0-local.3-gametest.jar": "dece92626be539514ef2c6adfbc57b9813b9fe1568e33ef226b0c63be6ff3316",
+      "ic2-neoforge-26.3.0-local.30.jar": "07656179eb98540989b3844ccaaa2175a121659ebd939e4efdced700cf0e30be"
+    }
+  },
+  "old-local2": {
+    "tests": 19,
+    "expected_failures": [
+      "ic2_infrastructure:boringcontactgametests.entityenteringduringmovementstopsbeforedamageandpreservespaidstep",
+      "ic2_infrastructure:boringcontactgametests.contactcooldownpersistsbutdrivingdoesnotresumeonload",
+      "ic2_infrastructure:boringcontactgametests.looseitemsandexperiencedonotblockopeningortravel",
+      "ic2_infrastructure:boringcontactgametests.seafishinopeningdiesnormallythenvehicleadvances",
+      "ic2_infrastructure:boringcontactgametests.seafishatfrontsealdiesbeforeblocksareplaced",
+      "ic2_infrastructure:boringcontactgametests.automaticdrivewaitsattacksagainandresumes",
+      "ic2_infrastructure:boringcontactgametests.repeatedadvancedoesnotbypasscontactcooldown",
+      "ic2_infrastructure:boringcontactgametests.reentrantattackhookcannothittwice"
+    ]
+  }
+}

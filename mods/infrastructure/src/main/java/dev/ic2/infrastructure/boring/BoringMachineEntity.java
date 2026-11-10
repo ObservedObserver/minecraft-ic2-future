@@ -53,6 +53,8 @@ public final class BoringMachineEntity extends Entity {
   private BlockPos anchor = BlockPos.ZERO;
   private boolean loading;
   private int command, lease, fuelTicks;
+  int contactCooldown;
+  boolean contactBusy;
   private BlockPos travelTarget;
   private int travelTicks, travelProgress, travelGear, travelSign = 1;
   private boolean travelForward;
@@ -278,17 +280,21 @@ public final class BoringMachineEntity extends Entity {
   }
 
   private boolean fitsPosition(Vec3 at, int size, Direction facing, boolean ground) {
+    return fitsPosition(at, size, facing, ground, true);
+  }
+
+  private boolean fitsPosition(Vec3 at, int size, Direction facing, boolean ground, boolean entities) {
     for (var box : shapesAt(at, size, facing)) {
       if (!loaded(box)
           || !level().getWorldBorder().isWithinBounds(box)
-          || !level().noCollision(this, box.deflate(.001))) return false;
+          || level().getBlockCollisions(this, box.deflate(.001)).iterator().hasNext()) return false;
       for (var pos :
           BlockPos.betweenClosed(
               BlockPos.containing(box.minX, box.minY, box.minZ),
               BlockPos.containing(box.maxX - 1e-5, box.maxY - 1e-5, box.maxZ - 1e-5)))
         if (!level().getFluidState(pos).isEmpty()) return false;
-      if (!level()
-          .getEntities(this, box, e -> e.isAlive() && !hasPassenger(e) && !e.isSpectator())
+      if (entities && !level()
+          .getEntities(this, box, e -> BoringContact.blocks(this, e))
           .isEmpty()) return false;
     }
     if (ground) {
@@ -338,11 +344,17 @@ public final class BoringMachineEntity extends Entity {
     lease = 8;
   }
 
+  boolean forwardInputActive(Player player) {
+    return command > 0 && lease > 0 && player.mayBuild() && validDriver(player) && getControllingPassenger() == player;
+  }
+
   @Override
   public void tick() {
+    if (contactBusy) return;
     super.tick();
     setDeltaMovement(Vec3.ZERO);
     if (level().isClientSide()) return;
+    if (contactCooldown > 0) contactCooldown--;
     if (!(getControllingPassenger() instanceof Player p) || !validDriver(p) || lease-- <= 0) {
       stopDriving();
       return;
@@ -352,13 +364,13 @@ public final class BoringMachineEntity extends Entity {
     if (!inTransit()) {
       boolean moved = command > 0 ? BoringWork.advance(this, p) : reverse(p);
       if (!moved) {
-        if (automatic()) stopDriving();
+        if (automatic() && !status().equals("contact")) stopDriving();
         sendStatus(p); return;
       }
       if (!inTransit()) { stopDriving(); status("head_broken"); sendStatus(p); return; }
     }
     travel();
-    if (automatic() && !status().equals("running")) stopDriving();
+    if (automatic() && !status().equals("running") && !status().equals("contact")) stopDriving();
     sendStatus(p);
   }
 
@@ -427,7 +439,10 @@ public final class BoringMachineEntity extends Entity {
     Vec3 from = positionFor(anchor, headSize(), getDirection());
     Vec3 to = positionFor(travelTarget, headSize(), getDirection());
     Vec3 next = from.lerp(to, (double) progress / travelTicks);
-    if (!fitsPosition(next, headSize(), getDirection(), true)) { status("space"); return; }
+    if (!fitsPosition(next, headSize(), getDirection(), true, false)) { status("space"); return; }
+    if (!(getControllingPassenger() instanceof Player player)) { stopDriving(); return; }
+    String contact = BoringContact.check(this, player, shapesAt(next, headSize(), getDirection()), command > 0);
+    if (contact != null) { status(contact); return; }
     if (progress == 0 && travelProgress == 0) {
       travelTarget = null; // Cancelling before any travel is not a paid reversal.
       status("idle");
@@ -622,6 +637,7 @@ public final class BoringMachineEntity extends Entity {
     out.putInt("Facing", getDirection().get2DDataValue());
     out.putDouble("Energy", energy);
     out.putInt("Fuel", fuelTicks);
+    out.putInt("ContactCooldown", contactCooldown);
     out.putInt("StorageVersion", 2);
     if (!liningMaterial.isEmpty()) out.store("LiningMaterial", ItemStack.CODEC, liningMaterial);
     out.putInt("Lining", liningMode);
@@ -659,6 +675,7 @@ public final class BoringMachineEntity extends Entity {
     double savedEnergy = in.getDoubleOr("Energy", 0);
     energy = Double.isFinite(savedEnergy) ? Math.clamp(savedEnergy, 0, BUFFER) : 0;
     fuelTicks = Math.clamp(in.getIntOr("Fuel", 0), 0, 1000000);
+    contactCooldown = Math.clamp(in.getIntOr("ContactCooldown", 0), 0, InfrastructureConfig.boring.contactInterval.get());
     liningMode = Math.clamp(in.getIntOr("Lining", 1), 0, 2);
     speedGear = Math.clamp(in.getIntOr("Gear", 0), 0, 2);
     int mount = in.getIntOr("MountSize", 3);

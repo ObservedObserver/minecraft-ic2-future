@@ -105,5 +105,6 @@
   "quarry.status.inflow": "Seal external fluid boundary",
   "quarry.status.blocked": "Movement obstructed",
   "quarry.energy": "%s EU | %s blocks",
-  "quarry.assembly_help": "Lay main rails to the right of the controller. From the first rail, lay a perpendicular beam forward. Each side: 3–32 blocks. Insert a miner, then assemble. Breaking the controller returns the beams."
+  "quarry.assembly_help": "Lay main rails to the right of the controller. From the first rail, lay a perpendicular beam forward. Each side: 3–32 blocks. Insert a miner, then assemble. Breaking the controller returns the beams.",
+  "boring.ic2_infrastructure.contact": "Clearing an obstructing mob"
 }

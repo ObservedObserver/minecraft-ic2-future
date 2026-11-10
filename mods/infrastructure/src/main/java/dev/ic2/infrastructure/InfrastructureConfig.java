@@ -15,6 +15,8 @@ public final class InfrastructureConfig {
     SPEC = builder.build();
   }
     public static class Boring {
+      public final ModConfigSpec.IntValue contactInterval, contactEnergy;
+      public final ModConfigSpec.DoubleValue contactDamage;
       public final ModConfigSpec.IntValue blockEnergy, fluidEnergy, placeEnergy, moveEnergy, stepTicks, generatorPower;
       public final ModConfigSpec.DoubleValue[] gearSpeed = new ModConfigSpec.DoubleValue[3];
       public final ModConfigSpec.DoubleValue[] gearEnergy = new ModConfigSpec.DoubleValue[3];
@@ -27,6 +29,9 @@ public final class InfrastructureConfig {
         moveEnergy=b.defineInRange("moveEnergy",20,1,10000);
         stepTicks=b.defineInRange("minimumStepTicks",20,5,1200);
         generatorPower=b.defineInRange("generatorEuPerTick",10,1,128);
+        contactInterval=b.defineInRange("contactAttackIntervalTicks",10,10,1200);
+        contactEnergy=b.defineInRange("contactAttackEnergy",20,1,10000);
+        contactDamage=b.defineInRange("contactAttackDamage",4.0,.1,1000);
         String[] gears={"normal","fast","turbo"};
         for(int i=0;i<3;i++) {
           b.push(gears[i]);
