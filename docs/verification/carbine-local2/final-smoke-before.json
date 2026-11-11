@@ -1,0 +1,42 @@
+{
+  "client": {
+    "active": true,
+    "rounds": 30,
+    "slot": 0,
+    "screen": "",
+    "pitch": -0.59999996
+  },
+  "server": {
+    "tick": 280,
+    "inserted": true,
+    "ammo": 64,
+    "magazines": [
+      25,
+      0
+    ],
+    "health": 82.5,
+    "rounds": 30
+  },
+  "initial": {
+    "tick": 70,
+    "inserted": true,
+    "ammo": 64,
+    "magazines": [
+      30,
+      0
+    ],
+    "health": -1.0,
+    "rounds": 14
+  },
+  "burst": {
+    "tick": 195,
+    "inserted": true,
+    "ammo": 64,
+    "magazines": [
+      30,
+      0
+    ],
+    "health": 82.5,
+    "rounds": 25
+  }
+}

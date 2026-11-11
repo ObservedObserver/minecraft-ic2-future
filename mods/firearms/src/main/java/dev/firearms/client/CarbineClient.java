@@ -1,10 +1,14 @@
 package dev.firearms.client;
 
 import dev.firearms.*;
+import java.util.LinkedHashMap;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.math.Axis;
 import net.minecraft.client.*;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.*;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.sounds.*;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -16,9 +20,12 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 @Mod(value=Firearms.ID,dist=Dist.CLIENT)
 public final class CarbineClient {
     public static final KeyMapping RELOAD=new KeyMapping("key.firearms.reload",InputConstants.KEY_R,KeyMapping.Category.MISC);
-    private static int nextShot,clock,reloadUntil,reloadLength,hitUntil,hitKind,flashUntil;
-    private static float aim,kick,oldAim,oldKick;
-    private static boolean equipped,triggerArmed;
+    private static int clock,nextShot,reloadRequestUntil,reloadStart=-1,reloadLength,hitUntil,hitKind,sequence,localRounds=-1,observedRounds=-1,slot=-1;
+    private static boolean equipped,triggerArmed,wantsAim;
+    private static float aim,recoil,velocity,camera,cameraVelocity,swayX,swayY,lookX,lookY,lastYaw,lastPitch;
+    private static long lastFrame,shotTime;
+    private static final LinkedHashMap<Integer,Integer> pending=new LinkedHashMap<>();
+    private static CarbineModel model;
     public CarbineClient(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
@@ -26,63 +33,127 @@ public final class CarbineClient {
             var stack=mc.player.getMainHandItem();boolean gun=stack.is(Firearms.CARBINE.get());
             if(!gun&&!stack.is(Firearms.MAGAZINE.get()))return;
             int x=g.guiWidth()/2,y=g.guiHeight()/2;
-            String text=gun?"制式卡宾  "+Firearms.rounds(stack)+" / 30   [R] 换弹":"弹匣  "+Firearms.rounds(stack)+" / 30   按住右键装填";
-            g.text(mc.font,text,g.guiWidth()-mc.font.width(text)-14,g.guiHeight()-48,0xffded6c6);
-            if(gun&&reloadUntil>clock) {
-                int left=g.guiWidth()/2-45;g.fill(left,g.guiHeight()-62,left+90,g.guiHeight()-59,0x88454545);
-                g.fill(left,g.guiHeight()-62,left+(int)(90f*(1-(reloadUntil-clock)/(float)reloadLength)),g.guiHeight()-59,0xffd8bc83);
-                g.centeredText(mc.font,"装填中",x,g.guiHeight()-76,0xffded6c6);
+            if(gun&&aim<.85f&&reloadStart<0) {
+                g.fill(x-2,y-2,x+2,y+2,0x88303030);g.fill(x-1,y-1,x+1,y+1,0xffeeeeee);
+            }
+            int count=gun&&localRounds>=0?localRounds:Firearms.rounds(stack);
+            String text=gun?String.format("%02d / 30   [R] 换弹",count):"弹匣  "+count+" / 30   按住右键装填";
+            g.text(mc.font,text,g.guiWidth()-mc.font.width(text)-18,g.guiHeight()-48,0xffded6c6);
+            if(gun&&reloadStart>=0) {
+                float t=clock-reloadStart;
+                int left=x-35;g.fill(left,g.guiHeight()-61,left+70,g.guiHeight()-59,0x66343434);
+                g.fill(left,g.guiHeight()-61,left+(int)(70*Math.clamp(t/reloadLength,0,1)),g.guiHeight()-59,0xffc6bc9d);
             }
             if(gun&&hitUntil>clock) {
                 int c=hitKind==2?0xffffc75c:hitKind==7?0xffff7669:0xffeeeeee;
                 for(int i=4;i<8;i++){g.fill(x+i,y+i,x+i+1,y+i+1,c);g.fill(x-i,y+i,x-i+1,y+i+1,c);g.fill(x+i,y-i,x+i+1,y-i+1,c);g.fill(x-i,y-i,x-i+1,y-i+1,c);}
             }
-            if(gun&&clock<flashUntil) g.fill(x-1,y-1,x+2,y+2,0xffffd395);
         }));
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered e)-> {
             var p=Minecraft.getInstance().player;
             if(p!=null&&p.getMainHandItem().is(Firearms.CARBINE.get())&&(e.isAttack()||e.isUseItem())) {e.setCanceled(true);e.setSwingHand(false);}
         });
-        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-.22f*aim));});
-        NeoForge.EVENT_BUS.addListener((RenderHandEvent e)-> {
-            var mc=Minecraft.getInstance();if(mc.player==null||!mc.player.getMainHandItem().is(Firearms.CARBINE.get()))return;
-            if(e.getHand()==InteractionHand.OFF_HAND){e.setCanceled(true);return;}
-            float side=mc.player.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
-            float a=net.minecraft.util.Mth.lerp(e.getPartialTick(),oldAim,aim);
-            float k=net.minecraft.util.Mth.lerp(e.getPartialTick(),oldKick,kick);
-            e.getPoseStack().translate(-.56*a*side,.2575*a,.18*a+.06*k);
-            e.getPoseStack().rotateDegrees(Axis.XP,-3*k);
-            if(reloadUntil>clock) {
-                float t=1-(reloadUntil-clock)/(float)reloadLength;
-                float dip=(float)Math.sin(Math.PI*t);
-                e.getPoseStack().translate(.05*dip*side,-.22*dip,.08*dip);
-                e.getPoseStack().rotateDegrees(Axis.ZP,-24*dip*side);
-            }
+        NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e)-> {
+            var p=Minecraft.getInstance().player;
+            if(p!=null&&p.getMainHandItem().is(Firearms.CARBINE.get())&&e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR))e.setCanceled(true);
         });
+        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-.20f*aim));});
+        NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles e)-> {
+            if(!equipped)return;animate();
+            e.setPitch(e.getPitch()-camera);
+            e.setRoll(e.getRoll()+recoil*.10f*(1-.65f*aim));
+        });
+        NeoForge.EVENT_BUS.addListener(CarbineClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->tick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e)->reset());
         GunFeedback.receiver=CarbineClient::feedback;
     }
-    private static void reset(){equipped=false;triggerArmed=false;aim=kick=0;reloadUntil=hitUntil=flashUntil=nextShot=clock=0;}
+    private static void sound(SoundEvent sound,float volume,float pitch) {
+        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(sound.location(),SoundSource.PLAYERS,volume,pitch,SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true));
+    }
+    private static void reset(){equipped=false;triggerArmed=false;wantsAim=false;aim=recoil=velocity=camera=cameraVelocity=swayX=swayY=lookX=lookY=0;reloadStart=-1;localRounds=observedRounds=-1;slot=-1;hitUntil=nextShot=reloadRequestUntil=0;lastFrame=shotTime=0;pending.clear();}
+    /** Exact critically damped spring steps, independent of frame rate. */
+    private static void animate() {
+        long now=System.nanoTime();float dt=lastFrame==0?0:Math.min(.05f,(now-lastFrame)/1e9f);lastFrame=now;
+        var mc=Minecraft.getInstance();if(mc.isPaused())return;
+        aim+=( (wantsAim&&reloadStart<0?1:0)-aim)*(1-(float)Math.exp(-dt*18));
+        float c=velocity+26*recoil,decay=(float)Math.exp(-26*dt);
+        recoil=(recoil+c*dt)*decay;velocity=(velocity-26*c*dt)*decay;
+        c=cameraVelocity+21*camera;decay=(float)Math.exp(-21*dt);
+        camera=(camera+c*dt)*decay;cameraVelocity=(cameraVelocity-21*c*dt)*decay;
+        swayX+=(lookX-swayX)*(1-(float)Math.exp(-dt*12));swayY+=(lookY-swayY)*(1-(float)Math.exp(-dt*12));
+    }
+    private static void render(RenderHandEvent e) {
+        var mc=Minecraft.getInstance();var p=mc.player;
+        if(p==null||!p.getMainHandItem().is(Firearms.CARBINE.get()))return;
+        e.setCanceled(true);if(e.getHand()==InteractionHand.OFF_HAND)return;
+        animate();if(model==null)model=new CarbineModel();
+        float side=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
+        float time=clock+e.getPartialTick(),r=reloadStart<0?-1:Math.min(reloadLength,time-reloadStart);
+        float raise=r<0?0:CarbineModel.smooth(0,6,r)*(1-CarbineModel.smooth(reloadLength-7,reloadLength,r));
+        float movement=(float)Math.min(1,p.getDeltaMovement().horizontalDistance()*5);
+        float breath=(float)Math.sin(time*.075)*.0018f;
+        float walk=(float)Math.sin(time*.68)*movement*.012f*(1-.85f*aim);
+        float swayScale=1-.88f*aim;
+        var pose=e.getPoseStack();pose.pushPose();
+        pose.translate((.3f*(1-aim)+swayX*swayScale-.12f*raise)*side,-.25f+.1625f*aim+breath+walk+.12f*raise+swayY*swayScale,-.72f+.10f*aim+.025f*recoil+.02f*raise);
+        pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*40)*side);
+        pose.rotateDegrees(Axis.XP,2.4f*recoil*(1-.6f*aim)-7*raise);
+        pose.rotateDegrees(Axis.ZP,(-23*raise+swayX*80+walk*35)*side);
+        // Mirror geometry for the vanilla left-hand preference, keeping the sight centered.
+        pose.scale(.85f*side,.85f,.85f);
+        var frame=new CarbineModel.Frame(r,reloadLength,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false);
+        e.getSubmitNodeCollector().submitModel(model,frame,pose,Firearms.id("textures/item/carbine.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
+        if(System.nanoTime()-shotTime<42_000_000L&&reloadStart<0) {
+            e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(r,reloadLength,recoil,true,true),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
+        }
+        pose.popPose();
+    }
     public static void tick() {
-        oldAim=aim;oldKick=kick;clock++;var mc=Minecraft.getInstance();var p=mc.player;
+        clock++;var mc=Minecraft.getInstance();var p=mc.player;
         boolean valid=p!=null&&mc.level!=null&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&mc.gui.screen()==null&&mc.isWindowActive()&&p.getMainHandItem().is(Firearms.CARBINE.get());
-        if(!valid){if(equipped&&p!=null)ClientPacketDistributor.sendToServer(new GunInput(2,false));equipped=false;triggerArmed=false;aim=kick=0;reloadUntil=0;RELOAD.consumeClick();return;}
-        equipped=true;if(!mc.options.keyAttack.isDown())triggerArmed=true;boolean ads=mc.options.keyUse.isDown();aim+=(ads?1-aim:-aim)*.35f;kick*=.55f;
-        if(RELOAD.consumeClick()&&clock>=reloadUntil) ClientPacketDistributor.sendToServer(new GunInput(1,ads));
-        if(triggerArmed&&mc.options.keyAttack.isDown()&&clock>=nextShot&&clock>=reloadUntil) {
-            nextShot=clock+GunService.INTERVAL;ClientPacketDistributor.sendToServer(new GunInput(0,ads));
+        if(!valid){if(equipped&&p!=null)ClientPacketDistributor.sendToServer(new GunInput(2,false));reset();while(RELOAD.consumeClick()){}return;}
+        if(!equipped||slot!=p.getInventory().getSelectedSlot()) {
+            if(equipped)ClientPacketDistributor.sendToServer(new GunInput(2,false));
+            reset();slot=p.getInventory().getSelectedSlot();lastYaw=p.getYRot();lastPitch=p.getXRot();localRounds=observedRounds=Firearms.rounds(p.getMainHandItem());
+        }
+        int synced=Firearms.rounds(p.getMainHandItem());
+        if(synced!=observedRounds){if(pending.isEmpty()&&reloadStart<0)localRounds=synced;observedRounds=synced;}
+        equipped=true;
+        lookX=Math.clamp(-Mth.wrapDegrees(p.getYRot()-lastYaw)*.002f,-.035f,.035f);
+        lookY=Math.clamp((p.getXRot()-lastPitch)*.002f,-.025f,.025f);lastYaw=p.getYRot();lastPitch=p.getXRot();
+        if(!mc.options.keyAttack.isDown())triggerArmed=true;
+        wantsAim=mc.options.keyUse.isDown();
+        if(!pending.isEmpty()&&clock-pending.values().iterator().next()>40){pending.clear();localRounds=Firearms.rounds(p.getMainHandItem());}
+        if(reloadStart>=0) {
+            var cue=ReloadTimeline.cue(clock-reloadStart,reloadLength==GunService.EMPTY_RELOAD_TICKS);
+            if(cue!=null)sound(cue,.65f,1);
+        }
+        if(RELOAD.consumeClick()&&reloadStart<0){reloadRequestUntil=clock+60;ClientPacketDistributor.sendToServer(new GunInput(1,wantsAim));return;}
+        if(triggerArmed&&mc.options.keyAttack.isDown()&&clock>=nextShot&&reloadStart<0&&clock>=reloadRequestUntil) {
+            nextShot=clock+GunService.INTERVAL;
+            if(localRounds==0){sound(Firearms.EMPTY.get(),.5f,1);triggerArmed=false;return;}
+            int id=++sequence;pending.put(id,clock);localRounds=Math.max(0,localRounds-1);
+            // Presentation starts with input; only the server can spend ammo or confirm a hit.
+            sound(Firearms.SHOT.get(),.85f,.985f+p.getRandom().nextFloat()*.03f);
+            velocity+=62;cameraVelocity+=wantsAim?22:35;shotTime=System.nanoTime();
+            p.setXRot(Math.max(-90,p.getXRot()-(wantsAim?.12f:.24f)));
+            ClientPacketDistributor.sendToServer(new GunInput(0,wantsAim,id));
         }
     }
-    public static void feedback(GunFeedback p) {
-        var mc=Minecraft.getInstance();if(mc.player==null)return;
-        if(p.kind()==4){reloadLength=p.ticks();reloadUntil=clock+p.ticks();return;}
-        if(p.kind()==5){reloadUntil=0;return;}
-        if(p.kind()==6){mc.gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.literal("需要预装好的备用弹匣"),true);return;}
-        if(p.kind()==3){mc.getSoundManager().play(SimpleSoundInstance.forUI(Firearms.EMPTY.get(),1,.45f));return;}
-        if(!mc.player.getMainHandItem().is(Firearms.CARBINE.get()))return;
-        kick=Math.min(2,kick+1);flashUntil=clock+1;
-        mc.player.setXRot(Math.max(-90,mc.player.getXRot()-(aim>.5f?.38f:.7f)));
-        if(p.kind()>0){hitKind=p.kind();hitUntil=clock+5;mc.getSoundManager().play(SimpleSoundInstance.forUI((p.kind()==2||p.kind()==7?Firearms.HEAD:Firearms.HIT).get(),1,.45f));}
+    public static void feedback(GunFeedback packet) {
+        var mc=Minecraft.getInstance();if(mc.player==null||!equipped)return;
+        if(packet.sequence()>=0) {
+            if(!pending.containsKey(packet.sequence()))return;
+            pending.keySet().removeIf(id->id<=packet.sequence());
+            localRounds=Math.max(0,packet.rounds()-pending.size());
+        }
+        if(packet.kind()>=4&&packet.kind()<=6||packet.kind()==9)reloadRequestUntil=0;
+        if(packet.kind()==9)return;
+        if(packet.kind()==4){reloadLength=packet.ticks();reloadStart=clock;wantsAim=false;return;}
+        if(packet.kind()==5){reloadStart=-1;localRounds=packet.ticks();pending.clear();return;}
+        if(packet.kind()==6){mc.gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.literal("需要预装好的备用弹匣"),true);return;}
+        if(packet.kind()==3||packet.kind()==8)return;
+        if(packet.kind()==1||packet.kind()==2||packet.kind()==7){hitKind=packet.kind();hitUntil=clock+4;sound((packet.kind()==2||packet.kind()==7?Firearms.HEAD:Firearms.HIT).get(),.24f,1);}
     }
 }

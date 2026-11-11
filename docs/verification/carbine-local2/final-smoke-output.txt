@@ -1,0 +1,1 @@
+Final visual JAR smoke passed {'tick': 280, 'inserted': True, 'ammo': 64, 'magazines': [25, 0], 'health': 82.5, 'rounds': 30}

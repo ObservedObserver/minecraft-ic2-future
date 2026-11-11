@@ -1,0 +1,20 @@
+{
+  "client": {
+    "active": true,
+    "rounds": 30,
+    "slot": 0,
+    "screen": "",
+    "pitch": -0.59999996
+  },
+  "server": {
+    "health": -1.0,
+    "rounds": 30,
+    "tick": 265,
+    "inserted": true,
+    "ammo": 64,
+    "magazines": [
+      25,
+      0
+    ]
+  }
+}

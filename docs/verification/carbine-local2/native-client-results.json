@@ -1,0 +1,191 @@
+[
+  {
+    "name": "empty_reload",
+    "client": {
+      "screen": "",
+      "pitch": 0.0,
+      "active": true,
+      "rounds": 30,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 100.0,
+      "rounds": 30,
+      "tick": 155
+    }
+  },
+  {
+    "name": "aimed_burst",
+    "client": {
+      "screen": "",
+      "pitch": -0.96,
+      "active": true,
+      "rounds": 22,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 72.0,
+      "rounds": 22,
+      "tick": 255
+    }
+  },
+  {
+    "name": "tactical_reload",
+    "client": {
+      "screen": "",
+      "pitch": 0.0,
+      "active": true,
+      "rounds": 30,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        22,
+        0
+      ],
+      "health": 72.0,
+      "rounds": 30,
+      "tick": 330
+    }
+  },
+  {
+    "name": "short_burst",
+    "client": {
+      "screen": "",
+      "pitch": -1.1999999,
+      "active": true,
+      "rounds": 25,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        22,
+        0
+      ],
+      "health": 54.5,
+      "rounds": 25,
+      "tick": 355
+    }
+  },
+  {
+    "name": "cancel_after_insertion",
+    "client": {
+      "screen": "",
+      "pitch": -1.1999999,
+      "active": true,
+      "rounds": 25,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 82.5,
+      "rounds": 25,
+      "tick": 520
+    }
+  },
+  {
+    "name": "menu_no_resume",
+    "client": {
+      "screen": "",
+      "pitch": -1.92,
+      "active": true,
+      "rounds": 22,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 72.0,
+      "rounds": 22,
+      "tick": 575
+    }
+  },
+  {
+    "name": "delayed_feedback",
+    "client": {
+      "screen": "",
+      "pitch": -0.48,
+      "active": true,
+      "rounds": 18,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 58.0,
+      "rounds": 18,
+      "tick": 670
+    }
+  },
+  {
+    "name": "fps30_burst",
+    "client": {
+      "screen": "",
+      "pitch": -1.4399999,
+      "active": true,
+      "rounds": 14,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 44.0,
+      "rounds": 14,
+      "tick": 770
+    }
+  },
+  {
+    "name": "before_restart",
+    "client": {
+      "screen": "",
+      "pitch": -1.4399999,
+      "active": true,
+      "rounds": 14,
+      "slot": 0
+    },
+    "server": {
+      "inserted": true,
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 44.0,
+      "rounds": 14,
+      "tick": 785
+    }
+  }
+]

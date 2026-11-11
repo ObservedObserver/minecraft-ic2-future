@@ -1,0 +1,34 @@
+[
+  {
+    "tick": 608,
+    "id": "firearms:carbine_shot"
+  },
+  {
+    "tick": 611,
+    "id": "firearms:carbine_shot"
+  },
+  {
+    "tick": 614,
+    "id": "firearms:carbine_shot"
+  },
+  {
+    "tick": 617,
+    "id": "firearms:hit"
+  },
+  {
+    "tick": 617,
+    "id": "firearms:carbine_shot"
+  },
+  {
+    "tick": 620,
+    "id": "firearms:hit"
+  },
+  {
+    "tick": 623,
+    "id": "firearms:hit"
+  },
+  {
+    "tick": 626,
+    "id": "firearms:hit"
+  }
+]

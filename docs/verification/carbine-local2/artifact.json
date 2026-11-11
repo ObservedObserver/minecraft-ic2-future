@@ -1,0 +1,10 @@
+{
+  "version": "26.3.0-local.2",
+  "jar": "mods/firearms/build/libs/firearms-neoforge-26.3.0-local.2.jar",
+  "sha256": "36fc24b8e94843ff8cbf895f74fa4b8e320d3522e0616262b002a28c6a6eded6",
+  "bytes": 166074,
+  "packaged_gametests": 20,
+  "native_full_behavior_jar_sha256": "311067f453052c4520f089cb067ec561ef674e234ff8718f09e798bf33af0825",
+  "final_change_after_full_behavior": "Only charging-handle hand translation: Z 11 -> 9.6, Y 2.1 -> 1.2; final JAR rechecked in final_smoke.py and packaged GameTests",
+  "production_contains_no_probe_or_tests": true
+}

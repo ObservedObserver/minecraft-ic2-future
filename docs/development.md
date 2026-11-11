@@ -1,5 +1,11 @@
 # 开发、测试与构建
 
+## 制式卡宾枪 local2 的美术与音效入口
+
+独立工程 `mods/firearms`，使用既有 `./dev build/gametest/client firearms`。`python3 mods/firearms/art/build_assets.py` 从 `model_assets.py` 同源生成物品几何、纹理和第一人称 `CarbineGeometry.java`，从 `audio_assets.py` 生成占位音效或导入 `art/audio-source` 素材；不要只改生成文件。换弹动作在 `CarbineModel`，声音时间点在 `ReloadTimeline`，表现预测和镜头在 `CarbineClient`。生成需要 FFmpeg，运行无需额外音频软件。
+
+测试源码独立，客户端探针见 `docs/verification/carbine-local2`，不进生产 JAR。网络协议 2；实际库存在服务端完成时原子交换，不能让动画骨骼直接增减物品。用户的枪声素材稍后接入。更多见 [模块说明](../mods/firearms/README.md)。
+
 ## Client Utilities local2 的攻击验证
 
 攻击选点共用遮挡、距离与转向，按真实方块碰撞形状检查；默认关闭隔墙，开启后还须同时符合隔墙与总距离。维护时保留命名／宠物／好友等过滤和原生武器路径。`./dev build client-utilities`、`./dev test client-utilities`；砍脚口／侧缝／完整墙后需真实客户端服务端伤害对照，不能仅以挥手或眼睛连线判断通过。此次 12 项 JUnit 与十四模组实际测试及独立探针见 [local2 记录](verification/client-utilities-local2/README.md)，探针不得进入生产 JAR。

@@ -20,30 +20,33 @@ public final class GunService {
     public static final ResourceKey<DamageType> BULLET = ResourceKey.create(Registries.DAMAGE_TYPE,Firearms.id("bullet"));
     public static final TagKey<EntityType<?>> HEADS = TagKey.create(Registries.ENTITY_TYPE,Firearms.id("headshot_targets"));
     private static final Map<UUID,State> STATES = new HashMap<>();
-    public static final int INTERVAL=4, RELOAD_TICKS=44, EMPTY_RELOAD_TICKS=56;
+    public static final int INTERVAL=3, RELOAD_TICKS=44, EMPTY_RELOAD_TICKS=56;
     private static final class State {
-        int nextShot, finish; ItemStack gun, magazine, original; int slot;
+        int nextShot, finish, start, duration; ItemStack gun, magazine, original; int slot;
     }
     private static State state(ServerPlayer p) {return STATES.computeIfAbsent(p.getUUID(),k->new State());}
     public static void clear(UUID id) {STATES.remove(id);}
     private static boolean ready(ServerPlayer p) {return p.isAlive() && !p.isSpectator() && !p.isPassenger() && p.containerMenu==p.inventoryMenu && p.getMainHandItem().is(Firearms.CARBINE.get()) && !p.isUsingItem();}
-    public static void cancel(ServerPlayer p) {State s=state(p);s.gun=null;s.magazine=null;s.original=null;s.finish=0; feedback(p,5,0);}
+    public static void cancel(ServerPlayer p) {State s=state(p);s.gun=null;s.magazine=null;s.original=null;s.finish=0; feedback(p,5,Firearms.rounds(p.getMainHandItem()));}
     private static void feedback(ServerPlayer p,int k,int t) {PacketDistributor.sendToPlayer(p,new GunFeedback(k,t));}
+    private static boolean denyReload(ServerPlayer p){feedback(p,9,0);return false;}
     public static boolean reload(ServerPlayer p) {
-        if(!ready(p)) return false;
-        State s=state(p); if(s.gun!=null || p.tickCount<s.nextShot) return false;
+        if(!ready(p)) return denyReload(p);
+        State s=state(p); if(s.gun!=null || p.tickCount<s.nextShot) return denyReload(p);
         int best=-1, count=0;
         for(int i=0;i<36;i++) {var m=p.getInventory().getItem(i); if(m.is(Firearms.MAGAZINE.get()) && Firearms.rounds(m)>count) {best=i;count=Firearms.rounds(m);}}
         if(best<0) {feedback(p,6,0);return false;}
-        var gun=p.getMainHandItem(); if(Firearms.rounds(gun)>=count) return false;
+        var gun=p.getMainHandItem(); if(Firearms.rounds(gun)>=count) return denyReload(p);
         s.gun=gun;s.original=gun.copy();s.slot=best;s.magazine=p.getInventory().getItem(best).copy();
-        int duration=Firearms.rounds(gun)==0?EMPTY_RELOAD_TICKS:RELOAD_TICKS;s.finish=p.tickCount+duration;
-        feedback(p,4,duration);p.level().playSound(null,p.blockPosition(),Firearms.RELOAD.get(),SoundSource.PLAYERS,.6f,1);
+        int duration=Firearms.rounds(gun)==0?EMPTY_RELOAD_TICKS:RELOAD_TICKS;s.finish=p.tickCount+duration;s.start=p.tickCount;s.duration=duration;
+        feedback(p,4,duration);
         return true;
     }
     public static void tick(ServerPlayer p) {
         State s=STATES.get(p.getUUID());if(s==null||s.gun==null) return;
         if(!ready(p)||p.getMainHandItem()!=s.gun||!ItemStack.matches(s.gun,s.original)||!ItemStack.matches(p.getInventory().getItem(s.slot),s.magazine)) {cancel(p);return;}
+        var cue=ReloadTimeline.cue(p.tickCount-s.start,s.duration==EMPTY_RELOAD_TICKS);
+        if(cue!=null)p.level().playSound(p,p.blockPosition(),cue,SoundSource.PLAYERS,.55f,1);
         if(p.tickCount>=s.finish) {
             // One atomic exchange: the replacement's slot always accommodates the old magazine.
             ItemStack old=s.gun.getOrDefault(Firearms.INSERTED.get(),false)?Firearms.magazine(Firearms.rounds(s.gun)):ItemStack.EMPTY;
@@ -51,12 +54,18 @@ public final class GunService {
             p.getInventory().setItem(s.slot,old);p.getInventory().setChanged();cancel(p);
         }
     }
-    public static boolean fire(ServerPlayer p, boolean aiming) {
-        if(!ready(p)) return false;
-        State s=state(p); if(s.gun!=null||p.tickCount<s.nextShot) return false;
-        s.nextShot=p.tickCount+INTERVAL;
+    public static boolean fire(ServerPlayer p, boolean aiming) {return fire(p,aiming,-1);}
+    private static boolean reject(ServerPlayer p,int sequence) {
+        if(sequence>=0)PacketDistributor.sendToPlayer(p,new GunFeedback(8,0,sequence,Firearms.rounds(p.getMainHandItem())));
+        return false;
+    }
+    public static boolean fire(ServerPlayer p, boolean aiming,int sequence) {
+        if(!ready(p)) return reject(p,sequence);
+        State s=state(p); // Tolerate one tick of packet scheduling jitter without advancing the cadence budget.
+        if(s.gun!=null||p.tickCount+1<s.nextShot) return reject(p,sequence);
+        s.nextShot=Math.max(p.tickCount,s.nextShot)+INTERVAL;
         ItemStack gun=p.getMainHandItem();int rounds=Firearms.rounds(gun);
-        if(rounds==0) {feedback(p,3,0);return false;}
+        if(rounds==0) {PacketDistributor.sendToPlayer(p,new GunFeedback(3,0,sequence,0));return false;}
         gun.set(Firearms.ROUNDS.get(),rounds-1);p.getInventory().setChanged();
         var level=p.level();var rng=p.getRandom();
         float spread=aiming?.15f:1.6f;
@@ -81,10 +90,12 @@ public final class GunService {
             var source=new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BULLET),p);
             if(target.hurtServer(level,source,damage)) kind=target.isAlive()?(head?2:1):7;
         }
-        level.playSound(null,p.getX(),p.getY(),p.getZ(),Firearms.SHOT.get(),SoundSource.PLAYERS,2f,.96f+rng.nextFloat()*.08f);
-        level.sendParticles(ParticleTypes.SMOKE,eye.x+direction.x*.7,eye.y+direction.y*.7,eye.z+direction.z*.7,2,.025,.025,.025,.005);
-        level.sendParticles(ParticleTypes.CRIT,hit.x,hit.y,hit.z,4,.035,.035,.035,.025);
-        feedback(p,kind,0);return true;
+        level.playSound(sequence>=0?p:null,p.getX(),p.getY(),p.getZ(),Firearms.DISTANT.get(),SoundSource.PLAYERS,2f,.98f+rng.nextFloat()*.04f);
+        if(target==null&&block.getType()==HitResult.Type.BLOCK) {
+            var state=level.getBlockState(block.getBlockPos());
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,state),hit.x,hit.y,hit.z,5,.025,.025,.025,.04);
+        }
+        PacketDistributor.sendToPlayer(p,new GunFeedback(kind,0,sequence,rounds-1));return true;
     }
     public static float damage(double distance,boolean head) {return (float)(3.5*Math.clamp(1-(distance-32)*.6/32,.4,1)*(head?6:1));}
     public static boolean isHead(LivingEntity entity,Vec3 hit) {

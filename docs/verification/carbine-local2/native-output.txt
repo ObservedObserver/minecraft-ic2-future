@@ -1,0 +1,1 @@
+Native client checks passed; saved inventory {'inserted': True, 'ammo': 64, 'magazines': [30, 0], 'health': 44.0, 'rounds': 14, 'tick': 785}
