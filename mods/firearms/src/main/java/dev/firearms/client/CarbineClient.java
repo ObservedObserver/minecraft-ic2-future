@@ -107,6 +107,7 @@ public final class CarbineClient {
         if(System.nanoTime()-shotTime<42_000_000L&&reloadStart<0) {
             e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(r,reloadLength,recoil,true,true),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
         }
+        CarbineArms.render(e,frame,side);
         pose.popPose();
     }
     public static void tick() {

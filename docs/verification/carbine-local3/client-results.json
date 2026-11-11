@@ -1,0 +1,517 @@
+[
+  {
+    "name": "wide-hip",
+    "arms": {
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": 0.0,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1140,
+      "rounds": 30,
+      "health": 100.0,
+      "magazines": [
+        30,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  },
+  {
+    "name": "wide-ads",
+    "arms": {
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": 0.0,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1160,
+      "rounds": 30,
+      "health": 100.0,
+      "magazines": [
+        30,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  },
+  {
+    "name": "wide-tactical-finished",
+    "arms": {
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1260,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  },
+  {
+    "name": "slim-hip",
+    "arms": {
+      "RIGHT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/slim/alex.png",
+        "canceled": false,
+        "width": 3.0
+      },
+      "LEFT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/slim/alex.png",
+        "canceled": false,
+        "width": 3.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1280,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  },
+  {
+    "name": "slim-ads",
+    "arms": {
+      "RIGHT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/slim/alex.png",
+        "canceled": false,
+        "width": 3.0
+      },
+      "LEFT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/slim/alex.png",
+        "canceled": false,
+        "width": 3.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1295,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  },
+  {
+    "name": "slim-left",
+    "arms": {
+      "RIGHT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/slim/alex.png",
+        "canceled": false,
+        "width": 3.0
+      },
+      "LEFT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/slim/alex.png",
+        "canceled": false,
+        "width": 3.0
+      }
+    },
+    "client": {
+      "hand": "LEFT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1315,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  },
+  {
+    "name": "asymmetric-right",
+    "arms": {
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1335,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    },
+    "skin_color_pixels": {
+      "red": 1560,
+      "green": 53580,
+      "blue": 100894,
+      "yellow": 0
+    }
+  },
+  {
+    "name": "asymmetric-left",
+    "arms": {
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "LEFT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1355,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    },
+    "skin_color_pixels": {
+      "red": 1560,
+      "green": 114381,
+      "blue": 41459,
+      "yellow": 0
+    }
+  },
+  {
+    "name": "asymmetric-sleeves",
+    "arms": {
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "LEFT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1375,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    },
+    "skin_color_pixels": {
+      "red": 102649,
+      "green": 0,
+      "blue": 0,
+      "yellow": 64132
+    }
+  },
+  {
+    "name": "asymmetric-slim",
+    "arms": {
+      "RIGHT": {
+        "model": "SLIM",
+        "sleeve": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 3.0
+      },
+      "LEFT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": false,
+        "width": 3.0
+      }
+    },
+    "client": {
+      "hand": "LEFT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1390,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    },
+    "skin_color_pixels": {
+      "red": 83630,
+      "green": 0,
+      "blue": 0,
+      "yellow": 48248
+    }
+  },
+  {
+    "name": "canceled-native-hooks",
+    "arms": {
+      "RIGHT": {
+        "model": "SLIM",
+        "sleeve": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": true,
+        "width": 3.0
+      },
+      "LEFT": {
+        "model": "SLIM",
+        "sleeve": true,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "canceled": true,
+        "width": 3.0
+      }
+    },
+    "client": {
+      "hand": "LEFT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1410,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    },
+    "skin_color_pixels": {
+      "red": 1560,
+      "green": 0,
+      "blue": 0,
+      "yellow": 0
+    }
+  },
+  {
+    "name": "invisible",
+    "arms": {},
+    "client": {
+      "hand": "LEFT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1455,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    },
+    "skin_color_pixels": {
+      "red": 1560,
+      "green": 0,
+      "blue": 0,
+      "yellow": 0
+    }
+  },
+  {
+    "name": "final-wide",
+    "arms": {
+      "LEFT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      },
+      "RIGHT": {
+        "model": "WIDE",
+        "sleeve": true,
+        "skin": "minecraft:textures/entity/player/wide/steve.png",
+        "canceled": false,
+        "width": 4.0
+      }
+    },
+    "client": {
+      "hand": "RIGHT",
+      "active": true,
+      "screen": "",
+      "rounds": 30,
+      "pitch": -0.96,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1480,
+      "rounds": 30,
+      "health": 86.0,
+      "magazines": [
+        26,
+        0
+      ],
+      "ammo": 64,
+      "inserted": true
+    }
+  }
+]

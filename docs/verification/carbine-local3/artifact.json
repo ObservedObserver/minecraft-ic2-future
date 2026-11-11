@@ -1,0 +1,9 @@
+{
+  "version": "26.3.0-local.3",
+  "jar": "mods/firearms/build/libs/firearms-neoforge-26.3.0-local.3.jar",
+  "sha256": "4ff275b94ded095ee769ac39b3f24b31ee0714b6bdbf38780fa5b5348a6fd171",
+  "bytes": 169550,
+  "packaged_gametests": 20,
+  "shared_resources_and_common_classes_identical_to_local2": 61,
+  "no_test_assets_in_production": true
+}

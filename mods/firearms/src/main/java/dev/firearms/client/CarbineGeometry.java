@@ -101,22 +101,6 @@ public final class CarbineGeometry {
   root.addOrReplaceChild("bolt",CubeListBuilder.create()
    .texOffs(128,0).addBox(-0.9000f,0.4000f,3.0000f,1.8000f,0.1800f,0.3000f)
    ,PartPose.ZERO);
-  root.addOrReplaceChild("left_hand",CubeListBuilder.create()
-   .texOffs(64,128).addBox(-1.1500f,-2.4500f,-8.5000f,2.2500f,1.4500f,2.3500f)
-   .texOffs(0,64).addBox(-0.9500f,-0.9500f,-8.4000f,0.5500f,0.8000f,1.8000f)
-   .texOffs(0,64).addBox(0.6500f,-1.9000f,-8.2000f,0.6000f,1.6000f,1.7000f)
-   ,PartPose.ZERO);
-  root.addOrReplaceChild("left_arm",CubeListBuilder.create()
-   .texOffs(0,128).addBox(-1.4000f,-3.5000f,-7.7000f,2.5000f,1.2000f,2.4000f)
-   .texOffs(192,64).addBox(-2.0000f,-5.0000f,-6.8000f,2.9000f,1.7000f,5.5000f)
-   .texOffs(192,64).addBox(-2.5500f,-6.5000f,-3.3000f,3.3000f,2.0000f,5.4000f)
-   ,PartPose.ZERO);
-  root.addOrReplaceChild("right_hand",CubeListBuilder.create()
-   .texOffs(64,128).addBox(-0.8000f,-3.4000f,1.1000f,1.9000f,1.8000f,2.0000f)
-   .texOffs(0,64).addBox(0.7000f,-2.0000f,0.0000f,0.4000f,0.5000f,1.8000f)
-   .texOffs(0,128).addBox(-0.6000f,-4.6000f,2.3000f,2.5000f,1.6000f,2.5000f)
-   .texOffs(192,64).addBox(-0.2000f,-6.0000f,3.8000f,3.0000f,2.3000f,6.5000f)
-   ,PartPose.ZERO);
   root.addOrReplaceChild("flash",CubeListBuilder.create()
    .texOffs(192,128).addBox(-0.0800f,-0.0800f,-19.6000f,0.1600f,0.1600f,1.6000f)
    .texOffs(192,128).addBox(-0.6500f,-0.0700f,-18.9000f,1.3000f,0.1400f,0.4000f)

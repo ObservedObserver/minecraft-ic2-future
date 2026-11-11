@@ -1,0 +1,58 @@
+package dev.firearms.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.neoforged.neoforge.client.ClientHooks;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+/** Pose the vanilla player arms. Skin, slim geometry, sleeves and arm hooks remain vanilla-owned. */
+final class CarbineArms {
+    static void render(RenderHandEvent event,CarbineModel.Frame frame,float mirror) {
+        var avatar=event.getPlayerState().avatarRenderState;
+        if(avatar==null||avatar.isInvisible||avatar.isSpectator)return;
+        AvatarRenderer<?> renderer=Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(avatar);
+        var main=Minecraft.getInstance().player.getMainArm();
+        var support=main==HumanoidArm.RIGHT?HumanoidArm.LEFT:HumanoidArm.RIGHT;
+        var grip=CarbineModel.supportGrip(frame);
+        // Targets use the gun's local coordinates. Forearms extend down toward the player.
+        arm(event,renderer,main,mirror,.4f,-2.6f,2.4f,new Vector3f(.35f,-.9f,.55f));
+        arm(event,renderer,support,mirror,grip.x(),grip.y(),grip.z(),new Vector3f(-.35f,-1.3f,.5f));
+        // Vanilla renderHand assigns BOTH sleeve flags. Its queued model-part draws share the
+        // native model, so restore the two independent flags after submitting both hands.
+        renderer.getModel().leftSleeve.visible=avatar.showLeftSleeve;
+        renderer.getModel().rightSleeve.visible=avatar.showRightSleeve;
+    }
+    private static void arm(RenderHandEvent event,AvatarRenderer<?> renderer,HumanoidArm side,float mirror,
+                            float x,float y,float z,Vector3f elbowDirection) {
+        var avatar=event.getPlayerState().avatarRenderState;
+        var pose=event.getPoseStack();pose.pushPose();
+        pose.translate(x/16f,y/16f,z/16f);
+        // Undo the weapon's reflection: a left-handed gun must not mirror either skin's UVs.
+        pose.scale(mirror,1,1);
+        elbowDirection.x*=mirror;
+        pose.rotate(new Quaternionf().rotationTo(new Vector3f(0,-1,0),elbowDirection.normalize()));
+        // Uniform first-person framing scale; the native arm mesh and skin UVs are unchanged.
+        pose.scale(.78f,.78f,.78f);
+        boolean right=side==HumanoidArm.RIGHT;
+        float sign=right?-1:1;
+        float localX=sign*(avatar.skin.model()==PlayerModelType.SLIM?.5f:1f);
+        // Vanilla renderHand resets the arm to its model pivot and adds +/- 0.1 radians of roll.
+        // Anchor the center of its last four pixels at the grip, without changing the mesh.
+        float roll=right?.1f:-.1f;
+        float wristX=sign*5+(float)Math.cos(roll)*localX-(float)Math.sin(roll)*8;
+        float wristY=2+(float)Math.sin(roll)*localX+(float)Math.cos(roll)*8;
+        pose.translate(-wristX/16f,-wristY/16f,0);
+        var texture=avatar.skin.body().texturePath();
+        boolean sleeve=right?avatar.showRightSleeve:avatar.showLeftSleeve;
+        var part=right?renderer.getModel().rightArm:renderer.getModel().leftArm;
+        if(!ClientHooks.renderSpecificFirstPersonArm(pose,event.getSubmitNodeCollector(),event.getPackedLight(),texture,sleeve,event.getPlayerState(),side,part)) {
+            if(right)renderer.renderRightHand(pose,event.getSubmitNodeCollector(),event.getPackedLight(),texture,sleeve);
+            else renderer.renderLeftHand(pose,event.getSubmitNodeCollector(),event.getPackedLight(),texture,sleeve);
+        }
+        pose.popPose();
+    }
+}

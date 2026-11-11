@@ -16,7 +16,7 @@ def generate(root, save):
     def chunk(t,d):return struct.pack('>I',len(d))+t+d+struct.pack('>I',binascii.crc32(t+d)&0xffffffff)
     p=root/a/'textures/item/carbine.png';p.parent.mkdir(parents=True,exist_ok=True)
     p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',256,256,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b''))
-    groups={name:[] for name in ['body','stock','magazine','bolt','left_hand','left_arm','right_hand','flash']}
+    groups={name:[] for name in ['body','stock','magazine','bolt','flash']}
     def b(g,x,y,z,w,h,d,c=0):groups[g].append((x,y,z,w,h,d,c))
     # Slim receiver, stepped handguard, exposed barrel and slotted muzzle device.
     b('body',-.68,-1.25,-3.5,1.36,.25,7.2,1)
@@ -66,17 +66,6 @@ def generate(root, save):
     b('stock',-.7,.5,6.7,1.4,.35,2.8,0)
     b('stock',-.9,-2,10.1,1.8,3,.5,3)
     b('stock',-.86,-1.1,7.1,.035,.75,2,3)
-    # Original neutral gloves and sleeves; animated separately from receiver.
-    b('left_hand',-1.15,-2.45,-8.5,2.25,1.45,2.35,9)
-    b('left_hand',-.95,-.95,-8.4,.55,.8,1.8,4)
-    b('left_hand',.65,-1.9,-8.2,.6,1.6,1.7,4)
-    b('left_arm',-1.4,-3.5,-7.7,2.5,1.2,2.4,8)
-    b('left_arm',-2,-5,-6.8,2.9,1.7,5.5,7)
-    b('left_arm',-2.55,-6.5,-3.3,3.3,2,5.4,7)
-    b('right_hand',-.8,-3.4,1.1,1.9,1.8,2,9)
-    b('right_hand',.7,-2,0,.4,.5,1.8,4)
-    b('right_hand',-.6,-4.6,2.3,2.5,1.6,2.5,8)
-    b('right_hand',-.2,-6,3.8,3,2.3,6.5,7)
     b('flash',-.08,-.08,-19.6,.16,.16,1.6,11)
     b('flash',-.65,-.07,-18.9,1.3,.14,.4,11)
     b('flash',-.07,-.65,-18.9,.14,1.3,.4,15)

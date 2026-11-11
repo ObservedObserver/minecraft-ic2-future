@@ -1,5 +1,11 @@
 # 开发、测试与构建
 
+## 制式卡宾枪 local3 原生手臂约定
+
+枪械手臂必须沿用当前玩家的原版 `AvatarRenderer`，不能只把玩家皮肤贴到自制手部几何上。`CarbineArms` 负责原生手臂入口和握枪姿态，`CarbineModel.supportGrip` 提供换弹握点；生成器只生成枪械部件。枪械主手镜像须在手臂局部撤销，避免镜像皮肤 UV。保留 `RenderArmEvent`，隐身不画手臂。
+
+原版 `renderHand` 会同时写入两个袖子的可见性，双臂延迟绘制共用模型；提交后需分别恢复左右袖子设置。验证时不能只看事件参数，要检查两侧独立开关下的实际像素。验证探针中的测试皮肤与皮肤切换仅限隔离客户端，不进入生产 JAR。见 [local3](verification/carbine-local3/README.md)。
+
 ## 制式卡宾枪 local2 的美术与音效入口
 
 独立工程 `mods/firearms`，使用既有 `./dev build/gametest/client firearms`。`python3 mods/firearms/art/build_assets.py` 从 `model_assets.py` 同源生成物品几何、纹理和第一人称 `CarbineGeometry.java`，从 `audio_assets.py` 生成占位音效或导入 `art/audio-source` 素材；不要只改生成文件。换弹动作在 `CarbineModel`，声音时间点在 `ReloadTimeline`，表现预测和镜头在 `CarbineClient`。生成需要 FFmpeg，运行无需额外音频软件。
