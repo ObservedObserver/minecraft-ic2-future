@@ -1,0 +1,115 @@
+{
+  "fired_in_burst": 10,
+  "local_shot_sources": 10,
+  "duplicate_distant_sources": 0,
+  "played_variants": [
+    "firearms:sounds/carbine_shot_1.ogg",
+    "firearms:sounds/carbine_shot_2.ogg"
+  ],
+  "empty_reload_sources": [
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/carbine_reload.ogg",
+      "id": "firearms:carbine_reload",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/mag_out.ogg",
+      "id": "firearms:mag_out",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/carbine_reload.ogg",
+      "id": "firearms:carbine_reload",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/mag_in.ogg",
+      "id": "firearms:mag_in",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/bolt.ogg",
+      "id": "firearms:bolt",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    }
+  ],
+  "tactical_reload_sources": [
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/carbine_reload.ogg",
+      "id": "firearms:carbine_reload",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/mag_out.ogg",
+      "id": "firearms:mag_out",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/carbine_reload.ogg",
+      "id": "firearms:carbine_reload",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/mag_in.ogg",
+      "id": "firearms:mag_in",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    }
+  ],
+  "cancel_sources": [
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/carbine_reload.ogg",
+      "id": "firearms:carbine_reload",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/mag_out.ogg",
+      "id": "firearms:mag_out",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    }
+  ],
+  "saved_server_state": {
+    "rounds": 27,
+    "health": 89.5,
+    "magazines": [
+      30,
+      0
+    ],
+    "ammo": 64,
+    "inserted": true,
+    "tick": 425
+  },
+  "jar_sha256": "b9340a7d97f2cb46705e43b3f256731c34ba28b529b5c26f4d6d1f45fb480eff"
+}

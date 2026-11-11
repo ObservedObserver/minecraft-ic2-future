@@ -1,0 +1,16 @@
+{
+  "RIGHT": {
+    "sleeve": true,
+    "skin": "minecraft:textures/entity/player/wide/steve.png",
+    "canceled": false,
+    "width": 4.0,
+    "model": "WIDE"
+  },
+  "LEFT": {
+    "sleeve": true,
+    "skin": "minecraft:textures/entity/player/wide/steve.png",
+    "canceled": false,
+    "width": 4.0,
+    "model": "WIDE"
+  }
+}

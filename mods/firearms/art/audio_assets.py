@@ -1,15 +1,24 @@
-"""Original synthesized placeholders. Replace shot variants independently of animation cues."""
-import math, random, struct, wave, tempfile, subprocess
+"""Import selected user audio; synthesize cues with no supplied replacement."""
+import json, math, random, struct, wave, tempfile, subprocess
 from pathlib import Path
 
 def generate(root,save):
     rate=44100;sounds={}
+    source_dir=root.parents[2]/'art/audio-source'
+    selection=source_dir/'selection.json'
+    selected=json.loads(selection.read_text())['events'] if selection.exists() else {}
+    for event, clips in selected.items():
+        if not clips:raise ValueError(f'Empty audio selection: {event}')
+        for clip in clips:
+            if Path(clip['file']).name!=clip['file']:raise ValueError('Audio sources must be local filenames')
+            if not (source_dir/clip['file']).is_file():raise FileNotFoundError(source_dir/clip['file'])
     durations={'carbine_shot':.48,'carbine_distant':.65,'carbine_reload':.18,'mag_out':.24,'mag_in':.24,'bolt':.28,'carbine_empty':.09,'magazine_load':.1,'hit':.08,'headshot':.11}
     def pulse(t,start,decay,freq,noise,body,n):
         u=t-start
         return 0 if u<0 else (noise*n+body*math.sin(2*math.pi*freq*u))*math.exp(-u*decay)
     for name,duration in durations.items():
-        variants=3 if name=='carbine_shot' else 1; entries=[]
+        clips=selected.get(name)
+        variants=len(clips) if clips else (3 if name=='carbine_shot' else 1); entries=[]
         for variant in range(variants):
             rng=random.Random(name+str(variant));frames=[];lo=0;mid=0
             for i in range(int(rate*duration)):
@@ -31,13 +40,14 @@ def generate(root,save):
                 else:v=pulse(t,0,90,1700 if name=='headshot' else 1000,.32,.08,n)
                 v=math.tanh(v*1.4)*.86*min(1,i/18)*min(1,(duration-t)/.012)
                 frames.append(struct.pack('<h',round(v*32767)))
-            suffix=f'_{variant+1}' if variants>1 else '';filename=name+suffix
+            suffix=f'_{variant+1}' if variants>1 or name=='carbine_shot' else '';filename=name+suffix
             out=root/'assets/firearms/sounds'/f'{filename}.ogg';out.parent.mkdir(parents=True,exist_ok=True)
-            source_dir=root.parents[2]/'art/audio-source'
             bases=[filename]+(['carbine_shot_1'] if name=='carbine_shot' else [])
             source=next((source_dir/(base+ext) for base in bases for ext in ['.wav','.flac','.ogg','.mp3'] if (source_dir/(base+ext)).exists()),None)
+            filters=clips[variant].get('filter','') if clips else ''
+            if clips:source=source_dir/clips[variant]['file']
             if source is not None:
-                subprocess.run(['ffmpeg','-v','error','-y','-i',str(source),'-ac','1','-ar',str(rate),'-af','alimiter=limit=0.95:level=false','-fflags','+bitexact','-flags:a','+bitexact','-c:a','libvorbis','-q:a','6',str(out)],check=True)
+                subprocess.run(['ffmpeg','-v','error','-y','-i',str(source),'-ac','1','-ar',str(rate),'-af',','.join(filter(None,[filters,'alimiter=limit=0.95:level=false:latency=true'])),'-fflags','+bitexact','-flags:a','+bitexact','-c:a','libvorbis','-q:a','6',str(out)],check=True)
                 entries.append({'name':'firearms:'+filename,'attenuation_distance':64 if name=='carbine_distant' else 16})
                 continue
             with tempfile.TemporaryDirectory() as td:
@@ -46,5 +56,9 @@ def generate(root,save):
                 subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-fflags','+bitexact','-flags:a','+bitexact','-c:a','libvorbis','-q:a','6',str(out)],check=True)
             entries.append({'name':'firearms:'+filename,'attenuation_distance':64 if name=='carbine_distant' else 16})
         sounds[name]={'sounds':entries}
+        # A smaller selection must not leave obsolete randomized takes in the package.
+        expected={entry['name'].split(':')[1]+'.ogg' for entry in entries}
+        for old in (root/'assets/firearms/sounds').glob(name+'_*.ogg'):
+            if old.name not in expected:old.unlink()
     (root/'assets/firearms/sounds/carbine_shot.ogg').unlink(missing_ok=True)
     save('assets/firearms/sounds.json',sounds)

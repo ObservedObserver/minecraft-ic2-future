@@ -1,0 +1,21 @@
+{
+  "source": "User supplied http://192.168.1.2:8765/01_WEAPONS_PLAYER/; 2026-11-11",
+  "events": {
+    "carbine_shot": [
+      {
+        "file": "carbine_shot_1.mp3",
+        "filter": "volume=0.78,afade=t=in:d=0.0003,afade=t=out:st=0.388:d=0.012"
+      },
+      {
+        "file": "carbine_shot_2.mp3",
+        "filter": "volume=0.78,afade=t=in:d=0.0003,afade=t=out:st=0.388:d=0.012"
+      }
+    ],
+    "carbine_distant": [
+      {
+        "file": "carbine_shot_1.mp3",
+        "filter": "lowpass=f=1800,volume=0.55,afade=t=in:d=0.001,afade=t=out:st=0.388:d=0.012"
+      }
+    ]
+  }
+}

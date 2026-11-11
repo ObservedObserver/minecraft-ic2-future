@@ -1,0 +1,338 @@
+[
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_out.ogg",
+    "id": "firearms:mag_out",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_in.ogg",
+    "id": "firearms:mag_in",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/bolt.ogg",
+    "id": "firearms:bolt",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 0.9990404,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0149107,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 0.9908251,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 0.98914224,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 0.9903546,
+    "file": "firearms:sounds/carbine_shot_2.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 0.9930408,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.002614,
+    "file": "firearms:sounds/carbine_shot_2.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0146805,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0120742,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0044696,
+    "file": "firearms:sounds/carbine_shot_2.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_out.ogg",
+    "id": "firearms:mag_out",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_in.ogg",
+    "id": "firearms:mag_in",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_out.ogg",
+    "id": "firearms:mag_out",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_in.ogg",
+    "id": "firearms:mag_in",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/bolt.ogg",
+    "id": "firearms:bolt",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0048707,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 0.99610835,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0145088,
+    "file": "firearms:sounds/carbine_shot_1.ogg",
+    "id": "firearms:carbine_shot",
+    "volume": 0.85,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/hit.ogg",
+    "id": "firearms:hit",
+    "volume": 0.24,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/carbine_reload.ogg",
+    "id": "firearms:carbine_reload",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  },
+  {
+    "pitch": 1.0,
+    "file": "firearms:sounds/mag_out.ogg",
+    "id": "firearms:mag_out",
+    "volume": 0.65,
+    "looping": false,
+    "relative": true
+  }
+]

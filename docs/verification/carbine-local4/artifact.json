@@ -1,0 +1,37 @@
+{
+  "jar_sha256": "b9340a7d97f2cb46705e43b3f256731c34ba28b529b5c26f4d6d1f45fb480eff",
+  "jar_size": 154623,
+  "changed_vs_local3": [
+    "META-INF/neoforge.mods.toml",
+    "assets/firearms/sounds.json",
+    "assets/firearms/sounds/carbine_distant.ogg",
+    "assets/firearms/sounds/carbine_shot_1.ogg",
+    "assets/firearms/sounds/carbine_shot_2.ogg",
+    "assets/firearms/sounds/carbine_shot_3.ogg"
+  ],
+  "unchanged_class_count": 13,
+  "audio": {
+    "carbine_shot_1": {
+      "sha256": "0bd9824be3e8bd840e5b77fa2c39a754af538610c2bd4da838dcbc3f90a81737",
+      "decoded_seconds": 0.39709750566893426,
+      "peak": 0.6586467027664185,
+      "onset_ms": 0.40816326530612246,
+      "end_sample": 0.00039758195634931326
+    },
+    "carbine_shot_2": {
+      "sha256": "0c70408412ea6886378385767b6aa310f17f719b6bd8f9e7ce8e27ecd53bfb9c",
+      "decoded_seconds": 0.39709750566893426,
+      "peak": 0.6399943828582764,
+      "onset_ms": 0.20408163265306123,
+      "end_sample": -0.00048689209506846964
+    },
+    "carbine_distant": {
+      "sha256": "40dc11fd5e4d37d606426e47f555ce0dd4d2e4ede822de6f9bb83d13c7af9b86",
+      "decoded_seconds": 0.39709750566893426,
+      "peak": 0.36821290850639343,
+      "onset_ms": 1.0657596371882085,
+      "end_sample": 0.0010984292021021247
+    }
+  },
+  "worst_three_shot_overlap_peak": 0.7846666255965828
+}

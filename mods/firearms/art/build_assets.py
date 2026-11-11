@@ -1,4 +1,4 @@
-"""Deterministic original block model, palette texture and synthesized prototype audio."""
+"""Generate original models/textures and import selected audio with synthesized fallback cues."""
 from pathlib import Path
 import json,random,math,struct,wave,subprocess,zlib,binascii,tempfile
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources'
@@ -34,4 +34,4 @@ for name,recipe in recipes.items():
  criteria={f'ingredient_{i}':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':[v]}]}} for i,v in enumerate(selectors)}
  criteria['has_recipe']={'trigger':'minecraft:recipe_unlocked','conditions':{'recipes':['firearms:'+name]}}
  save('data/firearms/advancement/recipes/'+name+'.json',{'parent':'minecraft:recipes/root','criteria':criteria,'requirements':[list(criteria)],'rewards':{'recipes':['firearms:'+name]}})
-print('Generated original carbine assets')
+print('Generated carbine assets')

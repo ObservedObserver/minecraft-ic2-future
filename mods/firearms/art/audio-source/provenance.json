@@ -1,0 +1,22 @@
+{
+  "received": "2026-11-11",
+  "clips": [
+    {
+      "local_file": "carbine_shot_1.mp3",
+      "source_url": "http://192.168.1.2:8765/01_WEAPONS_PLAYER/spl_prog_ar_player_1.mp3",
+      "awc": "spl_prog_ar_player.awc",
+      "stream_hash": 26692708,
+      "source_duration_sec": 0.4,
+      "sha256": "10362ce3b29d911a1bb7586ab21d43b055d7e8a2ae2b672e4338bd49a1283fa7"
+    },
+    {
+      "local_file": "carbine_shot_2.mp3",
+      "source_url": "http://192.168.1.2:8765/01_WEAPONS_PLAYER/spl_prog_ar_player_5.mp3",
+      "awc": "spl_prog_ar_player.awc",
+      "stream_hash": 353710945,
+      "source_duration_sec": 0.4,
+      "sha256": "12e0a09c5082516c087311ecee6b6268fc770f119d9cf64bb4a1ef499359895c"
+    }
+  ],
+  "rights": "User-supplied GTA V audio. Personal study/private mod reference per supplied notes; no redistribution license granted by this project."
+}

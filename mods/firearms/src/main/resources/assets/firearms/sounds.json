@@ -8,10 +8,6 @@
       {
         "name": "firearms:carbine_shot_2",
         "attenuation_distance": 16
-      },
-      {
-        "name": "firearms:carbine_shot_3",
-        "attenuation_distance": 16
       }
     ]
   },
