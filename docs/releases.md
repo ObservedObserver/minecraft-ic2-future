@@ -1,10 +1,12 @@
 # 整合包发布流程
 
-## 2026-11-10 最新：生活与战斗助手 local1
+## 2026-11-10 最新：IC2 Infrastructure local3
 
-当前 `pack/mods.lock.json` 对应 `Minecraft26.3-Mods-Utilities-local1.zip`：新增可选客户端助手，自动钓鱼/攻击/吃饭和右 Shift 中文菜单；同时纳入已验收的暮色 local7，其余十二个 JAR 与 Biome-local31 字节相同。完整复制 14 个 JAR，助手和基建扩展各可省略一个，无 CMD。旧锁归档为 `pack/history/mods-biome-local31.lock.json`。包含助手可构建源码与 GPL 许可，测试探针不随包交付。9 JUnit、20 实机场景、8 输入/菜单记录、实际 JVM 重启及干净安装/HTTP 校验见 [交付](verification/client-utilities-local1/README.md)。[LAN 首页](http://192.168.1.6:8778/) 已置顶完整包。
+当前 `pack/mods.lock.json` 对应 `Minecraft26.3-Mods-Infrastructure-local3.zip`，14 个生产 JAR。基建扩展升级至 local3，包含爆破矿机与盾构机实体处理。其他 13 个 JAR 与 Utilities-local1 字节一致。包内有扩展及客户端助手的源码和许可。前一锁归档为 `pack/history/mods-utilities-local1.lock.json`。已验证中文路径解压复制、14 个 JAR 哈希及完整 HTTP 下载。见 [交付记录](verification/infrastructure-pack-local3/README.md)与[局域网首页](http://192.168.1.6:8778/)。
 
 用户已明确要求以后优先交付完整整合包。每次交付应汇总已集成模组中已完成并验收的更新，统一打包，不默认让用户逐个替换 JAR。独立 JAR 只作附加下载或用户明确要求时提供。下载首页将最新完整包置顶，保留简短的 IP 与端口入口。
+
+此前的 `Minecraft26.3-Mods-Utilities-local1.zip` 新增可选客户端助手，自动钓鱼、攻击和吃饭，同时纳入暮色 local7。其余 12 个 JAR 与 Biome-local31 字节相同。助手 9 项 JUnit、20 个实机场景、8 项输入与菜单记录和实际 JVM 重启见 [交付记录](verification/client-utilities-local1/README.md)。
 
 此前 `pack/mods.lock.json` 对应 `Minecraft26.3-Mods-Infrastructure-local1.zip`：IC2 local29 + IC2 Infrastructure local1，其他十个 JAR 与 local28 字节相同。完整复制 12 个 JAR，不需要载具时可省略扩展。旧盾构机 ID 与车内物资不迁移，其他 IC2 内容保留。651 本体、71 扩展最终 JAR、12 JUnit、十二模组 UI／半程保存重启、旧世界单独 IC2／加扩展／卸扩展、完整下载与哈希校验见[拆分交付](verification/infrastructure-local1/README.md)。旧锁归档 `pack/history/mods-boring-local28.lock.json`，历史 ZIP 不变。[LAN 首页](http://10.32.3.188:8778/)已置顶完整包，另提供扩展和匹配 IC2 本体的单独下载。
 

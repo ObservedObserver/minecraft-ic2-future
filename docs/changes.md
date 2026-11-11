@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## 2026-11-10：Infrastructure local3 完整试玩包
+
+`Minecraft26.3-Mods-Infrastructure-local3.zip` 汇入爆破矿机和盾构机实体处理，14 个生产 JAR 与 local3 客户端验证一致。Utilities-local1 的其他 13 个 JAR 字节不变，独立物流继续单独交付。局域网首页已置顶，完整下载哈希及干净复制安装通过。见 [交付记录](verification/infrastructure-pack-local3/README.md)。
+
 ## 2026-11-10：盾构机实体处理 Infrastructure local3
 
 基岩仍不可挖；掉落物、经验球不再挡车，普通未命名无主生物阻挡施工／前进行走时停车并通过原生攻击和伤害事件处理。默认 4 点基础伤害、至少 10 tick 间隔、每次成功攻击 20 EU；等待原版受伤间隔，目标离开或死亡后继续，不传送／强制删除。玩家、命名生物、驯服／有主动物仍停车保护，优先于同区域普通生物；自动驾驶可等待普通接触，保护拒绝仍关闭。

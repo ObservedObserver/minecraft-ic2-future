@@ -1,8 +1,12 @@
 # Agent 开发与维护约定
 
-## 2026-11-10 当前交付：Client Utilities local1
+## 2026-11-10 当前交付：IC2 Infrastructure local3
 
-最新完整包为 `Minecraft26.3-Mods-Utilities-local1.zip`，14 个生产 JAR；新增可选客户端助手，同时纳入已验收的暮色 local7 夜间补丁，其他 12 个与 Biome-local31 字节一致。当前锁更新，旧锁归档 `pack/history/mods-biome-local31.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。助手与 IC2 Infrastructure 分别可省略。详细记录见 [验收](docs/verification/client-utilities-local1/README.md)。以下旧包段落属于历史记录。
+最新完整包为 `Minecraft26.3-Mods-Infrastructure-local3.zip`，14 个生产 JAR。可选基建扩展升级至 local3，包含爆破矿机和盾构机实体处理，其余 13 个 JAR 沿用 Utilities-local1。整包与 local3 客户端验证的生产 JAR 逐个一致。前一锁归档为 `pack/history/mods-utilities-local1.lock.json`，局域网首页仍为 http://192.168.1.6:8778/。见 [交付记录](docs/verification/infrastructure-pack-local3/README.md)。
+
+## 2026-11-10 历史交付：Client Utilities local1
+
+完整包 `Minecraft26.3-Mods-Utilities-local1.zip` 有 14 个生产 JAR，新增可选客户端助手，同时纳入已验收的暮色 local7 夜间补丁，其他 12 个与 Biome-local31 字节一致。助手与 IC2 Infrastructure 分别可省略。详细记录见 [验收](docs/verification/client-utilities-local1/README.md)。
 
 工程 `mods/client-utilities`，`./dev build/test/client client-utilities`。右 Shift 中文菜单，只含钓鱼/攻击/吃饭，X-Ray 暂缓。仅客户端、不依赖 IC2、无自定义协议；纳米剑用 ID 白名单，走原生冷却、伤害和耗电。默认关闭，只保存参数；吃饭优先，手动切槽后不得恢复旧槽；GUI/失焦/坐乘暂停，死亡/重连/换世界关闭。钓鱼超时必须计连续离水，不能把浮漂出生时间当离水时长；NeoForge 键盘事件晚于原版设键状态，取消自动持键时必须保留玩家新按下的使用键。
 

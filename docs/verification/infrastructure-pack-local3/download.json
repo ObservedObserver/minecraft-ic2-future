@@ -1,0 +1,32 @@
+[
+  {
+    "url": "http://192.168.1.6:8778/",
+    "status": 200,
+    "bytes": 6536,
+    "sha256": "9d53d616d328fb441fcdcdfdc046207ebc37c75cba8094c1ab98645e525ea297"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Infrastructure-local3.zip",
+    "status": 200,
+    "bytes": 71281353,
+    "sha256": "a91f5f2748399c717266b45d99f99387e99d7e0ef5eee388842d1b04a8f4fd35"
+  },
+  {
+    "url": "http://192.168.1.6:8778/IC2-Infrastructure-Contact-local3.zip",
+    "status": 200,
+    "bytes": 274738,
+    "sha256": "5803c03c4128ac8ea4235e1a0c791b9fa78e1764fea17b0ac515488907b056e6"
+  },
+  {
+    "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 1986,
+    "sha256": "822ad13d75458b0b613e62859875f2de1767a1d249bb849caea51844cef7445b"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Utilities-local1.zip",
+    "status": 200,
+    "bytes": 70116355,
+    "sha256": "9a138e76e13daf6e3a7d92d86d46ad75c157f6de74c31ce8cc7b76a932c0db3b"
+  }
+]

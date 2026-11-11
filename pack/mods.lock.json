@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Utilities-local1.zip",
+  "package": "Minecraft26.3-Mods-Infrastructure-local3.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "sha256": "f26a6050bf96d978025cfbbb4716875ee27bc0dbfede814bed35cd4d56f75737"
     },
     {
-      "file": "mods/ic2-infrastructure-26.3.0-local.1.jar",
-      "bytes": 198289,
-      "sha256": "7d450c65df220ae38850fe0a7c29cf99310192aa309f31dcb90c70c3673ae941"
+      "file": "mods/ic2-infrastructure-26.3.0-local.3.jar",
+      "bytes": 326372,
+      "sha256": "e36848767c5b7df7f00a4302422bce9cef7c583b065c9ff97b1ca25fb35770ae"
     },
     {
       "file": "mods/ic2-neoforge-26.3.0-local.31.jar",
@@ -312,11 +312,11 @@
     "twilightforest": "4.9-local.7",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
-    "ic2_infrastructure": "26.3.0-local.1",
+    "ic2_infrastructure": "26.3.0-local.3",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.1"
   },
-  "scope": "Fourteen-mod copy-JAR bundle: optional client fishing/combat/eating helper and verified Twilight Forest local7 nighttime visual patch; twelve Biome-local31 JARs unchanged.",
+  "scope": "Fourteen-mod copy-JAR bundle with Infrastructure local3, including the blast quarry and boring machine contact handling. Thirteen Utilities-local1 JARs are unchanged.",
   "source_commit": null,
   "release_date": "2026-11-10",
   "shader": {
@@ -343,7 +343,7 @@
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
   "base_source_commit": "09cd673b0ad910ea25cba79a1a841f346370eb50",
-  "source_state": "Client Utilities local1 sources included in the ZIP; Twilight Forest local7 from verified commit 57604364; twelve other artifacts preserved from Biome-local31.",
+  "source_state": "Infrastructure local3 from 77270ec4. Other production JARs and their source provenance are inherited from Utilities-local1. All 14 match the local3 integrated-client run.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -366,6 +366,15 @@
     "menu": "Right Shift",
     "source_archive_sha256": "3131e35ce8972035a522022d6a0824ea9e48ab54012d0926dc6cb6ca514099c7"
   },
-  "package_bytes": 70116355,
-  "package_sha256": "9a138e76e13daf6e3a7d92d86d46ad75c157f6de74c31ce8cc7b76a932c0db3b"
+  "ic2_infrastructure": {
+    "source": "mods/infrastructure",
+    "commit": "77270ec4137094704c5154464917641186709310",
+    "version": "26.3.0-local.3",
+    "license": "AGPL-3.0-only",
+    "optional": true,
+    "requires": "locally maintained IC2 26.3.0-local.29 or newer",
+    "source_archive_sha256": "effa0b5f03d1c44141a919a6ebb00da9dae78cf0ad8304ce77ba622b3812e36c"
+  },
+  "package_bytes": 71281353,
+  "package_sha256": "a91f5f2748399c717266b45d99f99387e99d7e0ef5eee388842d1b04a8f4fd35"
 }

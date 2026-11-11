@@ -2,7 +2,9 @@
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十四模组包 `Minecraft26.3-Mods-Utilities-local1.zip` 增加可选客户端“生活与战斗助手”：自动钓鱼、自动攻击、自动吃饭，右 Shift 打开中文菜单，默认全部关闭。汇入已验收的暮色 local7 夜间视觉补丁，保留 IC2 local31 等十二个原样 JAR。退出游戏，移出同模组旧版，复制全部 14 个 JAR；助手与基建扩展分别可省略，无 CMD。见 [助手使用](mods/client-utilities/README.md)与[验证交付](docs/verification/client-utilities-local1/README.md)。独立物流仍另行交付。
+最新完整十四模组包 `Minecraft26.3-Mods-Infrastructure-local3.zip` 包含独立 3×3 和矩形轨道爆破矿机，以及盾构机实体处理更新。保留生活与战斗助手、暮色 local7、IC2 local31 和八首唱片。退出游戏后移出同模组旧版，将包内 14 个 JAR 复制到实例 `mods`。助手与基建扩展分别可省略，独立物流仍另行交付。见 [试玩与交付记录](docs/verification/infrastructure-pack-local3/README.md)。
+
+此前完整十四模组包 `Minecraft26.3-Mods-Utilities-local1.zip` 新增可选客户端“生活与战斗助手”，右 Shift 打开中文菜单，自动钓鱼、攻击和吃饭默认关闭。见 [助手使用](mods/client-utilities/README.md)与[验收记录](docs/verification/client-utilities-local1/README.md)。
 
 此前完整十二模组包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29 与可选扩展 **IC2 Infrastructure local1**。盾构机已从 IC2 拆出，后续工程载具在扩展中开发，车型和 local28 玩法保持不变。不需要载具时可以省略扩展 JAR，IC2 单独运行。其他十个 JAR 与 local28 字节一致，完整复制 12 个 JAR，无 CMD。旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。见[安装与使用](mods/infrastructure/README.md)、[验证交付](docs/verification/infrastructure-local1/README.md)。独立物流仍另行交付，潜影盒自动打包仅未来计划。历史 [local28](docs/verification/boring-storage-local28/README.md) 保留。
 
