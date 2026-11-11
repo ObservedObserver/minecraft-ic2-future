@@ -46,7 +46,7 @@ public final class QuarryWork {
         if (!level.hasChunkAt(p)) return q.fail("unloaded");
         var s = level.getBlockState(p);
         states.put(p, s);
-        if (s.isAir()) continue;
+        if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
         if (s.hasBlockEntity()
             || s.getDestroySpeed(level, p) < 0
             || !level.mayInteract(player, p)

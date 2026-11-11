@@ -133,6 +133,7 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
 
   public boolean insertDrops(ItemStack[] plan, List<ItemStack> drops) {
     for (var drop : drops) {
+      if (owner.discards(drop)) continue;
       var remaining = drop.copy();
       for (int pass = 0; pass < 2; pass++)
         for (int i = OUTPUT; i < SIZE && !remaining.isEmpty(); i++) {
@@ -151,6 +152,29 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
       if (!remaining.isEmpty()) return false;
     }
     return true;
+  }
+
+  ResourceHandler<ItemResource> outputPort() {
+    return new ResourceHandler<>() {
+      public int size() { return SIZE - OUTPUT; }
+      private int slot(int i) { return OUTPUT + Objects.checkIndex(i, size()); }
+      public ItemResource getResource(int i) { return QuarryStorage.this.getResource(slot(i)); }
+      public long getAmountAsLong(int i) { return QuarryStorage.this.getAmountAsLong(slot(i)); }
+      public long getCapacityAsLong(int i, ItemResource r) { return 64; }
+      public boolean isValid(int i, ItemResource r) { return false; }
+      public int insert(int i, ItemResource r, int n, TransactionContext t) { return 0; }
+      public int extract(int i, ItemResource r, int n, TransactionContext t) {
+        int s = slot(i);
+        if (n < 0) throw new IllegalArgumentException();
+        if (n == 0 || r.isEmpty() || !getResource(i).equals(r)) return 0;
+        int taken = Math.min(n, stacks[s].getCount());
+        if (taken > 0) {
+          updateSnapshots(t);
+          stacks[s] = stacks[s].copyWithCount(stacks[s].getCount() - taken);
+        }
+        return taken;
+      }
+    };
   }
 
   public ResourceHandler<ItemResource> port(Direction side) {

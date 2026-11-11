@@ -52,6 +52,48 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   public double energy;
   public int credits, width = 3, depth = 3, workY, stopY, cellX, cellZ, timer, fluidPass;
   public boolean running, assembled, busy, layerPending;
+  // 0 disables automatic output; 1..6 select Direction.values() in world coordinates.
+  public int outputSide;
+  public boolean discardEnabled;
+  private final ItemStack[] discardSamples = new ItemStack[9];
+
+  public ItemStack discardSample(int slot) {
+    var sample = discardSamples[slot];
+    return sample == null ? ItemStack.EMPTY : sample.copy();
+  }
+
+  public void setDiscardSample(int slot, ItemStack sample) {
+    if (busy) return;
+    discardSamples[slot] = sample.isEmpty() ? ItemStack.EMPTY : sample.copyWithCount(1);
+    changed();
+  }
+
+  public boolean discards(ItemStack stack) {
+    if (!discardEnabled || stack.isEmpty()) return false;
+    for (int i = 0; i < 9; i++)
+      if (ItemStack.isSameItemSameComponents(stack, discardSample(i))) return true;
+    return false;
+  }
+
+  /** Transfer buffered products even while mining is paused. Never request an unloaded chunk. */
+  public void outputProducts() {
+    if (busy || outputSide < 1 || outputSide > 6 || !(level instanceof ServerLevel server)) return;
+    var side = Direction.values()[outputSide - 1];
+    var target = worldPosition.relative(side);
+    if (!server.hasChunkAt(target)
+        || !server.shouldTickBlocksAt(net.minecraft.world.level.ChunkPos.pack(target))) return;
+    var destination = server.getCapability(
+        net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, target, side.getOpposite());
+    if (destination == null) return;
+    busy = true;
+    try {
+      // Only our transfer may extract while callbacks are locked out of the machine.
+      net.neoforged.neoforge.transfer.ResourceHandlerUtil.move(
+          storage.outputPort(), destination, r -> true, 64, null);
+    } finally {
+      busy = false;
+    }
+  }
   private double renderFromX, renderFromZ;
   private long renderTick;
   public double headX, headZ;
@@ -244,6 +286,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
         storage.replace(plan);
       }
     }
+    if (level.getGameTime() % 4 == 0) outputProducts();
     if (!running) return;
     if (!structure()) return;
     if (layerPending) {
@@ -329,7 +372,8 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       for (int z = 0; z < depth; z++) {
         var p = workPos(x, z);
         if (!level.hasChunkAt(p)) return fail("unloaded");
-        if (!level.getBlockState(p).isAir()) remains = true;
+        var state = level.getBlockState(p);
+        if (!state.isAir() && !state.is(Blocks.BEDROCK)) remains = true;
       }
     if (remains && ++fluidPass > 2) {
       running = false;
@@ -397,6 +441,10 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   protected void saveAdditional(ValueOutput out) {
     super.saveAdditional(out);
     storage.save(out);
+    out.putInt("OutputSide", outputSide);
+    out.putBoolean("DiscardEnabled", discardEnabled);
+    for (int i = 0; i < 9; i++)
+      if (!discardSample(i).isEmpty()) out.store("DiscardSample" + i, ItemStack.CODEC, discardSample(i));
     if (owner != null) out.putString("Owner", owner.toString());
     out.putDouble("EU", energy);
     out.putInt("Credits", credits);
@@ -421,6 +469,12 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     super.loadAdditional(in);
     double oldX = renderX(0), oldZ = renderZ(0), oldHeadX = headX, oldHeadZ = headZ;
     storage.load(in);
+    outputSide = Math.clamp(in.getIntOr("OutputSide", 0), 0, 6);
+    discardEnabled = in.getBooleanOr("DiscardEnabled", false);
+    for (int i = 0; i < 9; i++) {
+      var sample = in.read("DiscardSample" + i, ItemStack.CODEC).orElse(ItemStack.EMPTY);
+      discardSamples[i] = sample.isEmpty() ? ItemStack.EMPTY : sample.copyWithCount(1);
+    }
     try {
       owner = UUID.fromString(in.getStringOr("Owner", ""));
     } catch (IllegalArgumentException e) {

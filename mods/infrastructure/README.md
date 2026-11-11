@@ -1,10 +1,10 @@
 # IC2 Infrastructure
 
-可选安装的 IC2 基建工业扩展，包含模块化盾构机与 TNT 爆破矿机。后续工程载具在此项目中扩展。当前版本 `26.3.0-local.3`，依赖本仓库维护的 IC2 Refactored local29 或更新版本，运行环境为 Minecraft 26.3、NeoForge 26.3.0.83、Java 25。
+可选安装的 IC2 基建工业扩展，包含模块化盾构机与 TNT 爆破矿机。后续工程载具在此项目中扩展。当前版本 `26.3.0-local.4`，依赖本仓库维护的 IC2 Refactored local29 或更新版本，运行环境为 Minecraft 26.3、NeoForge 26.3.0.83、Java 25。
 
 ## 安装与存档
 
-同时安装新版 IC2 和 `ic2-infrastructure-26.3.0-local.3.jar`。不想使用基建载具时，可以省略扩展 JAR，IC2 可独立运行。多人游戏的服务端与客户端均须安装扩展。缺少 IC2 或仍使用内置盾构机的 local28 时，加载器会提示依赖不满足。
+同时安装新版 IC2 和 `ic2-infrastructure-26.3.0-local.4.jar`。不想使用基建载具时，可以省略扩展 JAR，IC2 可独立运行。多人游戏的服务端与客户端均须安装扩展。缺少 IC2 或仍使用内置盾构机的 local28 时，加载器会提示依赖不满足。
 
 本次按用户确认不做旧盾构机迁移。旧 `ic2:boring_*` 物品、车辆及车内库存不会转换到新扩展；IC2 其他物品、机器与数据不改名、不迁移。已有普通方块管壁保留。需要保留旧车内的 IC2 电池、钻头、矿物或建材时，先用旧版本取出。以后卸载扩展也会移除扩展的车辆、模块及车内物资。
 
@@ -15,6 +15,8 @@
 local3 让掉落物和经验球不再挡车；普通生物挡住施工或前进行走时停车并按原生伤害规则攻击，离开或死亡后继续。玩家、驯服／有主动物、命名生物仍停车保护，基岩仍不可挖。默认每 10 tick 最多一次、4 点基础伤害、每次成功攻击 20 EU。详见[行为与配置](../../docs/design/boring-contact.md)及[验证](../../docs/verification/boring-contact-local3/README.md)。
 
 ## 爆破矿机
+
+local4 跳过基岩继续清理缝隙和下方普通方块，新增定向自动出货与默认关闭的废料样本清单。独立矿机隐藏轨道安装槽，界面拆分为开采／出货两页。旧库存、TNT 额度和进度保留；旧机器默认关闭新出货与丢弃功能。见 [local4 验证](../../docs/verification/quarry-operations-local4/README.md)。
 
 local2 增加独立 3×3 开挖和玩家搭建矩形轨道逐层开挖，消耗 TNT 与 EU，正常收集产物。复用吸水与冷凝插盒，支持漏斗补 TNT、底部取货、缺料／满仓等待及保存重启。搭建示意、首版数值和边界见[爆破矿机使用说明](../../docs/design/blast-quarry/implementation.md)，实机与最终 JAR 检查见[local2 验证](../../docs/verification/blast-quarry-local2/README.md)。
 

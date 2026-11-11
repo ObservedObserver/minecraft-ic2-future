@@ -13,9 +13,14 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public final class QuarryMenu extends AbstractContainerMenu {
-  public final ContainerData data = new SimpleContainerData(12);
+  public final ContainerData data = new SimpleContainerData(15);
   private final QuarryEntity q;
   private final BlockPos pos;
+  public static final int FILTERS = 9, PLAYER_START = SIZE + FILTERS;
+  private final SimpleContainer samples = new SimpleContainer(FILTERS);
+
+  public boolean workPage() { return data.get(14) == 0; }
+  private boolean visible(int slot) { return workPage() && (slot != CORE || data.get(8) == 1); }
 
   public QuarryMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
     this(id, inv, buf.readBlockPos(), null);
@@ -28,28 +33,36 @@ public final class QuarryMenu extends AbstractContainerMenu {
     var client = new SimpleContainer(SIZE);
     for (int i = 0; i < SIZE; i++) {
       final int index = i;
-      int x = i < OUTPUT ? 8 + i * 34 : 8 + (i - OUTPUT) % 9 * 18,
-          y = i < OUTPUT ? 45 : 105 + (i - OUTPUT) / 9 * 18;
+      int x = i < OUTPUT ? 12 + i * 46 : 47 + (i - OUTPUT) % 9 * 18,
+          y = i < OUTPUT ? 60 : 146 + (i - OUTPUT) / 9 * 18;
       if (q == null)
         addSlot(
             new Slot(client, i, x, y) {
+              public boolean isActive() { return visible(index); }
               public boolean mayPlace(ItemStack s) {
-                return index < OUTPUT;
+                return isActive() && index < OUTPUT;
               }
             });
       else
         addSlot(
             new ResourceHandlerSlot(q.storage, q.storage::setStack, i, x, y) {
+              public boolean isActive() { return visible(index); }
               public boolean mayPlace(ItemStack s) {
-                return index < OUTPUT && !(index == CORE && q.assembled) && super.mayPlace(s);
+                return isActive() && index < OUTPUT && !(index == CORE && q.assembled) && super.mayPlace(s);
               }
 
               public boolean mayPickup(Player p) {
-                return q.validMenu(p) && !q.busy && !(index == CORE && q.assembled);
+                return isActive() && q.validMenu(p) && !q.busy && !(index == CORE && q.assembled);
               }
             });
     }
-    addStandardInventorySlots(inv, 8, 193);
+    for (int i = 0; i < FILTERS; i++)
+      addSlot(new Slot(samples, i, 47 + i * 18, 146) {
+        public boolean isActive() { return !workPage(); }
+        public boolean mayPlace(ItemStack s) { return false; }
+        public boolean mayPickup(Player p) { return false; }
+      });
+    addStandardInventorySlots(inv, 47, 238);
     addDataSlots(data);
     broadcastChanges();
   }
@@ -72,6 +85,9 @@ public final class QuarryMenu extends AbstractContainerMenu {
 
   public void broadcastChanges() {
     if (q != null) {
+      data.set(12, q.outputSide);
+      data.set(13, q.discardEnabled ? 1 : 0);
+      for (int i = 0; i < FILTERS; i++) samples.setItem(i, q.discardSample(i));
       data.set(0, ((int) q.energy) & 65535);
       data.set(11, ((int) q.energy) >>> 16);
       data.set(1, q.credits);
@@ -90,6 +106,19 @@ public final class QuarryMenu extends AbstractContainerMenu {
 
   public boolean clickMenuButton(Player p, int id) {
     if (q == null || !stillValid(p) || q.busy) return false;
+    if (id == 10 || id == 11) {
+      data.set(14, id - 10);
+      broadcastChanges();
+      return true;
+    }
+    if (!workPage()) {
+      if (id == 4) q.outputSide = (q.outputSide + 1) % 7;
+      else if (id == 5) q.discardEnabled = !q.discardEnabled;
+      else return false;
+      q.changed();
+      broadcastChanges();
+      return true;
+    }
     if (id == 0) return q.start(p);
     if (id == 1) return q.assemble(p);
     if ((id == 2 || id == 3) && !q.running) {
@@ -102,15 +131,29 @@ public final class QuarryMenu extends AbstractContainerMenu {
     return false;
   }
 
+  public void clicked(int slot, int button, ContainerInput type, Player p) {
+    if (!stillValid(p) || q != null && q.busy) return;
+    if (slot >= SIZE && slot < PLAYER_START) {
+      if (q != null && !workPage() && type == ContainerInput.PICKUP && (button == 0 || button == 1)) {
+        q.setDiscardSample(slot - SIZE, button == 1 ? ItemStack.EMPTY : getCarried());
+        broadcastChanges();
+      }
+      return;
+    }
+    if (slot >= 0 && slot < SIZE && !visible(slot)) return;
+    super.clicked(slot, button, type, p);
+  }
+
   public ItemStack quickMoveStack(Player p, int index) {
     if (!stillValid(p) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
     var slot = slots.get(index);
-    if (!slot.hasItem() || !slot.mayPickup(p)) return ItemStack.EMPTY;
+    if (!slot.isActive() || !slot.hasItem() || !slot.mayPickup(p)) return ItemStack.EMPTY;
     var stack = slot.getItem();
     var original = stack.copy();
     if (index < SIZE) {
-      if (!moveItemStackTo(stack, SIZE, SIZE + 36, true)) return ItemStack.EMPTY;
+      if (!moveItemStackTo(stack, PLAYER_START, PLAYER_START + 36, true)) return ItemStack.EMPTY;
     } else {
+      if (!workPage() || index < PLAYER_START) return ItemStack.EMPTY;
       boolean moved = false;
       for (int i = 0; i < OUTPUT; i++)
         if (slots.get(i).mayPlace(stack) && moveItemStackTo(stack, i, i + 1, false)) {

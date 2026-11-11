@@ -1,0 +1,10 @@
+{
+  "current": {
+    "passed": 130,
+    "sha256": {
+      "ic2-infrastructure-26.3.0-local.4.jar": "75e0f7d975b65389fa443fc0b3af33ed5f3318df0a5be39e0534c1f96a093078",
+      "ic2-infrastructure-26.3.0-local.4-gametest.jar": "a4869f815970405f738046c1da762beffeaf9c3734a16ca48ea4caf7906eda34",
+      "ic2-neoforge-26.3.0-local.31.jar": "bf358bd0be3ed229f898b4d54d7980e7f2a70d58710793e70b5622817b43178e"
+    }
+  }
+}

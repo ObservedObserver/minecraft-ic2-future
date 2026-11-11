@@ -3,41 +3,38 @@ package dev.ic2.infrastructure.quarry.client;
 import dev.ic2.infrastructure.quarry.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
-  private Button start, assemble;
+  private Button start, assemble, lower, higher, output, discard, workTab, outputTab;
 
   public QuarryScreen(QuarryMenu m, Inventory i, Component t) {
-    super(m, i, t, 176, 281);
-    inventoryLabelY = 181;
+    super(m, i, t, 256, 322);
+    inventoryLabelY = 226;
+  }
+
+  private Button button(String key, int id, int x, int y, int width, String help) {
+    var b = addRenderableWidget(Button.builder(Component.translatable(key), a -> send(id))
+        .bounds(leftPos + x, topPos + y, width, 18).build());
+    if (help != null) b.setTooltip(Tooltip.create(Component.translatable(help)));
+    return b;
   }
 
   protected void init() {
     super.init();
-    start =
-        addRenderableWidget(
-            Button.builder(Component.translatable("quarry.start"), b -> send(0))
-                .bounds(leftPos + 8, topPos + 161, 78, 16)
-                .build());
-    assemble =
-        addRenderableWidget(
-            Button.builder(Component.translatable("quarry.assemble"), b -> send(1))
-                .bounds(leftPos + 90, topPos + 161, 78, 16)
-                .build());
-    assemble.setTooltip(
-        net.minecraft.client.gui.components.Tooltip.create(
-            Component.translatable("quarry.assembly_help")));
-    addRenderableWidget(
-        Button.builder(Component.literal("−16"), b -> send(2))
-            .bounds(leftPos + 110, topPos + 77, 28, 16)
-            .build());
-    addRenderableWidget(
-        Button.builder(Component.literal("+16"), b -> send(3))
-            .bounds(leftPos + 140, topPos + 77, 28, 16)
-            .build());
+    workTab = button("quarry.tab.work", 10, 8, 24, 118, null);
+    outputTab = button("quarry.tab.output", 11, 130, 24, 118, null);
+    start = button("quarry.start", 0, 47, 206, 78, null);
+    assemble = button("quarry.assemble", 1, 131, 206, 78, "quarry.assembly_help");
+    lower = button("−16", 2, 180, 101, 30, "quarry.depth_help");
+    higher = button("+16", 3, 214, 101, 30, "quarry.depth_help");
+    output = button("quarry.output.off", 4, 12, 65, 232, "quarry.output_help");
+    discard = button("quarry.discard.off", 5, 12, 94, 232, "quarry.discard_help");
+    updateButtons();
   }
 
   private void send(int i) {
@@ -45,65 +42,61 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
       minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i);
   }
 
+  private void updateButtons() {
+    boolean work = menu.workPage(), controller = menu.data.get(8) == 1;
+    workTab.active = !work;
+    outputTab.active = work;
+    start.visible = lower.visible = higher.visible = work;
+    lower.active = higher.active = menu.data.get(3) == 0;
+    start.setMessage(Component.translatable(menu.data.get(3) == 1 ? "quarry.stop" : "quarry.start"));
+    assemble.visible = work && controller;
+    assemble.active = menu.data.get(9) == 0 && menu.data.get(3) == 0;
+    output.visible = discard.visible = !work;
+    int side = menu.data.get(12);
+    output.setMessage(side == 0 ? Component.translatable("quarry.output.off")
+        : Component.translatable("quarry.output.side", Component.translatable(
+            "quarry.direction." + Direction.values()[Math.clamp(side - 1, 0, 5)].getSerializedName())));
+    discard.setMessage(Component.translatable(menu.data.get(13) == 1 ? "quarry.discard.on" : "quarry.discard.off"));
+  }
+
   protected void containerTick() {
     super.containerTick();
-    start.setMessage(
-        Component.translatable(menu.data.get(3) == 1 ? "quarry.stop" : "quarry.start"));
-    assemble.active = menu.data.get(8) == 1 && menu.data.get(9) == 0 && menu.data.get(3) == 0;
+    updateButtons();
   }
 
   public void extractBackground(GuiGraphicsExtractor g, int x, int y, float p) {
     super.extractBackground(g, x, y, p);
     g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xffd5d8cf);
-    g.fill(leftPos + 4, topPos + 4, leftPos + 172, topPos + 25, 0xffaeb8a8);
+    g.fill(leftPos + 4, topPos + 4, leftPos + 252, topPos + 21, 0xffaeb8a8);
     for (var slot : menu.slots) {
-      g.fill(
-          leftPos + slot.x - 1,
-          topPos + slot.y - 1,
-          leftPos + slot.x + 17,
-          topPos + slot.y + 17,
-          0xff666f69);
-      g.fill(
-          leftPos + slot.x,
-          topPos + slot.y,
-          leftPos + slot.x + 16,
-          topPos + slot.y + 16,
-          0xffb4bdb1);
+      if (!slot.isActive()) continue;
+      g.fill(leftPos + slot.x - 1, topPos + slot.y - 1, leftPos + slot.x + 17, topPos + slot.y + 17, 0xff666f69);
+      g.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, 0xffb4bdb1);
     }
+  }
+
+  private void text(GuiGraphicsExtractor g, String key, int x, int y, Object... args) {
+    g.text(font, Component.translatable(key, args), x, y, 0xff374739, false);
   }
 
   protected void extractLabels(GuiGraphicsExtractor g, int x, int y) {
     g.text(font, title, 8, 8, 0xff29332b, false);
-    String[] names = {"TNT", "quarry.battery", "quarry.water", "quarry.cooling", "quarry.core"};
-    for (int i = 0; i < 5; i++)
-      g.text(font, Component.translatable(names[i]), 8 + i * 34, 33, 0xff374739, false);
-    g.text(
-        font,
-        Component.translatable(
-            "quarry.energy",
-            (menu.data.get(0) & 65535) | ((menu.data.get(11) & 65535) << 16),
-            menu.data.get(1)),
-        8,
-        66,
-        0xff374739,
-        false);
-    g.text(
-        font,
-        Component.translatable("quarry.depth", menu.data.get(6), menu.data.get(7)),
-        8,
-        80,
-        0xff374739,
-        false);
-    g.text(
-        font,
-        Component.translatable(
-            "quarry.status."
-                + QuarryEntity.STATUSES.get(
-                    Math.clamp(menu.data.get(2), 0, QuarryEntity.STATUSES.size() - 1))),
-        8,
-        94,
-        0xff5c3d25,
-        false);
-    g.text(font, playerInventoryTitle, 8, 181, 0xff374739, false);
+    if (menu.workPage()) {
+      String[] names = {"TNT", "quarry.battery", "quarry.water", "quarry.cooling", "quarry.core"};
+      for (int i = 0; i < (menu.data.get(8) == 1 ? 5 : 4); i++) text(g, names[i], 12 + i * 46, 48);
+      text(g, "quarry.power", 12, 82, (menu.data.get(0) & 65535) | ((menu.data.get(11) & 65535) << 16));
+      text(g, "quarry.credits", 12, 94, menu.data.get(1));
+      text(g, "quarry.depth", 12, 108, menu.data.get(6), menu.data.get(7));
+      text(g, "quarry.status." + QuarryEntity.STATUSES.get(Math.clamp(menu.data.get(2), 0, QuarryEntity.STATUSES.size() - 1)), 12, 122);
+      text(g, "quarry.buffer", 47, 134);
+    } else {
+      text(g, "quarry.output.title", 12, 49);
+      text(g, "quarry.samples", 12, 128);
+      text(g, "quarry.samples.add", 12, 172);
+      text(g, "quarry.samples.clear", 12, 185);
+      text(g, "quarry.samples.scope", 12, 198);
+      text(g, "quarry.manual_output", 12, 211);
+    }
+    g.text(font, playerInventoryTitle, 47, 226, 0xff374739, false);
   }
 }

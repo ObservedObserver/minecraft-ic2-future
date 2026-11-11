@@ -217,14 +217,14 @@ public final class QuarryGameTests {
   }
 
   @GameTest(template = ROOM)
-  public static void chestAndBedrockPreventEntireBatch(GameTestHelper h) {
+  public static void chestAndBarrierPreventEntireBatch(GameTestHelper h) {
     var q = rig(h, false).q;
     layer(q, Blocks.STONE);
     var p = q.workPos(1, 1);
     h.getLevel().setBlockAndUpdate(p, Blocks.CHEST.defaultBlockState());
     h.assertTrue(!work(q), "container protected");
-    h.getLevel().setBlockAndUpdate(p, Blocks.BEDROCK.defaultBlockState());
-    h.assertTrue(!work(q), "bedrock protected");
+    h.getLevel().setBlockAndUpdate(p, Blocks.BARRIER.defaultBlockState());
+    h.assertTrue(!work(q), "other unbreakable blocks protected");
     h.assertTrue(q.energy == 65536 && count(q, Items.COBBLESTONE) == 0, "batch atomic");
     h.succeed();
   }
@@ -590,4 +590,175 @@ public final class QuarryGameTests {
           h.assertValueEqual(bottom.getItem(0).getCount(), 3, "diamonds received");
         });
   }
+
+  @GameTest(template = ROOM)
+  public static void bedrockGapsContinueBelowAndChargeOnlyStone(GameTestHelper h) {
+    var r = rig(h, false); var q = r.q;
+    layer(q, Blocks.STONE);
+    var bedrock = q.workPos(1, 1);
+    h.getLevel().setBlockAndUpdate(bedrock, Blocks.BEDROCK.defaultBlockState());
+    h.getLevel().setBlockAndUpdate(bedrock.below(), Blocks.DIAMOND_ORE.defaultBlockState());
+    q.stopY = q.workY - 1;
+    q.running = true;
+    for (int i = 0; i < 100; i++) q.tick();
+    h.assertTrue(q.status.equals("complete"), "passed bedrock layer: " + q.status);
+    h.assertTrue(h.getLevel().getBlockState(bedrock).is(Blocks.BEDROCK), "bedrock preserved");
+    h.assertTrue(h.getLevel().getBlockState(bedrock.below()).isAir(), "ore below bedrock cleared");
+    h.assertTrue(count(q, Items.COBBLESTONE) == 8 && count(q, Items.DIAMOND) == 1, "all recoverable drops");
+    h.assertTrue(q.credits == 55 && q.energy == 65536 - 9 * 128, "bedrock costs nothing");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void solidBedrockLayerDoesNotPreventDeeperMining(GameTestHelper h) {
+    var q = rig(h, false).q;
+    layer(q, Blocks.BEDROCK);
+    var below = q.workPos(0, 0).below();
+    h.getLevel().setBlockAndUpdate(below, Blocks.STONE.defaultBlockState());
+    q.stopY = q.workY - 1; q.running = true;
+    for (int i = 0; i < 100; i++) q.tick();
+    h.assertTrue(q.status.equals("complete") && h.getLevel().getBlockState(below).isAir(), "descend past complete bedrock layer");
+    h.assertTrue(count(q, Items.COBBLESTONE) == 1 && q.credits == 63, "only stone charged");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void railBedrockGapsFinishAllCells(GameTestHelper h) {
+    var q = rail(h, 6, 3).q;
+    layer(q, Blocks.STONE);
+    var bedrock = q.workPos(4, 1);
+    h.getLevel().setBlockAndUpdate(bedrock, Blocks.BEDROCK.defaultBlockState());
+    h.getLevel().setBlockAndUpdate(bedrock.below(), Blocks.DIAMOND_ORE.defaultBlockState());
+    q.stopY = q.workY - 1; q.running = true;
+    for (int i = 0; i < 500; i++) q.tick();
+    h.assertTrue(q.status.equals("complete") && count(q, Items.COBBLESTONE) == 17 && count(q, Items.DIAMOND) == 1, "all rail cells clear through bedrock");
+    h.assertTrue(h.getLevel().getBlockState(bedrock).is(Blocks.BEDROCK), "preserved");
+    h.succeed();
+  }
+
+  static net.minecraft.world.level.block.entity.ChestBlockEntity outputChest(QuarryEntity q, Direction side) {
+    var p = q.getBlockPos().relative(side);
+    q.getLevel().setBlockAndUpdate(p, Blocks.CHEST.defaultBlockState());
+    return (net.minecraft.world.level.block.entity.ChestBlockEntity)q.getLevel().getBlockEntity(p);
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticOutputHandlesPartialCapacityWithoutLoss(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var chest = outputChest(q, Direction.EAST);
+    for (int i = 0; i < 27; i++) chest.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+    chest.setItem(0, new ItemStack(Items.COBBLESTONE, 60));
+    put(q, OUTPUT, new ItemStack(Items.COBBLESTONE, 64));
+    q.outputSide = Direction.EAST.ordinal() + 1;
+    q.outputProducts();
+    h.assertTrue(chest.getItem(0).getCount() == 64 && count(q, Items.COBBLESTONE) == 60, "only four moved");
+    q.outputProducts();
+    h.assertTrue(count(q, Items.COBBLESTONE) == 60, "blocked output keeps remainder");
+    chest.setItem(1, ItemStack.EMPTY); q.outputProducts();
+    h.assertTrue(chest.getItem(1).getCount() == 60 && count(q, Items.COBBLESTONE) == 0, "resumes without loss");
+    h.assertTrue(q.energy == 65536, "output has no mining cost");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticOutputDisabledOrMissingTargetKeepsInventory(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var chest = outputChest(q, Direction.EAST);
+    put(q, OUTPUT, new ItemStack(Items.DIAMOND, 9));
+    q.outputProducts();
+    h.assertTrue(count(q, Items.DIAMOND) == 9 && chest.isEmpty(), "off by default");
+    q.outputSide = Direction.WEST.ordinal() + 1; q.outputProducts();
+    h.assertTrue(count(q, Items.DIAMOND) == 9, "wrong side retains products");
+    q.outputSide = Direction.EAST.ordinal() + 1; q.outputProducts();
+    h.assertTrue(count(q, Items.DIAMOND) == 0 && chest.getItem(0).getCount() == 9, "selected side only");
+    h.assertTrue(q.storage.stack(TNT).getCount() == 16, "only products output");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void automaticOutputUsesContainerSidedRules(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var p = q.getBlockPos().east();
+    h.getLevel().setBlockAndUpdate(p, Blocks.FURNACE.defaultBlockState());
+    var furnace = (net.minecraft.world.level.block.entity.FurnaceBlockEntity)h.getLevel().getBlockEntity(p);
+    put(q, OUTPUT, new ItemStack(Items.IRON_ORE, 8));
+    put(q, OUTPUT + 1, new ItemStack(Items.COAL, 8));
+    q.outputSide = Direction.EAST.ordinal() + 1; q.outputProducts();
+    h.assertTrue(count(q, Items.IRON_ORE) == 8 && count(q, Items.COAL) == 0, "side accepts fuel only");
+    h.assertTrue(furnace.getItem(1).getCount() == 8, "fuel correctly delivered");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void discardIsOptInMatchesComponentsAndStillPays(GameTestHelper h) {
+    var q = rig(h, false).q;
+    q.setDiscardSample(0, new ItemStack(Items.COBBLESTONE, 64));
+    layer(q, Blocks.STONE);
+    h.assertTrue(work(q) && count(q, Items.COBBLESTONE) == 9, "samples inactive until enabled");
+    q.discardEnabled = true; layer(q, Blocks.STONE);
+    h.getLevel().setBlockAndUpdate(q.workPos(1,1), Blocks.DIAMOND_ORE.defaultBlockState());
+    h.assertTrue(work(q), "discard batch");
+    h.assertTrue(count(q, Items.COBBLESTONE) == 9 && count(q, Items.DIAMOND) == 1, "existing products retained and mineral collected");
+    h.assertTrue(q.energy == 65536 - 18 * 128 && q.credits == 46, "discard pays full mining costs");
+    var named = new ItemStack(Items.COBBLESTONE);
+    named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("keep me"));
+    h.assertTrue(!q.discards(named), "components are not ignored");
+    h.assertTrue(q.discardSample(0).getCount() == 1, "sample count normalized");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void discardedWasteCanMineWithFullBufferButOreStillWaits(GameTestHelper h) {
+    var q = rig(h, false).q;
+    for (int i = OUTPUT; i < SIZE; i++) put(q, i, new ItemStack(Items.DIRT, 64));
+    q.setDiscardSample(0, new ItemStack(Items.COBBLESTONE)); q.discardEnabled = true;
+    layer(q, Blocks.STONE); h.assertTrue(work(q), "all unwanted drops need no buffer");
+    layer(q, Blocks.STONE); var ore = q.workPos(1,1);
+    h.getLevel().setBlockAndUpdate(ore, Blocks.DIAMOND_ORE.defaultBlockState());
+    double before = q.energy; int credits = q.credits;
+    h.assertTrue(!work(q) && q.status.equals("cargo"), "valuable drop still blocked");
+    h.assertTrue(q.energy == before && q.credits == credits && h.getLevel().getBlockState(ore).is(Blocks.DIAMOND_ORE), "whole batch waits without payment");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void sampleClicksNeverConsumeOrCreateItemsAndHiddenSlotsRejectInput(GameTestHelper h) {
+    var r = rig(h, false); var q = r.q;
+    var m = new QuarryMenu(7, r.p.getInventory(), q.getBlockPos(), q);
+    h.assertTrue(!m.slots.get(CORE).isActive(), "solo hides miner slot");
+    h.assertTrue(m.clickMenuButton(r.p, 11), "output page");
+    m.setCarried(new ItemStack(Items.COBBLESTONE, 32));
+    m.clicked(SIZE, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(m.getCarried().getCount() == 32 && q.discardSample(0).getCount() == 1, "copy only");
+    m.clicked(TNT, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(m.getCarried().getCount() == 32 && q.storage.stack(TNT).getCount() == 16, "hidden work slot blocked");
+    m.setCarried(ItemStack.EMPTY);
+    for (var input : net.minecraft.world.inventory.ContainerInput.values())
+      if (input != net.minecraft.world.inventory.ContainerInput.PICKUP) m.clicked(SIZE, 0, input, r.p);
+    h.assertTrue(m.getCarried().isEmpty() && q.discardSample(0).getCount() == 1, "no gesture extracts phantom");
+    m.clicked(SIZE, 1, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(q.discardSample(0).isEmpty(), "right click clears");
+    m.clickMenuButton(r.p, 10);
+    m.setCarried(new ItemStack(Items.DIAMOND));
+    m.clicked(SIZE, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(q.discardSample(0).isEmpty(), "hidden samples reject input");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void outputAndSamplesPersistWithSafeOldSaveDefaults(GameTestHelper h) {
+    var q = rig(h, false).q;
+    q.outputSide = Direction.NORTH.ordinal() + 1; q.discardEnabled = true;
+    q.setDiscardSample(3, new ItemStack(Items.COBBLESTONE));
+    put(q, OUTPUT, new ItemStack(Items.DIAMOND, 17));
+    var tag = q.saveWithoutMetadata(h.getLevel().registryAccess());
+    var copy = new QuarryEntity(q.getBlockPos(), q.getBlockState());
+    copy.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), tag));
+    h.assertTrue(copy.outputSide == q.outputSide && copy.discardEnabled && copy.discardSample(3).is(Items.COBBLESTONE) && count(copy, Items.DIAMOND) == 17, "settings and products restored");
+    tag.remove("OutputSide"); tag.remove("DiscardEnabled"); tag.remove("DiscardSample3");
+    copy.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), tag));
+    h.assertTrue(copy.outputSide == 0 && !copy.discardEnabled && copy.discardSample(3).isEmpty(), "old save opts out");
+    h.succeed();
+  }
+
 }
