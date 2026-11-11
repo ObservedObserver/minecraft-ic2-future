@@ -103,3 +103,7 @@ git log --oneline -- mods/ic2
 ## 可选客户端助手
 
 工程 `mods/client-utilities`，统一入口为 `./dev build client-utilities`、`./dev test client-utilities`、`./dev client client-utilities`，目标仍为 Java 25 / NeoForge 26.3.0.83。没有服务端 GameTest 入口；纯状态与配置用 JUnit，实际行为必须在客户端走正常网络交互验收。独立临时探针与十四模组客户端复现脚本在 [验证目录](verification/client-utilities-local1/README.md)，不打进生产 JAR。浮漂咬钩只读同步状态，动作统一调度；使用键与选槽归属不能由各功能分别维护。
+
+## 独立单枪试玩工程
+
+`mods/firearms` 的入口为 `./dev build firearms`、`./dev gametest firearms`、`./dev client firearms`。资源源为 `mods/firearms/art/build_assets.py`，生成需要 FFmpeg。原生用例检查 `firearms:*`，独立客户端探针不进生产 JAR；运行探针前用 `./dev gradle firearms runtimeManifest` 生成其自身运行依赖清单。当前尚未并入正式整合包，见 [使用与限制](../mods/firearms/README.md)。

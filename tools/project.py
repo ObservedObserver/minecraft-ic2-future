@@ -19,6 +19,7 @@ PROJECTS = {
     "infrastructure": ROOT / "mods/infrastructure",
     "logistics": ROOT / "mods/logistics",
     "packaging": ROOT / "mods/packaging",
+    "firearms": ROOT / "mods/firearms",
     "client-utilities": ROOT / "mods/client-utilities",
     "teacraft": ROOT / "mods/teacraft",
     "twilightforest": ROOT / "mods/twilightforest",
@@ -102,7 +103,7 @@ def main():
     verify.add_argument("location", type=Path, help="Historical ZIP or extracted mods directory")
     for name in ["build", "test", "gametest", "client", "gradle"]:
         item = sub.add_parser(name)
-        choices = ["ic2", "infrastructure", "logistics", "packaging", "teacraft"] if name == "gametest" else list(PROJECTS)
+        choices = ["ic2", "infrastructure", "logistics", "packaging", "firearms", "teacraft"] if name == "gametest" else list(PROJECTS)
         if name in {"build", "test"}:
             choices += ["all"]
         item.add_argument("target", choices=choices)

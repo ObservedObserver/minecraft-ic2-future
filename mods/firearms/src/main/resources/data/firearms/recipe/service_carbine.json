@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "CRI",
+    "  P"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "firearms:service_carbine"
+  }
+}

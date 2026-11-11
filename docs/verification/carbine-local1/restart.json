@@ -1,0 +1,30 @@
+{
+  "before": {
+    "ammo": 58,
+    "magazines": [
+      24,
+      6
+    ],
+    "health": 79.0,
+    "rounds": 26,
+    "tick": 850,
+    "inserted": true
+  },
+  "after": {
+    "inserted": true,
+    "tick": 505,
+    "rounds": 26,
+    "health": -1.0,
+    "magazines": [
+      24,
+      6
+    ],
+    "ammo": 58
+  },
+  "matched": [
+    "rounds",
+    "inserted",
+    "magazines",
+    "ammo"
+  ]
+}

@@ -1,0 +1,118 @@
+[firearms] runGameTestServer --offline
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGameTestJava UP-TO-DATE
+> Task :processGameTestResources
+> Task :gameTestClasses
+> Task :downloadAssets UP-TO-DATE
+> Task :prepareGameTestServerRun UP-TO-DATE
+
+> Task :runGameTestServer
+2026-11-11T16:15:39.799855Z main WARN Advanced terminal features are not available in this environment
+[08:15:39] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 81ms
+[08:15:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 12.0.12 (DEDICATED_SERVER in DEV)
+[08:15:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/run-gameTestServer
+[08:15:39] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 111) in 7ms
+[08:15:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[08:15:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/12.0.12/f097a25d6289aa0b289e7cdb6de83a5c8c72f77e/loader-12.0.12.jar
+[08:15:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/12.0.12/8437387fd35033b1ea0d3fac7cc28ced4efdc6b/earlydisplay-12.0.12.jar
+[08:15:39] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[08:15:39] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[08:15:39] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates firearms_tests%%/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/classes/java/gameTest:firearms_tests%%/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/resources/gameTest:firearms%%/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/classes/java/main:firearms%%/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/resources/main from env
+[08:15:40] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[08:15:40] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]:
+     Mod List:
+		Name Version (Mod Id)
+
+		Carbine integration tests 1 (firearms_tests)
+		Minecraft 26.3 (minecraft)
+		NeoForge 26.3.0.83 (neoforge)
+		Service Carbine 26.3.0-local.1 (firearms)
+[08:15:40] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=SERVER
+[08:15:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[08:15:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/2328cb825050917085401a7160df511fea8e66c1/neoforge-26.3.0.83-universal.jar > net.neoforged.neoforge-coremods-26.3.0.83.jar
+[08:15:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - firearms (composite(folder(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/classes/java/main), folder(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/resources/main)))
+ - firearms_tests (composite(folder(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/classes/java/gameTest), folder(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/resources/gameTest)))
+ - minecraft (composite(filtered(jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/moddev/artifacts/minecraft-patched-26.3.0.83.jar)), filtered(jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/moddev/artifacts/minecraft-patched-26.3.0.83.jar))))
+ - mixinextras.neoforge (jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/2328cb825050917085401a7160df511fea8e66c1/neoforge-26.3.0.83-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/2328cb825050917085401a7160df511fea8e66c1/neoforge-26.3.0.83-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+[08:15:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 14ms
+[08:15:40] [main/INFO] [minecraft/GameTestMainUtil]: Running GameTestMain with cwd '/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/run-gameTestServer', universe path 'gametestserver'
+[08:15:40] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[08:15:42] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.83, for MC 26.3
+[08:15:42] [modloading-worker-0/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[08:15:42] [Worker-Main-10/INFO] [minecraft/AdvancementTree]: Loaded 1869 advancements
+[08:15:42] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[08:15:42] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[08:15:43] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[08:15:43] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[08:15:43] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 201 ms
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: Each test that matches firearms:* will be run 1 times (total: 16)
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[08:15:43] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: 16 tests are now running at position -3340407, 4, 10111924!
+[08:15:43] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'firearms:tests' batch 0 (16 tests)...
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 1 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 3 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 4 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 5 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 6 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 7 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Diamonds!]
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 8 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 9 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 10 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 11 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 18 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 20 at (0.0, 0.0, 0.0)
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++]
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: ========= 16 GAME TESTS COMPLETE IN 701.7 ms ======================
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: All 16 required tests passed :)
+[08:15:43] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[08:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[08:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[08:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[08:15:44] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+BUILD SUCCESSFUL in 7s
+8 actionable tasks: 2 executed, 6 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html
+Verified 16 firearms GameTests in the actual XML report.

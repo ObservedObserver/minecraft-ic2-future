@@ -1,0 +1,2 @@
+Recipe discovery coverage passed: infrastructure +15, ic2 +125, twilightforest +0, teacraft +13, packaging +4, firearms +0, logistics +8, music +0
+Workspace checks passed; 11427 JSON files parsed, 14 release mods locked.

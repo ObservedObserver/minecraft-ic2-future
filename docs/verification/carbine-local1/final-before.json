@@ -1,0 +1,15 @@
+{
+  "server": {
+    "health": -1.0,
+    "rounds": 24,
+    "tick": 355,
+    "inserted": true,
+    "ammo": 64,
+    "magazines": [
+      30,
+      0
+    ]
+  },
+  "menu_release_gate": true,
+  "jar_sha256": "bd23deb8c47d932b8d5cdc420eb7e943e29b72f2e7e879198034a7ce5f8a22f8"
+}

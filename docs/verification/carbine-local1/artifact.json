@@ -1,0 +1,9 @@
+{
+  "artifact": "mods/firearms/build/libs/firearms-neoforge-26.3.0-local.1.jar",
+  "sha256": "bd23deb8c47d932b8d5cdc420eb7e943e29b72f2e7e879198034a7ce5f8a22f8",
+  "bytes": 71499,
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "java": 25,
+  "production_jar_has_no_test_probe": true
+}

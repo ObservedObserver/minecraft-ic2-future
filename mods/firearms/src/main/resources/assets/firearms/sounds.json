@@ -1,0 +1,50 @@
+{
+  "carbine_shot": {
+    "sounds": [
+      {
+        "name": "firearms:carbine_shot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "carbine_reload": {
+    "sounds": [
+      {
+        "name": "firearms:carbine_reload",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "carbine_empty": {
+    "sounds": [
+      {
+        "name": "firearms:carbine_empty",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "magazine_load": {
+    "sounds": [
+      {
+        "name": "firearms:magazine_load",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "hit": {
+    "sounds": [
+      {
+        "name": "firearms:hit",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "headshot": {
+    "sounds": [
+      {
+        "name": "firearms:headshot",
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = 'dev.firearms'
+base { archivesName = 'firearms-neoforge' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories { mavenCentral() }
+sourceSets {
+    main.resources.srcDir 'src/generated/resources'
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge {
+    version = '26.3.0.83'
+    mods {
+        firearms { sourceSet sourceSets.main }
+        firearms_tests { sourceSet sourceSets.gameTest }
+    }
+    runs {
+        client { client(); loadedMods = [mods.firearms] }
+        server { server(); programArgument '--nogui'; loadedMods = [mods.firearms] }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.firearms, mods.firearms_tests]
+            programArguments.addAll '--tests', 'firearms:*', '--report', file('build/reports/gametest.xml').absolutePath
+        }
+        configureEach { gameDirectory = layout.projectDirectory.dir("run-${name}") }
+    }
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version:project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('gameTestJar', Jar) {
+    from sourceSets.gameTest.output
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('test-libs')
+}
+tasks.register('runtimeManifest') {
+    doLast {
+        layout.buildDirectory.file('runtime.json').get().asFile.text = groovy.json.JsonOutput.toJson(
+            [classpath: sourceSets.main.runtimeClasspath.files.collect { it.absolutePath }])
+    }
+}

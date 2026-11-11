@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="firearms"
+version="${version}"
+displayName="Service Carbine"
+authors="minecraft26-modpack contributors"
+description='''One configurable service carbine prototype.'''
+[[dependencies.firearms]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.83,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.firearms]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"

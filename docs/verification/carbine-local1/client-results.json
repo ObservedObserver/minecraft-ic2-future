@@ -1,0 +1,149 @@
+[
+  {
+    "label": "loaded",
+    "server": {
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 100.0,
+      "rounds": 30,
+      "tick": 610,
+      "inserted": true
+    },
+    "client": {
+      "pitch": 0.0,
+      "active": true,
+      "rounds": 30,
+      "slot": 0,
+      "screen": ""
+    }
+  },
+  {
+    "label": "native_hold_fire",
+    "server": {
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 79.0,
+      "rounds": 24,
+      "tick": 655,
+      "inserted": true
+    },
+    "client": {
+      "pitch": -2.28,
+      "active": true,
+      "rounds": 24,
+      "slot": 0,
+      "screen": ""
+    }
+  },
+  {
+    "label": "reload_cancelled_by_slot",
+    "server": {
+      "ammo": 64,
+      "magazines": [
+        30,
+        0
+      ],
+      "health": 79.0,
+      "rounds": 24,
+      "tick": 715,
+      "inserted": true
+    },
+    "client": {
+      "pitch": -2.28,
+      "active": true,
+      "rounds": 0,
+      "slot": 4,
+      "screen": ""
+    }
+  },
+  {
+    "label": "native_magazine_load",
+    "server": {
+      "ammo": 58,
+      "magazines": [
+        30,
+        6
+      ],
+      "health": 79.0,
+      "rounds": 24,
+      "tick": 745,
+      "inserted": true
+    },
+    "client": {
+      "pitch": -2.28,
+      "active": true,
+      "rounds": 6,
+      "slot": 4,
+      "screen": ""
+    }
+  },
+  {
+    "label": "tactical_reload",
+    "server": {
+      "ammo": 58,
+      "magazines": [
+        24,
+        6
+      ],
+      "health": 79.0,
+      "rounds": 30,
+      "tick": 815,
+      "inserted": true
+    },
+    "client": {
+      "pitch": -2.28,
+      "active": true,
+      "rounds": 30,
+      "slot": 0,
+      "screen": ""
+    }
+  },
+  {
+    "label": "wall_blocks_damage",
+    "server": {
+      "ammo": 58,
+      "magazines": [
+        24,
+        6
+      ],
+      "health": 79.0,
+      "rounds": 26,
+      "tick": 845,
+      "inserted": true
+    },
+    "client": {
+      "pitch": -2.8,
+      "active": true,
+      "rounds": 26,
+      "slot": 0,
+      "screen": ""
+    }
+  },
+  {
+    "label": "before_restart",
+    "server": {
+      "ammo": 58,
+      "magazines": [
+        24,
+        6
+      ],
+      "health": 79.0,
+      "rounds": 26,
+      "tick": 850,
+      "inserted": true
+    },
+    "client": {
+      "pitch": -2.8,
+      "active": true,
+      "rounds": 26,
+      "slot": 0,
+      "screen": ""
+    }
+  }
+]
