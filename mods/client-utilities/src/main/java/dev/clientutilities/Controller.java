@@ -169,19 +169,21 @@ public final class Controller {
         } else if (!(e instanceof Enemy) && !(c.animals && e instanceof net.minecraft.world.entity.animal.Animal)) return false;
         var box = e.getBoundingBox(); var eye = p.getEyePosition();
         var closest = new Vec3(Mth.clamp(eye.x, box.minX, box.maxX), Mth.clamp(eye.y, box.minY, box.maxY), Mth.clamp(eye.z, box.minZ, box.maxZ));
-        var itemRange = p.getMainHandItem().get(DataComponents.ATTACK_RANGE);
-        return eye.distanceToSqr(closest) <= c.range * c.range && p.hasLineOfSight(e)
-            && (itemRange == null || itemRange.isInRange(p, closest));
+        return eye.distanceToSqr(closest) <= c.range * c.range;
     }
+    private record AttackTarget(LivingEntity entity, Vec3 point) {}
     private boolean attack() {
         var mc = Minecraft.getInstance(); var p = mc.player;
         if (!weapon(p.getMainHandItem()) || p.cannotAttackWithItem(p.getMainHandItem(), 0)
             || p.getMainHandItem().has(DataComponents.PIERCING_WEAPON)) { status = "攻击 · 请手持武器"; return false; }
-        LivingEntity target = mc.level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(ClientUtilities.config.range + 2), this::validTarget)
-            .stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
-        if (target == null) { status = "攻击 · 无目标"; return false; }
+        AttackTarget selected = mc.level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(ClientUtilities.config.range + 2), this::validTarget)
+            .stream().sorted(Comparator.comparingDouble(p::distanceToSqr))
+            .map(e -> new AttackTarget(e, AttackAim.find(p, e, ClientUtilities.config)))
+            .filter(t -> t.point() != null).findFirst().orElse(null);
+        if (selected == null) { status = "攻击 · 无目标"; return false; }
+        LivingEntity target = selected.entity();
         if (ClientUtilities.config.rotate) {
-            var delta = target.getBoundingBox().getCenter().subtract(p.getEyePosition());
+            var delta = selected.point().subtract(p.getEyePosition());
             p.setYRot((float) Math.toDegrees(Math.atan2(delta.z, delta.x)) - 90);
             p.setXRot((float) -Math.toDegrees(Math.atan2(delta.y, Math.sqrt(delta.x * delta.x + delta.z * delta.z))));
         }

@@ -36,12 +36,18 @@ public final class UtilitiesScreen extends Screen {
             button("自动抛竿：" + yes(c.autoCast), left, top + 83, col, () -> { c.autoCast = !c.autoCast; changed(); });
             button("自动选竿：" + yes(c.switchRod), right, top + 83, col, () -> { c.switchRod = !c.switchRod; changed(); });
             button("进食饥饿值 ≤ " + c.hunger + "/20", left, top + 108, col, () -> { c.hunger = c.hunger == 19 ? 1 : c.hunger + 1; changed(); });
-            button("攻击距离：" + String.format(Locale.ROOT, "%.1f", c.range), right, top + 108, col, () -> { c.range = c.range >= 4.5 ? 1 : Math.round((c.range + .5) * 2) / 2.0; changed(); });
-            button("攻击玩家：" + yes(c.players), left, top + 133, col, () -> { c.players = !c.players; changed(); });
-            button("攻击动物：" + yes(c.animals), right, top + 133, col, () -> { c.animals = !c.animals; changed(); });
-            button("保护命名生物：" + yes(c.ignoreNamed), left, top + 158, col, () -> { c.ignoreNamed = !c.ignoreNamed; changed(); });
-            button("可见转向：" + yes(c.rotate), right, top + 158, col, () -> { c.rotate = !c.rotate; changed(); });
-            button("显示状态：" + yes(c.hud), left, top + 183, panelWidth, () -> { c.hud = !c.hud; changed(); });
+            button("显示状态：" + yes(c.hud), right, top + 108, col, () -> { c.hud = !c.hud; changed(); });
+            button("攻击设置…", left, top + 143, panelWidth, () -> show(3));
+        } else if (page == 3) {
+            int col = (panelWidth - 8) / 2, right = left + col + 8;
+            button("攻击距离：" + String.format(Locale.ROOT, "%.1f 格", c.range), left, top + 58, col, () -> { c.range = c.range >= 4.5 ? 1 : Math.round((c.range + .5) * 2) / 2.0; changed(); });
+            button("可见转向：" + yes(c.rotate), right, top + 58, col, () -> { c.rotate = !c.rotate; changed(); });
+            button("隔墙攻击：" + yes(c.throughWalls), left, top + 83, col, () -> { c.throughWalls = !c.throughWalls; changed(); });
+            var wallsButton = button("隔墙距离：" + String.format(Locale.ROOT, "%.1f 格", c.wallsRange), right, top + 83, col, () -> { c.wallsRange = c.wallsRange >= 4.5 ? 0 : Math.round((c.wallsRange + .5) * 2) / 2.0; changed(); });
+            wallsButton.active = c.throughWalls;
+            button("攻击玩家：" + yes(c.players), left, top + 108, col, () -> { c.players = !c.players; changed(); });
+            button("攻击动物：" + yes(c.animals), right, top + 108, col, () -> { c.animals = !c.animals; changed(); });
+            button("保护命名生物：" + yes(c.ignoreNamed), left, top + 133, panelWidth, () -> { c.ignoreNamed = !c.ignoreNamed; changed(); });
         } else {
             food = field("不自动食用的物品 ID", c.excludedFood, top + 73);
             weapons = field("额外武器 ID", c.weapons, top + 117);
@@ -80,6 +86,9 @@ public final class UtilitiesScreen extends Screen {
         if (page == 0) {
             g.text(font, "打开菜单时自动动作暂停；宠物始终受保护", left, top + 150, 0xffb9c9d1);
             g.text(font, "独立快捷键可在游戏的按键设置中绑定", left, top + 194, 0xffb9c9d1);
+        } else if (page == 3) {
+            g.text(font, "露出脚或身体即可识别，无需开启隔墙", left, top + 165, 0xffb9c9d1);
+            g.text(font, "隔墙距离同时受总距离限制；命中由服务器决定", left, top + 185, 0xffb9c9d1);
         } else if (page == 2) {
             g.text(font, "不自动食用的物品 ID（逗号分隔）", left, top + 60, 0xffb9c9d1);
             g.text(font, "额外武器 ID（原版剑斧与三叉戟已支持）", left, top + 104, 0xffb9c9d1);

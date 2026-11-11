@@ -11,6 +11,8 @@ public final class ClientConfig {
     public int castDelay = 14;
     public int hunger = 14;
     public double range = 3;
+    public boolean throughWalls = false;
+    public double wallsRange = 3.5;
     public boolean autoCast = true;
     public boolean switchRod = true;
     public boolean rotate = true;
@@ -30,6 +32,7 @@ public final class ClientConfig {
         castDelay = Math.clamp(castDelay, 5, 100);
         hunger = Math.clamp(hunger, 1, 19);
         range = Double.isFinite(range) ? Math.clamp(range, 1, 4.5) : 3;
+        wallsRange = Double.isFinite(wallsRange) ? Math.clamp(wallsRange, 0, 4.5) : 3.5;
         weapons = clean(weapons); friends = clean(friends); excludedFood = clean(excludedFood);
     }
     private static List<String> clean(List<String> list) {

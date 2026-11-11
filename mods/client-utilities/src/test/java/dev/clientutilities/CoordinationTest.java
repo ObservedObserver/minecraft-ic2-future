@@ -73,6 +73,21 @@ class CoordinationTest {
         Path p = temporary.resolve("broken.json"); Files.writeString(p, "{broken");
         assertThrows(java.io.IOException.class, () -> ClientConfig.load(p)); assertEquals("{broken", Files.readString(p));
     }
+    @Test void oldConfigurationDoesNotEnableWallAttacks() throws Exception {
+        Path p = temporary.resolve("old.json"); Files.writeString(p, "{\"range\":2.5,\"hunger\":11}");
+        var c = ClientConfig.load(p); assertFalse(c.throughWalls); assertEquals(3.5,c.wallsRange);
+        assertEquals(2.5,c.range); assertEquals(11,c.hunger);
+    }
+    @Test void wallPreferenceSurvivesSavingWithoutChangingNormalRange() throws Exception {
+        var c = new ClientConfig(); c.throughWalls=true; c.wallsRange=2.5; c.range=3;
+        Path p = temporary.resolve("walls.json"); c.save(p); var loaded=ClientConfig.load(p);
+        assertTrue(loaded.throughWalls); assertEquals(2.5,loaded.wallsRange); assertEquals(3,loaded.range);
+    }
+    @Test void wallRangeRejectsNonFiniteAndOutOfBoundsValues() {
+        var c = new ClientConfig(); c.wallsRange=Double.NaN; c.normalize(); assertEquals(3.5,c.wallsRange);
+        c.wallsRange=100; c.normalize(); assertEquals(4.5,c.wallsRange);
+        c.wallsRange=-1; c.normalize(); assertEquals(0,c.wallsRange);
+    }
     private FishingCycle.Action tick(FishingCycle cycle, int tick, int hook, boolean bite) {
         return cycle.tick(tick, hook, bite, hook >= 0, false, true, 6, 14);
     }
