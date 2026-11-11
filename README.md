@@ -1,8 +1,10 @@
 # Minecraft 26.3 模组维护仓库
 
+最新完整十四模组包为 `Minecraft26.3-Mods-Infrastructure-local4.zip`。爆破矿机保留基岩并清理缝隙，增加自动出货、可选废料清单和两页界面。其余 13 个模组与上一完整包逐字节一致。退出游戏后移出同模组旧版，将包内 14 个 JAR 复制进实例 mods，见 [使用与交付](docs/verification/infrastructure-pack-local4/README.md)。
+
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 
-最新完整十四模组包 `Minecraft26.3-Mods-Infrastructure-local3.zip` 包含独立 3×3 和矩形轨道爆破矿机，以及盾构机实体处理更新。保留生活与战斗助手、暮色 local7、IC2 local31 和八首唱片。退出游戏后移出同模组旧版，将包内 14 个 JAR 复制到实例 `mods`。助手与基建扩展分别可省略，独立物流仍另行交付。见 [试玩与交付记录](docs/verification/infrastructure-pack-local3/README.md)。
+此前完整十四模组包 `Minecraft26.3-Mods-Infrastructure-local3.zip` 包含独立 3×3 和矩形轨道爆破矿机，以及盾构机实体处理更新。保留生活与战斗助手、暮色 local7、IC2 local31 和八首唱片。退出游戏后移出同模组旧版，将包内 14 个 JAR 复制到实例 `mods`。助手与基建扩展分别可省略，独立物流仍另行交付。见 [试玩与交付记录](docs/verification/infrastructure-pack-local3/README.md)。
 
 此前完整十四模组包 `Minecraft26.3-Mods-Utilities-local1.zip` 新增可选客户端“生活与战斗助手”，右 Shift 打开中文菜单，自动钓鱼、攻击和吃饭默认关闭。见 [助手使用](mods/client-utilities/README.md)与[验收记录](docs/verification/client-utilities-local1/README.md)。
 

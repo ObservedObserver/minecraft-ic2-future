@@ -1,8 +1,12 @@
 # Agent 开发与维护约定
 
-## 2026-11-10 当前交付：IC2 Infrastructure local3
+## 2026-11-10 当前交付：IC2 Infrastructure local4
 
-最新完整包为 `Minecraft26.3-Mods-Infrastructure-local3.zip`，14 个生产 JAR。可选基建扩展升级至 local3，包含爆破矿机和盾构机实体处理，其余 13 个 JAR 沿用 Utilities-local1。整包与 local3 客户端验证的生产 JAR 逐个一致。前一锁归档为 `pack/history/mods-utilities-local1.lock.json`，局域网首页仍为 http://192.168.1.6:8778/。见 [交付记录](docs/verification/infrastructure-pack-local3/README.md)。
+最新完整包为 `Minecraft26.3-Mods-Infrastructure-local4.zip`，14 个生产 JAR。基建扩展 local4 增加基岩缝清理、定向出货、废料样本和两页 UI，其他 13 个 JAR 与 Infrastructure-local3 逐字节一致。130 项源码／最终 JAR 与十四模组 GUI、物品守恒和正常 JVM 保存重启通过。旧锁归档 `pack/history/mods-infrastructure-local3.lock.json`，LAN 首页仍 http://192.168.1.6:8778/，完整下载和中文路径复制检查通过。见 [功能](docs/verification/quarry-operations-local4/README.md)与[交付](docs/verification/infrastructure-pack-local4/README.md)。
+
+## 2026-11-10 历史交付：IC2 Infrastructure local3
+
+此前完整包为 `Minecraft26.3-Mods-Infrastructure-local3.zip`，14 个生产 JAR。可选基建扩展升级至 local3，包含爆破矿机和盾构机实体处理，其余 13 个 JAR 沿用 Utilities-local1。整包与 local3 客户端验证的生产 JAR 逐个一致。前一锁归档为 `pack/history/mods-utilities-local1.lock.json`，局域网首页仍为 http://192.168.1.6:8778/。见 [交付记录](docs/verification/infrastructure-pack-local3/README.md)。
 
 ## 2026-11-10 历史交付：Client Utilities local1
 

@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Infrastructure-local3.zip",
+  "package": "Minecraft26.3-Mods-Infrastructure-local4.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "sha256": "f26a6050bf96d978025cfbbb4716875ee27bc0dbfede814bed35cd4d56f75737"
     },
     {
-      "file": "mods/ic2-infrastructure-26.3.0-local.3.jar",
-      "bytes": 326372,
-      "sha256": "e36848767c5b7df7f00a4302422bce9cef7c583b065c9ff97b1ca25fb35770ae"
+      "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
+      "bytes": 334016,
+      "sha256": "75e0f7d975b65389fa443fc0b3af33ed5f3318df0a5be39e0534c1f96a093078"
     },
     {
       "file": "mods/ic2-neoforge-26.3.0-local.31.jar",
@@ -312,11 +312,11 @@
     "twilightforest": "4.9-local.7",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
-    "ic2_infrastructure": "26.3.0-local.3",
+    "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.1"
   },
-  "scope": "Fourteen-mod copy-JAR bundle with Infrastructure local3, including the blast quarry and boring machine contact handling. Thirteen Utilities-local1 JARs are unchanged.",
+  "scope": "Fourteen-mod copy-JAR bundle with Infrastructure local4, including bedrock gap clearing, automatic output, waste samples and quarry UI. Thirteen Infrastructure-local3 JARs are unchanged.",
   "source_commit": null,
   "release_date": "2026-11-10",
   "shader": {
@@ -343,7 +343,7 @@
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
   "base_source_commit": "09cd673b0ad910ea25cba79a1a841f346370eb50",
-  "source_state": "Infrastructure local3 from 77270ec4. Other production JARs and their source provenance are inherited from Utilities-local1. All 14 match the local3 integrated-client run.",
+  "source_state": "Infrastructure local4 from 4e1c033f. Other production JARs and their source provenance are inherited from Infrastructure-local3. All 14 match the local4 integrated-client run.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -368,13 +368,13 @@
   },
   "ic2_infrastructure": {
     "source": "mods/infrastructure",
-    "commit": "77270ec4137094704c5154464917641186709310",
-    "version": "26.3.0-local.3",
+    "commit": "4e1c033fc57ec5ae7225bdf6ba8efd1e6de5706e",
+    "version": "26.3.0-local.4",
     "license": "AGPL-3.0-only",
     "optional": true,
     "requires": "locally maintained IC2 26.3.0-local.29 or newer",
-    "source_archive_sha256": "effa0b5f03d1c44141a919a6ebb00da9dae78cf0ad8304ce77ba622b3812e36c"
+    "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
-  "package_bytes": 71281353,
-  "package_sha256": "a91f5f2748399c717266b45d99f99387e99d7e0ef5eee388842d1b04a8f4fd35"
+  "package_bytes": 71294698,
+  "package_sha256": "e6bbaf198788f85a5f82ae1eeda0385950431e86d08f04077c04523522f72898"
 }
