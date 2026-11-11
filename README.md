@@ -1,6 +1,8 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整十四模组包为 `Minecraft26.3-Mods-Infrastructure-local4.zip`。爆破矿机保留基岩并清理缝隙，增加自动出货、可选废料清单和两页界面。其余 13 个模组与上一完整包逐字节一致。退出游戏后移出同模组旧版，将包内 14 个 JAR 复制进实例 mods，见 [使用与交付](docs/verification/infrastructure-pack-local4/README.md)。
+最新完整十四模组包为 `Minecraft26.3-Mods-Utilities-local2.zip`。助手修复刷怪塔只露脚的攻击口，增加默认关闭的隔墙攻击开关：右 Shift → 参数 → 攻击设置。基建 local4、IC2 local31、暮色 local7、唱片等其余 13 个模组与 Infrastructure-local4 逐字节一致。退出游戏，移出同模组旧版，将包内 14 个 JAR 复制到实例 mods；见 [验证与下载](docs/verification/client-utilities-local2/README.md)。
+
+此前完整十四模组包为 `Minecraft26.3-Mods-Infrastructure-local4.zip`。爆破矿机保留基岩并清理缝隙，增加自动出货、可选废料清单和两页界面。其余 13 个模组与上一完整包逐字节一致。退出游戏后移出同模组旧版，将包内 14 个 JAR 复制进实例 mods，见 [使用与交付](docs/verification/infrastructure-pack-local4/README.md)。
 
 本整合包系列的源码仓库，集中维护 IC2 Refactored 和暮色森林的 Minecraft 26.3 / NeoForge 26.3.0.83 移植。初始维护基线为 IC2 local17、暮色森林 local5，使用 Java 25。
 

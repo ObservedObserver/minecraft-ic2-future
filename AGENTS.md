@@ -1,8 +1,14 @@
 # Agent 开发与维护约定
 
-## 2026-11-10 当前交付：IC2 Infrastructure local4
+## 2026-11-10 当前交付：Client Utilities local2
 
-最新完整包为 `Minecraft26.3-Mods-Infrastructure-local4.zip`，14 个生产 JAR。基建扩展 local4 增加基岩缝清理、定向出货、废料样本和两页 UI，其他 13 个 JAR 与 Infrastructure-local3 逐字节一致。130 项源码／最终 JAR 与十四模组 GUI、物品守恒和正常 JVM 保存重启通过。旧锁归档 `pack/history/mods-infrastructure-local3.lock.json`，LAN 首页仍 http://192.168.1.6:8778/，完整下载和中文路径复制检查通过。见 [功能](docs/verification/quarry-operations-local4/README.md)与[交付](docs/verification/infrastructure-pack-local4/README.md)。
+最新完整包 `Minecraft26.3-Mods-Utilities-local2.zip` 有 14 个生产 JAR，仅更新助手；其他 13 个与 Infrastructure-local4 逐字节一致。自动攻击从眼睛连线改为实际碰撞箱多点可见性，修复半砖／活板门砍脚口与侧缝；转向、距离和遮挡共用选点。右 Shift → 参数 → 攻击设置新增默认关闭的隔墙攻击与独立距离，仍受总距离、武器与原生服务端判定限制，保护筛选不变。旧配置默认不隔墙，仅参数保存，重进世界自动功能关闭。
+
+12 项 JUnit、旧 JAR 5 项对照、新 JAR 17 项几何专项、20 项既有功能场景、9 项原生输入／菜单记录、真实 JVM 保存重启、中文路径复制和完整 HTTP 下载通过。有限采样不能保证所有极窄开口，可先手动瞄准露出部位；Windows 物理输入、远程联机及长期高密度负载未完整验收。旧锁 `pack/history/mods-infrastructure-local4.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [使用](mods/client-utilities/README.md)与[验证交付](docs/verification/client-utilities-local2/README.md)。
+
+## 2026-11-10 历史交付：IC2 Infrastructure local4
+
+此前完整包为 `Minecraft26.3-Mods-Infrastructure-local4.zip`，14 个生产 JAR。基建扩展 local4 增加基岩缝清理、定向出货、废料样本和两页 UI，其他 13 个 JAR 与 Infrastructure-local3 逐字节一致。130 项源码／最终 JAR 与十四模组 GUI、物品守恒和正常 JVM 保存重启通过。旧锁归档 `pack/history/mods-infrastructure-local3.lock.json`，LAN 首页仍 http://192.168.1.6:8778/，完整下载和中文路径复制检查通过。见 [功能](docs/verification/quarry-operations-local4/README.md)与[交付](docs/verification/infrastructure-pack-local4/README.md)。
 
 ## 2026-11-10 历史交付：IC2 Infrastructure local3
 

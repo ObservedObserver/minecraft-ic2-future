@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.clientutilities.CoordinationTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-11T05:06:34.947Z" hostname="ElwynnMac.local" time="0.038">
+  <properties/>
+  <testcase name="preferencesSurviveReloadWithoutPersistingActionState()" classname="dev.clientutilities.CoordinationTest" time="0.025"/>
+  <testcase name="invalidSettingsAreBoundedAndMalformedFilePreserved()" classname="dev.clientutilities.CoordinationTest" time="0.002"/>
+  <testcase name="oldConfigurationDoesNotEnableWallAttacks()" classname="dev.clientutilities.CoordinationTest" time="0.001"/>
+  <testcase name="borrowedSlotRestoresOnlyWhileStillOwned()" classname="dev.clientutilities.CoordinationTest" time="0.001"/>
+  <testcase name="lostBiteDoesNotReelLaterAndHookIdentityResetsDelay()" classname="dev.clientutilities.CoordinationTest" time="0.0"/>
+  <testcase name="bobbingAboveWaterDoesNotTriggerTheDryLandingTimeout()" classname="dev.clientutilities.CoordinationTest" time="0.001"/>
+  <testcase name="failedWaterLandingHasBoundedRecovery()" classname="dev.clientutilities.CoordinationTest" time="0.0"/>
+  <testcase name="normalCatchWaitsForBiteThenForConfirmedRemoval()" classname="dev.clientutilities.CoordinationTest" time="0.0"/>
+  <testcase name="wallRangeRejectsNonFiniteAndOutOfBoundsValues()" classname="dev.clientutilities.CoordinationTest" time="0.001"/>
+  <testcase name="manualOverridePreventsLateRestoreEvenAfterReturningToBorrowedSlot()" classname="dev.clientutilities.CoordinationTest" time="0.001"/>
+  <testcase name="wallPreferenceSurvivesSavingWithoutChangingNormalRange()" classname="dev.clientutilities.CoordinationTest" time="0.001"/>
+  <testcase name="rejectedCastIsRateLimitedAndNoAutoCastStillReels()" classname="dev.clientutilities.CoordinationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

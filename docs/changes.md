@@ -1,5 +1,11 @@
 # 累计修改与版本
 
+## 2026-11-10：刷怪塔助手 Client Utilities local2
+
+自动攻击使用碰撞箱多点、实际方块碰撞形状和准星相交点寻找露出的脚部／身体／侧面，修复只看眼睛连线导致砍脚口漏判。新增默认关闭的隔墙攻击和独立距离；仍遵守总攻击距离、武器限制、原生冷却与保护筛选，参数保存，功能开关不保存。
+
+12 项 JUnit、5 项旧版对照、17 项新几何专项、20 项原功能场景、9 项输入／菜单记录及真实 JVM 重启通过。完整 `Minecraft26.3-Mods-Utilities-local2.zip` 仅替换助手，Infrastructure-local4 其他 13 个 JAR 不变；中文路径复制和 LAN 完整下载哈希通过。见 [验证与交付](verification/client-utilities-local2/README.md)。
+
 ## 2026-11-10：Infrastructure local3 完整试玩包
 
 `Minecraft26.3-Mods-Infrastructure-local3.zip` 汇入爆破矿机和盾构机实体处理，14 个生产 JAR 与 local3 客户端验证一致。Utilities-local1 的其他 13 个 JAR 字节不变，独立物流继续单独交付。局域网首页已置顶，完整下载哈希及干净复制安装通过。见 [交付记录](verification/infrastructure-pack-local3/README.md)。

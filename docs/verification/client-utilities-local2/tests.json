@@ -1,0 +1,10 @@
+{
+  "junit": 12,
+  "old_jar_witness_cases": 5,
+  "geometry_cases": 17,
+  "existing_feature_scenarios": 20,
+  "ui_input_records": 9,
+  "real_jvm_restart": true,
+  "fourteen_production_jars_match_release": true,
+  "workspace_check": true
+}

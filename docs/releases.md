@@ -1,8 +1,12 @@
 # 整合包发布流程
 
-## 2026-11-10 最新：IC2 Infrastructure local4
+## 2026-11-10 最新：Client Utilities local2
 
-当前清单对应 `Minecraft26.3-Mods-Infrastructure-local4.zip`，14 个生产 JAR。基建扩展 local4 完成基岩缝清理、主动出货、废料样本和两页 UI；其他 13 个生产 JAR 与 Infrastructure-local3 字节一致。130 项回归、十四模组实际 GUI 和 JVM 重启、干净复制及完整 HTTP 下载通过。旧锁 `pack/history/mods-infrastructure-local3.lock.json`；[交付](verification/infrastructure-pack-local4/README.md)与[LAN 首页](http://192.168.1.6:8778/)。
+当前清单对应 `Minecraft26.3-Mods-Utilities-local2.zip`，14 个生产 JAR。仅更新助手至 local2，修复砍脚口并增加可选隔墙攻击；基建 local4 等其他 13 个 JAR 与 Infrastructure-local4 逐字节一致。12 项 JUnit、17 项几何专项、20 项既有场景、9 项菜单／输入记录、JVM 重启和干净复制通过。包内有对应提交的助手源码及许可，无安装脚本。旧锁归档 `pack/history/mods-infrastructure-local4.lock.json`；完整 GET 哈希通过，见 [交付记录](verification/client-utilities-local2/README.md)与[LAN 首页](http://192.168.1.6:8778/)。
+
+## 2026-11-10 历史：IC2 Infrastructure local4
+
+此前清单对应 `Minecraft26.3-Mods-Infrastructure-local4.zip`，14 个生产 JAR。基建扩展 local4 完成基岩缝清理、主动出货、废料样本和两页 UI；其他 13 个生产 JAR 与 Infrastructure-local3 字节一致。130 项回归、十四模组实际 GUI 和 JVM 重启、干净复制及完整 HTTP 下载通过。旧锁 `pack/history/mods-infrastructure-local3.lock.json`；[交付](verification/infrastructure-pack-local4/README.md)与[LAN 首页](http://192.168.1.6:8778/)。
 
 ## 2026-11-10 历史：IC2 Infrastructure local3
 

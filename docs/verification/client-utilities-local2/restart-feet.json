@@ -1,0 +1,100 @@
+{
+  "server": {
+    "tick": 190,
+    "food": 20,
+    "slot": 0,
+    "using": false,
+    "hook": -1,
+    "hookWater": false,
+    "hotbar": [
+      {
+        "damage": 1,
+        "count": 1,
+        "id": "minecraft:iron_sword"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      }
+    ],
+    "offhandCount": 0,
+    "subjects": [
+      {
+        "id": 337,
+        "health": 14.096,
+        "alive": true
+      }
+    ],
+    "saberCharge": -1.0
+  },
+  "geometry": {
+    "config": {
+      "schema": 1,
+      "catchDelay": 6,
+      "castDelay": 14,
+      "hunger": 12,
+      "range": 3.0,
+      "throughWalls": false,
+      "wallsRange": 4.0,
+      "autoCast": true,
+      "switchRod": true,
+      "rotate": true,
+      "players": false,
+      "animals": false,
+      "ignoreNamed": true,
+      "hud": true,
+      "weapons": [
+        "ic2:nano_saber"
+      ],
+      "friends": [
+        "FriendTester"
+      ],
+      "excludedFood": [
+        "minecraft:golden_apple",
+        "minecraft:rotten_flesh"
+      ]
+    },
+    "pitch": 14.606324,
+    "eyeLineClear": false,
+    "viewHitsTarget": true,
+    "viewPointClear": true,
+    "clientHealth": 14.096,
+    "targetFeetY": 102.0
+  }
+}

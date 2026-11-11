@@ -1,0 +1,2007 @@
+[
+  {
+    "case": "new-default-walls-disabled",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "全部关闭",
+      "tick": 80,
+      "screen": "",
+      "eating": false,
+      "enabled": [],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 100,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0
+    }
+  },
+  {
+    "case": "feet-visible-part-hit",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 140,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 160,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 209,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 14.606324,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": true,
+      "clientHealth": 14.096,
+      "targetFeetY": 102.0
+    }
+  },
+  {
+    "case": "trapgap-visible-part-hit",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 200,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 220,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 278,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": -0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": true,
+      "clientHealth": 20.0,
+      "targetFeetY": 102.0
+    }
+  },
+  {
+    "case": "sidegap-visible-part-hit",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 260,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 280,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 373,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": -0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": true,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "feetbaby-visible-part-hit",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 320,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 340,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 440,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 14.83571,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": true,
+      "clientHealth": 20.0,
+      "targetFeetY": 102.0
+    }
+  },
+  {
+    "case": "feet-without-auto-rotation",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 380,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 400,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 469,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": false,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 102.0
+    }
+  },
+  {
+    "case": "full-wall-blocked-by-default",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 485,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 505,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 470,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "wall-enabled-native-damage",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "暂停 · 手动操作",
+      "tick": 545,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 565,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 471,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "wall-range-limit",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 650,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 670,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 474,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 1.0,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "wall-range-under-normal-range",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 755,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 775,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 477,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 4.5,
+        "throughWalls": true,
+        "wallsRange": 3.0,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "normal-range-still-limits-wall-mode",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 865,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 880,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 492,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 4.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "wall-within-both-configured-ranges",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 925,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 945,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 506,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 4.5,
+        "throughWalls": true,
+        "wallsRange": 4.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": -0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 14.096,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "named-protection-with-wall-mode",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 1030,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1050,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 512,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 102.0
+    }
+  },
+  {
+    "case": "pet-protection-with-wall-mode",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 1145,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1165,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 519,
+          "health": 8.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": true,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0
+    }
+  },
+  {
+    "case": "turning-off-walls-stops-blocked-attacks",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 1260,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1275,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 540,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": false,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 14.096,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "menu-pauses-wall-attacks",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "暂停 · 界面 / 失焦 / 乘坐",
+      "tick": 1355,
+      "screen": "UtilitiesScreen",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1370,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 593,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": 0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 20.0,
+      "targetFeetY": 101.0
+    }
+  },
+  {
+    "case": "menu-close-resumes-wall-attacks",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 1360,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1380,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 593,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    },
+    "geometry": {
+      "config": {
+        "schema": 1,
+        "catchDelay": 6,
+        "castDelay": 14,
+        "hunger": 14,
+        "range": 3.0,
+        "throughWalls": true,
+        "wallsRange": 3.5,
+        "autoCast": true,
+        "switchRod": true,
+        "rotate": true,
+        "players": false,
+        "animals": false,
+        "ignoreNamed": true,
+        "hud": true,
+        "weapons": [
+          "ic2:nano_saber"
+        ],
+        "friends": [],
+        "excludedFood": [
+          "minecraft:golden_apple",
+          "minecraft:enchanted_golden_apple",
+          "minecraft:chorus_fruit",
+          "minecraft:pufferfish",
+          "minecraft:poisonous_potato",
+          "minecraft:rotten_flesh",
+          "minecraft:spider_eye",
+          "minecraft:suspicious_stew",
+          "minecraft:chicken"
+        ]
+      },
+      "pitch": -0.0,
+      "eyeLineClear": false,
+      "viewHitsTarget": true,
+      "viewPointClear": false,
+      "clientHealth": 14.096,
+      "targetFeetY": 101.0
+    }
+  }
+]

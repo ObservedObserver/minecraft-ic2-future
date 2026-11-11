@@ -1,0 +1,1546 @@
+[
+  {
+    "case": "food-native-consumption-and-restore",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "等待",
+      "tick": 1460,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "EAT"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1475,
+      "food": 18,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 3,
+          "id": "minecraft:cooked_beef"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "food-offhand",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "暂停 · 手动操作",
+      "tick": 1540,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "EAT"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1560,
+      "food": 15,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 3,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "foodfull",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "等待",
+      "tick": 1625,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "EAT"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1645,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 4,
+          "id": "minecraft:cooked_beef"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "foodblacklist",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "进食 · 快捷栏/副手无可用食物",
+      "tick": 1710,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "EAT"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1730,
+      "food": 10,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "manual-selection-cancels-without-restoration",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "暂停 · 手动操作",
+      "tick": 1780,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "EAT"
+      ],
+      "active": true,
+      "slot": 1
+    },
+    "server": {
+      "tick": 1800,
+      "food": 10,
+      "slot": 1,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 4,
+          "id": "minecraft:cooked_beef"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "menu-interrupts-food",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "暂停 · 界面 / 失焦 / 乘坐",
+      "tick": 1875,
+      "screen": "UtilitiesScreen",
+      "eating": false,
+      "enabled": [
+        "EAT"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1895,
+      "food": 10,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 4,
+          "id": "minecraft:cooked_beef"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "protected-named",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 1965,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 1985,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 638,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "protected-wall",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 2050,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2070,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 653,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "protected-range",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 2135,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2155,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 657,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "protected-animal",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 2220,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2240,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 668,
+          "health": 10.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "protected-pet",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 2305,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2325,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 672,
+          "health": 8.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "attack-native-damage",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "暂停 · 手动操作",
+      "tick": 2355,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2375,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 679,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "attack-natural-cooldown-kill",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 2395,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2415,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 4,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 679,
+          "health": 0.0,
+          "alive": false
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "ic2-saber-native-damage-and-energy",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 无目标",
+      "tick": 2450,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "ATTACK"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2470,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "ic2:nano_saber"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 689,
+          "health": 0.0,
+          "alive": false
+        }
+      ],
+      "saberCharge": 159408.0
+    }
+  },
+  {
+    "case": "food-priority",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": true,
+      "status": "进食 · 牛排",
+      "tick": 2500,
+      "screen": "",
+      "eating": true,
+      "enabled": [
+        "FISH",
+        "ATTACK",
+        "EAT"
+      ],
+      "active": true,
+      "slot": 2
+    },
+    "server": {
+      "tick": 2520,
+      "food": 10,
+      "slot": 2,
+      "using": true,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "teacraft:tea_bush"
+        },
+        {
+          "damage": 0,
+          "count": 4,
+          "id": "minecraft:cooked_beef"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 700,
+          "health": 20.0,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "combat-resumes-after-food",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "攻击 · 僵尸",
+      "tick": 2545,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "FISH",
+        "ATTACK",
+        "EAT"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2565,
+      "food": 18,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:iron_sword"
+        },
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "teacraft:tea_bush"
+        },
+        {
+          "damage": 0,
+          "count": 3,
+          "id": "minecraft:cooked_beef"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:golden_apple"
+        },
+        {
+          "damage": 0,
+          "count": 2,
+          "id": "minecraft:rotten_flesh"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [
+        {
+          "id": 700,
+          "health": 14.096,
+          "alive": true
+        }
+      ],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "low-durability-rod-stops",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "钓鱼 · 无可用钓竿 / 耐久过低",
+      "tick": 2630,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "FISH"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2650,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 59,
+          "count": 1,
+          "id": "minecraft:fishing_rod"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "native-cast-water",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "钓鱼 · 等待咬钩",
+      "tick": 2690,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "FISH"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 2710,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": 731,
+      "hookWater": true,
+      "hotbar": [
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:fishing_rod"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "natural-bite-catch-loot",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "钓鱼 · 等待抛竿",
+      "tick": 3065,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "FISH"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 3085,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": -1,
+      "hookWater": false,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:fishing_rod"
+        },
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:cod"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  },
+  {
+    "case": "automatic-recast",
+    "client": {
+      "hungerSetting": 14,
+      "keyUse": false,
+      "status": "钓鱼 · 等待咬钩",
+      "tick": 3080,
+      "screen": "",
+      "eating": false,
+      "enabled": [
+        "FISH"
+      ],
+      "active": true,
+      "slot": 0
+    },
+    "server": {
+      "tick": 3100,
+      "food": 20,
+      "slot": 0,
+      "using": false,
+      "hook": 777,
+      "hookWater": true,
+      "hotbar": [
+        {
+          "damage": 1,
+          "count": 1,
+          "id": "minecraft:fishing_rod"
+        },
+        {
+          "damage": 0,
+          "count": 1,
+          "id": "minecraft:cod"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        },
+        {
+          "damage": 0,
+          "count": 0,
+          "id": "minecraft:air"
+        }
+      ],
+      "offhandCount": 0,
+      "subjects": [],
+      "saberCharge": -1.0
+    }
+  }
+]

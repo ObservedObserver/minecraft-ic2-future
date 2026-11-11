@@ -1,0 +1,100 @@
+{
+  "client": {
+    "hungerSetting": 12,
+    "keyUse": false,
+    "status": "暂停 · 界面 / 失焦 / 乘坐",
+    "tick": 3310,
+    "screen": "UtilitiesScreen",
+    "eating": false,
+    "enabled": [
+      "ATTACK",
+      "EAT"
+    ],
+    "active": true,
+    "slot": 0
+  },
+  "server": {
+    "tick": 3325,
+    "food": 10,
+    "slot": 0,
+    "using": false,
+    "hook": -1,
+    "hookWater": false,
+    "hotbar": [
+      {
+        "damage": 0,
+        "count": 1,
+        "id": "minecraft:iron_sword"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 4,
+        "id": "minecraft:cooked_beef"
+      },
+      {
+        "damage": 0,
+        "count": 2,
+        "id": "minecraft:golden_apple"
+      },
+      {
+        "damage": 0,
+        "count": 2,
+        "id": "minecraft:rotten_flesh"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      },
+      {
+        "damage": 0,
+        "count": 0,
+        "id": "minecraft:air"
+      }
+    ],
+    "offhandCount": 0,
+    "subjects": [],
+    "saberCharge": -1.0
+  },
+  "config": {
+    "schema": 1,
+    "catchDelay": 6,
+    "castDelay": 14,
+    "hunger": 12,
+    "range": 3.0,
+    "throughWalls": true,
+    "wallsRange": 4.0,
+    "autoCast": true,
+    "switchRod": true,
+    "rotate": true,
+    "players": false,
+    "animals": false,
+    "ignoreNamed": true,
+    "hud": true,
+    "weapons": [
+      "ic2:nano_saber"
+    ],
+    "friends": [
+      "FriendTester"
+    ],
+    "excludedFood": [
+      "minecraft:golden_apple",
+      "minecraft:rotten_flesh"
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## Client Utilities local2 的验证边界
+
+刷怪塔半砖／活板门砍脚口、幼年生物与侧缝已通过实际伤害验证；隔墙攻击默认关闭，服务器仍决定是否接受命中。可见点为有限采样，极窄或特殊形状口子未自动找到时可先手动瞄准露出部位。Windows 原生物理输入／失焦、远程反作弊与延迟、高密度刷怪长期负载、全部模组食品与暮色多部件 Boss 未完整验收。原生输入分发测试不等同于操作系统物理输入。详见 [local2 验证](verification/client-utilities-local2/README.md)。
+
 ## 2026-11-10：暮色退出阶段的旅行者之翼网络包
 
 盾构机 local3 十四模组客户端验证完成后，第二次正常退出时出现 `twilightforest:travellers_wings_state` 调用 `ClientPayloadContext.player()` 的异常：`Cannot retrieve the client player during the configuration phase`。当时世界已保存，进程退出码 0；此前半程重启与续行断言通过。本轮未修改暮色网络代码，也未定位其复现条件。日志见[记录](verification/boring-contact-local3/twilight-exit-warning.txt)，不能将客户端功能验证通过表述为整个整合环境无日志异常。

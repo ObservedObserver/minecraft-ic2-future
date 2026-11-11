@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## Client Utilities local2 的攻击验证
+
+攻击选点共用遮挡、距离与转向，按真实方块碰撞形状检查；默认关闭隔墙，开启后还须同时符合隔墙与总距离。维护时保留命名／宠物／好友等过滤和原生武器路径。`./dev build client-utilities`、`./dev test client-utilities`；砍脚口／侧缝／完整墙后需真实客户端服务端伤害对照，不能仅以挥手或眼睛连线判断通过。此次 12 项 JUnit 与十四模组实际测试及独立探针见 [local2 记录](verification/client-utilities-local2/README.md)，探针不得进入生产 JAR。
+
 ## 环境
 
 目标是 Minecraft 26.3、NeoForge 26.3.0.83、JDK 25。各工程使用各自已提交的 Gradle 9.2.1 wrapper；不需要全局安装 Gradle。

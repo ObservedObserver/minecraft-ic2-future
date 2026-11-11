@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Infrastructure-local4.zip",
+  "package": "Minecraft26.3-Mods-Utilities-local2.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -10,9 +10,9 @@
       "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
     },
     {
-      "file": "mods/client-utilities-neoforge-26.3.0-local.1.jar",
-      "bytes": 41584,
-      "sha256": "f26a6050bf96d978025cfbbb4716875ee27bc0dbfede814bed35cd4d56f75737"
+      "file": "mods/client-utilities-neoforge-26.3.0-local.2.jar",
+      "bytes": 46079,
+      "sha256": "8e91b971eab2f7362a3d49359e8f650d0f9739c0abbbe63ef41251380892642a"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
@@ -314,10 +314,10 @@
     "packaging": "26.3.0-local.3",
     "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
-    "client_utilities": "26.3.0-local.1"
+    "client_utilities": "26.3.0-local.2"
   },
-  "scope": "Fourteen-mod copy-JAR bundle with Infrastructure local4, including bedrock gap clearing, automatic output, waste samples and quarry UI. Thirteen Infrastructure-local3 JARs are unchanged.",
-  "source_commit": null,
+  "scope": "Fourteen-mod copy-JAR bundle: exposed-hitbox targeting for mob-farm openings and optional wall attacks. Thirteen Infrastructure-local4 JARs unchanged.",
+  "source_commit": "f29640f0d86014e5bf0a4affa9f7599729e3a294",
   "release_date": "2026-11-10",
   "shader": {
     "bundled": false,
@@ -342,8 +342,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "09cd673b0ad910ea25cba79a1a841f346370eb50",
-  "source_state": "Infrastructure local4 from 4e1c033f. Other production JARs and their source provenance are inherited from Infrastructure-local3. All 14 match the local4 integrated-client run.",
+  "base_source_commit": "f29640f0d86014e5bf0a4affa9f7599729e3a294",
+  "source_state": "Client Utilities local2 from the recorded source commit; all thirteen other JARs and their source archives preserved from Infrastructure-local4.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -364,7 +364,10 @@
     "optional": true,
     "default_enabled": false,
     "menu": "Right Shift",
-    "source_archive_sha256": "3131e35ce8972035a522022d6a0824ea9e48ab54012d0926dc6cb6ca514099c7"
+    "source_archive_sha256": "435ec30ff5f375e371b27dc35c873fc2c254843aef782b00eb6b22317e7a4d20",
+    "version": "26.3.0-local.2",
+    "commit": "f29640f0d86014e5bf0a4affa9f7599729e3a294",
+    "through_walls_default": false
   },
   "ic2_infrastructure": {
     "source": "mods/infrastructure",
@@ -375,6 +378,6 @@
     "requires": "locally maintained IC2 26.3.0-local.29 or newer",
     "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
-  "package_bytes": 71294698,
-  "package_sha256": "e6bbaf198788f85a5f82ae1eeda0385950431e86d08f04077c04523522f72898"
+  "package_bytes": 71301559,
+  "package_sha256": "9bdd1fd48a5d7a88993b01ed9eb824a9e6bdcd2bff3b6ffe63babb36439d9dfe"
 }
