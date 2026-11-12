@@ -1,5 +1,11 @@
 # 开发、测试与构建
 
+## 制式卡宾枪 local8 弹药维护
+
+`art/ammunition_assets.py` 通过总生成器维护新弹药、弹壳／弹头模型、独立手装图集及四项分件配方／发现进度。铜色取自当前原版铜锭，记录见 [local8](verification/carbine-local8/README.md)。不要通过修改共享枪械纹理给子弹换色；工作台黄铜扣件与弹药颜色分开。
+
+`rifle_round` 成品 ID 不变，新增 `cartridge_case`／`standard_projectile`／`powder_charge`，协议 5。普通配方总数 11；一铜锭保留原版九铜粒，弹壳用两铜锭批量配方。标准弹配方只接受普通弹头，未来弹种需要独立成品和弹匣记录设计，不能通配所有弹头导致效果丢失。原有射击／库存类字节保持；组件只在原版合成时消费。
+
 ## 制式卡宾枪 local7 工作台美术维护
 
 `python3 mods/firearms/art/workshop_assets.py build/check` 管理两套方块几何、12 张共享贴图和四向 blockstate，并由总资源生成器调用。不要恢复 local6 六张立方体贴图或只改生成 JSON。模型保持在单格内，前面为北向，旋转时端口仍按世界上／下／所有水平侧面处理。`WorkshopBlock` 的主体碰撞要随几何更新；原有存档缺少 facing 时读取默认北向。

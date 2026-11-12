@@ -22,5 +22,8 @@
   "item.firearms.furniture": "Furniture assembly",
   "item.firearms.repair_kit": "Gun repair kit",
   "block.firearms.gunsmith_bench": "Gunsmith bench",
-  "block.firearms.magazine_loader": "Magazine loader"
+  "block.firearms.magazine_loader": "Magazine loader",
+  "item.firearms.cartridge_case": "Copper cartridge case",
+  "item.firearms.standard_projectile": "Standard projectile",
+  "item.firearms.powder_charge": "Powder portion"
 }

@@ -27,7 +27,7 @@ generate_audio(ROOT,save)
 save('data/firearms/damage_type/bullet.json',{'message_id':'firearms.bullet','scaling':'never','exhaustion':.1})
 for tag in ['is_projectile','bypasses_cooldown']:save('data/minecraft/tags/damage_type/'+tag+'.json',{'values':['firearms:bullet']})
 save('data/firearms/tags/entity_type/headshot_targets.json',{'values':['minecraft:zombie','minecraft:husk','minecraft:drowned','minecraft:skeleton','minecraft:stray','minecraft:wither_skeleton','minecraft:pillager','minecraft:vindicator','minecraft:witch']})
-recipes={'service_carbine':{'type':'minecraft:crafting_shaped','pattern':['III','CRI','  P'],'key':{'I':'minecraft:iron_ingot','C':'minecraft:copper_ingot','R':'minecraft:redstone','P':'minecraft:oak_planks'},'result':{'id':'firearms:service_carbine'}},'carbine_magazine':{'type':'minecraft:crafting_shaped','pattern':['I I',' C '],'key':{'I':'minecraft:iron_ingot','C':'minecraft:copper_ingot'},'result':{'id':'firearms:carbine_magazine'}},'rifle_round':{'type':'minecraft:crafting_shapeless','ingredients':['minecraft:copper_ingot','minecraft:iron_nugget','minecraft:gunpowder'],'result':{'id':'firearms:rifle_round','count':32}}}
+recipes={'service_carbine':{'type':'minecraft:crafting_shaped','pattern':['III','CRI','  P'],'key':{'I':'minecraft:iron_ingot','C':'minecraft:copper_ingot','R':'minecraft:redstone','P':'minecraft:oak_planks'},'result':{'id':'firearms:service_carbine'}},'carbine_magazine':{'type':'minecraft:crafting_shaped','pattern':['I I',' C '],'key':{'I':'minecraft:iron_ingot','C':'minecraft:copper_ingot'},'result':{'id':'firearms:carbine_magazine'}}}
 for name,recipe in recipes.items():
  save('data/firearms/recipe/'+name+'.json',recipe)
  selectors=sorted(set(recipe.get('key',{}).values())|set(recipe.get('ingredients',[])))
@@ -36,4 +36,6 @@ for name,recipe in recipes.items():
  save('data/firearms/advancement/recipes/'+name+'.json',{'parent':'minecraft:recipes/root','criteria':criteria,'requirements':[list(criteria)],'rewards':{'recipes':['firearms:'+name]}})
 from survival_assets import generate as generate_survival
 generate_survival(ROOT,save)
+from ammunition_assets import generate as generate_ammunition
+generate_ammunition(ROOT,save)
 print('Generated carbine assets')

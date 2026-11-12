@@ -1,6 +1,10 @@
-# 制式卡宾枪 local7 生存内测版
+# 制式卡宾枪 local8 生存内测版
 
-Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2；本轮重做枪械工作台与快速装弹台的模型、材质和界面，保留 local6 生存制造规则、MC 原生玩家手臂、射击与换弹手感，以及已接入的 GTA 枪声。未并入当前正式十四模组包。
+Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2；本轮重做铜色弹药，加入弹壳、普通弹头与火药份的分件合成；保留工作台美术、MC 原生玩家手臂、射击／换弹手感及已接入的 GTA 枪声。未并入当前正式十四模组包。
+
+## 弹药外观
+
+采用当前 MC 铜锭的红棕主体、深棕阴影与浅铜高光，减少旧版亮黄色。散装弹药、八棱弹壳／弹头、手动压弹和装弹台陈列颜色统一。普通弹头保留铁灰底部；手装使用单独图集，枪身和原生手臂纹理保持。
 
 ## 工作台外观
 
@@ -44,12 +48,17 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 | 枪管组件 | 3 铁锭 | 1 |
 | 握持组件 | 2 铁锭 + 2 皮革 | 1 |
 | 卡宾枪弹匣 | 2 铁锭 + 1 铜锭 | 1 空匣 |
-| 标准步枪弹 | 1 铜锭 + 1 铁粒 + 1 火药 | 32 发 |
+| 铜弹壳 | 2 铜锭 | 64 个 |
+| 普通弹头 | 1 铜锭 + 1 铁锭 | 32 颗 |
+| 火药份 | 1 原版火药 | 32 份 |
+| 标准步枪弹 | 1 铜弹壳 + 1 普通弹头 + 1 火药份 | 1 发 |
 | 枪械工作台 | 5 铁锭 + 2 红石 + 1 工作台 | 1 |
 | 快速装弹台 | 4 铁锭 + 1 铜锭 + 2 红石 + 1 漏斗 | 1 |
 | 枪械维修包 | 1 铁锭 + 1 铜锭 + 1 皮革 | 1 |
 
-八项普通配方都接入原版配方书：取得任一对应材料可发现配方。最终组枪和维修由枪械工作台完成，界面直接说明材料，不另加科技等级或研究点。弹匣改成两铁一铜，修复此前三铁配方与原版铁桶冲突的问题。
+十一项普通配方都接入原版配方书：取得任一对应材料可发现配方。最终组枪和维修由枪械工作台完成，界面直接说明材料，不另加科技等级或研究点。弹匣改成两铁一铜，修复此前三铁配方与原版铁桶冲突的问题。
+
+弹药现在分件合成：64 发总计 4 铜锭、2 铁锭、2 火药。旧版直接原材料制弹的配方已移除，已有成品弹继续可用。弹壳、弹头和火药份本身不能装入弹匣；先合成标准步枪弹再补弹。普通弹头是铜与铁的游戏材料抽象，本轮不加入钻石弹头或新伤害类型。详见 [弹药方案](../../docs/design/firearms-ammunition/standard-round.md)。
 
 快速装弹台有两个入口和一个成品槽。材料足够填满当前弹匣时，**10 tick（正常 20 TPS 时 0.5 秒）装满一次**；只扣缺少的数量，保留弹匣名称。已有满匣也可通过。弹药不足时自动等待，或点击“装入现有弹药”立即补入现有数量、取走半满弹匣。
 
@@ -91,7 +100,7 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 python3 mods/firearms/art/build_assets.py
 ```
 
-构建产物：`build/libs/firearms-neoforge-26.3.0-local.7.jar`。新增方块朝向状态，网络协议升级至 4，联机两端需使用匹配版本。
+构建产物：`build/libs/firearms-neoforge-26.3.0-local.8.jar`。新增弹药组件物品，网络协议升级至 5，联机两端需使用匹配版本。
 
 - `art/model_assets.py`：同一份几何生成世界物品模型、纹理和可动骨骼。不要直接修改生成的 `CarbineGeometry.java`。
 - `CarbineArms.java`：调用原版 `AvatarRenderer` 的左右手渲染，保留 NeoForge 原生手臂渲染事件；只调整持枪姿态和统一的近景缩放，不复制或重画玩家皮肤、不拉伸手臂。
@@ -105,6 +114,6 @@ python3 mods/firearms/art/build_assets.py
 
 ## 验证范围
 
-本轮见 [local7 工作台美术验证](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
+本轮见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
 
 第一人称动作已实机检查，包含普通／纤细皮肤、左右手与独立袖子开关。左手持枪只镜像枪械布局，实际左右手仍使用各自的原版模型和皮肤 UV。第三人称仍使用普通物品持枪显示，没有同步手臂换弹动画。Windows 物理输入、真实远程联机、光影与完整十四模组组合未完成验收；延迟回执注入不能替代远程多人测试。当前正式包锁和下载页保持原样。

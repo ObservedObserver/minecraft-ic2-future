@@ -22,5 +22,8 @@
   "item.firearms.furniture": "握持组件",
   "item.firearms.repair_kit": "枪械维修包",
   "block.firearms.gunsmith_bench": "枪械工作台",
-  "block.firearms.magazine_loader": "快速装弹台"
+  "block.firearms.magazine_loader": "快速装弹台",
+  "item.firearms.cartridge_case": "铜弹壳",
+  "item.firearms.standard_projectile": "普通弹头",
+  "item.firearms.powder_charge": "火药份"
 }

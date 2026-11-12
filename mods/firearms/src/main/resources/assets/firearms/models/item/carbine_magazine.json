@@ -1,7 +1,8 @@
 {
   "textures": {
     "body": "firearms:item/palette",
-    "particle": "firearms:item/palette"
+    "particle": "firearms:item/palette",
+    "ammo": "firearms:item/ammunition"
   },
   "elements": [
     {
@@ -154,57 +155,57 @@
       "faces": {
         "north": {
           "uv": [
-            10,
+            4,
             0,
-            12,
-            8
+            6,
+            16
           ],
-          "texture": "#body"
+          "texture": "#ammo"
         },
         "south": {
           "uv": [
-            10,
+            4,
             0,
-            12,
-            8
+            6,
+            16
           ],
-          "texture": "#body"
+          "texture": "#ammo"
         },
         "east": {
           "uv": [
-            10,
+            4,
             0,
-            12,
-            8
+            6,
+            16
           ],
-          "texture": "#body"
+          "texture": "#ammo"
         },
         "west": {
           "uv": [
-            10,
+            4,
             0,
-            12,
-            8
+            6,
+            16
           ],
-          "texture": "#body"
+          "texture": "#ammo"
         },
         "up": {
           "uv": [
-            10,
+            4,
             0,
-            12,
-            8
+            6,
+            16
           ],
-          "texture": "#body"
+          "texture": "#ammo"
         },
         "down": {
           "uv": [
-            10,
+            4,
             0,
-            12,
-            8
+            6,
+            16
           ],
-          "texture": "#body"
+          "texture": "#ammo"
         }
       }
     }

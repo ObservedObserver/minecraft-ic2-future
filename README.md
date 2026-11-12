@@ -1,6 +1,6 @@
 # Minecraft 26.3 模组维护仓库
 
-独立枪械开发现为 **制式卡宾枪 local7 生存内测版**：重做军械维护台与弹匣压装台的立体模型、像素材质和界面，保留燧石组枪、逐颗装弹、漏斗补给、耐久维修及原生手臂／射击手感。见 [玩法与配方](mods/firearms/README.md)及[实机预览](docs/verification/carbine-local7/README.md)，尚未并入下述完整包。
+独立枪械开发现为 **制式卡宾枪 local8 生存内测版**：参考 MC 铜色重做子弹，弹壳／普通弹头／火药份独立合成，保留军械工作台、原生手臂和射击手感。见 [玩法与配方](mods/firearms/README.md)及[实机与合成验证](docs/verification/carbine-local8/README.md)，尚未并入下述完整包。
 
 最新完整十四模组包为 `Minecraft26.3-Mods-Utilities-local2.zip`。助手修复刷怪塔只露脚的攻击口，增加默认关闭的隔墙攻击开关：右 Shift → 参数 → 攻击设置。基建 local4、IC2 local31、暮色 local7、唱片等其余 13 个模组与 Infrastructure-local4 逐字节一致。退出游戏，移出同模组旧版，将包内 14 个 JAR 复制到实例 mods；见 [验证与下载](docs/verification/client-utilities-local2/README.md)。
 

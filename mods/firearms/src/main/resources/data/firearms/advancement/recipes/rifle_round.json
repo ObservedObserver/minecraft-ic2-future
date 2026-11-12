@@ -7,7 +7,7 @@
         "items": [
           {
             "items": [
-              "minecraft:copper_ingot"
+              "firearms:cartridge_case"
             ]
           }
         ]
@@ -19,7 +19,7 @@
         "items": [
           {
             "items": [
-              "minecraft:gunpowder"
+              "firearms:standard_projectile"
             ]
           }
         ]
@@ -31,7 +31,7 @@
         "items": [
           {
             "items": [
-              "minecraft:iron_nugget"
+              "firearms:powder_charge"
             ]
           }
         ]

@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]/'src/main/resources'
 PREFIX='assets/firearms/'
 PALETTE={'armor':('#535e54','#707a68','#3d473f'),'steel':('#78858a','#b0bab9','#4c595f'),
          'edge':('#b9b9a4','#dedac0','#878e7f'),'rubber':('#242c2e','#354143','#171e20'),
-         'brass':('#bb8d49','#e0bd75','#825d32'),'dark':('#333c41','#536067','#242c31'),
+         'copper':('#c15a36','#fc9982','#6d3421'),'brass':('#bb8d49','#e0bd75','#825d32'),'dark':('#333c41','#536067','#242c31'),
          'mat':('#38534e','#57716a','#293f3c'),'drawer':('#596451','#879178','#333e35'),
          'plate':('#d0c8a8','#e6ddbc','#7e826e'),'vent':('#313d3e','#64746e','#182326'),
          'port':('#263135','#6e7b76','#141d20'),'tray':('#56636a','#9aa8a8','#37444c')}
@@ -20,7 +20,7 @@ def generate(root,save):
     tex='textures/block/workshop/'
     for name,(base,hi,lo) in PALETTE.items():
         im=Image.new('RGB',(32,32),base);d=ImageDraw.Draw(im)
-        if name in ['armor','steel','dark','edge','brass']:
+        if name in ['armor','steel','dark','edge','brass','copper']:
             d.line((0,0,31,0),fill=hi);d.line((0,1,0,29),fill=hi);d.line((1,31,31,31),fill=lo)
             # Sparse hand-positioned edge wear; no random noise or baked gradients.
             for x,y,w in [(4,2,3),(21,1,4),(29,9,2),(1,24,3)]:d.line((x,y,min(31,x+w),y),fill=hi)
@@ -124,14 +124,14 @@ def generate(root,save):
             box('press shoe',[6.8,9.2,9.3],[9.2,9.7,11.4],'dark')
             box('magazine locator',[6,8.3,7],[10,8.7,11.3],'armor')
             box('sample magazine',[7,8.7,7.6],[9,10.5,9.8],'dark')
-            box('sample feed lips',[6.8,10.5,7.4],[9.2,10.8,10],'brass')
+            box('sample feed lips',[6.8,10.5,7.4],[9.2,10.8,10],'copper')
             # Ammo hopper nested within block bounds, with visible brass feed channels.
             box('feed tray floor',[4.5,14,4],[11.5,14.4,10.5],'dark')
             for x in (4,11.5):box('feed side',[x,14.4,3.5],[x+.5,16,11],'armor')
             for z in (3.5,10.5):box('feed end',[4.5,14.4,z],[11.5,16,z+.5],'armor')
             for x in (5.5,7.5,9.5):
-                box('visible feed round',[x,14.4,5],[x+1,15,8.5],'brass')
-                box('feed tip',[x+.2,14.5,8.5],[x+.8,14.9,9.2],'edge')
+                box('visible feed round',[x,14.4,5],[x+1,15,8.5],'copper')
+                box('feed tip',[x+.2,14.5,8.5],[x+.8,14.9,9.2],'copper')
             box('feed chute',[5.5,12.5,8],[10.5,14,10.8],'dark')
             box('press lever',[13.5,8.5,7],[14.1,13,7.7],'steel')
             box('lever grip',[13.1,12.7,6.4],[14.5,13.6,8.3],'rubber')

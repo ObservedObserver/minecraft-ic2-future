@@ -1,0 +1,95 @@
+{
+  "before": [
+    {
+      "count": 1,
+      "item": "firearms:rifle_round"
+    },
+    {
+      "count": 32,
+      "item": "firearms:cartridge_case"
+    },
+    {
+      "count": 32,
+      "item": "firearms:standard_projectile"
+    },
+    {
+      "count": 32,
+      "item": "firearms:powder_charge"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    }
+  ],
+  "after": [
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    },
+    {
+      "count": 0,
+      "item": "minecraft:air"
+    }
+  ],
+  "player": {
+    "magazines": [],
+    "rounds": 0,
+    "ammo": 32,
+    "wear": 0,
+    "inserted": false,
+    "tick": 120,
+    "health": 100.0
+  }
+}

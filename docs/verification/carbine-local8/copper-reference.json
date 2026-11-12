@@ -1,0 +1,77 @@
+{
+  "reference": "Minecraft 26.3 assets/minecraft/textures/item/copper_ingot.png",
+  "reference_png_sha256": "209e43de9b82ba4d5320c2c7c71fbc91fafee7efbc80c75aca48dbcf0c963227",
+  "opaque_palette": [
+    {
+      "rgb": [
+        193,
+        90,
+        54
+      ],
+      "pixels": 30
+    },
+    {
+      "rgb": [
+        156,
+        78,
+        49
+      ],
+      "pixels": 26
+    },
+    {
+      "rgb": [
+        231,
+        124,
+        86
+      ],
+      "pixels": 23
+    },
+    {
+      "rgb": [
+        156,
+        69,
+        41
+      ],
+      "pixels": 20
+    },
+    {
+      "rgb": [
+        252,
+        153,
+        130
+      ],
+      "pixels": 14
+    },
+    {
+      "rgb": [
+        109,
+        52,
+        33
+      ],
+      "pixels": 13
+    },
+    {
+      "rgb": [
+        138,
+        65,
+        41
+      ],
+      "pixels": 8
+    },
+    {
+      "rgb": [
+        251,
+        195,
+        182
+      ],
+      "pixels": 1
+    }
+  ],
+  "selected": {
+    "shadow": "#6d3421",
+    "body": "#c15a36",
+    "light": "#e77c56",
+    "glint": "#fc9982"
+  },
+  "production": "original geometry and textures, sampled colours only"
+}

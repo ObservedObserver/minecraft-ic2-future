@@ -1,12 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:copper_ingot",
-    "minecraft:iron_nugget",
-    "minecraft:gunpowder"
+    "firearms:cartridge_case",
+    "firearms:standard_projectile",
+    "firearms:powder_charge"
   ],
   "result": {
     "id": "firearms:rifle_round",
-    "count": 32
+    "count": 1
   }
 }
