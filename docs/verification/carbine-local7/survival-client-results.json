@@ -1,0 +1,474 @@
+{
+  "assembly": {
+    "bench": [
+      {
+        "name": "机匣组件",
+        "item": "firearms:receiver",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "枪管组件",
+        "item": "firearms:barrel_assembly",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "握持组件",
+        "item": "firearms:furniture",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "燧石",
+        "item": "minecraft:flint",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "制式卡宾枪",
+        "item": "firearms:service_carbine",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      }
+    ],
+    "loader": [
+      {
+        "name": "标准步枪弹",
+        "item": "firearms:rifle_round",
+        "rounds": 0,
+        "count": 17,
+        "wear": 0
+      },
+      {
+        "name": "卡宾枪弹匣",
+        "item": "firearms:carbine_magazine",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      }
+    ]
+  },
+  "partial_load": {
+    "bench": [
+      {
+        "name": "机匣组件",
+        "item": "firearms:receiver",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "枪管组件",
+        "item": "firearms:barrel_assembly",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "握持组件",
+        "item": "firearms:furniture",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "燧石",
+        "item": "minecraft:flint",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      }
+    ],
+    "loader": [
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "卡宾枪弹匣",
+        "item": "firearms:carbine_magazine",
+        "rounds": 17,
+        "count": 1,
+        "wear": 0
+      }
+    ]
+  },
+  "repair": {
+    "bench": [
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "枪械维修包",
+        "item": "firearms:repair_kit",
+        "rounds": 0,
+        "count": 3,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "保留命名",
+        "item": "firearms:service_carbine",
+        "rounds": 13,
+        "count": 1,
+        "wear": 1500
+      }
+    ],
+    "loader": [
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "卡宾枪弹匣",
+        "item": "firearms:carbine_magazine",
+        "rounds": 17,
+        "count": 1,
+        "wear": 0
+      }
+    ]
+  },
+  "manual": {
+    "state": {
+      "rounds": 5,
+      "magazines": [
+        5
+      ],
+      "health": 100.0,
+      "tick": 765,
+      "inserted": false,
+      "wear": 0,
+      "ammo": 59
+    },
+    "sound_ticks": [
+      759,
+      771,
+      783,
+      795,
+      807
+    ]
+  },
+  "hoppers": {
+    "bench": [
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "枪械维修包",
+        "item": "firearms:repair_kit",
+        "rounds": 0,
+        "count": 3,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "保留命名",
+        "item": "firearms:service_carbine",
+        "rounds": 13,
+        "count": 1,
+        "wear": 1500
+      }
+    ],
+    "loader": [
+      {
+        "name": "标准步枪弹",
+        "item": "firearms:rifle_round",
+        "rounds": 0,
+        "count": 2,
+        "wear": 0
+      },
+      {
+        "name": "卡宾枪弹匣",
+        "item": "firearms:carbine_magazine",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      }
+    ],
+    "output_hopper": [
+      {
+        "rounds": 30,
+        "item": "firearms:carbine_magazine",
+        "count": 1
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      }
+    ]
+  },
+  "worn_gun": {
+    "rounds": 4,
+    "magazines": [],
+    "health": 96.5,
+    "tick": 910,
+    "inserted": true,
+    "wear": 2000,
+    "ammo": 0
+  },
+  "saved_workshops": {
+    "bench": [
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "枪械维修包",
+        "item": "firearms:repair_kit",
+        "rounds": 0,
+        "count": 3,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "保留命名",
+        "item": "firearms:service_carbine",
+        "rounds": 13,
+        "count": 1,
+        "wear": 1500
+      }
+    ],
+    "loader": [
+      {
+        "name": "标准步枪弹",
+        "item": "firearms:rifle_round",
+        "rounds": 0,
+        "count": 2,
+        "wear": 0
+      },
+      {
+        "name": "卡宾枪弹匣",
+        "item": "firearms:carbine_magazine",
+        "rounds": 0,
+        "count": 1,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      },
+      {
+        "name": "空气",
+        "item": "minecraft:air",
+        "rounds": 0,
+        "count": 0,
+        "wear": 0
+      }
+    ],
+    "output_hopper": [
+      {
+        "rounds": 30,
+        "item": "firearms:carbine_magazine",
+        "count": 1
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      },
+      {
+        "rounds": 0,
+        "item": "minecraft:air",
+        "count": 0
+      }
+    ]
+  },
+  "saved_player": {
+    "rounds": 4,
+    "magazines": [],
+    "health": 96.5,
+    "tick": 935,
+    "inserted": true,
+    "wear": 2000,
+    "ammo": 0
+  }
+}

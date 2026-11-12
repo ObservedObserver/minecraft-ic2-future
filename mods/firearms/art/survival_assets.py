@@ -18,22 +18,8 @@ def generate(root,save):
         dest=root/a/f'textures/item/{key}.png';dest.parent.mkdir(parents=True,exist_ok=True);im.save(dest)
         save(a+f'models/item/{key}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'firearms:item/{key}'}})
         save(a+f'items/{key}.json',{'model':{'type':'minecraft:model','model':f'firearms:item/{key}'}})
-    for key in ['gunsmith_bench','magazine_loader']:
-        for face in ['top','side','bottom']:
-            im=Image.new('RGB',(16,16),'#47545c');d=ImageDraw.Draw(im)
-            d.rectangle((1,1,14,14),fill='#65747a');d.line((1,1,14,1),fill='#b5c2bf');d.rectangle((2,3,13,12),fill='#354249')
-            if face=='top':
-                if key=='magazine_loader':
-                    for x in [5,8,11]:d.rectangle((x,5,x+1,10),fill='#d3b76c')
-                else:
-                    d.rectangle((3,6,12,9),fill='#9da9ab');d.rectangle((5,5,7,10),fill='#3b899a')
-            elif face=='side':
-                d.rectangle((4,4,11,11),fill='#17272f');d.rectangle((6,5,9,10),fill='#9baeb5' if key=='magazine_loader' else '#6da4b6');d.rectangle((0,13,15,15),fill='#2f3539')
-            else:d.rectangle((4,4,11,11),fill='#191f22');d.polygon([(6,6),(9,6),(9,9),(11,9),(8,12),(4,9),(6,9)],fill='#c1a366')
-            dest=root/a/f'textures/block/{key}_{face}.png';dest.parent.mkdir(parents=True,exist_ok=True);im.save(dest)
-        save(a+f'models/block/{key}.json',{'parent':'minecraft:block/cube_bottom_top','textures':{f:f'firearms:block/{key}_{f}' for f in ['top','side','bottom']}})
-        save(a+f'blockstates/{key}.json',{'variants':{'':{'model':f'firearms:block/{key}'}}})
-        save(a+f'items/{key}.json',{'model':{'type':'minecraft:model','model':f'firearms:block/{key}'}})
+    from workshop_assets import generate as workshops
+    workshops(root,save)
     # The carbine now only comes from the bench, with a direct flint ingredient.
     for part in ['recipe/service_carbine.json','advancement/recipes/service_carbine.json']:(root/'data/firearms'/part).unlink(missing_ok=True)
     def shaped(pattern,key,item,count=1):return {'type':'minecraft:crafting_shaped','pattern':pattern,'key':key,'result':{'id':'firearms:'+item,'count':count}}

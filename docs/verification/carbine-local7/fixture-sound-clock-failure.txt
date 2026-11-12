@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/carbine-local7/verify_survival.py", line 39, in <module>
+    assert 4<=len(loads)<=6 and all(b-a>=12 for a,b in zip(loads,loads[1:])),loads
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [2710, 2723, 2735, 2747, 2758]

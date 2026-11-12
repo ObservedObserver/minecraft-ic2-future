@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/carbine-local7/verify_survival.py", line 47, in <module>
+    state=client.state('server');assert state['wear']==2000 and state['rounds']==4,state
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'magazines': [], 'rounds': 5, 'ammo': 0, 'wear': 1999, 'inserted': True, 'tick': 1805, 'health': 100.0}

@@ -1,0 +1,24 @@
+{
+  "screenshots": [
+    "bench-held.png",
+    "bench-screen.png",
+    "bench.png",
+    "hopper-workshop.png",
+    "loader-held.png",
+    "loader-screen.png",
+    "loader.png",
+    "manual-idle.png",
+    "repair-after.png",
+    "repair-before.png",
+    "resource-reloaded.png",
+    "workshops-angle.png",
+    "workshops-detail.png",
+    "workshops-east.png",
+    "workshops-front.png",
+    "workshops-south.png",
+    "workshops-top.png",
+    "workshops-west.png"
+  ],
+  "resource_reload": true,
+  "captured_from": "production JAR, actual Minecraft client"
+}

@@ -1,8 +1,3278 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "ambientocclusion": true,
   "textures": {
-    "top": "firearms:block/gunsmith_bench_top",
-    "side": "firearms:block/gunsmith_bench_side",
-    "bottom": "firearms:block/gunsmith_bench_bottom"
+    "armor": "firearms:block/workshop/armor",
+    "steel": "firearms:block/workshop/steel",
+    "edge": "firearms:block/workshop/edge",
+    "rubber": "firearms:block/workshop/rubber",
+    "brass": "firearms:block/workshop/brass",
+    "dark": "firearms:block/workshop/dark",
+    "mat": "firearms:block/workshop/mat",
+    "drawer": "firearms:block/workshop/drawer",
+    "plate": "firearms:block/workshop/plate",
+    "vent": "firearms:block/workshop/vent",
+    "port": "firearms:block/workshop/port",
+    "tray": "firearms:block/workshop/tray",
+    "particle": "firearms:block/workshop/armor"
+  },
+  "elements": [
+    {
+      "name": "rubber foot",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        3.5,
+        1,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rubber foot",
+      "from": [
+        1,
+        0,
+        12.5
+      ],
+      "to": [
+        3.5,
+        1,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rubber foot",
+      "from": [
+        12.5,
+        0,
+        1
+      ],
+      "to": [
+        15.0,
+        1,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rubber foot",
+      "from": [
+        12.5,
+        0,
+        12.5
+      ],
+      "to": [
+        15.0,
+        1,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "plinth",
+      "from": [
+        0.75,
+        1,
+        0.75
+      ],
+      "to": [
+        15.25,
+        2,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            14.5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            14.5,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            14.5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            14.5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            14.5,
+            14.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            14.5,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "armored cabinet",
+      "from": [
+        1,
+        2,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            14,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            14,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            14,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            14,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner armor",
+      "from": [
+        0.75,
+        2,
+        0.75
+      ],
+      "to": [
+        2.25,
+        9.5,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner armor",
+      "from": [
+        0.75,
+        2,
+        13.75
+      ],
+      "to": [
+        2.25,
+        9.5,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner armor",
+      "from": [
+        13.75,
+        2,
+        0.75
+      ],
+      "to": [
+        15.25,
+        9.5,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner armor",
+      "from": [
+        13.75,
+        2,
+        13.75
+      ],
+      "to": [
+        15.25,
+        9.5,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear access panel",
+      "from": [
+        3,
+        2.5,
+        15
+      ],
+      "to": [
+        13,
+        8.5,
+        15.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            10,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#vent",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.15000000000000036,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.15000000000000036,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            10,
+            0.15000000000000036
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            10,
+            0.15000000000000036
+          ]
+        }
+      }
+    },
+    {
+      "name": "tool drawer",
+      "from": [
+        2,
+        2.5,
+        0.75
+      ],
+      "to": [
+        10.5,
+        5.1,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            8.5,
+            2.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            2.5999999999999996
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            2.5999999999999996
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "drawer pull",
+      "from": [
+        4,
+        4.1,
+        0.3
+      ],
+      "to": [
+        8.5,
+        4.5,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.40000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.40000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.40000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.40000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.45
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.45
+          ]
+        }
+      }
+    },
+    {
+      "name": "pull edge",
+      "from": [
+        4.4,
+        4.4,
+        0.25
+      ],
+      "to": [
+        8.1,
+        4.6,
+        0.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.1999999999999993
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.1999999999999993
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.4,
+            0.1999999999999993
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.4,
+            0.1999999999999993
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.4
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "tool drawer",
+      "from": [
+        2,
+        5.6,
+        0.75
+      ],
+      "to": [
+        10.5,
+        8.2,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            8.5,
+            2.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            2.5999999999999996
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            2.5999999999999996
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "drawer pull",
+      "from": [
+        4,
+        7.199999999999999,
+        0.3
+      ],
+      "to": [
+        8.5,
+        7.6,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.40000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.40000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.40000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.40000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.45
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            4.5,
+            0.45
+          ]
+        }
+      }
+    },
+    {
+      "name": "pull edge",
+      "from": [
+        4.4,
+        7.5,
+        0.25
+      ],
+      "to": [
+        8.1,
+        7.699999999999999,
+        0.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.1999999999999993
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.1999999999999993
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.4,
+            0.1999999999999993
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.4,
+            0.1999999999999993
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.4
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "narrow tool locker",
+      "from": [
+        11,
+        2.5,
+        0.72
+      ],
+      "to": [
+        14,
+        8.5,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vent",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            3,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.28,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.28,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            3,
+            0.28
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            3,
+            0.28
+          ]
+        }
+      }
+    },
+    {
+      "name": "side cover",
+      "from": [
+        0.75,
+        2.6,
+        3
+      ],
+      "to": [
+        1.0,
+        8.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            5.9
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            5.9
+          ]
+        },
+        "east": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "side cover",
+      "from": [
+        15,
+        2.6,
+        3
+      ],
+      "to": [
+        15.25,
+        8.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            5.9
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            5.9
+          ]
+        },
+        "east": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            0.25,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "under worktop",
+      "from": [
+        0,
+        9,
+        0
+      ],
+      "to": [
+        16,
+        9.7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            0.6999999999999993
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            0.6999999999999993
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            0.6999999999999993
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            0.6999999999999993
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "steel worktop",
+      "from": [
+        0,
+        9.7,
+        0
+      ],
+      "to": [
+        16,
+        10.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8000000000000007
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8000000000000007
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8000000000000007
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8000000000000007
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "front edge rail",
+      "from": [
+        0.5,
+        9.7,
+        0
+      ],
+      "to": [
+        15.5,
+        10.2,
+        0.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            15.0,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            15.0,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            0.35,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            0.35,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            15.0,
+            0.35
+          ]
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            15.0,
+            0.35
+          ]
+        }
+      }
+    },
+    {
+      "name": "maintenance mat",
+      "from": [
+        2,
+        10.5,
+        2.2
+      ],
+      "to": [
+        12.8,
+        10.65,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            10.8,
+            0.15000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            10.8,
+            0.15000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            9.600000000000001,
+            0.15000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            9.600000000000001,
+            0.15000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            10.8,
+            9.600000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "display stock",
+      "from": [
+        2.5,
+        10.7,
+        5.1
+      ],
+      "to": [
+        5.3,
+        11.4,
+        7.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.8,
+            0.7000000000000011
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.8,
+            0.7000000000000011
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.7000000000000011
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.7000000000000011
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.8,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            2.8,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "display receiver",
+      "from": [
+        5,
+        10.7,
+        5.5
+      ],
+      "to": [
+        8.5,
+        11.7,
+        6.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.2999999999999998,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.2999999999999998,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5,
+            1.2999999999999998
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5,
+            1.2999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "display handguard",
+      "from": [
+        8.5,
+        10.7,
+        5.6
+      ],
+      "to": [
+        10.8,
+        11.35,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            2.3000000000000007,
+            0.6500000000000004
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            2.3000000000000007,
+            0.6500000000000004
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.6500000000000004
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.6500000000000004
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            2.3000000000000007,
+            1.1000000000000005
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            2.3000000000000007,
+            1.1000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "display barrel",
+      "from": [
+        10.8,
+        10.9,
+        5.95
+      ],
+      "to": [
+        13.6,
+        11.25,
+        6.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            0.34999999999999964
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            0.34999999999999964
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.39999999999999947,
+            0.34999999999999964
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.39999999999999947,
+            0.34999999999999964
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            0.39999999999999947
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            0.39999999999999947
+          ]
+        }
+      }
+    },
+    {
+      "name": "display mag",
+      "from": [
+        6.5,
+        10.7,
+        6.8
+      ],
+      "to": [
+        7.5,
+        11.2,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.3999999999999995,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.3999999999999995,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.3999999999999995
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.3999999999999995
+          ]
+        }
+      }
+    },
+    {
+      "name": "display rail",
+      "from": [
+        5.5,
+        11.7,
+        5.9
+      ],
+      "to": [
+        8,
+        11.95,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.5,
+            0.25
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.5,
+            0.25
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.25
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.25
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.5,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "guard grooves",
+      "from": [
+        9,
+        11.35,
+        5.6
+      ],
+      "to": [
+        9.2,
+        11.5,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.15000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.15000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.15000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.15000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            1.1000000000000005
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            1.1000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "guard grooves",
+      "from": [
+        9.7,
+        11.35,
+        5.6
+      ],
+      "to": [
+        9.899999999999999,
+        11.5,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.15000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.15000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.15000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.15000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            1.1000000000000005
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            1.1000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "guard grooves",
+      "from": [
+        10.4,
+        11.35,
+        5.6
+      ],
+      "to": [
+        10.6,
+        11.5,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.15000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.15000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.15000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            1.1000000000000005,
+            0.15000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            1.1000000000000005
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            1.1000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "tool caddy",
+      "from": [
+        1.2,
+        10.5,
+        12.5
+      ],
+      "to": [
+        9,
+        12.5,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            7.8,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#drawer",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            2.3000000000000007,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            2.3000000000000007,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            7.8,
+            2.3000000000000007
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            7.8,
+            2.3000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "caddy lid",
+      "from": [
+        1,
+        12.5,
+        12.3
+      ],
+      "to": [
+        9.2,
+        12.9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            8.2,
+            0.40000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            8.2,
+            0.40000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            2.6999999999999993,
+            0.40000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            2.6999999999999993,
+            0.40000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            8.2,
+            2.6999999999999993
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            8.2,
+            2.6999999999999993
+          ]
+        }
+      }
+    },
+    {
+      "name": "caddy pull",
+      "from": [
+        3.3,
+        12.9,
+        13
+      ],
+      "to": [
+        6.3,
+        13.2,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.29999999999999893
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.29999999999999893
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.29999999999999893
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.29999999999999893
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "vice base",
+      "from": [
+        11,
+        10.5,
+        11
+      ],
+      "to": [
+        14.6,
+        11.2,
+        14.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5999999999999996,
+            0.6999999999999993
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5999999999999996,
+            0.6999999999999993
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.6999999999999993
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.6999999999999993,
+            0.6999999999999993
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5999999999999996,
+            3.6999999999999993
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.5999999999999996,
+            3.6999999999999993
+          ]
+        }
+      }
+    },
+    {
+      "name": "vice body",
+      "from": [
+        11.4,
+        11.2,
+        11.6
+      ],
+      "to": [
+        14.2,
+        12.5,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            1.3000000000000007
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            1.3000000000000007
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.5999999999999996,
+            1.3000000000000007
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.5999999999999996,
+            1.3000000000000007
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            2.5999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.799999999999999,
+            2.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "vice jaw",
+      "from": [
+        11.1,
+        12.5,
+        11.4
+      ],
+      "to": [
+        14.4,
+        13.4,
+        12.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.9000000000000004
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.9000000000000004
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.6500000000000004,
+            0.9000000000000004
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.6500000000000004,
+            0.9000000000000004
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.6500000000000004
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.6500000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "vice jaw",
+      "from": [
+        11.1,
+        12.5,
+        13.5
+      ],
+      "to": [
+        14.4,
+        13.4,
+        14.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.9000000000000004
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.9000000000000004
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.6500000000000004,
+            0.9000000000000004
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            0.6500000000000004,
+            0.9000000000000004
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.6500000000000004
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            3.3000000000000007,
+            0.6500000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "vice screw",
+      "from": [
+        12.5,
+        11.8,
+        10.5
+      ],
+      "to": [
+        13,
+        12.3,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            1.0999999999999996,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            1.0999999999999996,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.0999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.0999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "vice handle",
+      "from": [
+        11.7,
+        11.8,
+        10.15
+      ],
+      "to": [
+        13.8,
+        12.2,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.1000000000000014,
+            0.3999999999999986
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.1000000000000014,
+            0.3999999999999986
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.34999999999999964,
+            0.3999999999999986
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.34999999999999964,
+            0.3999999999999986
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.1000000000000014,
+            0.34999999999999964
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.1000000000000014,
+            0.34999999999999964
+          ]
+        }
+      }
+    },
+    {
+      "name": "driver handle",
+      "from": [
+        3,
+        10.65,
+        9.1
+      ],
+      "to": [
+        5,
+        11.1,
+        9.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            2,
+            0.4499999999999993
+          ]
+        },
+        "south": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            2,
+            0.4499999999999993
+          ]
+        },
+        "east": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            0.5500000000000007,
+            0.4499999999999993
+          ]
+        },
+        "west": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            0.5500000000000007,
+            0.4499999999999993
+          ]
+        },
+        "up": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            2,
+            0.5500000000000007
+          ]
+        },
+        "down": {
+          "texture": "#brass",
+          "uv": [
+            0,
+            0,
+            2,
+            0.5500000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "driver shank",
+      "from": [
+        5,
+        10.7,
+        9.3
+      ],
+      "to": [
+        7.1,
+        10.95,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.0999999999999996,
+            0.25
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.0999999999999996,
+            0.25
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.25
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            0.1999999999999993,
+            0.25
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.0999999999999996,
+            0.1999999999999993
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            2.0999999999999996,
+            0.1999999999999993
+          ]
+        }
+      }
+    },
+    {
+      "name": "parts tray",
+      "from": [
+        0.75,
+        10.5,
+        1
+      ],
+      "to": [
+        1.8,
+        10.9,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.05,
+            0.40000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.05,
+            0.40000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.40000000000000036
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.40000000000000036
+          ]
+        },
+        "up": {
+          "texture": "#tray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1.05,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "armory stamp",
+      "from": [
+        11.5,
+        8.6,
+        0.48
+      ],
+      "to": [
+        13.5,
+        9.5,
+        0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.9000000000000004
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            0.21999999999999997,
+            0.9000000000000004
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            0.21999999999999997,
+            0.9000000000000004
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.21999999999999997
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.21999999999999997
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    }
   }
 }

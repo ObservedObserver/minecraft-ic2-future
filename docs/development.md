@@ -1,5 +1,11 @@
 # 开发、测试与构建
 
+## 制式卡宾枪 local7 工作台美术维护
+
+`python3 mods/firearms/art/workshop_assets.py build/check` 管理两套方块几何、12 张共享贴图和四向 blockstate，并由总资源生成器调用。不要恢复 local6 六张立方体贴图或只改生成 JSON。模型保持在单格内，前面为北向，旋转时端口仍按世界上／下／所有水平侧面处理。`WorkshopBlock` 的主体碰撞要随几何更新；原有存档缺少 facing 时读取默认北向。
+
+方块状态新增朝向，协议升级至 4；其余枪械机制、物品组件与工作台库存逻辑未改。实机预览与相关验证脚本见 [local7](verification/carbine-local7/README.md)。客户端声音接收 tick 可能有调度抖动，逐发节拍应核对服务端结算 tick，不能拿接收间隔断言服务端射速改变。
+
 ## 制式卡宾枪 local6 生存维护
 
 `CarbineItem` 使用注册组件 `firearms:wear`，只在服务端有效射击扣耐久，不使用会销毁枪的原版 damage 机制；旧枪缺失组件时视为新枪。`WorkshopEntity` 用五个真实槽保存库存，组装／维修及补弹在服务端一次结算，不能让客户端动画改库存。快速装弹台通过 `WorldlyContainerWrapper` 暴露顶部 0、水平侧面 1、底部 4；输入与输出必须保留类型和方向限制，事务模拟不可提前扣货。

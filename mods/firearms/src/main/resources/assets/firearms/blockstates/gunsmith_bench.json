@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "firearms:block/gunsmith_bench"
+    "facing=north": {
+      "model": "firearms:block/gunsmith_bench",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "firearms:block/gunsmith_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "firearms:block/gunsmith_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "firearms:block/gunsmith_bench",
+      "y": 270
     }
   }
 }
