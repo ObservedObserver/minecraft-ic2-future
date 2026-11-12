@@ -20,7 +20,11 @@ final class CarbineArms {
         var grip=CarbineModel.supportGrip(frame);
         // Targets use the gun's local coordinates. Forearms extend down toward the player.
         arm(event,renderer,main,mirror,.4f,-2.6f,2.4f,new Vector3f(.35f,-.9f,.55f));
-        arm(event,renderer,support,mirror,grip.x(),grip.y(),grip.z(),new Vector3f(-.35f,-1.3f,.5f));
+        float rack=frame.duration()>44&&frame.reload()>=0
+                ?CarbineModel.smooth(32,40,frame.reload())*(1-CarbineModel.smooth(47,54,frame.reload())):0;
+        // Turn the native forearm outward at the charging handle instead of sweeping it
+        // toward the lens. The wrist still follows the handle; no mesh stretching.
+        arm(event,renderer,support,mirror,grip.x(),grip.y(),grip.z(),new Vector3f(-.35f-.2f*rack,-1.3f,.5f-1.5f*rack));
         // Vanilla renderHand assigns BOTH sleeve flags. Its queued model-part draws share the
         // native model, so restore the two independent flags after submitting both hands.
         renderer.getModel().leftSleeve.visible=avatar.showLeftSleeve;

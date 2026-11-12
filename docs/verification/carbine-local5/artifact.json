@@ -1,0 +1,16 @@
+{
+  "sha256": "c1a2cd0a3754df4e69f7904111bf2913598f8e60731f1a5ede45b6dd5be163ee",
+  "bytes": 160037,
+  "changed_vs_local4": [
+    "META-INF/neoforge.mods.toml",
+    "dev/firearms/client/CarbineArms.class",
+    "dev/firearms/client/CarbineClient.class",
+    "dev/firearms/client/CarbineModel.class",
+    "dev/firearms/client/CarbineMotion$Spring.class",
+    "dev/firearms/client/CarbineMotion.class",
+    "dev/firearms/client/CarbineReloadPose$Magazine.class",
+    "dev/firearms/client/CarbineReloadPose$Point.class",
+    "dev/firearms/client/CarbineReloadPose.class"
+  ],
+  "unchanged_assets_and_data": 32
+}

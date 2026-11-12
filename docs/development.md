@@ -1,5 +1,11 @@
 # 开发、测试与构建
 
+## 制式卡宾枪 local5 动作维护
+
+`CarbineMotion` 负责以秒为单位的表现弹簧，`CarbineReloadPose` 同源提供弹匣变换与手部接触点。动画不能改库存，服务端仍在 44／56 tick 结束时交换；30 tick 插匣、45 tick 机柄释放与 `ReloadTimeline` 对齐。原生手臂允许调整握点和前臂朝向，不改皮肤／网格比例。后坐产生的玩家俯仰不能再进入鼠标晃动输入。
+
+最终 JAR 的纯数值检查在 `docs/verification/carbine-local5/MotionChecks.java`，实际按键、双手皮肤和录帧检查同目录；20 FPS 抽帧视频不能表述成 60 FPS 录屏。音频素材已在 local4 接入，重新生成依赖仓库内选择表，不依赖用户 LAN 在线。
+
 ## 制式卡宾枪 local3 原生手臂约定
 
 枪械手臂必须沿用当前玩家的原版 `AvatarRenderer`，不能只把玩家皮肤贴到自制手部几何上。`CarbineArms` 负责原生手臂入口和握枪姿态，`CarbineModel.supportGrip` 提供换弹握点；生成器只生成枪械部件。枪械主手镜像须在手臂局部撤销，避免镜像皮肤 UV。保留 `RenderArmEvent`，隐身不画手臂。

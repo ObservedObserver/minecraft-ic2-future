@@ -1,0 +1,38 @@
+[
+  {
+    "name": "hip-burst-60fps",
+    "fired": 7,
+    "local_sound_sources": 7,
+    "peak_recoil": 0.7854656,
+    "peak_camera": 0.48216894,
+    "settled": {
+      "tick": 64,
+      "rounds": 23,
+      "pitch": -1.68,
+      "aim": 0.0,
+      "recoil": 1.4271581e-25,
+      "camera": 3.198246e-21,
+      "localRounds": 23,
+      "reloadStart": -1,
+      "clock": 298
+    }
+  },
+  {
+    "name": "aim-burst-30fps",
+    "fired": 7,
+    "local_sound_sources": 7,
+    "peak_recoil": 0.3782768,
+    "peak_camera": 0.30378368,
+    "settled": {
+      "tick": 64,
+      "rounds": 16,
+      "pitch": -2.5199995,
+      "aim": 0.99999994,
+      "recoil": 1.7677882e-25,
+      "camera": 4.127121e-21,
+      "localRounds": 16,
+      "reloadStart": -1,
+      "clock": 386
+    }
+  }
+]

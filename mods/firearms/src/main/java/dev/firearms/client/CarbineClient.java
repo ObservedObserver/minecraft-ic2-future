@@ -22,10 +22,12 @@ public final class CarbineClient {
     public static final KeyMapping RELOAD=new KeyMapping("key.firearms.reload",InputConstants.KEY_R,KeyMapping.Category.MISC);
     private static int clock,nextShot,reloadRequestUntil,reloadStart=-1,reloadLength,hitUntil,hitKind,sequence,localRounds=-1,observedRounds=-1,slot=-1;
     private static boolean equipped,triggerArmed,wantsAim;
-    private static float aim,recoil,velocity,camera,cameraVelocity,swayX,swayY,lookX,lookY,lastYaw,lastPitch;
+    private static float aim,recoil,camera,swayX,swayY,lookX,lookY,lastYaw,lastPitch;
     private static long lastFrame,shotTime;
     private static final LinkedHashMap<Integer,Integer> pending=new LinkedHashMap<>();
     private static CarbineModel model;
+    private static final CarbineMotion motion=new CarbineMotion();
+    private static float movement,walkPhase;
     public CarbineClient(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
@@ -61,7 +63,7 @@ public final class CarbineClient {
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles e)-> {
             if(!equipped)return;animate();
             e.setPitch(e.getPitch()-camera);
-            e.setRoll(e.getRoll()+recoil*.10f*(1-.65f*aim));
+            e.setYaw(e.getYaw()+motion.lateral.value*.12f);
         });
         NeoForge.EVENT_BUS.addListener(CarbineClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->tick());
@@ -71,16 +73,16 @@ public final class CarbineClient {
     private static void sound(SoundEvent sound,float volume,float pitch) {
         Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(sound.location(),SoundSource.PLAYERS,volume,pitch,SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true));
     }
-    private static void reset(){equipped=false;triggerArmed=false;wantsAim=false;aim=recoil=velocity=camera=cameraVelocity=swayX=swayY=lookX=lookY=0;reloadStart=-1;localRounds=observedRounds=-1;slot=-1;hitUntil=nextShot=reloadRequestUntil=0;lastFrame=shotTime=0;pending.clear();}
+    private static void reset(){equipped=false;triggerArmed=false;wantsAim=false;aim=recoil=camera=swayX=swayY=lookX=lookY=movement=walkPhase=0;motion.clear();reloadStart=-1;localRounds=observedRounds=-1;slot=-1;hitUntil=nextShot=reloadRequestUntil=0;lastFrame=shotTime=0;pending.clear();}
     /** Exact critically damped spring steps, independent of frame rate. */
     private static void animate() {
-        long now=System.nanoTime();float dt=lastFrame==0?0:Math.min(.05f,(now-lastFrame)/1e9f);lastFrame=now;
+        long now=System.nanoTime();float dt=lastFrame==0?0:Math.min(.25f,(now-lastFrame)/1e9f);lastFrame=now;
         var mc=Minecraft.getInstance();if(mc.isPaused())return;
         aim+=( (wantsAim&&reloadStart<0?1:0)-aim)*(1-(float)Math.exp(-dt*18));
-        float c=velocity+26*recoil,decay=(float)Math.exp(-26*dt);
-        recoil=(recoil+c*dt)*decay;velocity=(velocity-26*c*dt)*decay;
-        c=cameraVelocity+21*camera;decay=(float)Math.exp(-21*dt);
-        camera=(camera+c*dt)*decay;cameraVelocity=(cameraVelocity-21*c*dt)*decay;
+        motion.step(dt);recoil=motion.gun.value;camera=motion.camera.value;
+        float speed=mc.player==null?0:(float)Math.min(1,mc.player.getDeltaMovement().horizontalDistance()*5);
+        movement+=(speed-movement)*(1-(float)Math.exp(-dt*10));
+        walkPhase+=dt*13.6f*movement;
         swayX+=(lookX-swayX)*(1-(float)Math.exp(-dt*12));swayY+=(lookY-swayY)*(1-(float)Math.exp(-dt*12));
     }
     private static void render(RenderHandEvent e) {
@@ -90,16 +92,15 @@ public final class CarbineClient {
         animate();if(model==null)model=new CarbineModel();
         float side=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
         float time=clock+e.getPartialTick(),r=reloadStart<0?-1:Math.min(reloadLength,time-reloadStart);
-        float raise=r<0?0:CarbineModel.smooth(0,6,r)*(1-CarbineModel.smooth(reloadLength-7,reloadLength,r));
-        float movement=(float)Math.min(1,p.getDeltaMovement().horizontalDistance()*5);
-        float breath=(float)Math.sin(time*.075)*.0018f;
-        float walk=(float)Math.sin(time*.68)*movement*.012f*(1-.85f*aim);
+        float raise=CarbineReloadPose.raise(r,reloadLength),seat=CarbineReloadPose.seat(r);
+        float breath=(float)Math.sin(time*.075)*.0012f*(1-.8f*aim);
+        float walk=(float)Math.sin(walkPhase)*movement*.007f*(1-.85f*aim);
         float swayScale=1-.88f*aim;
         var pose=e.getPoseStack();pose.pushPose();
-        pose.translate((.3f*(1-aim)+swayX*swayScale-.12f*raise)*side,-.25f+.1625f*aim+breath+walk+.12f*raise+swayY*swayScale,-.72f+.10f*aim+.025f*recoil+.02f*raise);
-        pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*40)*side);
-        pose.rotateDegrees(Axis.XP,2.4f*recoil*(1-.6f*aim)-7*raise);
-        pose.rotateDegrees(Axis.ZP,(-23*raise+swayX*80+walk*35)*side);
+        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+.1625f*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,-.72f+.10f*aim+.046f*motion.back.value+.025f*raise);
+        pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*25+motion.lateral.value*.65f)*side);
+        pose.rotateDegrees(Axis.XP,2.1f*recoil-5*raise-.65f*seat);
+        pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
         // Mirror geometry for the vanilla left-hand preference, keeping the sight centered.
         pose.scale(.85f*side,.85f,.85f);
         var frame=new CarbineModel.Frame(r,reloadLength,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false);
@@ -137,8 +138,9 @@ public final class CarbineClient {
             int id=++sequence;pending.put(id,clock);localRounds=Math.max(0,localRounds-1);
             // Presentation starts with input; only the server can spend ammo or confirm a hit.
             sound(Firearms.SHOT.get(),.85f,.985f+p.getRandom().nextFloat()*.03f);
-            velocity+=62;cameraVelocity+=wantsAim?22:35;shotTime=System.nanoTime();
+            animate();motion.fire(aim);recoil=motion.gun.value;camera=motion.camera.value;shotTime=System.nanoTime();
             p.setXRot(Math.max(-90,p.getXRot()-(wantsAim?.12f:.24f)));
+            lastPitch=p.getXRot(); // Do not feed our own recoil back into mouse sway.
             ClientPacketDistributor.sendToServer(new GunInput(0,wantsAim,id));
         }
     }

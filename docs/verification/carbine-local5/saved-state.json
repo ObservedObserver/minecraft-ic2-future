@@ -1,0 +1,11 @@
+{
+  "rounds": 30,
+  "tick": 1090,
+  "inserted": true,
+  "ammo": 64,
+  "magazines": [
+    26,
+    0
+  ],
+  "health": 86.0
+}

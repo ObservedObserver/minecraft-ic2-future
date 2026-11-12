@@ -1,12 +1,13 @@
-# 制式卡宾枪 local4 试玩版
+# 制式卡宾枪 local5 试玩版
 
-Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2；本轮接入用户提供的 GTA 步枪单发素材，沿用 MC 原生玩家手臂，继续只打磨这一把枪。未并入当前正式十四模组包。
+Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2；本轮调整换弹抓握、枪身后退和镜头回弹，沿用 MC 原生玩家手臂与已接入的 GTA 枪声，继续只打磨这一把枪。未并入当前正式十四模组包。
 
-## 这一版改了什么
+## 当前表现
 
 - 重做机匣、护木、导轨、机械瞄具、弹匣与金属细节。第一人称独立渲染，缩小近景占屏；完整枪托保留在物品／世界模型中。
 - 使用 MC 原生玩家手臂模型和当前玩家皮肤，自动选择普通／纤细手臂，分别遵守左右袖子开关和主手设置；隐身时隐藏双臂。原自制手套／袖口模型已删除。左手继续完成移向弹匣、拔匣、收回、拿新匣、插入、回到护木；空仓时拉机柄，右手持续握枪。
-- 枪身回弹和镜头短回弹使用按渲染时间计算的阻尼弹簧；转向惯性、呼吸、走动起伏分别处理，瞄准时减弱晃动。镜头保留少量持续上抬，需要玩家压枪。
+- local5 让手与弹匣共用拔出／插入路径，插到位后轻顿；空仓再拉机柄。手臂只调整握点与朝向，正常换弹 44 tick、空仓 56 tick 保持。
+- local5 将枪身后退、枪口上跳、镜头回弹和横向摆动分开处理，输入当下就有冲击；减弱瞄准、步行和转向晃动，取消射击造成的镜头侧倾。镜头保留少量持续上抬，需要玩家压枪。
 - 按键立即产生本地枪声和后坐表现，命中提示仍等服务端确认。弹药显示根据回执纠正；服务端不会把同一发空间枪声重复播给自己。
 - 分开拔匣、插匣、衣料和拉机柄声，动作和声音共享时间点，取消后不继续播放后续步骤。第一人称枪声有两个用户素材变体，其他玩家位置使用独立空间枪声。
 - 腰射改用小点准星；瞄准时隐藏点准星，露出机械瞄具。枪口短闪在枪口处绘制；击中方块时用对应方块碎屑，取消原先空中固定位置的暴击粒子和近眼烟团。
@@ -47,11 +48,12 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 python3 mods/firearms/art/build_assets.py
 ```
 
-构建产物：`build/libs/firearms-neoforge-26.3.0-local.4.jar`。网络协议升级至 2，联机两端需使用匹配版本。
+构建产物：`build/libs/firearms-neoforge-26.3.0-local.5.jar`。网络协议升级至 2，联机两端需使用匹配版本。
 
 - `art/model_assets.py`：同一份几何生成世界物品模型、纹理和可动骨骼。不要直接修改生成的 `CarbineGeometry.java`。
 - `CarbineArms.java`：调用原版 `AvatarRenderer` 的左右手渲染，保留 NeoForge 原生手臂渲染事件；只调整持枪姿态和统一的近景缩放，不复制或重画玩家皮肤、不拉伸手臂。
-- `CarbineModel.java`：手部握点、弹匣和拉机柄动作；`ReloadTimeline.java`：机械声节点。
+- `CarbineReloadPose.java`：弹匣变换、同源手部握点与机柄动作；`CarbineModel.java`：将动作应用到部件。`ReloadTimeline.java`：机械声节点。
+- `CarbineMotion.java`：分轴后坐和精确阻尼恢复，不处理库存或伤害。
 - `CarbineClient.java`：持枪位置、晃动、后坐弹簧、准星和本地表现预测。
 - `art/audio_assets.py`：按音频选择表导入素材及生成未替换的占位声音；使用 FFmpeg，游戏运行不需要它。
 - [枪声素材入口](art/audio-source/README.md)：当前选用两个完整单发变体，来源和处理参数可追溯，动作无需重做。
@@ -60,6 +62,6 @@ python3 mods/firearms/art/build_assets.py
 
 ## 验证范围
 
-见 [local4 枪声接入验证](../../docs/verification/carbine-local4/README.md)，原生手臂专项见 [local3](../../docs/verification/carbine-local3/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
+见 [local5 动作与后坐验证](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
 
 第一人称动作已实机检查，包含普通／纤细皮肤、左右手与独立袖子开关。左手持枪只镜像枪械布局，实际左右手仍使用各自的原版模型和皮肤 UV。第三人称仍使用普通物品持枪显示，没有同步手臂换弹动画。Windows 物理输入、真实远程联机、光影与完整十四模组组合未完成验收；延迟回执注入不能替代远程多人测试。当前正式包锁和下载页保持原样。
