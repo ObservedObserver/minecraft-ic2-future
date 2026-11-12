@@ -1,0 +1,1 @@
+Manual loading uses native wide/slim, left/right and independent sleeve models

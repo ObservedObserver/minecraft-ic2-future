@@ -1,5 +1,13 @@
 # 开发、测试与构建
 
+## 制式卡宾枪 local6 生存维护
+
+`CarbineItem` 使用注册组件 `firearms:wear`，只在服务端有效射击扣耐久，不使用会销毁枪的原版 damage 机制；旧枪缺失组件时视为新枪。`WorkshopEntity` 用五个真实槽保存库存，组装／维修及补弹在服务端一次结算，不能让客户端动画改库存。快速装弹台通过 `WorldlyContainerWrapper` 暴露顶部 0、水平侧面 1、底部 4；输入与输出必须保留类型和方向限制，事务模拟不可提前扣货。
+
+`MagazineItem` 首颗等待完整 12 tick，按住连续装填、松开重计；`MagazineLoadingModel` 仅表现逐颗取弹压入，手臂仍走原生入口。制作资产在 `art/survival_assets.py`，经总生成器调用；八项普通配方维护发现进度。最终组枪在自有工作台，不保留旧普通枪械合成配方，弹匣配方不能再与铁桶重合。
+
+协议 3，客户端与服务端需一起升级。最终 JAR、实际配方／漏斗／菜单、保存重进和原有手感验证入口见 [local6](verification/carbine-local6/README.md)。新的保存验收必须先对照重启前结果，再运行会清空测试世界的 setup。
+
 ## 制式卡宾枪 local5 动作维护
 
 `CarbineMotion` 负责以秒为单位的表现弹簧，`CarbineReloadPose` 同源提供弹匣变换与手部接触点。动画不能改库存，服务端仍在 44／56 tick 结束时交换；30 tick 插匣、45 tick 机柄释放与 `ReloadTimeline` 对齐。原生手臂允许调整握点和前臂朝向，不改皮肤／网格比例。后坐产生的玩家俯仰不能再进入鼠标晃动输入。

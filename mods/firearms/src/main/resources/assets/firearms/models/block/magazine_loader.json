@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "firearms:block/magazine_loader_top",
+    "side": "firearms:block/magazine_loader_side",
+    "bottom": "firearms:block/magazine_loader_bottom"
+  }
+}

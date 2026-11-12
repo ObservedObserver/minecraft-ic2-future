@@ -1,0 +1,77 @@
+{
+  "infrastructure": {
+    "recipes": 15,
+    "book_recipes": 15,
+    "discovery_added": 15,
+    "excluded_types": {}
+  },
+  "ic2": {
+    "recipes": 812,
+    "book_recipes": 446,
+    "discovery_added": 125,
+    "excluded_types": {
+      "ic2:blast_furnace": 5,
+      "ic2:block_cutter": 17,
+      "ic2:canner_bottle": 41,
+      "ic2:canner_enrich": 4,
+      "ic2:centrifuge": 26,
+      "ic2:compressor": 63,
+      "ic2:extractor": 26,
+      "ic2:gradual": 3,
+      "ic2:jetpack_attachment": 1,
+      "ic2:macerator": 131,
+      "ic2:matter_fabricator": 2,
+      "ic2:metal_former_cutting": 5,
+      "ic2:metal_former_extruding": 10,
+      "ic2:metal_former_rolling": 14,
+      "ic2:ore_washer": 8,
+      "ic2:shaped": 9,
+      "ic2:shapeless": 1
+    }
+  },
+  "twilightforest": {
+    "recipes": 558,
+    "book_recipes": 477,
+    "discovery_added": 0,
+    "excluded_types": {
+      "jeed:effect_provider": 13,
+      "twilightforest:casket_repair_recipe": 1,
+      "twilightforest:drying": 36,
+      "twilightforest:emperors_cloth_recipe": 1,
+      "twilightforest:travellers_gear_modifier_shaped_recipe": 22,
+      "twilightforest:travellers_gear_modifier_shapeless_recipe": 4,
+      "twilightforest:travellers_vest_gloves_merge_recipe": 1,
+      "twilightforest:uncrafting": 3
+    }
+  },
+  "teacraft": {
+    "recipes": 13,
+    "book_recipes": 13,
+    "discovery_added": 13,
+    "excluded_types": {}
+  },
+  "packaging": {
+    "recipes": 4,
+    "book_recipes": 4,
+    "discovery_added": 4,
+    "excluded_types": {}
+  },
+  "firearms": {
+    "recipes": 8,
+    "book_recipes": 8,
+    "discovery_added": 0,
+    "excluded_types": {}
+  },
+  "logistics": {
+    "recipes": 8,
+    "book_recipes": 8,
+    "discovery_added": 8,
+    "excluded_types": {}
+  },
+  "music": {
+    "recipes": 1,
+    "book_recipes": 1,
+    "discovery_added": 0,
+    "excluded_types": {}
+  }
+}

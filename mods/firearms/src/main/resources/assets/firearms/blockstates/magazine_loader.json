@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "firearms:block/magazine_loader"
+    }
+  }
+}

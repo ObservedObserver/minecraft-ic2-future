@@ -1,0 +1,58 @@
+[
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1000
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1001
+  },
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1003
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1004
+  },
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1006
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1007
+  },
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1009
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1010
+  },
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1012
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1013
+  },
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1015
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1016
+  },
+  {
+    "id": "firearms:carbine_shot",
+    "tick": 1018
+  },
+  {
+    "id": "firearms:hit",
+    "tick": 1019
+  }
+]

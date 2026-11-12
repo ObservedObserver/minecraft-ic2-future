@@ -60,12 +60,13 @@ public final class GunService {
         return false;
     }
     public static boolean fire(ServerPlayer p, boolean aiming,int sequence) {
-        if(!ready(p)) return reject(p,sequence);
+        if(!ready(p)||CarbineItem.worn(p.getMainHandItem())) return reject(p,sequence);
         State s=state(p); // Tolerate one tick of packet scheduling jitter without advancing the cadence budget.
         if(s.gun!=null||p.tickCount+1<s.nextShot) return reject(p,sequence);
         s.nextShot=Math.max(p.tickCount,s.nextShot)+INTERVAL;
         ItemStack gun=p.getMainHandItem();int rounds=Firearms.rounds(gun);
         if(rounds==0) {PacketDistributor.sendToPlayer(p,new GunFeedback(3,0,sequence,0));return false;}
+        gun.set(Firearms.WEAR.get(),CarbineItem.wear(gun)+1);
         gun.set(Firearms.ROUNDS.get(),rounds-1);p.getInventory().setChanged();
         var level=p.level();var rng=p.getRandom();
         float spread=aiming?.15f:1.6f;

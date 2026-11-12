@@ -7,6 +7,18 @@
         "items": [
           {
             "items": [
+              "minecraft:copper_ingot"
+            ]
+          }
+        ]
+      }
+    },
+    "ingredient_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
               "minecraft:iron_ingot"
             ]
           }
@@ -25,6 +37,7 @@
   "requirements": [
     [
       "ingredient_0",
+      "ingredient_1",
       "has_recipe"
     ]
   ],

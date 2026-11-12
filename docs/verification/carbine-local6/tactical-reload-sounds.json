@@ -1,0 +1,18 @@
+[
+  {
+    "id": "firearms:carbine_reload",
+    "tick": 1174
+  },
+  {
+    "id": "firearms:mag_out",
+    "tick": 1179
+  },
+  {
+    "id": "firearms:carbine_reload",
+    "tick": 1191
+  },
+  {
+    "id": "firearms:mag_in",
+    "tick": 1203
+  }
+]

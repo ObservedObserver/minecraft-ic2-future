@@ -1,0 +1,1 @@
+Live reload, 60 FPS hip, 30 FPS ADS, sound count, recovery, left/slim and pause-input checks passed

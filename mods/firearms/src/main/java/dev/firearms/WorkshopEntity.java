@@ -1,0 +1,65 @@
+package dev.firearms;
+import net.minecraft.core.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.*;
+/** Five physical slots, one atomic completion; no virtual inventory or free ammunition. */
+public final class WorkshopEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+    public static final int OUTPUT=4, CYCLE=10;
+    public final boolean loader;
+    private NonNullList<ItemStack> items=NonNullList.withSize(5,ItemStack.EMPTY);
+    public int progress;
+    public WorkshopEntity(BlockPos p,BlockState s){super(Firearms.WORKSHOP_ENTITY.get(),p,s);loader=((WorkshopBlock)s.getBlock()).loader;}
+    @Override public int getContainerSize(){return 5;}
+    @Override protected NonNullList<ItemStack> getItems(){return items;}
+    @Override protected void setItems(NonNullList<ItemStack> v){items=v;}
+    @Override protected Component getDefaultName(){return Component.translatable(loader?"block.firearms.magazine_loader":"block.firearms.gunsmith_bench");}
+    @Override protected AbstractContainerMenu createMenu(int id,Inventory inv){return new WorkshopMenu(id,inv,getBlockPos(),loader,this);}
+    @Override public boolean canPlaceItem(int slot,ItemStack s){return accepts(loader,slot,s);}
+    public static boolean accepts(boolean loader,int slot,ItemStack s){
+        if(loader)return slot==0?s.is(Firearms.AMMO.get()):slot==1&&s.is(Firearms.MAGAZINE.get());
+        return switch(slot){case 0->s.is(Firearms.RECEIVER.get())||s.is(Firearms.CARBINE.get());case 1->s.is(Firearms.BARREL.get())||s.is(Firearms.REPAIR_KIT.get());case 2->s.is(Firearms.FURNITURE.get());case 3->s.is(Items.FLINT);default->false;};
+    }
+    @Override public int[] getSlotsForFace(Direction d){return !loader?new int[0]:d==Direction.DOWN?new int[]{OUTPUT}:d==Direction.UP?new int[]{0}:d==null?new int[]{0,1,OUTPUT}:new int[]{1};}
+    @Override public boolean canPlaceItemThroughFace(int i,ItemStack s,Direction d){return loader&&i!=OUTPUT&&accepts(true,i,s);}
+    @Override public boolean canTakeItemThroughFace(int i,ItemStack s,Direction d){return loader&&i==OUTPUT;}
+    public boolean canLoad(boolean partial){
+        var mag=getItem(1);if(!loader||!getItem(OUTPUT).isEmpty()||!mag.is(Firearms.MAGAZINE.get()))return false;
+        int missing=30-Firearms.rounds(mag);
+        return missing==0||getItem(0).is(Firearms.AMMO.get())&&getItem(0).getCount()>=(partial?1:missing);
+    }
+    public boolean load(boolean partial){
+        if(!canLoad(partial))return false;
+        var mag=getItem(1).copyWithCount(1);int n=Math.min(30-Firearms.rounds(mag),getItem(0).getCount());
+        mag.set(Firearms.ROUNDS.get(),Firearms.rounds(mag)+n);
+        getItem(0).shrink(n);getItem(1).shrink(1);items.set(OUTPUT,mag);progress=0;setChanged();return true;
+    }
+    public void tick(){
+        if(level==null||level.isClientSide()||!loader)return;
+        if(!canLoad(false)){if(progress!=0){progress=0;setChanged();}return;}
+        if(++progress>=CYCLE)load(false);else setChanged();
+    }
+    public boolean work(){
+        if(loader)return load(true);
+        if(!getItem(OUTPUT).isEmpty())return false;
+        ItemStack result;
+        if(getItem(0).is(Firearms.CARBINE.get())&&getItem(1).is(Firearms.REPAIR_KIT.get())&&getItem(2).isEmpty()&&getItem(3).isEmpty()&&CarbineItem.wear(getItem(0))>0){
+            result=getItem(0).copyWithCount(1);result.set(Firearms.WEAR.get(),Math.max(0,CarbineItem.wear(result)-CarbineItem.REPAIR));
+        }else if(getItem(0).is(Firearms.RECEIVER.get())&&getItem(1).is(Firearms.BARREL.get())&&getItem(2).is(Firearms.FURNITURE.get())&&getItem(3).is(Items.FLINT)){
+            result=new ItemStack(Firearms.CARBINE.get());getItem(2).shrink(1);getItem(3).shrink(1);
+        }else return false;
+        getItem(0).shrink(1);getItem(1).shrink(1);items.set(OUTPUT,result);setChanged();return true;
+    }
+    @Override protected void saveAdditional(ValueOutput o){super.saveAdditional(o);ContainerHelper.saveAllItems(o,items);o.putInt("Progress",progress);}
+    @Override protected void loadAdditional(ValueInput i){super.loadAdditional(i);items=NonNullList.withSize(5,ItemStack.EMPTY);ContainerHelper.loadAllItems(i,items);progress=Math.clamp(i.getIntOr("Progress",0),0,CYCLE-1);}
+    @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){
+        if(level!=null&&!level.isClientSide()){for(var s:items)if(!s.isEmpty())Block.popResource(level,pos,s.copy());items.clear();}
+        super.preRemoveSideEffects(pos,state);
+    }
+}

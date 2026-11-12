@@ -26,9 +26,11 @@ public final class CarbineClient {
     private static long lastFrame,shotTime;
     private static final LinkedHashMap<Integer,Integer> pending=new LinkedHashMap<>();
     private static CarbineModel model;
+    private static MagazineLoadingModel loadingModel;
     private static final CarbineMotion motion=new CarbineMotion();
     private static float movement,walkPhase;
     public CarbineClient(IEventBus bus) {
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.WORKSHOP_MENU.get(),WorkshopScreen::new));
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
             var mc=Minecraft.getInstance();if(mc.player==null||mc.gui.screen()!=null||mc.gui.hud.isHidden())return;
@@ -41,6 +43,8 @@ public final class CarbineClient {
             int count=gun&&localRounds>=0?localRounds:Firearms.rounds(stack);
             String text=gun?String.format("%02d / 30   [R] 换弹",count):"弹匣  "+count+" / 30   按住右键装填";
             g.text(mc.font,text,g.guiWidth()-mc.font.width(text)-18,g.guiHeight()-48,0xffded6c6);
+            if(gun&&reloadStart<0)g.text(mc.font,CarbineItem.worn(stack)?"需要维修":"耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE,g.guiWidth()-160,g.guiHeight()-61,CarbineItem.worn(stack)?0xffed8d72:0xffb9c4bb);
+            else if(!gun)g.text(mc.font,"按住右键逐发装弹 · 0.6秒 / 发",g.guiWidth()-190,g.guiHeight()-61,0xffb9c4bb);
             if(gun&&reloadStart>=0) {
                 float t=clock-reloadStart;
                 int left=x-35;g.fill(left,g.guiHeight()-61,left+70,g.guiHeight()-59,0x66343434);
@@ -51,6 +55,12 @@ public final class CarbineClient {
                 for(int i=4;i<8;i++){g.fill(x+i,y+i,x+i+1,y+i+1,c);g.fill(x-i,y+i,x-i+1,y+i+1,c);g.fill(x+i,y-i,x+i+1,y-i+1,c);g.fill(x-i,y-i,x-i+1,y-i+1,c);}
             }
         }));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e)->{
+            var stack=e.getItemStack();
+            if(stack.is(Firearms.CARBINE.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE+(CarbineItem.worn(stack)?" · 需要维修":"")));
+            if(stack.is(Firearms.MAGAZINE.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("预装弹药 "+Firearms.rounds(stack)+" / 30 · 主手按住右键逐发补弹"));
+            if(stack.is(Firearms.REPAIR_KIT.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("在枪械工作台恢复 500 耐久，保留枪内弹药"));
+        });
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered e)-> {
             var p=Minecraft.getInstance().player;
             if(p!=null&&p.getMainHandItem().is(Firearms.CARBINE.get())&&(e.isAttack()||e.isUseItem())) {e.setCanceled(true);e.setSwingHand(false);}
@@ -87,6 +97,7 @@ public final class CarbineClient {
     }
     private static void render(RenderHandEvent e) {
         var mc=Minecraft.getInstance();var p=mc.player;
+        if(p!=null&&p.getMainHandItem().is(Firearms.MAGAZINE.get())) {renderMagazine(e);return;}
         if(p==null||!p.getMainHandItem().is(Firearms.CARBINE.get()))return;
         e.setCanceled(true);if(e.getHand()==InteractionHand.OFF_HAND)return;
         animate();if(model==null)model=new CarbineModel();
@@ -111,6 +122,17 @@ public final class CarbineClient {
         CarbineArms.render(e,frame,side);
         pose.popPose();
     }
+    private static void renderMagazine(RenderHandEvent e) {
+        e.setCanceled(true);if(e.getHand()==InteractionHand.OFF_HAND)return;
+        var p=Minecraft.getInstance().player;
+        boolean loading=p.isUsingItem()&&p.getUsedItemHand()==InteractionHand.MAIN_HAND;
+        float phase=loading?(p.getTicksUsingItem()+e.getPartialTick())%MagazineItem.LOAD_TICKS:0;
+        float side=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
+        if(loadingModel==null)loadingModel=new MagazineLoadingModel();
+        var pose=e.getPoseStack();pose.pushPose();pose.translate(.12f*side,-.22f,-.62f);pose.rotateDegrees(Axis.YP,-12*side);pose.scale(.75f*side,.75f,.75f);
+        e.getSubmitNodeCollector().submitModel(loadingModel,new MagazineLoadingModel.Frame(phase,loading),pose,Firearms.id("textures/item/carbine.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
+        CarbineArms.renderLoading(e,phase,loading,side);pose.popPose();
+    }
     public static void tick() {
         clock++;var mc=Minecraft.getInstance();var p=mc.player;
         boolean valid=p!=null&&mc.level!=null&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&mc.gui.screen()==null&&mc.isWindowActive()&&p.getMainHandItem().is(Firearms.CARBINE.get());
@@ -133,6 +155,7 @@ public final class CarbineClient {
         }
         if(RELOAD.consumeClick()&&reloadStart<0){reloadRequestUntil=clock+60;ClientPacketDistributor.sendToServer(new GunInput(1,wantsAim));return;}
         if(triggerArmed&&mc.options.keyAttack.isDown()&&clock>=nextShot&&reloadStart<0&&clock>=reloadRequestUntil) {
+            if(CarbineItem.worn(p.getMainHandItem())){triggerArmed=false;mc.gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.literal("卡宾枪需要维修"),true);return;}
             nextShot=clock+GunService.INTERVAL;
             if(localRounds==0){sound(Firearms.EMPTY.get(),.5f,1);triggerArmed=false;return;}
             int id=++sequence;pending.put(id,clock);localRounds=Math.max(0,localRounds-1);

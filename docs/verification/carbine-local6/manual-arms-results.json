@@ -1,0 +1,82 @@
+[
+  {
+    "skin": "test_wide",
+    "hand": "right",
+    "arms": {
+      "LEFT": {
+        "width": 4.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": false,
+        "model": "WIDE"
+      },
+      "RIGHT": {
+        "width": 4.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": true,
+        "model": "WIDE"
+      }
+    }
+  },
+  {
+    "skin": "test_wide",
+    "hand": "left",
+    "arms": {
+      "RIGHT": {
+        "width": 4.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": false,
+        "model": "WIDE"
+      },
+      "LEFT": {
+        "width": 4.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": true,
+        "model": "WIDE"
+      }
+    }
+  },
+  {
+    "skin": "test_slim",
+    "hand": "right",
+    "arms": {
+      "LEFT": {
+        "width": 3.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": false,
+        "model": "SLIM"
+      },
+      "RIGHT": {
+        "width": 3.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": true,
+        "model": "SLIM"
+      }
+    }
+  },
+  {
+    "skin": "test_slim",
+    "hand": "left",
+    "arms": {
+      "RIGHT": {
+        "width": 3.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": false,
+        "model": "SLIM"
+      },
+      "LEFT": {
+        "width": 3.0,
+        "canceled": false,
+        "skin": "carbine_probe:textures/test_skin.png",
+        "sleeve": true,
+        "model": "SLIM"
+      }
+    }
+  }
+]

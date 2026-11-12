@@ -18,24 +18,35 @@ import net.neoforged.neoforge.registries.*;
 @Mod(Firearms.ID)
 public final class Firearms {
     public static final String ID = "firearms";
+    public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(ID);
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,ID);
+    public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ROUNDS = COMPONENTS.register("rounds", () -> DataComponentType.<Integer>builder().persistent(Codec.intRange(0,30)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> INSERTED = COMPONENTS.register("inserted", () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
-    public static final DeferredItem<Item> CARBINE = ITEMS.registerItem("service_carbine", p -> new Item(p.stacksTo(1)));
+    public static final DeferredItem<Item> CARBINE = ITEMS.registerItem("service_carbine", p -> new CarbineItem(p));
     public static final DeferredItem<Item> AMMO = ITEMS.registerSimpleItem("rifle_round");
     public static final DeferredItem<MagazineItem> MAGAZINE = ITEMS.registerItem("carbine_magazine", p -> new MagazineItem(p.stacksTo(1)));
+    public static final DeferredHolder<DataComponentType<?>,DataComponentType<Integer>> WEAR=COMPONENTS.register("wear",()->DataComponentType.<Integer>builder().persistent(Codec.intRange(0,CarbineItem.LIFE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+    public static final DeferredItem<Item> RECEIVER=ITEMS.registerSimpleItem("receiver"), BARREL=ITEMS.registerSimpleItem("barrel_assembly"), FURNITURE=ITEMS.registerSimpleItem("furniture"), REPAIR_KIT=ITEMS.registerSimpleItem("repair_kit");
+    public static final DeferredBlock<WorkshopBlock> BENCH=BLOCKS.registerBlock("gunsmith_bench",p->new WorkshopBlock(p,false),()->net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3f).sound(net.minecraft.world.level.block.SoundType.METAL));
+    public static final DeferredBlock<WorkshopBlock> LOADER=BLOCKS.registerBlock("magazine_loader",p->new WorkshopBlock(p,true),()->net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3f).sound(net.minecraft.world.level.block.SoundType.METAL));
+    public static final DeferredItem<BlockItem> BENCH_ITEM=ITEMS.registerSimpleBlockItem(BENCH),LOADER_ITEM=ITEMS.registerSimpleBlockItem(LOADER);
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,net.minecraft.world.level.block.entity.BlockEntityType<WorkshopEntity>> WORKSHOP_ENTITY=ENTITIES.register("workshop",()->new net.minecraft.world.level.block.entity.BlockEntityType<>(WorkshopEntity::new,BENCH.get(),LOADER.get()));
+    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<WorkshopMenu>> WORKSHOP_MENU=MENUS.register("workshop",()->net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(WorkshopMenu::new));
     public static final DeferredHolder<SoundEvent,SoundEvent> SHOT = sound("carbine_shot"), RELOAD = sound("carbine_reload"), EMPTY = sound("carbine_empty"), LOAD = sound("magazine_load"), HIT = sound("hit"), HEAD = sound("headshot"), DISTANT = sound("carbine_distant"), MAG_OUT = sound("mag_out"), MAG_IN = sound("mag_in"), BOLT = sound("bolt");
     private static DeferredHolder<SoundEvent,SoundEvent> sound(String s) { return SOUNDS.register(s, () -> SoundEvent.createVariableRangeEvent(id(s))); }
     public static Identifier id(String s) { return Identifier.fromNamespaceAndPath(ID,s); }
     public static int rounds(ItemStack s) { return Math.clamp(s.getOrDefault(ROUNDS.get(),0),0,30); }
     public static ItemStack magazine(int n) { ItemStack s = new ItemStack(MAGAZINE.get()); s.set(ROUNDS.get(),Math.clamp(n,0,30)); return s; }
     public Firearms(IEventBus bus) {
-        COMPONENTS.register(bus); ITEMS.register(bus); SOUNDS.register(bus);
-        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.firearms")).icon(() -> new ItemStack(CARBINE.get())).displayItems((p,out) -> { out.accept(CARBINE.get()); out.accept(MAGAZINE.get()); out.accept(magazine(30)); out.accept(AMMO.get()); }).build()); TABS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2").playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle));
+        COMPONENTS.register(bus); BLOCKS.register(bus); ITEMS.register(bus); SOUNDS.register(bus); ENTITIES.register(bus); MENUS.register(bus);
+        bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,WORKSHOP_ENTITY.get(),(station,side)->new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(station,side)));
+        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.firearms")).icon(() -> new ItemStack(CARBINE.get())).displayItems((p,out) -> { out.accept(CARBINE.get()); out.accept(MAGAZINE.get()); out.accept(magazine(30)); out.accept(AMMO.get());out.accept(RECEIVER.get());out.accept(BARREL.get());out.accept(FURNITURE.get());out.accept(REPAIR_KIT.get());out.accept(BENCH_ITEM.get());out.accept(LOADER_ITEM.get()); }).build()); TABS.register(bus);
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("3").playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) GunService.tick(p); });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> GunService.clear(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> GunService.clear(e.getEntity().getUUID()));
