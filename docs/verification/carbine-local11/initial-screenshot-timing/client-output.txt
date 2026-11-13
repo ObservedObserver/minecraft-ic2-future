@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/carbine-local11/verify_camera.py", line 100, in <module>
+    results['shader']={'state':value,'pixels':shot('shader-aim')};client.command('shader 0',60);time.sleep(4);client.command('hold aim 0')
+                                              ~~~~^^^^^^^^^^^^^^
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/carbine-local11/verify_camera.py", line 25, in shot
+    im=Image.open(p).convert('RGB');x,y=im.width//2,im.height//2
+       ~~~~~~~~~~^^^
+  File "/Users/observedobserver/.local/share/uv/python/cpython-3.14.2-macos-aarch64-none/lib/python3.14/site-packages/PIL/Image.py", line 3715, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file '/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/carbine-local11/after/screenshots/shader-aim.png'

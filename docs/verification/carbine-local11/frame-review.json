@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "aim-30fps": {
+      "frames": 67,
+      "median_interval_ms": 33.70972900000004,
+      "blend_monotonic": true,
+      "finite_coordinates": true,
+      "final_blend": 1.0,
+      "camera_distance": 2.3010649615090557,
+      "player_clear_of_reticle": true
+    },
+    "release-30fps": {
+      "frames": 46,
+      "median_interval_ms": 33.280000000000086,
+      "blend_monotonic": true,
+      "finite_coordinates": true,
+      "final_blend": 0.0
+    },
+    "aim-60fps": {
+      "frames": 133,
+      "median_interval_ms": 16.631937000000022,
+      "blend_monotonic": true,
+      "finite_coordinates": true,
+      "final_blend": 1.0,
+      "camera_distance": 2.3010649615090557,
+      "player_clear_of_reticle": true
+    },
+    "release-60fps": {
+      "frames": 91,
+      "median_interval_ms": 16.79479200000003,
+      "blend_monotonic": true,
+      "finite_coordinates": true,
+      "final_blend": 0.0
+    }
+  },
+  "camera_sees_target_but_eye_blocked": true,
+  "all_seven_collision_scenes_outside_solid": true
+}

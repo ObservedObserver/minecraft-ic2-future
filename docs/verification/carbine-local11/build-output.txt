@@ -1,0 +1,40 @@
+[firearms] build gameTestJar runtimeManifest
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+
+> Task :compileGameTestJava
+/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/src/gameTest/java/dev/firearms/test/CarbineTests.java:52: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var p=h.makeMockServerPlayerInLevel();p.setGameMode(GameType.SURVIVAL);p.setPos(h.absoluteVec(new Vec3(2,2,2)));p.setYRot(0);p.setXRot(0);p.setOnGround(true);
+               ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :processGameTestResources UP-TO-DATE
+> Task :gameTestClasses
+> Task :gameTestJarJar NO-SOURCE
+> Task :gameTestJar
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+> Task :runtimeManifest
+
+[Incubating] Problems report is available at: file:///Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4s
+8 actionable tasks: 5 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

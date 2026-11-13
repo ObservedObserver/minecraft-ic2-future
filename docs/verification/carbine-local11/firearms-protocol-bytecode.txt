@@ -1,0 +1,688 @@
+Compiled from "Firearms.java"
+public final class dev.firearms.Firearms {
+  public static final java.lang.String ID;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister$Blocks BLOCKS;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> ENTITIES;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister$Items ITEMS;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.core.component.DataComponentType<?>> COMPONENTS;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.particles.ParticleType<?>, net.minecraft.core.particles.SimpleParticleType> IMPACT;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.particles.ParticleType<?>, net.minecraft.core.particles.SimpleParticleType> CASING;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.particles.ParticleType<?>, net.minecraft.core.particles.SimpleParticleType> TRACER;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<java.lang.Integer>> ROUNDS;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<java.lang.Boolean>> INSERTED;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> CARBINE;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> AMMO;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> CASE;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> PROJECTILE;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> POWDER;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<dev.firearms.MagazineItem> MAGAZINE;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<java.lang.Integer>> WEAR;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> RECEIVER;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> BARREL;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> FURNITURE;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> REPAIR_KIT;
+
+  public static final net.neoforged.neoforge.registries.DeferredBlock<dev.firearms.WorkshopBlock> BENCH;
+
+  public static final net.neoforged.neoforge.registries.DeferredBlock<dev.firearms.WorkshopBlock> LOADER;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> BENCH_ITEM;
+
+  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> LOADER_ITEM;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<dev.firearms.WorkshopEntity>> WORKSHOP_ENTITY;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<dev.firearms.WorkshopMenu>> WORKSHOP_MENU;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> SHOT;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> RELOAD;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> EMPTY;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> LOAD;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> HIT;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> HEAD;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> DISTANT;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> MAG_OUT;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> MAG_IN;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> BOLT;
+
+  private static net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> sound(java.lang.String);
+    Code:
+         0: getstatic     #1                  // Field SOUNDS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+         3: aload_0
+         4: aload_0
+         5: invokedynamic #7,  0              // InvokeDynamic #0:get:(Ljava/lang/String;)Ljava/util/function/Supplier;
+        10: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+        13: areturn
+
+  public static net.minecraft.resources.Identifier id(java.lang.String);
+    Code:
+         0: ldc           #17                 // String firearms
+         2: aload_0
+         3: invokestatic  #19                 // Method net/minecraft/resources/Identifier.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         6: areturn
+
+  public static int rounds(net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_0
+         1: getstatic     #25                 // Field ROUNDS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+         4: invokevirtual #29                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+         7: checkcast     #34                 // class net/minecraft/core/component/DataComponentType
+        10: iconst_0
+        11: invokestatic  #36                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        14: invokevirtual #42                 // Method net/minecraft/world/item/ItemStack.getOrDefault:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+        17: checkcast     #37                 // class java/lang/Integer
+        20: invokevirtual #48                 // Method java/lang/Integer.intValue:()I
+        23: i2l
+        24: iconst_0
+        25: bipush        30
+        27: invokestatic  #52                 // Method java/lang/Math.clamp:(JII)I
+        30: ireturn
+
+  public static net.minecraft.world.item.ItemStack magazine(int);
+    Code:
+         0: new           #43                 // class net/minecraft/world/item/ItemStack
+         3: dup
+         4: getstatic     #58                 // Field MAGAZINE:Lnet/neoforged/neoforge/registries/DeferredItem;
+         7: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        10: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        13: invokespecial #67                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+        16: astore_1
+        17: aload_1
+        18: getstatic     #25                 // Field ROUNDS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+        21: invokevirtual #29                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+        24: checkcast     #34                 // class net/minecraft/core/component/DataComponentType
+        27: iload_0
+        28: i2l
+        29: iconst_0
+        30: bipush        30
+        32: invokestatic  #52                 // Method java/lang/Math.clamp:(JII)I
+        35: invokestatic  #36                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        38: invokevirtual #71                 // Method net/minecraft/world/item/ItemStack.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+        41: pop
+        42: aload_1
+        43: areturn
+
+  public dev.firearms.Firearms(net.neoforged.bus.api.IEventBus);
+    Code:
+         0: aload_0
+         1: invokespecial #74                 // Method java/lang/Object."<init>":()V
+         4: getstatic     #79                 // Field PARTICLES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+         7: aload_1
+         8: invokevirtual #82                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        11: getstatic     #85                 // Field COMPONENTS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        14: aload_1
+        15: invokevirtual #82                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        18: getstatic     #88                 // Field BLOCKS:Lnet/neoforged/neoforge/registries/DeferredRegister$Blocks;
+        21: aload_1
+        22: invokevirtual #92                 // Method net/neoforged/neoforge/registries/DeferredRegister$Blocks.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        25: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+        28: aload_1
+        29: invokevirtual #99                 // Method net/neoforged/neoforge/registries/DeferredRegister$Items.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        32: getstatic     #1                  // Field SOUNDS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        35: aload_1
+        36: invokevirtual #82                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        39: getstatic     #102                // Field ENTITIES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        42: aload_1
+        43: invokevirtual #82                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        46: getstatic     #105                // Field MENUS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        49: aload_1
+        50: invokevirtual #82                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        53: aload_1
+        54: invokedynamic #108,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+        59: invokeinterface #112,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+        64: getstatic     #118                // Field TABS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        67: ldc           #121                // String main
+        69: invokedynamic #123,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+        74: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+        77: pop
+        78: getstatic     #118                // Field TABS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        81: aload_1
+        82: invokevirtual #82                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+        85: aload_1
+        86: invokedynamic #126,  0            // InvokeDynamic #3:accept:()Ljava/util/function/Consumer;
+        91: invokeinterface #112,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+        96: getstatic     #127                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+        99: invokedynamic #133,  0            // InvokeDynamic #4:accept:()Ljava/util/function/Consumer;
+       104: invokeinterface #112,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+       109: getstatic     #127                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+       112: invokedynamic #134,  0            // InvokeDynamic #5:accept:()Ljava/util/function/Consumer;
+       117: invokeinterface #112,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+       122: getstatic     #127                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+       125: invokedynamic #135,  0            // InvokeDynamic #6:accept:()Ljava/util/function/Consumer;
+       130: invokeinterface #112,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+       135: return
+
+  private static void lambda$new$8(net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerLoggedOutEvent);
+    Code:
+         0: aload_0
+         1: invokevirtual #136                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerLoggedOutEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+         4: astore_2
+         5: aload_2
+         6: instanceof    #142                // class net/minecraft/server/level/ServerPlayer
+         9: ifeq          21
+        12: aload_2
+        13: checkcast     #142                // class net/minecraft/server/level/ServerPlayer
+        16: astore_1
+        17: aload_1
+        18: invokestatic  #144                // Method dev/firearms/GunService.clear:(Lnet/minecraft/server/level/ServerPlayer;)V
+        21: return
+
+  private static void lambda$new$7(net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerRespawnEvent);
+    Code:
+         0: aload_0
+         1: invokevirtual #150                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerRespawnEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+         4: astore_2
+         5: aload_2
+         6: instanceof    #142                // class net/minecraft/server/level/ServerPlayer
+         9: ifeq          21
+        12: aload_2
+        13: checkcast     #142                // class net/minecraft/server/level/ServerPlayer
+        16: astore_1
+        17: aload_1
+        18: invokestatic  #144                // Method dev/firearms/GunService.clear:(Lnet/minecraft/server/level/ServerPlayer;)V
+        21: return
+
+  private static void lambda$new$6(net.neoforged.neoforge.event.tick.PlayerTickEvent$Post);
+    Code:
+         0: aload_0
+         1: invokevirtual #153                // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+         4: astore_2
+         5: aload_2
+         6: instanceof    #142                // class net/minecraft/server/level/ServerPlayer
+         9: ifeq          21
+        12: aload_2
+        13: checkcast     #142                // class net/minecraft/server/level/ServerPlayer
+        16: astore_1
+        17: aload_1
+        18: invokestatic  #156                // Method dev/firearms/GunService.tick:(Lnet/minecraft/server/level/ServerPlayer;)V
+        21: return
+
+  private static void lambda$new$5(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent);
+    Code:
+         0: aload_0
+         1: ldc           #159                // String 7
+         3: invokevirtual #161                // Method net/neoforged/neoforge/network/event/RegisterPayloadHandlersEvent.registrar:(Ljava/lang/String;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+         6: getstatic     #167                // Field dev/firearms/GunInput.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+         9: getstatic     #173                // Field dev/firearms/GunInput.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        12: invokedynamic #177,  0            // InvokeDynamic #7:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+        17: invokevirtual #181                // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToServer:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+        20: getstatic     #187                // Field dev/firearms/ShoulderInput.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+        23: getstatic     #190                // Field dev/firearms/ShoulderInput.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        26: invokedynamic #191,  0            // InvokeDynamic #8:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+        31: invokevirtual #181                // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToServer:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+        34: getstatic     #192                // Field dev/firearms/GunFeedback.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+        37: getstatic     #195                // Field dev/firearms/GunFeedback.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        40: invokedynamic #196,  0            // InvokeDynamic #9:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+        45: invokevirtual #197                // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToClient:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+        48: getstatic     #200                // Field dev/firearms/ShotVisual.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+        51: getstatic     #203                // Field dev/firearms/ShotVisual.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        54: invokedynamic #204,  0            // InvokeDynamic #10:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+        59: invokevirtual #197                // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToClient:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+        62: getstatic     #205                // Field dev/firearms/AimPose.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+        65: getstatic     #208                // Field dev/firearms/AimPose.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        68: invokedynamic #209,  0            // InvokeDynamic #11:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+        73: invokevirtual #197                // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToClient:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+        76: pop
+        77: return
+
+  private static net.minecraft.world.item.CreativeModeTab lambda$new$2();
+    Code:
+         0: invokestatic  #210                // Method net/minecraft/world/item/CreativeModeTab.builder:()Lnet/minecraft/world/item/CreativeModeTab$Builder;
+         3: ldc           #216                // String itemGroup.firearms
+         5: invokestatic  #218                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         8: invokevirtual #224                // Method net/minecraft/world/item/CreativeModeTab$Builder.title:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
+        11: invokedynamic #230,  0            // InvokeDynamic #12:get:()Ljava/util/function/Supplier;
+        16: invokevirtual #231                // Method net/minecraft/world/item/CreativeModeTab$Builder.icon:(Ljava/util/function/Supplier;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
+        19: invokedynamic #235,  0            // InvokeDynamic #13:accept:()Lnet/minecraft/world/item/CreativeModeTab$DisplayItemsGenerator;
+        24: invokevirtual #238                // Method net/minecraft/world/item/CreativeModeTab$Builder.displayItems:(Lnet/minecraft/world/item/CreativeModeTab$DisplayItemsGenerator;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
+        27: invokevirtual #242                // Method net/minecraft/world/item/CreativeModeTab$Builder.build:()Lnet/minecraft/world/item/CreativeModeTab;
+        30: areturn
+
+  private static void lambda$new$4(net.minecraft.world.item.CreativeModeTab$ItemDisplayParameters, net.minecraft.world.item.CreativeModeTab$Output);
+    Code:
+         0: aload_1
+         1: getstatic     #246                // Field CARBINE:Lnet/neoforged/neoforge/registries/DeferredItem;
+         4: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+         7: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        10: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+        15: aload_1
+        16: getstatic     #58                 // Field MAGAZINE:Lnet/neoforged/neoforge/registries/DeferredItem;
+        19: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        22: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        25: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+        30: aload_1
+        31: bipush        30
+        33: invokestatic  #253                // Method magazine:(I)Lnet/minecraft/world/item/ItemStack;
+        36: invokeinterface #257,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/item/ItemStack;)V
+        41: aload_1
+        42: getstatic     #260                // Field AMMO:Lnet/neoforged/neoforge/registries/DeferredItem;
+        45: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        48: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        51: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+        56: aload_1
+        57: getstatic     #263                // Field CASE:Lnet/neoforged/neoforge/registries/DeferredItem;
+        60: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        63: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        66: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+        71: aload_1
+        72: getstatic     #266                // Field PROJECTILE:Lnet/neoforged/neoforge/registries/DeferredItem;
+        75: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        78: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        81: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+        86: aload_1
+        87: getstatic     #269                // Field POWDER:Lnet/neoforged/neoforge/registries/DeferredItem;
+        90: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        93: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        96: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       101: aload_1
+       102: getstatic     #272                // Field RECEIVER:Lnet/neoforged/neoforge/registries/DeferredItem;
+       105: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+       108: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+       111: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       116: aload_1
+       117: getstatic     #275                // Field BARREL:Lnet/neoforged/neoforge/registries/DeferredItem;
+       120: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+       123: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+       126: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       131: aload_1
+       132: getstatic     #278                // Field FURNITURE:Lnet/neoforged/neoforge/registries/DeferredItem;
+       135: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+       138: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+       141: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       146: aload_1
+       147: getstatic     #281                // Field REPAIR_KIT:Lnet/neoforged/neoforge/registries/DeferredItem;
+       150: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+       153: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+       156: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       161: aload_1
+       162: getstatic     #284                // Field BENCH_ITEM:Lnet/neoforged/neoforge/registries/DeferredItem;
+       165: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+       168: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+       171: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       176: aload_1
+       177: getstatic     #287                // Field LOADER_ITEM:Lnet/neoforged/neoforge/registries/DeferredItem;
+       180: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+       183: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+       186: invokeinterface #249,  2          // InterfaceMethod net/minecraft/world/item/CreativeModeTab$Output.accept:(Lnet/minecraft/world/level/ItemLike;)V
+       191: return
+
+  private static net.minecraft.world.item.ItemStack lambda$new$3();
+    Code:
+         0: new           #43                 // class net/minecraft/world/item/ItemStack
+         3: dup
+         4: getstatic     #246                // Field CARBINE:Lnet/neoforged/neoforge/registries/DeferredItem;
+         7: invokevirtual #62                 // Method net/neoforged/neoforge/registries/DeferredItem.get:()Ljava/lang/Object;
+        10: checkcast     #65                 // class net/minecraft/world/level/ItemLike
+        13: invokespecial #67                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+        16: areturn
+
+  private static void lambda$new$0(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent);
+    Code:
+         0: aload_0
+         1: getstatic     #290                // Field net/neoforged/neoforge/capabilities/Capabilities$Item.BLOCK:Lnet/neoforged/neoforge/capabilities/BlockCapability;
+         4: getstatic     #296                // Field WORKSHOP_ENTITY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+         7: invokevirtual #29                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+        10: checkcast     #299                // class net/minecraft/world/level/block/entity/BlockEntityType
+        13: invokedynamic #301,  0            // InvokeDynamic #14:getCapability:()Lnet/neoforged/neoforge/capabilities/ICapabilityProvider;
+        18: invokevirtual #305                // Method net/neoforged/neoforge/capabilities/RegisterCapabilitiesEvent.registerBlockEntity:(Lnet/neoforged/neoforge/capabilities/BlockCapability;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/neoforged/neoforge/capabilities/ICapabilityProvider;)V
+        21: return
+
+  private static net.neoforged.neoforge.transfer.ResourceHandler lambda$new$1(dev.firearms.WorkshopEntity, net.minecraft.core.Direction);
+    Code:
+         0: new           #311                // class net/neoforged/neoforge/transfer/item/WorldlyContainerWrapper
+         3: dup
+         4: aload_0
+         5: aload_1
+         6: invokespecial #313                // Method net/neoforged/neoforge/transfer/item/WorldlyContainerWrapper."<init>":(Lnet/minecraft/world/WorldlyContainer;Lnet/minecraft/core/Direction;)V
+         9: areturn
+
+  private static net.minecraft.sounds.SoundEvent lambda$sound$0(java.lang.String);
+    Code:
+         0: aload_0
+         1: invokestatic  #316                // Method id:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         4: invokestatic  #320                // Method net/minecraft/sounds/SoundEvent.createVariableRangeEvent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/sounds/SoundEvent;
+         7: areturn
+
+  private static net.minecraft.world.inventory.MenuType lambda$static$13();
+    Code:
+         0: invokedynamic #326,  0            // InvokeDynamic #15:create:()Lnet/neoforged/neoforge/network/IContainerFactory;
+         5: invokestatic  #330                // InterfaceMethod net/neoforged/neoforge/common/extensions/IMenuTypeExtension.create:(Lnet/neoforged/neoforge/network/IContainerFactory;)Lnet/minecraft/world/inventory/MenuType;
+         8: areturn
+
+  private static net.minecraft.world.level.block.entity.BlockEntityType lambda$static$12();
+    Code:
+         0: new           #299                // class net/minecraft/world/level/block/entity/BlockEntityType
+         3: dup
+         4: invokedynamic #335,  0            // InvokeDynamic #16:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+         9: iconst_2
+        10: anewarray     #338                // class net/minecraft/world/level/block/Block
+        13: dup
+        14: iconst_0
+        15: getstatic     #340                // Field BENCH:Lnet/neoforged/neoforge/registries/DeferredBlock;
+        18: invokevirtual #344                // Method net/neoforged/neoforge/registries/DeferredBlock.get:()Ljava/lang/Object;
+        21: checkcast     #338                // class net/minecraft/world/level/block/Block
+        24: aastore
+        25: dup
+        26: iconst_1
+        27: getstatic     #347                // Field LOADER:Lnet/neoforged/neoforge/registries/DeferredBlock;
+        30: invokevirtual #344                // Method net/neoforged/neoforge/registries/DeferredBlock.get:()Ljava/lang/Object;
+        33: checkcast     #338                // class net/minecraft/world/level/block/Block
+        36: aastore
+        37: invokespecial #350                // Method net/minecraft/world/level/block/entity/BlockEntityType."<init>":(Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lnet/minecraft/world/level/block/Block;)V
+        40: areturn
+
+  private static net.minecraft.world.level.block.state.BlockBehaviour$Properties lambda$static$11();
+    Code:
+         0: invokestatic  #353                // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.of:()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+         3: ldc_w         #359                // float 3.0f
+         6: invokevirtual #360                // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.strength:(F)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+         9: getstatic     #364                // Field net/minecraft/world/level/block/SoundType.METAL:Lnet/minecraft/world/level/block/SoundType;
+        12: invokevirtual #370                // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.sound:(Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+        15: areturn
+
+  private static dev.firearms.WorkshopBlock lambda$static$10(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+    Code:
+         0: new           #374                // class dev/firearms/WorkshopBlock
+         3: dup
+         4: aload_0
+         5: iconst_1
+         6: invokespecial #376                // Method dev/firearms/WorkshopBlock."<init>":(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;Z)V
+         9: areturn
+
+  private static net.minecraft.world.level.block.state.BlockBehaviour$Properties lambda$static$9();
+    Code:
+         0: invokestatic  #353                // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.of:()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+         3: ldc_w         #359                // float 3.0f
+         6: invokevirtual #360                // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.strength:(F)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+         9: getstatic     #364                // Field net/minecraft/world/level/block/SoundType.METAL:Lnet/minecraft/world/level/block/SoundType;
+        12: invokevirtual #370                // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.sound:(Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+        15: areturn
+
+  private static dev.firearms.WorkshopBlock lambda$static$8(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+    Code:
+         0: new           #374                // class dev/firearms/WorkshopBlock
+         3: dup
+         4: aload_0
+         5: iconst_0
+         6: invokespecial #376                // Method dev/firearms/WorkshopBlock."<init>":(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;Z)V
+         9: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$7();
+    Code:
+         0: invokestatic  #379                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+         3: iconst_0
+         4: sipush        2000
+         7: invokestatic  #384                // InterfaceMethod com/mojang/serialization/Codec.intRange:(II)Lcom/mojang/serialization/Codec;
+        10: invokevirtual #390                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+        13: getstatic     #396                // Field net/minecraft/network/codec/ByteBufCodecs.VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+        16: invokevirtual #401                // Method net/minecraft/core/component/DataComponentType$Builder.networkSynchronized:(Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+        19: invokevirtual #405                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+        22: areturn
+
+  private static dev.firearms.MagazineItem lambda$static$6(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: new           #408                // class dev/firearms/MagazineItem
+         3: dup
+         4: aload_0
+         5: iconst_1
+         6: invokevirtual #410                // Method net/minecraft/world/item/Item$Properties.stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+         9: invokespecial #416                // Method dev/firearms/MagazineItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+        12: areturn
+
+  private static net.minecraft.world.item.Item lambda$static$5(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: new           #382                // class dev/firearms/CarbineItem
+         3: dup
+         4: aload_0
+         5: invokespecial #419                // Method dev/firearms/CarbineItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         8: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$4();
+    Code:
+         0: invokestatic  #379                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+         3: getstatic     #420                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+         6: invokevirtual #390                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+         9: getstatic     #424                // Field net/minecraft/network/codec/ByteBufCodecs.BOOL:Lnet/minecraft/network/codec/StreamCodec;
+        12: invokevirtual #401                // Method net/minecraft/core/component/DataComponentType$Builder.networkSynchronized:(Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+        15: invokevirtual #405                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+        18: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$3();
+    Code:
+         0: invokestatic  #379                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+         3: iconst_0
+         4: bipush        30
+         6: invokestatic  #384                // InterfaceMethod com/mojang/serialization/Codec.intRange:(II)Lcom/mojang/serialization/Codec;
+         9: invokevirtual #390                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+        12: getstatic     #396                // Field net/minecraft/network/codec/ByteBufCodecs.VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+        15: invokevirtual #401                // Method net/minecraft/core/component/DataComponentType$Builder.networkSynchronized:(Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+        18: invokevirtual #405                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+        21: areturn
+
+  private static net.minecraft.core.particles.SimpleParticleType lambda$static$2();
+    Code:
+         0: new           #426                // class net/minecraft/core/particles/SimpleParticleType
+         3: dup
+         4: iconst_0
+         5: invokespecial #428                // Method net/minecraft/core/particles/SimpleParticleType."<init>":(Z)V
+         8: areturn
+
+  private static net.minecraft.core.particles.SimpleParticleType lambda$static$1();
+    Code:
+         0: new           #426                // class net/minecraft/core/particles/SimpleParticleType
+         3: dup
+         4: iconst_0
+         5: invokespecial #428                // Method net/minecraft/core/particles/SimpleParticleType."<init>":(Z)V
+         8: areturn
+
+  private static net.minecraft.core.particles.SimpleParticleType lambda$static$0();
+    Code:
+         0: new           #426                // class net/minecraft/core/particles/SimpleParticleType
+         3: dup
+         4: iconst_0
+         5: invokespecial #428                // Method net/minecraft/core/particles/SimpleParticleType."<init>":(Z)V
+         8: areturn
+
+  static {};
+    Code:
+         0: ldc           #17                 // String firearms
+         2: invokestatic  #431                // Method net/neoforged/neoforge/registries/DeferredRegister.createBlocks:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister$Blocks;
+         5: putstatic     #88                 // Field BLOCKS:Lnet/neoforged/neoforge/registries/DeferredRegister$Blocks;
+         8: getstatic     #435                // Field net/minecraft/core/registries/Registries.BLOCK_ENTITY_TYPE:Lnet/minecraft/resources/ResourceKey;
+        11: ldc           #17                 // String firearms
+        13: invokestatic  #441                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+        16: putstatic     #102                // Field ENTITIES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        19: getstatic     #444                // Field net/minecraft/core/registries/Registries.MENU:Lnet/minecraft/resources/ResourceKey;
+        22: ldc           #17                 // String firearms
+        24: invokestatic  #441                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+        27: putstatic     #105                // Field MENUS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        30: ldc           #17                 // String firearms
+        32: invokestatic  #447                // Method net/neoforged/neoforge/registries/DeferredRegister.createItems:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+        35: putstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+        38: getstatic     #451                // Field net/minecraft/core/registries/Registries.DATA_COMPONENT_TYPE:Lnet/minecraft/resources/ResourceKey;
+        41: ldc           #17                 // String firearms
+        43: invokestatic  #441                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+        46: putstatic     #85                 // Field COMPONENTS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        49: getstatic     #454                // Field net/minecraft/core/registries/Registries.SOUND_EVENT:Lnet/minecraft/resources/ResourceKey;
+        52: ldc           #17                 // String firearms
+        54: invokestatic  #441                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+        57: putstatic     #1                  // Field SOUNDS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        60: getstatic     #457                // Field net/minecraft/core/registries/Registries.PARTICLE_TYPE:Lnet/minecraft/resources/ResourceKey;
+        63: ldc           #17                 // String firearms
+        65: invokestatic  #441                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+        68: putstatic     #79                 // Field PARTICLES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        71: getstatic     #79                 // Field PARTICLES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        74: ldc_w         #460                // String impact_mark
+        77: invokedynamic #462,  0            // InvokeDynamic #17:get:()Ljava/util/function/Supplier;
+        82: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+        85: putstatic     #463                // Field IMPACT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+        88: getstatic     #79                 // Field PARTICLES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+        91: ldc_w         #466                // String ejected_casing
+        94: invokedynamic #468,  0            // InvokeDynamic #18:get:()Ljava/util/function/Supplier;
+        99: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       102: putstatic     #469                // Field CASING:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       105: getstatic     #79                 // Field PARTICLES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       108: ldc_w         #472                // String shot_trace
+       111: invokedynamic #474,  0            // InvokeDynamic #19:get:()Ljava/util/function/Supplier;
+       116: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       119: putstatic     #475                // Field TRACER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       122: getstatic     #478                // Field net/minecraft/core/registries/Registries.CREATIVE_MODE_TAB:Lnet/minecraft/resources/ResourceKey;
+       125: ldc           #17                 // String firearms
+       127: invokestatic  #441                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+       130: putstatic     #118                // Field TABS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       133: getstatic     #85                 // Field COMPONENTS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       136: ldc_w         #481                // String rounds
+       139: invokedynamic #483,  0            // InvokeDynamic #20:get:()Ljava/util/function/Supplier;
+       144: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       147: putstatic     #25                 // Field ROUNDS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       150: getstatic     #85                 // Field COMPONENTS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       153: ldc_w         #484                // String inserted
+       156: invokedynamic #486,  0            // InvokeDynamic #21:get:()Ljava/util/function/Supplier;
+       161: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       164: putstatic     #487                // Field INSERTED:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       167: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       170: ldc_w         #490                // String service_carbine
+       173: invokedynamic #492,  0            // InvokeDynamic #22:apply:()Ljava/util/function/Function;
+       178: invokevirtual #496                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerItem:(Ljava/lang/String;Ljava/util/function/Function;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       181: putstatic     #246                // Field CARBINE:Lnet/neoforged/neoforge/registries/DeferredItem;
+       184: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       187: ldc_w         #500                // String rifle_round
+       190: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       193: putstatic     #260                // Field AMMO:Lnet/neoforged/neoforge/registries/DeferredItem;
+       196: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       199: ldc_w         #506                // String cartridge_case
+       202: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       205: putstatic     #263                // Field CASE:Lnet/neoforged/neoforge/registries/DeferredItem;
+       208: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       211: ldc_w         #508                // String standard_projectile
+       214: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       217: putstatic     #266                // Field PROJECTILE:Lnet/neoforged/neoforge/registries/DeferredItem;
+       220: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       223: ldc_w         #510                // String powder_charge
+       226: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       229: putstatic     #269                // Field POWDER:Lnet/neoforged/neoforge/registries/DeferredItem;
+       232: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       235: ldc_w         #512                // String carbine_magazine
+       238: invokedynamic #514,  0            // InvokeDynamic #23:apply:()Ljava/util/function/Function;
+       243: invokevirtual #496                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerItem:(Ljava/lang/String;Ljava/util/function/Function;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       246: putstatic     #58                 // Field MAGAZINE:Lnet/neoforged/neoforge/registries/DeferredItem;
+       249: getstatic     #85                 // Field COMPONENTS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       252: ldc_w         #515                // String wear
+       255: invokedynamic #517,  0            // InvokeDynamic #24:get:()Ljava/util/function/Supplier;
+       260: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       263: putstatic     #518                // Field WEAR:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       266: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       269: ldc_w         #521                // String receiver
+       272: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       275: putstatic     #272                // Field RECEIVER:Lnet/neoforged/neoforge/registries/DeferredItem;
+       278: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       281: ldc_w         #523                // String barrel_assembly
+       284: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       287: putstatic     #275                // Field BARREL:Lnet/neoforged/neoforge/registries/DeferredItem;
+       290: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       293: ldc_w         #525                // String furniture
+       296: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       299: putstatic     #278                // Field FURNITURE:Lnet/neoforged/neoforge/registries/DeferredItem;
+       302: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       305: ldc_w         #527                // String repair_kit
+       308: invokevirtual #502                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleItem:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       311: putstatic     #281                // Field REPAIR_KIT:Lnet/neoforged/neoforge/registries/DeferredItem;
+       314: getstatic     #88                 // Field BLOCKS:Lnet/neoforged/neoforge/registries/DeferredRegister$Blocks;
+       317: ldc_w         #529                // String gunsmith_bench
+       320: invokedynamic #531,  0            // InvokeDynamic #25:apply:()Ljava/util/function/Function;
+       325: invokedynamic #532,  0            // InvokeDynamic #26:get:()Ljava/util/function/Supplier;
+       330: invokevirtual #533                // Method net/neoforged/neoforge/registries/DeferredRegister$Blocks.registerBlock:(Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredBlock;
+       333: putstatic     #340                // Field BENCH:Lnet/neoforged/neoforge/registries/DeferredBlock;
+       336: getstatic     #88                 // Field BLOCKS:Lnet/neoforged/neoforge/registries/DeferredRegister$Blocks;
+       339: ldc_w         #537                // String magazine_loader
+       342: invokedynamic #539,  0            // InvokeDynamic #27:apply:()Ljava/util/function/Function;
+       347: invokedynamic #540,  0            // InvokeDynamic #28:get:()Ljava/util/function/Supplier;
+       352: invokevirtual #533                // Method net/neoforged/neoforge/registries/DeferredRegister$Blocks.registerBlock:(Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredBlock;
+       355: putstatic     #347                // Field LOADER:Lnet/neoforged/neoforge/registries/DeferredBlock;
+       358: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       361: getstatic     #340                // Field BENCH:Lnet/neoforged/neoforge/registries/DeferredBlock;
+       364: invokevirtual #541                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleBlockItem:(Lnet/minecraft/core/Holder;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       367: putstatic     #284                // Field BENCH_ITEM:Lnet/neoforged/neoforge/registries/DeferredItem;
+       370: getstatic     #95                 // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister$Items;
+       373: getstatic     #347                // Field LOADER:Lnet/neoforged/neoforge/registries/DeferredBlock;
+       376: invokevirtual #541                // Method net/neoforged/neoforge/registries/DeferredRegister$Items.registerSimpleBlockItem:(Lnet/minecraft/core/Holder;)Lnet/neoforged/neoforge/registries/DeferredItem;
+       379: putstatic     #287                // Field LOADER_ITEM:Lnet/neoforged/neoforge/registries/DeferredItem;
+       382: getstatic     #102                // Field ENTITIES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       385: ldc_w         #545                // String workshop
+       388: invokedynamic #547,  0            // InvokeDynamic #29:get:()Ljava/util/function/Supplier;
+       393: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       396: putstatic     #296                // Field WORKSHOP_ENTITY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       399: getstatic     #105                // Field MENUS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       402: ldc_w         #545                // String workshop
+       405: invokedynamic #548,  0            // InvokeDynamic #30:get:()Ljava/util/function/Supplier;
+       410: invokevirtual #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       413: putstatic     #549                // Field WORKSHOP_MENU:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       416: ldc_w         #552                // String carbine_shot
+       419: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       422: putstatic     #557                // Field SHOT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       425: ldc_w         #560                // String carbine_reload
+       428: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       431: putstatic     #562                // Field RELOAD:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       434: ldc_w         #565                // String carbine_empty
+       437: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       440: putstatic     #567                // Field EMPTY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       443: ldc_w         #570                // String magazine_load
+       446: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       449: putstatic     #572                // Field LOAD:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       452: ldc_w         #575                // String hit
+       455: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       458: putstatic     #577                // Field HIT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       461: ldc_w         #580                // String headshot
+       464: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       467: putstatic     #582                // Field HEAD:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       470: ldc_w         #585                // String carbine_distant
+       473: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       476: putstatic     #587                // Field DISTANT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       479: ldc_w         #590                // String mag_out
+       482: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       485: putstatic     #592                // Field MAG_OUT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       488: ldc_w         #595                // String mag_in
+       491: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       494: putstatic     #597                // Field MAG_IN:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       497: ldc_w         #600                // String bolt
+       500: invokestatic  #554                // Method sound:(Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+       503: putstatic     #602                // Field BOLT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       506: return
+}

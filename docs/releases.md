@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：卡宾枪 local10 完整内测包
+## 2026-11-13 最新：卡宾枪 local11 完整内测包
+
+卡宾枪 local11 增加右键越肩瞄准、持续中心准星、后方／侧墙／低顶镜头避让，以及远端持续举枪同步。服务端重建镜头瞄准点，再从玩家眼睛检查射线，保留 64 格射程与原有散布／伤害／后坐／弹药规则。协议 7，两端同更。66 项最终 JAR、十五模组实机、30／60 FPS 过渡、墙角受阻、换弹、极限俯仰、旧存档与正常 JVM 重进通过。全部 96 个 assets/data 和其余十四个 JAR 与 local10 字节一致。完整文件 `Minecraft26.3-Mods-Firearms-local11.zip`，复制全部 15 个 JAR，先移出对应旧版。中文路径解压复制与新旧完整 HTTP 下载校验通过。旧锁 `pack/history/mods-firearms-local10.lock.json`；[LAN 首页](http://192.168.1.6:8778/) · [交付记录](verification/carbine-local11/README.md)。
+
+## 2026-11-13 此前：卡宾枪 local10 完整内测包
 
 卡宾枪 local10 将独立弹匣、手持补弹和工作台陈列统一到枪上弹匣的弯曲匣体、侧筋、深色底板与金属配色。共享源 `mods/firearms/art/magazine_assets.py`，枪上几何与原生手臂、动作节拍、玩法规则保持；协议沿用 6。53 项最终 JAR、十五模组实机、旧存档与正常保存重进通过。完整包仅替换 firearms，其余十四个 JAR 与 local9 相同。完整文件 `Minecraft26.3-Mods-Firearms-local10.zip`，复制全部 15 个 JAR，先移出对应旧版。旧锁 `pack/history/mods-firearms-local9.lock.json`；[LAN 首页](http://192.168.1.6:8778/) · [交付记录](verification/carbine-local10/README.md)。
 

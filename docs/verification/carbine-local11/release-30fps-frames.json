@@ -1,0 +1,2670 @@
+[
+  {
+    "camera": [
+      -0.1499999999999998,
+      102.79999988555909,
+      -1.7000000000000002
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.6499999999999998,
+      0.17999988079071727,
+      -2.2
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 2.3010649615090557,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 569,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -0.1499999999999998,
+      102.79999988555909,
+      62.3
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 366,
+    "elapsed_ms": 4.338083
+  },
+  {
+    "camera": [
+      -0.1499999999999998,
+      102.79999988555909,
+      -1.7000000000000002
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.6499999999999998,
+      0.17999988079071727,
+      -2.2
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 2.3010649615090557,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 570,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -0.1499999999999998,
+      102.79999988555909,
+      62.3
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 367,
+    "elapsed_ms": 36.820916
+  },
+  {
+    "camera": [
+      -0.1499999999999998,
+      102.79999988555909,
+      -1.7000000000000002
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.6499999999999998,
+      0.17999988079071727,
+      -2.2
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 2.3010649615090557,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 571,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -0.1499999999999998,
+      102.79999988555909,
+      62.3
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 367,
+    "elapsed_ms": 69.002833
+  },
+  {
+    "camera": [
+      0.1528520107269291,
+      102.71613317489624,
+      -2.5386671066284183
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.3471479892730709,
+      0.09613317012787093,
+      -3.0386671066284183
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.5340738,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.059942989299097,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 572,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.1528520107269291,
+      102.71613317489624,
+      61.46133289337158
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 368,
+    "elapsed_ms": 105.131208
+  },
+  {
+    "camera": [
+      0.3084146469831471,
+      102.6730542910099,
+      -2.9694559454917906
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.19158535301685292,
+      0.05305428624153308,
+      -3.4694559454917906
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.2947467,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.475146653378462,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 573,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.3084146469831471,
+      102.6730542910099,
+      61.03054405450821
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.55188334,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 369,
+    "elapsed_ms": 138.049666
+  },
+  {
+    "camera": [
+      0.392572552710772,
+      102.6497490248084,
+      -3.202508607506752
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.10742744728922798,
+      0.029749020040028995,
+      -3.702508607506752
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.165273,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.704186233072793,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 574,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.392572552710772,
+      102.6497490248084,
+      60.79749139249325
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.30945277,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 369,
+    "elapsed_ms": 169.768333
+  },
+  {
+    "camera": [
+      0.4434761919081216,
+      102.6356526324153,
+      -3.343472531437874
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.0565238080918784,
+      0.015652627646929318,
+      -3.843472531437874
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.086959705,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.8439200102955993,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 58.513565,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 575,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4434761919081216,
+      102.6356526324153,
+      60.656527468562125
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.16282104,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 370,
+    "elapsed_ms": 205.98225
+  },
+  {
+    "camera": [
+      0.4685160884633665,
+      102.62871850721538,
+      -3.412813783437014
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.03148391153663349,
+      0.008718502447010223,
+      -3.912813783437014
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.048436787,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.9129501597675946,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 61.453613,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 576,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4685160884633665,
+      102.62871850721538,
+      60.58718621656298
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.09069162,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 371,
+    "elapsed_ms": 238.860708
+  },
+  {
+    "camera": [
+      0.48223293209448503,
+      102.62491999667138,
+      -3.450798888877034
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.017767067905514966,
+      0.004919991903008736,
+      -3.950798888877034
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.02733395,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.95084190209812,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 63.795082,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 577,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.48223293209448503,
+      102.62491999667138,
+      60.54920111112297
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.051179133,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 371,
+    "elapsed_ms": 269.984125
+  },
+  {
+    "camera": [
+      0.4904598245397215,
+      102.62264178030193,
+      -3.473581052571535
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.009540175460278522,
+      0.0026417755335614856,
+      -3.973581052571535
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.014677193,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.973593383234033,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 65.5788,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 578,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4904598245397215,
+      102.62264178030193,
+      60.52641894742847
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.027481496,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 372,
+    "elapsed_ms": 305.029916
+  },
+  {
+    "camera": [
+      0.4947685264982288,
+      102.62144860129803,
+      -3.4855128426104782
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.005231473501771222,
+      0.0014485965296557879,
+      -3.9855128426104782
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.008048421,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.9855165393409124,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 67.03547,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 579,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4947685264982288,
+      102.62144860129803,
+      60.514487157389524
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.01506984,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 373,
+    "elapsed_ms": 338.263875
+  },
+  {
+    "camera": [
+      0.49707268704660285,
+      102.62081052606925,
+      -3.4918935948982837
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.0029273129533971542,
+      8.105213008775536E-4,
+      -3.9918935948982837
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0045035584,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.9918947505033056,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 67.999344,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 580,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.49707268704660285,
+      102.62081052606925,
+      60.508106405101714
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.008432248,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 373,
+    "elapsed_ms": 370.7665
+  },
+  {
+    "camera": [
+      0.49842963949777236,
+      102.62043475462124,
+      -3.495651309378445
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.0015703605022276412,
+      4.347498528716187E-4,
+      -3.995651309378445
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0024159392,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.9956516416195775,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 68.63567,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 581,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.49842963949777236,
+      102.62043475462124,
+      60.504348690621555
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.004523584,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 374,
+    "elapsed_ms": 405.683375
+  },
+  {
+    "camera": [
+      0.49916857526404834,
+      102.6202301262552,
+      -3.4976975930389016
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -8.31424735951658E-4,
+      2.301214868225543E-4,
+      -3.9976975930389016
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.001279115,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.997697686120352,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.12058,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 582,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.49916857526404834,
+      102.6202301262552,
+      60.5023024069611
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.0023949428,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 375,
+    "elapsed_ms": 440.747791
+  },
+  {
+    "camera": [
+      0.4995149302500072,
+      102.62013421256677,
+      -3.4986567299230957
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -4.8506974999279473E-4,
+      1.3420779839634633E-4,
+      -3.9986567299230957
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 7.4626115E-4,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.9986567615967816,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.42549,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 583,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4995149302500072,
+      102.62013421256677,
+      60.5013432700769
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.001397292,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 375,
+    "elapsed_ms": 470.4715
+  },
+  {
+    "camera": [
+      0.4997387869225354,
+      102.62007222148823,
+      -3.4992766407085583
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -2.612130774645727E-4,
+      7.221671985746525E-5,
+      -3.9992766407085583
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 4.0186627E-4,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.9992766498911596,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.616234,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 584,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4997387869225354,
+      102.62007222148823,
+      60.50072335929144
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 7.5245387E-4,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 376,
+    "elapsed_ms": 504.766541
+  },
+  {
+    "camera": [
+      0.4998563539193133,
+      102.62003966447374,
+      -3.4996022108534817
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -1.4364608068667684E-4,
+      3.9659705365124864E-5,
+      -3.9996022108534817
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 2.2099397E-4,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.999602213629644,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.75732,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 585,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.4998563539193133,
+      102.62003966447374,
+      60.50039778914652
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 4.1379192E-4,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 377,
+    "elapsed_ms": 537.024666
+  },
+  {
+    "camera": [
+      0.49991976201563426,
+      102.62002210530859,
+      -3.499777802504832
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -8.023798436573859E-5,
+      2.210054022100394E-5,
+      -3.999777802504832
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.2344305E-4,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 3.999777803370701,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.844055,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 586,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.49991976201563426,
+      102.62002210530859,
+      60.50022219749517
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 2.311334E-4,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 377,
+    "elapsed_ms": 569.271625
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.89697,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 587,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.2487285E-4,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 378,
+    "elapsed_ms": 603.354291
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.93554,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 588,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 6.816525E-5,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 379,
+    "elapsed_ms": 638.311
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.95897,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 589,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 3.809933E-5,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 379,
+    "elapsed_ms": 671.618125
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.97307,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 590,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.9974499E-5,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 380,
+    "elapsed_ms": 706.46225
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.98325,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 591,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.12464995E-5,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 381,
+    "elapsed_ms": 738.280916
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.9894,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 592,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 6.310022E-6,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 381,
+    "elapsed_ms": 769.863916
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99308,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 593,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 3.3802796E-6,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 382,
+    "elapsed_ms": 805.979291
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99571,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 594,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.8480712E-6,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 383,
+    "elapsed_ms": 839.254916
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.9973,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 595,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.0432501E-6,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 383,
+    "elapsed_ms": 870.306458
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99824,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 596,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 5.5877155E-7,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 384,
+    "elapsed_ms": 905.734916
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99891,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 597,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 2.9588278E-7,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 385,
+    "elapsed_ms": 940.870416
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99931,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 598,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.7252725E-7,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 385,
+    "elapsed_ms": 969.889958
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99955,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 599,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 9.205415E-8,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 386,
+    "elapsed_ms": 1005.775125
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.999725,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 600,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 5.0559507E-8,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 387,
+    "elapsed_ms": 1039.055125
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99983,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 601,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 2.853138E-8,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 387,
+    "elapsed_ms": 1069.880125
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.999886,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 602,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.5271315E-8,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 388,
+    "elapsed_ms": 1105.073041
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99993,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 603,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 8.347413E-9,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 389,
+    "elapsed_ms": 1139.113375
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99996,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 604,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 4.7134328E-9,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 389,
+    "elapsed_ms": 1169.904333
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99998,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 605,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 2.4855409E-9,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 390,
+    "elapsed_ms": 1205.905416
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.999985,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 606,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.3851239E-9,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 391,
+    "elapsed_ms": 1238.41525
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99999,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 607,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 7.7755613E-10,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 391,
+    "elapsed_ms": 1271.526958
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99999,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 608,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 4.1858506E-10,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 392,
+    "elapsed_ms": 1304.923375
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 69.99999,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 609,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 2.2944231E-10,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 393,
+    "elapsed_ms": 1338.283791
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 70.0,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 610,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.2882041E-10,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 393,
+    "elapsed_ms": 1369.472625
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 70.0,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 611,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 6.901962E-11,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 394,
+    "elapsed_ms": 1405.481875
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 70.0,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 612,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 3.557958E-11,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 395,
+    "elapsed_ms": 1441.394041
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 70.0,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 613,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 2.1298362E-11,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 395,
+    "elapsed_ms": 1469.427833
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      -3.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125E-7,
+      -4.0
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 4.000000000000002,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 70.0,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 614,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      60.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 1.1485475E-11,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 396,
+    "elapsed_ms": 1504.634958
+  }
+]

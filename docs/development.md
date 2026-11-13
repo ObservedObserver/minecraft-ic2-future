@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 卡宾枪 local11 越肩相机维护
+
+`ShoulderCamera` 在 CalculateDetachedCameraDistanceEvent 中更新真实相机并将后退距离归零，必须早于视锥／光影提取；ComputeCameraAngles 中仅更新角度与过渡。`ShoulderAim` 共用八角镜头碰撞、区块边界和相机中心目标几何。客户端只传序号／瞄准／过渡量／角度，服务端校验并从自己的眼睛复算；开火前发送原生当前转向，避免同 tick 旧朝向。后坐不被准星校正抵消。Camera.setPosition(Vec3) 的窄范围 AT 保持校验。远端举枪为 5 tick 心跳、15 tick 过期，非持久状态。见 [local11](verification/carbine-local11/README.md)。
+
 ## 卡宾枪 local10 弹匣资产维护
 
 `art/magazine_assets.py` 保存枪上既有十部件几何，独立物品和手装追加唇口并按比例派生；`MagazineGeometry.java` 为生成文件。手持整体取景略上移和侧转，不改变原生手臂或压弹轨迹。工作台共用轮廓，材质必须复制到方块图集路径，保持与枪械图集逐字节一致；MC 26.3 不允许方块混用物品图集。总生成器和工作台独立检查均同步。见 [local10](verification/carbine-local10/README.md)。

@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：卡宾枪 local10 弹匣统一
+## 2026-11-13 当前交付：卡宾枪 local11 越肩瞄准
+
+卡宾枪 local11 增加右键越肩瞄准、持续中心准星、后方／侧墙／低顶镜头避让，以及远端持续举枪同步。服务端重建镜头瞄准点，再从玩家眼睛检查射线，保留 64 格射程与原有散布／伤害／后坐／弹药规则。协议 7，两端同更。66 项最终 JAR、十五模组实机、30／60 FPS 过渡、墙角受阻、换弹、极限俯仰、旧存档与正常 JVM 重进通过。全部 96 个 assets/data 和其余十四个 JAR 与 local10 字节一致。真实 Camera 在视锥准备前移动，只开放 setPosition(Vec3)；近墙压缩时可隐藏本地人物，原生模型／手臂保持。固定右肩，无自由环绕／掩体吸附／完整第三人称换弹；左主手枪身可见面积较少，模型尚无贴墙抬枪。旧锁 `pack/history/mods-firearms-local10.lock.json`；LAN 仍 http://192.168.1.6:8778/。本机 Complementary 越肩画面通过，Windows／真实远程多人未完整验。见 [验证交付](docs/verification/carbine-local11/README.md)。
+
+## 2026-11-13 历史交付：卡宾枪 local10 弹匣统一
 
 卡宾枪 local10 将独立弹匣、手持补弹和工作台陈列统一到枪上弹匣的弯曲匣体、侧筋、深色底板与金属配色。共享源 `mods/firearms/art/magazine_assets.py`，枪上几何与原生手臂、动作节拍、玩法规则保持；协议沿用 6。53 项最终 JAR、十五模组实机、旧存档与正常保存重进通过。完整包仅替换 firearms，其余十四个 JAR 与 local9 相同。旧锁 `pack/history/mods-firearms-local9.lock.json`；LAN 仍 http://192.168.1.6:8778/。工作台必须用方块图集副本 `textures/block/workshop/magazine.png`，不能直接混用物品图集，否则 26.3 拒绝整个模型。原始失败与最终检查见 [验证交付](docs/verification/carbine-local10/README.md)。
 

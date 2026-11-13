@@ -1,0 +1,31 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.11.jar",
+  "sha256": "d933bdc3db488dec9dd2cccd0d21a82f649b2908ad2c72274c5bee96923582ff",
+  "bytes": 333236,
+  "changed_entries": [
+    "META-INF/neoforge.mods.toml",
+    "dev/firearms/Firearms.class",
+    "dev/firearms/GunInput.class",
+    "dev/firearms/GunService$State.class",
+    "dev/firearms/GunService.class",
+    "dev/firearms/client/CarbineClient.class",
+    "dev/firearms/client/CarbineThirdPerson$1.class",
+    "dev/firearms/client/CarbineThirdPerson.class"
+  ],
+  "added_entries": [
+    "META-INF/accesstransformer.cfg",
+    "dev/firearms/AimPose.class",
+    "dev/firearms/ShoulderAim$ShotSolution.class",
+    "dev/firearms/ShoulderAim.class",
+    "dev/firearms/ShoulderInput.class",
+    "dev/firearms/client/ShoulderCamera.class"
+  ],
+  "removed_entries": [],
+  "protocol": 7,
+  "assets_and_data_entries_unchanged": 96,
+  "assets_and_data_identical_to_local10": true,
+  "all_other_entries_identical_to_local10": true,
+  "other_fourteen_JARs_identical_to_local10": true,
+  "client_and_server_test_JAR_identical": true,
+  "test_code_excluded": true
+}

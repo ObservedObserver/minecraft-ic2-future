@@ -1,0 +1,1 @@
+Compressed rear camera and both pitch-limit shooting observations passed; client remains open

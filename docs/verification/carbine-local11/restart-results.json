@@ -1,0 +1,71 @@
+{
+  "player": {
+    "tick": 75,
+    "inserted": false,
+    "wear": 0,
+    "ammo": 61,
+    "rounds": 3,
+    "magazines": [
+      3
+    ],
+    "health": -1.0
+  },
+  "camera": {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 70.0,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:carbine_magazine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 9,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      64.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.0,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": -1,
+    "reloadStart": -1,
+    "clock": 145
+  },
+  "verified": "fresh JVM, normally saved loaded magazine retained"
+}

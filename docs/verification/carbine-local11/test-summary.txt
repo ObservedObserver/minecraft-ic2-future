@@ -1,0 +1,7 @@
+Final production JAR: 66 native GameTests passed, 0 failures.
+Full 15-mod client: 28 main scenario records; 7 camera collision scenes; 30/60 FPS aim and release; near hits and camera-visible/eye-blocked cover; first-person/rear R reload; POV/menu/item/mode resets; local Complementary view.
+Fresh JVM: saved magazine 3 + loose 61 retained before edge fixtures.
+Edge supplement: medium wall compression; upper/lower pitch, 8 accepted shots and 121 frames each.
+Artifact: all 96 assets/data entries and other 14 JARs identical to local10; protocol 7; test code excluded.
+Delivery: Chinese path extraction/copy and full new/old LAN HTTP GET hashes verified.
+Limits: no Windows physical-input or real remote multiplayer certification; shader scope is one local open aiming scene; first screenshot-timing failure preserved.
