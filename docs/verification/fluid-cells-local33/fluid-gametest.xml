@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="IC2 local33 final JAR fluid tests" tests="36" failures="0">
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.storagetankguidrainispersisted" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.cokekilngrateguidrainispersisted" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.tankguiclickroundtripsfluidwithoutdedicatedcellitem" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.machinetankguidrainispersisted" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.stackedcellscanbesafelyinspectedbyfluidhandlers" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluidutilfillcellconsumessourcetank" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.tankstoresfluiduptocapacity" time="0.014" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.solardistillerdistillswaterinsunlight" time="0.012" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluidbottlerfillsemptycellfromtank" time="0.037" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluidbottlerdrainswatercellintotank" time="0.035" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluidbottlerfillscellwithlessthanabucket" time="0.035" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.condenserventsspeedupcondensationusingenergy" time="0.035" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.condensercondensessteamintodistilledwater" time="0.035" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.tankguiclickkeepsfullcellwhentankalmostfull" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.tankguiclickconservesfluidwithcells" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.tankguibatchcollectsremainderinanothercell" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.partialcellsurvivessaveandtransactionaldrain" time="0.002" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.emptycellstoresfluidwithoutdedicatedcellitem" time="0.0" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluiddistributorsplitsevenlyacrosssides" time="0.025" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluiddistributorconcentratestowardfacing" time="0.025" />
+  <testcase classname="ic2:gametest/empty3x3x3" name="ic2:fluidmachinegametests.fluidregulatorpushesconfiguredamountpersecond" time="0.228" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.offhandfillleavesmainhanduntouched" time="0.01" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.differentwatertypescannotmix" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.lavacannotfillorspillbesideboiler" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.spectatorandadventurecannotfill" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.ordinaryclickstillopensboilermenu" time="0.003" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.stackedcellstransferexactlyoneperclick" time="0.006" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.fulltankrejectswithoutconsumptionorspill" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.lessthanonebucketspacerollsbacktankandinventory" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.emptybucketsdonotdraininputtank" time="0.001" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.waterbucketfillsthroughnativeeventonallsixsides" time="0.003" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.wateranddistilledcellsfillonallsixsides" time="0.005" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.fullinventoryreturnsemptycellasdrop" time="0.008" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.creativefillpreservescontainerwithoutemptycopies" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.ordinaryblocksstillallowworldwaterplacement" time="0.002" />
+  <testcase classname="ic2:gametest/empty7x7x7" name="ic2:manualfluidtransfergametests.nontargetmachineskeeptheirexistinginteraction" time="0.002" />
+</testsuite>

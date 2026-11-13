@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：IC2 local32 UU 水晶提示修复
+## 2026-11-13 最新：IC2 local33 流体单元尾量灌装
+
+`Minecraft26.3-Mods-FluidCells-local33.zip` 包含 15 个 JAR。IC2 local33 支持装入 1–1000 mB，旧满单元可以继续使用。客户端和服务端均更新 IC2。旧锁归档为 `pack/history/mods-uu-local32.lock.json`。[局域网首页](http://192.168.1.6:8778/) · [验收与安装](verification/fluid-cells-local33/README.md)
+
+## 2026-11-13 此前：IC2 local32 UU 水晶提示修复
 
 `Minecraft26.3-Mods-UU-local32.zip` 包含 15 个 JAR，仅更新 IC2。客户端与服务端使用 local32 后，水晶显示当前服务端的 UU 价格，旧水晶可继续使用。完整客户端安装仍直接复制全部 JAR，专服只替换 IC2。旧锁归档为 `pack/history/mods-firearms-local12.lock.json`。[局域网首页](http://192.168.1.6:8778/) · [验收与安装](verification/uu-local32/README.md)
 

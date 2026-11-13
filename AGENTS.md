@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：IC2 local32 水晶联机价格
+## 2026-11-13 当前交付：IC2 local33 流体单元尾量灌装
+
+完整包 `Minecraft26.3-Mods-FluidCells-local33.zip` 仅替换 IC2，其他十四个 JAR 与 UU-local32 一致。流体单元可一次装入 1–1000 mB，仍按实际存量整只排空。部分灌装复用 `Fluid` 保存数据，满单元保留旧 ID。储罐批量处理必须分别结算不同组件的成品。665 项最终 JAR 原生测试、干净复制与下载核对见 [local33 验证](docs/verification/fluid-cells-local33/README.md)。
+
+## 2026-11-13 历史交付：IC2 local32 水晶联机价格
 
 完整包 `Minecraft26.3-Mods-UU-local32.zip` 仅替换 IC2，其余十四个 JAR 与 Firearms-local12 字节一致。模式水晶提示使用登录时同步的服务端 UU 价格，退出清除。保留原模式物品组件与复制结算。默认 120 mB、自定义 180 mB、旧水晶、混版回退、十五模组单机、662 项最终 JAR 原生测试与完整 HTTP 下载通过。旧锁 `pack/history/mods-firearms-local12.lock.json`，LAN 仍 http://192.168.1.6:8778/。见 [local32 验收](docs/verification/uu-local32/README.md)。
 

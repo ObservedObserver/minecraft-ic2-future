@@ -1,0 +1,2 @@
+137 mB withdrawn through tank GUI and displayed in tooltip
+Saved tank and 137 mB cell restored in fresh JVM. All 137 mB returned through GUI.

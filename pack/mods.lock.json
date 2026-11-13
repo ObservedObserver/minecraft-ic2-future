@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-UU-local32.zip",
+  "package": "Minecraft26.3-Mods-FluidCells-local33.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -25,9 +25,9 @@
       "sha256": "75e0f7d975b65389fa443fc0b3af33ed5f3318df0a5be39e0534c1f96a093078"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.32.jar",
-      "bytes": 8995245,
-      "sha256": "d270747e7e0cb43eb97329013872195afb8a5f30e13a2eaa1c641ccf889af373"
+      "file": "mods/ic2-neoforge-26.3.0-local.33.jar",
+      "bytes": 8998161,
+      "sha256": "6d05f227482f6112aebc193f9da90fe96583da0d88221ecc28912bdb70b3df40"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -313,7 +313,7 @@
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.32",
+    "ic2": "26.3.0-local.33",
     "twilightforest": "4.9-local.7",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
@@ -322,7 +322,7 @@
     "client_utilities": "26.3.0-local.2",
     "firearms": "26.3.0-local.12"
   },
-  "scope": "Fifteen-mod LAN test bundle. IC2 local32 syncs crystal UU prices; the other fourteen Firearms-local12 JARs are unchanged.",
+  "scope": "Fifteen-mod LAN test bundle. IC2 local33 supports partial fluid cells. Other fourteen JARs match UU-local32.",
   "source_commit": null,
   "release_date": "2026-11-13",
   "shader": {
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "67a9cd9ef1b6021e018a48a77ccbb51c12bf7266",
-  "source_state": "IC2 local32 was built from the included source snapshot, including existing local30 and local31 worktree changes. The fix commit is recorded separately. Other production JARs retain their source records.",
+  "base_source_commit": "9731c2fa5583be77d87cb10c7f825b99412f69e2",
+  "source_state": "IC2 built from the included source snapshot, including the existing local30 and local31 worktree changes. The fix commit is recorded separately.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -393,12 +393,12 @@
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
   "ic2": {
-    "version": "26.3.0-local.32",
+    "version": "26.3.0-local.33",
     "source": "mods/ic2",
-    "fix_commit": "66ce6f8baebf81af0293f20c130349e91013b385",
-    "source_archive_sha256": "7f13b2fc2a222bc2e66ae051bf52450c80f94f967bcf536e87cf77a2fcb286ad",
+    "fix_commit": "23ce341ab4fe373597392bf707e4ff003867eb04",
+    "source_archive_sha256": "15d25733fe963c9203f733367382633dbaa7d051d3f80e279f8b37993802ce51",
     "license": "AGPL-3.0"
   },
-  "package_bytes": 80019061,
-  "package_sha256": "703595b6f6efe40953f835a9bfcf9ab8f79378b7ab2be748b13c736fd76cdc7f"
+  "package_bytes": 80020487,
+  "package_sha256": "45e6338371dac5847bf0301d4a3fcaab16c76d73652476bab4c1f62ae3b6549d"
 }
