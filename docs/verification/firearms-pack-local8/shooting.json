@@ -1,0 +1,27 @@
+{
+  "loaded": {
+    "wear": 0,
+    "inserted": true,
+    "tick": 575,
+    "health": 100.0,
+    "magazines": [
+      30,
+      0
+    ],
+    "rounds": 30,
+    "ammo": 64
+  },
+  "fired": {
+    "wear": 6,
+    "inserted": true,
+    "tick": 600,
+    "health": 79.0,
+    "magazines": [
+      30,
+      0
+    ],
+    "rounds": 24,
+    "ammo": 64
+  },
+  "native_R_and_mouse": true
+}

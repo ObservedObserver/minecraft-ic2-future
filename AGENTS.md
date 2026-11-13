@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-11-13 当前交付：卡宾枪 local8 完整内测包
+
+2026-11-13，完整包 `Minecraft26.3-Mods-Firearms-local8.zip` 新增卡宾枪 local8，共 15 个生产 JAR，原 Utilities-local2 的 14 个逐字节保留。原生合成、R 换弹／射击、组枪／维修／逐发与漏斗补给、正常 JVM 保存重进、中文路径复制和完整 HTTP 下载校验通过。仅本次局域网内测；Windows、远程多人及光影未完整验收。旧锁 `pack/history/mods-utilities-local2.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [交付记录](docs/verification/firearms-pack-local8/README.md)。首次压弹测试窗口早于最后一颗结束，扩展录制窗口后完整通过，原失败保留；生产代码未改。
+
 ## 2026-11-12 独立开发：制式卡宾枪 local8 弹药组件
 
 按用户要求参考当前 MC 铜锭取样，采用红铜主体／深棕阴影／窄浅铜高光，散装弹药、弹壳和弹头改八棱截面；同步手装及装弹台弹药，枪身与原生手臂贴图不改。源为 `art/ammunition_assets.py`，总生成器调用；手装使用独立图集，不改 `carbine.png`。

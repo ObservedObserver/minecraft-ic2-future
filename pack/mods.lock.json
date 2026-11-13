@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Utilities-local2.zip",
+  "package": "Minecraft26.3-Mods-Firearms-local8.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -13,6 +13,11 @@
       "file": "mods/client-utilities-neoforge-26.3.0-local.2.jar",
       "bytes": 46079,
       "sha256": "8e91b971eab2f7362a3d49359e8f650d0f9739c0abbbe63ef41251380892642a"
+    },
+    {
+      "file": "mods/firearms-neoforge-26.3.0-local.8.jar",
+      "bytes": 256768,
+      "sha256": "25cf63837982fa971ae2b476b75b0c6a5e614844c08fecfd545354c818ca23a0"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
@@ -314,11 +319,12 @@
     "packaging": "26.3.0-local.3",
     "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
-    "client_utilities": "26.3.0-local.2"
+    "client_utilities": "26.3.0-local.2",
+    "firearms": "26.3.0-local.8"
   },
-  "scope": "Fourteen-mod copy-JAR bundle: exposed-hitbox targeting for mob-farm openings and optional wall attacks. Thirteen Infrastructure-local4 JARs unchanged.",
-  "source_commit": "f29640f0d86014e5bf0a4affa9f7599729e3a294",
-  "release_date": "2026-11-10",
+  "scope": "Fifteen-mod LAN test bundle: verified firearms local8 added; fourteen Utilities-local2 JARs unchanged.",
+  "source_commit": "d70d2cd843fd83eeace7befefe36f6a142110773",
+  "release_date": "2026-11-13",
   "shader": {
     "bundled": false,
     "version": "r5.9.3",
@@ -336,14 +342,14 @@
     "requires_extra_mod_configuration": false,
     "includes_mods_and_shader_configuration": false
   },
-  "mod_count": 14,
+  "mod_count": 15,
   "packaging": {
     "version": "26.3.0-local.3",
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
   "base_source_commit": "f29640f0d86014e5bf0a4affa9f7599729e3a294",
-  "source_state": "Client Utilities local2 from the recorded source commit; all thirteen other JARs and their source archives preserved from Infrastructure-local4.",
+  "source_state": "Firearms local8 from recorded commit. All fourteen base JARs and their source archives retained unchanged.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -378,6 +384,14 @@
     "requires": "locally maintained IC2 26.3.0-local.29 or newer",
     "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
-  "package_bytes": 71301559,
-  "package_sha256": "9bdd1fd48a5d7a88993b01ed9eb824a9e6bdcd2bff3b6ffe63babb36439d9dfe"
+  "firearms": {
+    "version": "26.3.0-local.8",
+    "source": "mods/firearms",
+    "commit": "d70d2cd843fd83eeace7befefe36f6a142110773",
+    "protocol": 5,
+    "source_archive_sha256": "15ce7cb566a8461c15f916ac1a4cffaf53303a2370b1284de2c514753a5d8414",
+    "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
+  },
+  "package_bytes": 71832436,
+  "package_sha256": "8482b9df0f74f069851d79869e51076d0324280cbf3b0ca52dae00f9f88e85ca"
 }

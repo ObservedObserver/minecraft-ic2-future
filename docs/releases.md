@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-10 最新：Client Utilities local2
+## 2026-11-13 最新：卡宾枪 local8 完整内测包
+
+2026-11-13，完整包 `Minecraft26.3-Mods-Firearms-local8.zip` 新增卡宾枪 local8，共 15 个生产 JAR，原 Utilities-local2 的 14 个逐字节保留。原生合成、R 换弹／射击、组枪／维修／逐发与漏斗补给、正常 JVM 保存重进、中文路径复制和完整 HTTP 下载校验通过。仅本次局域网内测；Windows、远程多人及光影未完整验收。旧锁 `pack/history/mods-utilities-local2.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [交付与验证](verification/firearms-pack-local8/README.md)。下载后移出同模组旧版，直接复制全部 15 个 JAR；不含启动器、游戏本体或光影 ZIP。随包保留来源和许可，新增对应提交的枪械源码与音频来源；不公开发布。
+
+## 2026-11-10 历史：Client Utilities local2
 
 当前清单对应 `Minecraft26.3-Mods-Utilities-local2.zip`，14 个生产 JAR。仅更新助手至 local2，修复砍脚口并增加可选隔墙攻击；基建 local4 等其他 13 个 JAR 与 Infrastructure-local4 逐字节一致。12 项 JUnit、17 项几何专项、20 项既有场景、9 项菜单／输入记录、JVM 重启和干净复制通过。包内有对应提交的助手源码及许可，无安装脚本。旧锁归档 `pack/history/mods-infrastructure-local4.lock.json`；完整 GET 哈希通过，见 [交付记录](verification/client-utilities-local2/README.md)与[LAN 首页](http://192.168.1.6:8778/)。
 

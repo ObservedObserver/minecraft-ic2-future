@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/firearms-pack-local8/verify_survival.py", line 43, in <module>
+    state=client.state('server');assert state['rounds']+state['ammo']==64 and state['rounds']==len(loads),state
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'wear': 0, 'inserted': False, 'tick': 905, 'health': 100.0, 'magazines': [6], 'rounds': 6, 'ammo': 58}
