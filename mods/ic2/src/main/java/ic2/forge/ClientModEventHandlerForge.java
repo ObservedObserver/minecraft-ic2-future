@@ -2,6 +2,8 @@ package ic2.forge;
 
 import ic2.core.event.EventHandlerClient;
 import ic2.core.item.armor.jetpack.LayerJetpackOverride;
+import ic2.core.uu.UuClientValues;
+import ic2.core.uu.UuValuesPayload;
 import ic2.forge.model.BeModelLoader;
 import ic2.forge.model.CableModelLoader;
 import ic2.forge.model.MaskOverlayItemLoader;
@@ -26,6 +28,7 @@ public final class ClientModEventHandlerForge {
     event.register(
         ic2.core.block.wireless.WirelessBeamPayload.TYPE,
         (payload, context) -> ic2.core.block.wireless.WirelessBeamRenderer.receive(payload));
+    event.register(UuValuesPayload.TYPE, (payload, context) -> UuClientValues.receive(payload));
   }
 
   private static <

@@ -3,6 +3,7 @@ package ic2.forge;
 import ic2.core.event.EventHandlerClient;
 import ic2.core.event.TickHandler;
 import ic2.core.sound.DeferredSoundOps;
+import ic2.core.uu.UuClientValues;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -81,6 +82,7 @@ public final class ClientEventHandlerForge {
 
   @SubscribeEvent
   public void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+    UuClientValues.clear();
     ic2.core.block.wireless.WirelessBeamRenderer.clear();
     // More reliable than PlayerLoggedOutEvent when leaving a dedicated server.
     EventHandlerClient.onDisconnect();

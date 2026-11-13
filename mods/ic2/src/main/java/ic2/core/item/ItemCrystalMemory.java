@@ -1,9 +1,11 @@
 package ic2.core.item;
 
+import ic2.core.IC2;
 import ic2.core.profile.NotClassic;
 import ic2.core.util.Ic2Tooltip;
 import ic2.core.util.StackUtil;
 import ic2.core.util.Util;
+import ic2.core.uu.UuClientValues;
 import ic2.core.uu.UuIndex;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
@@ -44,11 +46,16 @@ public class ItemCrystalMemory extends Item {
           Component.translatable(
               "item.ic2.crystal_memory.tooltip.item",
               Component.translatable(recorded.getItem().getDescriptionId())));
+      double buckets =
+          IC2.sideProxy.isRendering()
+              ? UuClientValues.getInBuckets(recorded)
+              : UuIndex.instance.getInBuckets(recorded);
       Ic2Tooltip.add(
           tooltip,
-          Component.translatable(
-              "item.ic2.crystal_memory.tooltip.uu_matter",
-              Util.toSiString(UuIndex.instance.getInBuckets(recorded), 4)));
+          Double.isFinite(buckets)
+              ? Component.translatable(
+                  "item.ic2.crystal_memory.tooltip.uu_matter", Util.toSiString(buckets, 4))
+              : Component.translatable("item.ic2.crystal_memory.tooltip.uu_matter_unavailable"));
     } else {
       Ic2Tooltip.add(tooltip, Component.translatable("item.ic2.crystal_memory.tooltip.empty"));
     }

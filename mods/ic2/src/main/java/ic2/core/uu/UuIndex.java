@@ -41,8 +41,11 @@ public class UuIndex {
   }
 
   public double getInBuckets(ItemStack request) {
-    double ret = UuGraph.get(request);
-    return ret * 1.0E-5;
+    return toBuckets(UuGraph.get(request));
+  }
+
+  static double toBuckets(double value) {
+    return value * 1.0E-5;
   }
 
   public double getReplicationEu(ItemStack request) {

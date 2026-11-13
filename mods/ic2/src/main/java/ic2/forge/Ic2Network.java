@@ -2,6 +2,7 @@ package ic2.forge;
 
 import ic2.core.IC2;
 import ic2.core.network.Ic2Payload;
+import ic2.core.uu.UuValuesPayload;
 import io.netty.buffer.Unpooled;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -15,7 +16,8 @@ public final class Ic2Network {
         .optional()
         .playToClient(
             ic2.core.block.wireless.WirelessBeamPayload.TYPE,
-            ic2.core.block.wireless.WirelessBeamPayload.CODEC);
+            ic2.core.block.wireless.WirelessBeamPayload.CODEC)
+        .playToClient(UuValuesPayload.TYPE, UuValuesPayload.CODEC);
     event
         .registrar("1")
         .optional()

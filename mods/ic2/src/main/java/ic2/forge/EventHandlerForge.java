@@ -16,8 +16,10 @@ import ic2.core.item.armor.jetpack.JetpackHandler;
 import ic2.core.item.tool.AbstractItemNanoSaber;
 import ic2.core.util.LogCategory;
 import ic2.core.util.Util;
+import ic2.core.uu.UuValuesPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -47,6 +49,7 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class EventHandlerForge {
   private static final java.util.concurrent.atomic.AtomicBoolean runtimeInitialized =
@@ -87,6 +90,14 @@ public final class EventHandlerForge {
   @SubscribeEvent
   public void serverStart(ServerStartingEvent event) {
     EventHandler.onServerStart(event.getServer());
+  }
+
+  @SubscribeEvent
+  public void syncUuValues(PlayerEvent.PlayerLoggedInEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player
+        && player.connection.hasChannel(UuValuesPayload.TYPE)) {
+      PacketDistributor.sendToPlayer(player, UuValuesPayload.snapshot());
+    }
   }
 
   @SubscribeEvent
