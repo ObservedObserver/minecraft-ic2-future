@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：卡宾枪 local12 完整内测包
+## 2026-11-13 最新：IC2 local32 UU 水晶提示修复
+
+`Minecraft26.3-Mods-UU-local32.zip` 包含 15 个 JAR，仅更新 IC2。客户端与服务端使用 local32 后，水晶显示当前服务端的 UU 价格，旧水晶可继续使用。完整客户端安装仍直接复制全部 JAR，专服只替换 IC2。旧锁归档为 `pack/history/mods-firearms-local12.lock.json`。[局域网首页](http://192.168.1.6:8778/) · [验收与安装](verification/uu-local32/README.md)
+
+## 2026-11-13 此前：卡宾枪 local12 完整内测包
 
 卡宾枪 local12 将现有标准弹、铜弹壳和普通弹头明确为 5.56×45 mm；保留全部物品 ID 与保存组件，旧散弹、预装弹匣和枪内余弹直接继续使用，新旧同类物品可堆叠。手装、快速装弹台和换弹共用兼容查询。通用火药份、配方产量、伤害、射击手感与原生手臂保持，协议仍为 7。73 项最终 JAR 原生测试、真实 local11 保存升级与使用、正常 JVM 保存重进通过。94 个非语言 assets/data 文件及其他十四个 JAR 与 local11 字节一致。完整文件 `Minecraft26.3-Mods-Firearms-local12.zip`，复制全部 15 个 JAR，先移出对应旧版。源代码来自 `67a9cd9ef1b6021e018a48a77ccbb51c12bf7266`，旧锁 `pack/history/mods-firearms-local11.lock.json`。中文路径解压复制与新旧完整 HTTP 下载校验通过。[LAN 首页](http://192.168.1.6:8778/) · [交付记录](verification/carbine-local12/README.md)。
 

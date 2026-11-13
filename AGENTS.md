@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：卡宾枪 local12 口径兼容
+## 2026-11-13 当前交付：IC2 local32 水晶联机价格
+
+完整包 `Minecraft26.3-Mods-UU-local32.zip` 仅替换 IC2，其余十四个 JAR 与 Firearms-local12 字节一致。模式水晶提示使用登录时同步的服务端 UU 价格，退出清除。保留原模式物品组件与复制结算。默认 120 mB、自定义 180 mB、旧水晶、混版回退、十五模组单机、662 项最终 JAR 原生测试与完整 HTTP 下载通过。旧锁 `pack/history/mods-firearms-local12.lock.json`，LAN 仍 http://192.168.1.6:8778/。见 [local32 验收](docs/verification/uu-local32/README.md)。
+
+## 2026-11-13 历史交付：卡宾枪 local12 口径兼容
 
 卡宾枪 local12 将现有标准弹、铜弹壳和普通弹头明确为 5.56×45 mm；保留全部物品 ID 与保存组件，旧散弹、预装弹匣和枪内余弹直接继续使用，新旧同类物品可堆叠。手装、快速装弹台和换弹共用兼容查询。通用火药份、配方产量、伤害、射击手感与原生手臂保持，协议仍为 7。73 项最终 JAR 原生测试、真实 local11 保存升级与使用、正常 JVM 保存重进通过。94 个非语言 assets/data 文件及其他十四个 JAR 与 local11 字节一致。`Ammunition` 分开定义口径、弹头类型与弹匣规格，不给旧物品追加组件。当前仅普通 5.56；其他口径、钻石弹头与混装未实现，未来须同步扩展弹种保存和原子换弹，不能只改配方。完整包 `Minecraft26.3-Mods-Firearms-local12.zip`，旧锁 `pack/history/mods-firearms-local11.lock.json`；中文路径复制和新旧完整 HTTP 下载通过，LAN 仍 http://192.168.1.6:8778/。Windows、真实远程多人及完整光影未新增验收。见 [验证交付](docs/verification/carbine-local12/README.md)。
 

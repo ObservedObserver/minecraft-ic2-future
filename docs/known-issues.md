@@ -1,8 +1,8 @@
 # 已知问题与验证边界
 
-## IC2 local31 联机水晶显示 ∞ B
+## IC2 联机水晶显示 ∞ B，local32 已修复
 
-连接独立服务端时，模式存储水晶提示在客户端查不到 UU 价格，会显示 `∞ B`。默认配置下，同一份铱矿石模式在服务端成功复制，实际消耗 120 mB。现有水晶可继续通过模式存储机导入，价格以复制机界面为准。见 [复现与根因](verification/uu-crystal-audit/README.md)。
+local32 服务端会在登录时发送 UU 价格，旧水晶无需重新扫描。新客户端连接 local31 服务端时，水晶显示“暂无 UU 物质价格”，仍可在复制机界面查看价格。见 [local32 验证](verification/uu-local32/README.md)和 [local31 复现](verification/uu-crystal-audit/README.md)。
 
 ## 卡宾枪 local12 口径边界
 

@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## IC2 local32 修复水晶联机价格，2026-11-13
+
+连接时同步服务端实际 UU 价格，退出时清除客户端价格。默认铱矿石 120 mB，旧水晶、自定义 180 mB、无价格提示和复制结算均已通过实机验证。完整包仅替换 IC2，其余 14 个 JAR 与 Firearms-local12 字节一致。见 [验证与交付](verification/uu-local32/README.md)。
+
 ## 2026-11-13：卡宾枪 local12 5.56×45 mm
 
 卡宾枪 local12 将现有标准弹、铜弹壳和普通弹头明确为 5.56×45 mm；保留全部物品 ID 与保存组件，旧散弹、预装弹匣和枪内余弹直接继续使用，新旧同类物品可堆叠。手装、快速装弹台和换弹共用兼容查询。通用火药份、配方产量、伤害、射击手感与原生手臂保持，协议仍为 7。73 项最终 JAR 原生测试、真实 local11 保存升级与使用、正常 JVM 保存重进通过。94 个非语言 assets/data 文件及其他十四个 JAR 与 local11 字节一致。完整包只更新 firearms，旧存档无需物品兑换。[设计](design/firearms-ammunition/standard-round.md) · [验证与交付](verification/carbine-local12/README.md)。

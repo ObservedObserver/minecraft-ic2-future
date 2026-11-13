@@ -1,0 +1,15 @@
+{
+  "package": "Minecraft26.3-Mods-UU-local32.zip",
+  "homepage": "http://192.168.1.6:8778/",
+  "download": "http://192.168.1.6:8778/Minecraft26.3-Mods-UU-local32.zip",
+  "package_bytes": 80019061,
+  "package_sha256": "703595b6f6efe40953f835a9bfcf9ab8f79378b7ab2be748b13c736fd76cdc7f",
+  "ic2_jar_sha256": "d270747e7e0cb43eb97329013872195afb8a5f30e13a2eaa1c641ccf889af373",
+  "unchanged_jars": 14,
+  "full_http_downloads_verified": [
+    "Minecraft26.3-Mods-UU-local32.zip",
+    "Minecraft26.3-Mods-Firearms-local12.zip"
+  ],
+  "chinese_path_copy_verified": true,
+  "source_archive_sha256": "7f13b2fc2a222bc2e66ae051bf52450c80f94f967bcf536e87cf77a2fcb286ad"
+}

@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Firearms-local12.zip",
+  "package": "Minecraft26.3-Mods-UU-local32.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -25,9 +25,9 @@
       "sha256": "75e0f7d975b65389fa443fc0b3af33ed5f3318df0a5be39e0534c1f96a093078"
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.31.jar",
-      "bytes": 8989755,
-      "sha256": "bf358bd0be3ed229f898b4d54d7980e7f2a70d58710793e70b5622817b43178e"
+      "file": "mods/ic2-neoforge-26.3.0-local.32.jar",
+      "bytes": 8995245,
+      "sha256": "d270747e7e0cb43eb97329013872195afb8a5f30e13a2eaa1c641ccf889af373"
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -313,7 +313,7 @@
     "additional_mod_dependencies": []
   },
   "source_versions": {
-    "ic2": "26.3.0-local.31",
+    "ic2": "26.3.0-local.32",
     "twilightforest": "4.9-local.7",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
@@ -322,8 +322,8 @@
     "client_utilities": "26.3.0-local.2",
     "firearms": "26.3.0-local.12"
   },
-  "scope": "Fifteen-mod LAN test bundle: firearms local12 5.56x45 mm ammunition identity and compatibility with unchanged saved items; fourteen other Firearms-local11 JARs unchanged.",
-  "source_commit": "67a9cd9ef1b6021e018a48a77ccbb51c12bf7266",
+  "scope": "Fifteen-mod LAN test bundle. IC2 local32 syncs crystal UU prices; the other fourteen Firearms-local12 JARs are unchanged.",
+  "source_commit": null,
   "release_date": "2026-11-13",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "192943e040b3bf35dbe647db6fedb2cf6790d6a7",
-  "source_state": "Firearms local12 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
+  "base_source_commit": "67a9cd9ef1b6021e018a48a77ccbb51c12bf7266",
+  "source_state": "IC2 local32 was built from the included source snapshot, including existing local30 and local31 worktree changes. The fix commit is recorded separately. Other production JARs retain their source records.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -392,6 +392,13 @@
     "source_archive_sha256": "0ae7ee95ed73c17b55b8ea2037be44048077f891ce5726de6fcd2ee8a2f3d500",
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
-  "package_bytes": 71982123,
-  "package_sha256": "2eb5148965cfecfedccb95c7dee7a2b2bf226c0f55283526c993174c300d7281"
+  "ic2": {
+    "version": "26.3.0-local.32",
+    "source": "mods/ic2",
+    "fix_commit": "66ce6f8baebf81af0293f20c130349e91013b385",
+    "source_archive_sha256": "7f13b2fc2a222bc2e66ae051bf52450c80f94f967bcf536e87cf77a2fcb286ad",
+    "license": "AGPL-3.0"
+  },
+  "package_bytes": 80019061,
+  "package_sha256": "703595b6f6efe40953f835a9bfcf9ab8f79378b7ab2be748b13c736fd76cdc7f"
 }
