@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Firearms-local11.zip",
+  "package": "Minecraft26.3-Mods-Firearms-local12.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "sha256": "8e91b971eab2f7362a3d49359e8f650d0f9739c0abbbe63ef41251380892642a"
     },
     {
-      "file": "mods/firearms-neoforge-26.3.0-local.11.jar",
-      "bytes": 333236,
-      "sha256": "d933bdc3db488dec9dd2cccd0d21a82f649b2908ad2c72274c5bee96923582ff"
+      "file": "mods/firearms-neoforge-26.3.0-local.12.jar",
+      "bytes": 337315,
+      "sha256": "dbe7007e0f23c52668111cac9309716a6799a96fcb837b0468c4886289a78d26"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
@@ -320,10 +320,10 @@
     "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.2",
-    "firearms": "26.3.0-local.11"
+    "firearms": "26.3.0-local.12"
   },
-  "scope": "Fifteen-mod LAN test bundle: firearms local11 rear shoulder aiming and authoritative camera-to-eye shot convergence; fourteen other Firearms-local10 JARs unchanged.",
-  "source_commit": "192943e040b3bf35dbe647db6fedb2cf6790d6a7",
+  "scope": "Fifteen-mod LAN test bundle: firearms local12 5.56x45 mm ammunition identity and compatibility with unchanged saved items; fourteen other Firearms-local11 JARs unchanged.",
+  "source_commit": "67a9cd9ef1b6021e018a48a77ccbb51c12bf7266",
   "release_date": "2026-11-13",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "a603206940cab0d9394cb8ea668494522b7d49f9",
-  "source_state": "Firearms local11 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
+  "base_source_commit": "192943e040b3bf35dbe647db6fedb2cf6790d6a7",
+  "source_state": "Firearms local12 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -385,13 +385,13 @@
     "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
   "firearms": {
-    "version": "26.3.0-local.11",
+    "version": "26.3.0-local.12",
     "source": "mods/firearms",
-    "commit": "192943e040b3bf35dbe647db6fedb2cf6790d6a7",
+    "commit": "67a9cd9ef1b6021e018a48a77ccbb51c12bf7266",
     "protocol": 7,
-    "source_archive_sha256": "687a4a07e27f41613e456783c9e0e567a4376e66808dd9fc2b39ddf98cea8db6",
+    "source_archive_sha256": "0ae7ee95ed73c17b55b8ea2037be44048077f891ce5726de6fcd2ee8a2f3d500",
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
-  "package_bytes": 71973132,
-  "package_sha256": "b343a33998d3248c88aacfe2e9d11b6866c9b2365833f59624621275a6740062"
+  "package_bytes": 71982123,
+  "package_sha256": "2eb5148965cfecfedccb95c7dee7a2b2bf226c0f55283526c993174c300d7281"
 }

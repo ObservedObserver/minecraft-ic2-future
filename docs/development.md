@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 卡宾枪 local12 口径与保存兼容
+
+`Ammunition` 由现有物品定义查询口径、弹头类型和弹匣家族；手装、机器装填与换弹统一使用其兼容入口。保持 `rifle_round`、`cartridge_case`、`standard_projectile`、`carbine_magazine`、`service_carbine` 的 ID，不新增每叠物品组件，旧余弹解释为普通 5.56。语言同时维护 `build_assets.py`、`ammunition_assets.py` 与生成 JSON。火药份保持通用。未来新增口径要有独立成本，不能重复注册相同无序输入；优先在既有工作台增加配方选择。未来新弹头须保存弹种并在换弹完成时原子交换；当前 30 发组件范围与 UI 也不是任意容量接口。真实旧版夹具先在 local11 正常保存，再升级对照，不能仅用新代码构造旧数据替代。见 [设计](design/firearms-ammunition/standard-round.md)和[验证](verification/carbine-local12/README.md)。
+
 ## 卡宾枪 local11 越肩相机维护
 
 `ShoulderCamera` 在 CalculateDetachedCameraDistanceEvent 中更新真实相机并将后退距离归零，必须早于视锥／光影提取；ComputeCameraAngles 中仅更新角度与过渡。`ShoulderAim` 共用八角镜头碰撞、区块边界和相机中心目标几何。客户端只传序号／瞄准／过渡量／角度，服务端校验并从自己的眼睛复算；开火前发送原生当前转向，避免同 tick 旧朝向。后坐不被准星校正抵消。Camera.setPosition(Vec3) 的窄范围 AT 保持校验。远端举枪为 5 tick 心跳、15 tick 过期，非持久状态。见 [local11](verification/carbine-local11/README.md)。

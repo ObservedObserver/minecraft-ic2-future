@@ -1,0 +1,1 @@
+Legacy IDs/inventory, localized caliber, native crafting/stack merging, old loader/manual loading, native reload/shoulder shot and normal save passed

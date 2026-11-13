@@ -1,0 +1,9 @@
+{
+  "package": "Minecraft26.3-Mods-Firearms-local11.zip",
+  "jar": {
+    "file": "mods/firearms-neoforge-26.3.0-local.11.jar",
+    "bytes": 333236,
+    "sha256": "d933bdc3db488dec9dd2cccd0d21a82f649b2908ad2c72274c5bee96923582ff"
+  },
+  "copied_world": "isolated copy of local11 verification world; fixture constructed with this released JAR"
+}
