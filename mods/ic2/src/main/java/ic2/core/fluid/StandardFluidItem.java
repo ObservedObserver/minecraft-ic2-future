@@ -12,9 +12,15 @@ public interface StandardFluidItem extends Ic2FluidItem {
     if (nbt == null) {
       return null;
     } else {
-      return !ic2.compat.NbtCompat.contains(nbt, "Fluid", 10)
-          ? null
-          : Ic2FluidStack.read(nbt.getCompoundOrEmpty("Fluid"));
+      if (!ic2.compat.NbtCompat.contains(nbt, "Fluid", 10)) {
+        return null;
+      }
+      CompoundTag fluidTag = nbt.getCompoundOrEmpty("Fluid");
+      Ic2FluidStack fluid = Ic2FluidStack.read(fluidTag);
+      return fluid == null || fluid.isEmpty() || !fluidTag.contains("Stack")
+          ? fluid
+          : FluidHandler.createFluidStackMb(
+              fluid.getFluid(), fluid.getAmountMb(), fluidTag.getCompound("Stack").orElse(null));
     }
   }
 
@@ -23,6 +29,10 @@ public interface StandardFluidItem extends Ic2FluidItem {
     if (fs != null && !fs.isEmpty()) {
       CompoundTag fsNbt = new CompoundTag();
       fs.toNbt(fsNbt);
+      CompoundTag stackData = FluidHandler.getFluidStackNbt(fs);
+      if (stackData != null) {
+        fsNbt.put("Stack", stackData);
+      }
       StackUtil.setTagValue(stack, nbt, "Fluid", fsNbt);
     } else {
       StackUtil.removeTagValue(stack, nbt, "Fluid");

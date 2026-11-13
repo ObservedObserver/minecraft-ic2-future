@@ -4,6 +4,7 @@ import ic2.api.util.FluidContainerOutputMode;
 import ic2.core.fluid.FluidHandler;
 import ic2.core.fluid.Ic2FluidStack;
 import ic2.core.fluid.Ic2FluidTank;
+import ic2.core.item.ItemClassicCell;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -163,7 +164,7 @@ public class LiquidUtil {
     }
 
     StackUtil.set(player, hand, result.remaining);
-    storeRemainingOrDrop(player, result.output);
+    result.output.forEach(stack -> storeRemainingOrDrop(player, stack));
     return true;
   }
 
@@ -180,7 +181,7 @@ public class LiquidUtil {
     }
 
     player.containerMenu.setCarried(result.remaining);
-    storeRemainingOrDrop(player, result.output);
+    result.output.forEach(stack -> storeRemainingOrDrop(player, stack));
     player.containerMenu.broadcastChanges();
     return true;
   }
@@ -205,7 +206,7 @@ public class LiquidUtil {
       if (result != null) {
         tank.drainMb(result.fluidChange.getAmountMb(), false);
         return new LiquidUtil.ContainerTankTransferResult(
-            true, remaining, getFluidOperationOutput(result));
+            true, remaining, List.of(getFluidOperationOutput(result)));
       }
     }
 
@@ -220,7 +221,7 @@ public class LiquidUtil {
       if (result != null) {
         tank.fillMb(result.fluidChange, false);
         return new LiquidUtil.ContainerTankTransferResult(
-            true, remaining, getFluidOperationOutput(result));
+            true, remaining, List.of(getFluidOperationOutput(result)));
       }
     }
 
@@ -230,7 +231,7 @@ public class LiquidUtil {
   private static LiquidUtil.ContainerTankTransferResult
       transferFluidBetweenContainerStackAndTankBatch(ItemStack stack, Ic2FluidTank tank) {
     ItemStack remaining = stack.copy();
-    ItemStack output = StackUtil.emptyStack;
+    List<ItemStack> output = new ArrayList<>();
     boolean changed = false;
 
     while (!StackUtil.isEmpty(remaining)) {
@@ -248,7 +249,7 @@ public class LiquidUtil {
 
       tank.drainMb(result.fluidChange.getAmountMb(), false);
       remaining = StackUtil.decSize(remaining);
-      output = mergeStacks(output, getFluidOperationOutput(result));
+      addTransferOutput(output, getFluidOperationOutput(result));
       changed = true;
     }
 
@@ -273,7 +274,7 @@ public class LiquidUtil {
 
         tank.fillMb(result.fluidChange, false);
         remaining = StackUtil.decSize(remaining);
-        output = mergeStacks(output, getFluidOperationOutput(result));
+        addTransferOutput(output, getFluidOperationOutput(result));
         changed = true;
       }
     }
@@ -285,6 +286,11 @@ public class LiquidUtil {
 
   public static LiquidUtil.FluidOperationResult fillContainerComplete(
       ItemStack stack, Ic2FluidStack fsIn, FluidContainerOutputMode outputMode) {
+    // Classic cells seal after one fill, including when the source has less than 1000 mB.
+    if (stack.getItem() instanceof ItemClassicCell) {
+      return fillContainer(stack, fsIn, outputMode);
+    }
+
     ItemStack testSingle = StackUtil.copyWithSize(stack, 1);
     Ic2FluidStack fillTestFs = fsIn.copy();
     fillTestFs.setAmountMb(Integer.MAX_VALUE);
@@ -328,24 +334,23 @@ public class LiquidUtil {
     return !StackUtil.isEmpty(result.extraOutput) ? result.extraOutput : result.inPlaceOutput;
   }
 
-  private static ItemStack mergeStacks(ItemStack base, ItemStack addition) {
-    if (StackUtil.isEmpty(addition)) {
-      return base;
+  private static void addTransferOutput(List<ItemStack> output, ItemStack stack) {
+    if (StackUtil.isEmpty(stack)) return;
+    if (!output.isEmpty()) {
+      ItemStack last = output.getLast();
+      if (ItemStack.isSameItemSameComponents(last, stack)
+          && last.getCount() + stack.getCount() <= last.getMaxStackSize()) {
+        last.grow(stack.getCount());
+        return;
+      }
     }
-
-    if (StackUtil.isEmpty(base)) {
-      return addition.copy();
-    }
-
-    if (StackUtil.checkItemEqualityStrict(base, addition)) {
-      return StackUtil.copyWithSize(base, StackUtil.getSize(base) + StackUtil.getSize(addition));
-    }
-
-    return base;
+    output.add(stack);
   }
 
   private static void storeRemainingOrDrop(Player player, ItemStack stack) {
-    if (!StackUtil.isEmpty(stack) && !StackUtil.storeInventoryItem(stack, player, false)) {
+    if (StackUtil.isEmpty(stack)) return;
+    StackUtil.storeInventoryItem(stack, player, false);
+    if (!StackUtil.isEmpty(stack)) {
       player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
   }
@@ -799,13 +804,13 @@ public class LiquidUtil {
   private static class ContainerTankTransferResult {
     static final LiquidUtil.ContainerTankTransferResult UNCHANGED =
         new LiquidUtil.ContainerTankTransferResult(
-            false, StackUtil.emptyStack, StackUtil.emptyStack);
+            false, StackUtil.emptyStack, List.of());
 
     final boolean changed;
     final ItemStack remaining;
-    final ItemStack output;
+    final List<ItemStack> output;
 
-    ContainerTankTransferResult(boolean changed, ItemStack remaining, ItemStack output) {
+    ContainerTankTransferResult(boolean changed, ItemStack remaining, List<ItemStack> output) {
       this.changed = changed;
       this.remaining = remaining;
       this.output = output;

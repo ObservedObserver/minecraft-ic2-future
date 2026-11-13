@@ -68,7 +68,8 @@ public class ItemClassicCell extends Ic2BucketItem implements Ic2FluidItem {
   @Override
   public @NotNull InteractionResult use(
       @NotNull Level world, Player user, @NotNull InteractionHand hand) {
-    if (this == Ic2Items.AIR_CELL) {
+    if (this == Ic2Items.AIR_CELL
+        || (this.fluid == Fluids.EMPTY && !this.getFluidStack(user.getItemInHand(hand)).isEmpty())) {
       return InteractionResults.pass(user.getItemInHand(hand));
     }
 
@@ -241,94 +242,36 @@ public class ItemClassicCell extends Ic2BucketItem implements Ic2FluidItem {
       throw new IllegalArgumentException("invalid stack size");
     }
 
-    if (this.fluid == Fluids.EMPTY) {
-      Ic2FluidStack stored = StandardFluidItem.getFs(stack);
-      if (stored == null || stored.isEmpty()) {
-        return Ic2FluidStack.EMPTY;
-      }
-
-      if (amount <= 0) {
-        return Ic2FluidStack.EMPTY;
-      }
-
-      if (simulate) {
-        return stored.copyWithAmountMb(Math.min(amount, CELL_CAPACITY_MB));
-      }
-
-      StandardFluidItem.setFs(stack, null);
-      if (newStack != null) {
-        newStack.setValue(stack);
-      }
-
-      return stored;
-    }
-
-    if (amount <= 0) {
+    Ic2FluidStack contents = this.getFluidStack(stack);
+    if (contents.isEmpty() || amount < contents.getAmountMb()) {
       return Ic2FluidStack.EMPTY;
     }
 
-    if (simulate) {
-      return Ic2FluidStack.create(this.fluid, Math.min(amount, CELL_CAPACITY_MB));
+    if (!simulate) {
+      if (this.fluid == Fluids.EMPTY) {
+        StandardFluidItem.setFs(stack, null);
+      } else {
+        stack.shrink(1);
+        if (newStack != null) {
+          newStack.setValue(new ItemStack(Ic2Items.EMPTY_CELL));
+        }
+      }
     }
 
-    stack.shrink(1);
-
-    if (newStack != null) {
-      newStack.setValue(new ItemStack(Ic2Items.EMPTY_CELL));
-    }
-
-    return Ic2FluidStack.create(this.fluid, CELL_CAPACITY_MB);
+    return contents;
   }
 
   @Override
   public int drainMb(
       ItemStack stack, Ic2FluidStack drainFs, boolean simulate, Mutable<ItemStack> newStack) {
-    if (newStack != null) {
-      newStack.setValue(stack);
-    }
-
-    if (stack.getCount() != 1) {
-      throw new IllegalArgumentException("invalid stack size");
-    }
-
-    int amount = drainFs.getAmountMb();
-    if (amount <= 0) {
-      return 0;
-    }
-
-    if (this.fluid == Fluids.EMPTY) {
-      Ic2FluidStack stored = StandardFluidItem.getFs(stack);
-      if (stored == null || stored.isEmpty() || !stored.hasExactFluid(drainFs)) {
-        return 0;
-      }
-
-      if (simulate) {
-        return Math.min(amount, CELL_CAPACITY_MB);
-      }
-
-      StandardFluidItem.setFs(stack, null);
+    if (drainFs.isEmpty() || !this.getFluidStack(stack).hasExactFluid(drainFs)) {
       if (newStack != null) {
         newStack.setValue(stack);
       }
-
-      return CELL_CAPACITY_MB;
+      return 0;
     }
 
-    if (drainFs.hasExactFluid(this.fluid)) {
-      if (simulate) {
-        return Math.min(amount, CELL_CAPACITY_MB);
-      }
-
-      stack.shrink(1);
-
-      if (newStack != null) {
-        newStack.setValue(new ItemStack(Ic2Items.EMPTY_CELL));
-      }
-
-      return CELL_CAPACITY_MB;
-    }
-
-    return 0;
+    return this.drainMb(stack, drainFs.getAmountMb(), simulate, newStack).getAmountMb();
   }
 
   @Override
@@ -342,16 +285,13 @@ public class ItemClassicCell extends Ic2BucketItem implements Ic2FluidItem {
       throw new IllegalArgumentException("invalid stack size");
     }
 
-    if (fillFs.getAmountMb() < CELL_CAPACITY_MB) {
+    if (fillFs.isEmpty() || !this.getFluidStack(stack).isEmpty()) {
       return 0;
     }
 
-    if (this.fluid != Fluids.EMPTY) {
-      return 0;
-    }
-
+    int amount = Math.min(fillFs.getAmountMb(), CELL_CAPACITY_MB);
     ItemClassicCell newItem = instances.get(fillFs.getFluid());
-    if (newItem != null && fillFs.hasExactFluid(newItem.fluid)) {
+    if (amount == CELL_CAPACITY_MB && newItem != null && fillFs.hasExactFluid(newItem.fluid)) {
       if (!simulate) {
         stack.shrink(1);
       }
@@ -360,22 +300,13 @@ public class ItemClassicCell extends Ic2BucketItem implements Ic2FluidItem {
         newStack.setValue(new ItemStack(newItem));
       }
 
-      return CELL_CAPACITY_MB;
-    }
-
-    Ic2FluidStack stored = StandardFluidItem.getFs(stack);
-    if (stored != null && !stored.isEmpty()) {
-      return 0;
+      return amount;
     }
 
     if (!simulate) {
-      StandardFluidItem.setFs(stack, fillFs.copyWithAmountMb(CELL_CAPACITY_MB));
+      StandardFluidItem.setFs(stack, fillFs.copyWithAmountMb(amount));
     }
 
-    if (newStack != null) {
-      newStack.setValue(stack);
-    }
-
-    return CELL_CAPACITY_MB;
+    return amount;
   }
 }

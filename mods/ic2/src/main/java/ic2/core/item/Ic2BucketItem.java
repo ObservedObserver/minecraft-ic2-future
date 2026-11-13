@@ -51,7 +51,7 @@ public abstract class Ic2BucketItem extends BucketItem {
 
   public @NotNull InteractionResult use(
       @NotNull Level world, Player user, @NotNull InteractionHand hand) {
-    ItemStack itemStack = user.getMainHandItem();
+    ItemStack itemStack = user.getItemInHand(hand);
     BlockHitResult blockHitResult =
         getPlayerPOVHitResult(
             world,

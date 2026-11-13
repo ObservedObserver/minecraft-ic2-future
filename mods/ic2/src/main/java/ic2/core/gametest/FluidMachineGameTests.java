@@ -23,15 +23,24 @@ import ic2.core.ref.Ic2Fluids;
 import ic2.core.ref.Ic2Items;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.apache.commons.lang3.mutable.MutableObject;
 
 public class FluidMachineGameTests {
@@ -141,6 +150,29 @@ public class FluidMachineGameTests {
           helper.assertTrue(
               te.fillInputSlot.get(0).isEmpty(), "fluid bottler empty cell should be consumed");
           helper.assertTrue(te.fluidTank.isEmpty(), "fluid bottler water should be consumed");
+        });
+  }
+
+  @GameTest(template = EMPTY, timeoutTicks = 300)
+  public static void fluidBottlerFillsCellWithLessThanABucket(GameTestHelper helper) {
+    helper.setBlock(MACHINE_POS, Ic2Blocks.FLUID_BOTTLER);
+    TileEntityFluidBottler te = getTe(helper, MACHINE_POS, TileEntityFluidBottler.class);
+    te.dischargeSlot.put(
+        0, ElectricItemManager.getCharged(Ic2Items.RE_BATTERY, Double.POSITIVE_INFINITY));
+    Fluid water = net.minecraft.world.level.material.Fluids.WATER;
+    te.fluidTank.fillMb(Ic2FluidStack.create(water, 999), false);
+    te.fillInputSlot.put(0, new ItemStack(Ic2Items.EMPTY_CELL));
+
+    helper.succeedWhen(
+        () -> {
+          ItemStack output = te.outputSlot.get(0);
+          helper.assertTrue(output.is(Ic2Items.EMPTY_CELL), "bottler should output a partial cell");
+          Ic2FluidStack contents = Ic2FluidStack.get(output);
+          helper.assertTrue(
+              contents != null && contents.getFluid() == water && contents.getAmountMb() == 999,
+              "cell must hold exactly 999 mB of water");
+          helper.assertTrue(te.fillInputSlot.get(0).isEmpty(), "one empty cell should be used");
+          helper.assertTrue(te.fluidTank.isEmpty(), "all 999 mB should leave the tank");
         });
   }
 
@@ -395,6 +427,89 @@ public class FluidMachineGameTests {
         countItems(player, Ic2Items.WATER_CELL), 1, "water cells returned to the player");
     helper.assertTrue(
         player.containerMenu.getCarried().isEmpty(), "the processed cell moves to the inventory");
+    helper.succeed();
+  }
+
+  @GameTest(template = EMPTY)
+  public static void tankGuiBatchCollectsRemainderInAnotherCell(GameTestHelper helper) {
+    helper.setBlock(MACHINE_POS, Ic2Blocks.TANK);
+    TileEntityTank te = getTe(helper, MACHINE_POS, TileEntityTank.class);
+    Ic2FluidTank tank = firstTank(helper, MACHINE_POS);
+    Fluid water = net.minecraft.world.level.material.Fluids.WATER;
+    tank.fillMb(Ic2FluidStack.create(water, 2001), false);
+    Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+    player.containerMenu.setCarried(new ItemStack(Items.BUCKET));
+    te.onNetworkEvent(player, 0);
+    helper.assertValueEqual(tank.getFluidAmount(), 1001, "bucket still draws exactly 1000 mB");
+    player.containerMenu.setCarried(new ItemStack(Items.BUCKET));
+    te.onNetworkEvent(player, 0);
+    helper.assertValueEqual(tank.getFluidAmount(), 1, "second bucket draws exactly 1000 mB");
+    player.containerMenu.setCarried(new ItemStack(Items.BUCKET));
+    te.onNetworkEvent(player, 0);
+    helper.assertValueEqual(tank.getFluidAmount(), 1, "bucket rejects a 1 mB remainder");
+
+    tank.fillMb(Ic2FluidStack.create(water, 2000), false);
+    player.containerMenu.setCarried(new ItemStack(Ic2Items.EMPTY_CELL, 4));
+    te.onNetworkEvent(player, 1);
+    helper.assertTrue(tank.isEmpty(), "batch collects the entire 2001 mB");
+    helper.assertValueEqual(countItems(player, Ic2Items.WATER_CELL), 2, "two full water cells");
+    helper.assertValueEqual(countItems(player, Ic2Items.EMPTY_CELL), 1, "one partial cell");
+    helper.assertTrue(
+        player.containerMenu.getCarried().is(Ic2Items.EMPTY_CELL)
+            && player.containerMenu.getCarried().getCount() == 1,
+        "one unused empty cell stays on the cursor");
+
+    ItemStack partial = firstItem(player, Ic2Items.EMPTY_CELL);
+    Ic2FluidStack contents = Ic2FluidStack.get(partial);
+    helper.assertTrue(contents.hasExactFluid(water), "the remainder is water");
+    helper.assertValueEqual(contents.getAmountMb(), 1, "the partial cell holds exactly 1 mB");
+    player.getInventory().clearContent();
+    player.containerMenu.setCarried(partial);
+    tank.fillMb(Ic2FluidStack.create(water, 42), false);
+    te.onNetworkEvent(player, 0);
+    helper.assertValueEqual(tank.getFluidAmount(), 43, "partial cell returns exactly 1 mB");
+    helper.assertTrue(
+        Ic2FluidStack.get(firstItem(player, Ic2Items.EMPTY_CELL)).isEmpty(),
+        "the returned cell is truly empty");
+    helper.succeed();
+  }
+
+  @GameTest(template = EMPTY)
+  public static void partialCellSurvivesSaveAndTransactionalDrain(GameTestHelper helper) {
+    var fluid = Ic2Fluids.DISTILLED_WATER.still();
+    var namedFluid = new FluidStack(fluid, 500);
+    namedFluid.set(DataComponents.CUSTOM_NAME, Component.literal("Test distillate"));
+    var resource = FluidResource.of(namedFluid);
+    var inventory = new net.minecraft.world.SimpleContainer(new ItemStack(Ic2Items.EMPTY_CELL));
+    var access = ItemAccess.forHandlerIndexStrict(VanillaContainerWrapper.ofUncached(inventory), 0);
+    var cell = access.getCapability(Capabilities.Fluid.ITEM);
+    try (var tx = Transaction.openRoot()) {
+      helper.assertValueEqual(cell.insert(resource, 500, tx), 500, "partial insert simulates");
+    }
+    helper.assertTrue(Ic2FluidStack.get(inventory.getItem(0)).isEmpty(), "abort restores empty cell");
+    try (var tx = Transaction.openRoot()) {
+      helper.assertValueEqual(cell.insert(resource, 500, tx), 500, "partial insert commits");
+      tx.commit();
+    }
+
+    var ops = helper.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);
+    var encoded = ItemStack.CODEC.encodeStart(ops, inventory.getItem(0)).getOrThrow();
+    inventory.setItem(0, ItemStack.CODEC.parse(ops, encoded).getOrThrow());
+    helper.assertValueEqual(cell.getAmountAsInt(0), 500, "restored cell reports exact amount");
+    helper.assertValueEqual(cell.getResource(0), resource, "restored cell reports exact fluid");
+
+    try (var tx = Transaction.openRoot()) {
+      helper.assertValueEqual(cell.insert(resource, 500, tx), 0, "sealed cell rejects refill");
+      helper.assertValueEqual(cell.extract(resource, 499, tx), 0, "cell requires room for all contents");
+      helper.assertValueEqual(cell.extract(resource, 1000, tx), 500, "exact amount drained");
+    }
+    helper.assertValueEqual(cell.getAmountAsInt(0), 500, "abort restores contents");
+    try (var tx = Transaction.openRoot()) {
+      helper.assertValueEqual(cell.extract(resource, 1000, tx), 500, "exact amount committed");
+      tx.commit();
+    }
+    helper.assertTrue(Ic2FluidStack.get(inventory.getItem(0)).isEmpty(), "commit empties cell");
     helper.succeed();
   }
 
