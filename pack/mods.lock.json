@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Firearms-local9.zip",
+  "package": "Minecraft26.3-Mods-Firearms-local10.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "sha256": "8e91b971eab2f7362a3d49359e8f650d0f9739c0abbbe63ef41251380892642a"
     },
     {
-      "file": "mods/firearms-neoforge-26.3.0-local.9.jar",
-      "bytes": 276915,
-      "sha256": "1054702c9c06b97748911859ef2637018e68b2bed589fe1fae2717908dad0d90"
+      "file": "mods/firearms-neoforge-26.3.0-local.10.jar",
+      "bytes": 316627,
+      "sha256": "b6c1853122df467b501a885b7d74861cd0471d1c7cc8f742bb9093c2944644fe"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
@@ -320,10 +320,10 @@
     "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.2",
-    "firearms": "26.3.0-local.9"
+    "firearms": "26.3.0-local.10"
   },
-  "scope": "Fifteen-mod LAN test bundle: firearms local9 presentation and recoil update; fourteen other Firearms-local8 JARs unchanged.",
-  "source_commit": "1a63a17b82abfb0bf26b6760d568da53506205f2",
+  "scope": "Fifteen-mod LAN test bundle: firearms local10 shared magazine art update; fourteen other Firearms-local9 JARs unchanged.",
+  "source_commit": "a603206940cab0d9394cb8ea668494522b7d49f9",
   "release_date": "2026-11-13",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "d70d2cd843fd83eeace7befefe36f6a142110773",
-  "source_state": "Firearms local9 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
+  "base_source_commit": "1a63a17b82abfb0bf26b6760d568da53506205f2",
+  "source_state": "Firearms local10 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -385,13 +385,13 @@
     "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
   "firearms": {
-    "version": "26.3.0-local.9",
+    "version": "26.3.0-local.10",
     "source": "mods/firearms",
-    "commit": "1a63a17b82abfb0bf26b6760d568da53506205f2",
+    "commit": "a603206940cab0d9394cb8ea668494522b7d49f9",
     "protocol": 6,
-    "source_archive_sha256": "b9e0439cc93b90c2ddf7225e78868f0c5a9ab24ec5941b2edd857dd3172188b7",
+    "source_archive_sha256": "f7c2a4d17eb167455147bd011388370dc9c81270f8702f6bd37bbca5f7a0ab06",
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
-  "package_bytes": 71863790,
-  "package_sha256": "03a419a71e449ffc18462104ef2c1760a3e07bb08443b10254d240aed51ca529"
+  "package_bytes": 71944873,
+  "package_sha256": "2af44d7e053b3fe3d6931c3853d79a28999c2fbcd9726dbee67d139a0c87f1d2"
 }

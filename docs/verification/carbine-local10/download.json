@@ -1,0 +1,10 @@
+{
+  "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Firearms-local10.zip",
+  "homepage": "http://192.168.1.6:8778/",
+  "status": 200,
+  "bytes": 71944873,
+  "sha256": "2af44d7e053b3fe3d6931c3853d79a28999c2fbcd9726dbee67d139a0c87f1d2",
+  "full_GET_verified": true,
+  "previous_package_preserved": true,
+  "checked_from_host_LAN_IP": true
+}

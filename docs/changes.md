@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## 2026-11-13：卡宾枪 local10 弹匣美术
+
+卡宾枪 local10 将独立弹匣、手持补弹和工作台陈列统一到枪上弹匣的弯曲匣体、侧筋、深色底板与金属配色。共享源 `mods/firearms/art/magazine_assets.py`，枪上几何与原生手臂、动作节拍、玩法规则保持；协议沿用 6。53 项最终 JAR、十五模组实机、旧存档与正常保存重进通过。完整包仅替换 firearms，其余十四个 JAR 与 local9 相同。[验证与交付](verification/carbine-local10/README.md)。
+
 ## 2026-11-13：卡宾枪 local9 视觉与后坐优化
 
 卡宾枪 local9 改原版灰色工作台 UI、五项组件像素图标，恢复第一人称枪托并调整近景位置；原生双臂第三人称举枪、服务端确认的墙面弹痕／抛壳／曳光和更强基础后坐。制造、伤害、库存和声音保持，协议 6。53 项最终 JAR、弹簧检查、十五模组实机与正常保存重进通过。完整包仅更新 firearms，其余十四个 JAR 原样；旧锁 `pack/history/mods-firearms-local8.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [验证与交付](verification/carbine-local9/README.md)。

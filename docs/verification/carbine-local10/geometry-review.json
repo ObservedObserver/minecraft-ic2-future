@@ -1,0 +1,14 @@
+{
+  "src/main/java/dev/firearms/client/CarbineGeometry.java": true,
+  "src/main/java/dev/firearms/client/CarbineReloadPose.java": true,
+  "src/main/java/dev/firearms/client/CarbineArms.java": true,
+  "src/main/java/dev/firearms/client/CarbineMotion.java": true,
+  "src/main/java/dev/firearms/client/CarbineClient.java": false,
+  "src/main/resources/assets/firearms/models/item/service_carbine.json": true,
+  "src/main/resources/assets/firearms/textures/item/carbine.png": true,
+  "src/main/resources/assets/firearms/textures/item/magazine_loading.png": true,
+  "independent_item_matches_source": true,
+  "old_gun_and_loading_atlas_unchanged": true,
+  "client_only_hand_magazine_framing_changed": true,
+  "workshop_atlas_identical_to_gun_atlas": true
+}

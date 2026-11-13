@@ -1,0 +1,14 @@
+{
+  "player": {
+    "wear": 0,
+    "ammo": 61,
+    "rounds": 3,
+    "magazines": [
+      3
+    ],
+    "health": -1.0,
+    "tick": 75,
+    "inserted": false
+  },
+  "verified": "fresh JVM, normally saved loaded magazine retained"
+}

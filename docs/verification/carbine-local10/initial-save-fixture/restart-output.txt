@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/docs/verification/carbine-local10/verify_restart.py", line 11, in <module>
+    assert actual['rounds']>0 and actual['ammo']+actual['rounds']==64
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

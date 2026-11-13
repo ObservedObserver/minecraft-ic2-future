@@ -1,0 +1,20 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.10.jar",
+  "sha256": "b6c1853122df467b501a885b7d74861cd0471d1c7cc8f742bb9093c2944644fe",
+  "bytes": 316627,
+  "changed_entries": [
+    "META-INF/neoforge.mods.toml",
+    "assets/firearms/models/block/gunsmith_bench.json",
+    "assets/firearms/models/block/magazine_loader.json",
+    "assets/firearms/models/item/carbine_magazine.json",
+    "dev/firearms/client/CarbineClient.class",
+    "dev/firearms/client/MagazineLoadingModel.class"
+  ],
+  "added_entries": [
+    "assets/firearms/textures/block/workshop/magazine.png",
+    "dev/firearms/client/MagazineGeometry.class"
+  ],
+  "all_other_entries_identical_to_local9": true,
+  "client_and_server_test_JAR_identical": true,
+  "test_code_excluded": true
+}

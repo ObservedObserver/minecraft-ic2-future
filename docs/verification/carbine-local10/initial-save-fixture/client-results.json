@@ -1,0 +1,47 @@
+{
+  "local9_saved_state_preserved": true,
+  "right_credits": [
+    {
+      "rounds": 1,
+      "tick": 263
+    },
+    {
+      "rounds": 2,
+      "tick": 275
+    },
+    {
+      "rounds": 3,
+      "tick": 287
+    },
+    {
+      "rounds": 4,
+      "tick": 299
+    },
+    {
+      "rounds": 5,
+      "tick": 311
+    }
+  ],
+  "loading_ammo_conserved": {
+    "rounds": 8,
+    "magazines": [
+      8
+    ],
+    "health": 100.0,
+    "tick": 410,
+    "inserted": false,
+    "wear": 0,
+    "ammo": 56
+  },
+  "saved_player": {
+    "rounds": 0,
+    "magazines": [
+      0
+    ],
+    "health": 100.0,
+    "tick": 600,
+    "inserted": false,
+    "wear": 0,
+    "ammo": 64
+  }
+}

@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 卡宾枪 local10 弹匣资产维护
+
+`art/magazine_assets.py` 保存枪上既有十部件几何，独立物品和手装追加唇口并按比例派生；`MagazineGeometry.java` 为生成文件。手持整体取景略上移和侧转，不改变原生手臂或压弹轨迹。工作台共用轮廓，材质必须复制到方块图集路径，保持与枪械图集逐字节一致；MC 26.3 不允许方块混用物品图集。总生成器和工作台独立检查均同步。见 [local10](verification/carbine-local10/README.md)。
+
 ## 卡宾枪 local9 表现维护
 
 五项组件图标由 `art/component_icons.py` 管理，特效贴图由 `art/shot_effect_assets.py` 管理，两者均接入总生成器。原生双臂举枪使用 `CarbineThirdPerson` 与 `META-INF/enumextensions.json`，保留 mods TOML 的枚举声明。射击特效只在服务端有效开火后广播 `ShotVisual`，客户端不得自行判命中；痕迹／弹壳／曳光最多 128／96／32 个，随世界清理，不持久保存。协议 6。

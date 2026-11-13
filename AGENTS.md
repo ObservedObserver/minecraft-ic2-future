@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：卡宾枪 local9 表现优化
+## 2026-11-13 当前交付：卡宾枪 local10 弹匣统一
+
+卡宾枪 local10 将独立弹匣、手持补弹和工作台陈列统一到枪上弹匣的弯曲匣体、侧筋、深色底板与金属配色。共享源 `mods/firearms/art/magazine_assets.py`，枪上几何与原生手臂、动作节拍、玩法规则保持；协议沿用 6。53 项最终 JAR、十五模组实机、旧存档与正常保存重进通过。完整包仅替换 firearms，其余十四个 JAR 与 local9 相同。旧锁 `pack/history/mods-firearms-local9.lock.json`；LAN 仍 http://192.168.1.6:8778/。工作台必须用方块图集副本 `textures/block/workshop/magazine.png`，不能直接混用物品图集，否则 26.3 拒绝整个模型。原始失败与最终检查见 [验证交付](docs/verification/carbine-local10/README.md)。
+
+## 2026-11-13 历史交付：卡宾枪 local9 表现优化
 
 卡宾枪 local9 改原版灰色工作台 UI、五项组件像素图标，恢复第一人称枪托并调整近景位置；原生双臂第三人称举枪、服务端确认的墙面弹痕／抛壳／曳光和更强基础后坐。制造、伤害、库存和声音保持，协议 6。53 项最终 JAR、弹簧检查、十五模组实机与正常保存重进通过。完整包仅更新 firearms，其余十四个 JAR 原样；旧锁 `pack/history/mods-firearms-local8.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [验证与交付](docs/verification/carbine-local9/README.md)。`component_icons.py` 和 `shot_effect_assets.py` 纳入总生成器；第三人称通过原生枚举扩展，不能删除对应声明。特效不生成物品、切世界清除并限制数量；远端仅瞄准不射击、完整第三人称换弹仍未同步。
 

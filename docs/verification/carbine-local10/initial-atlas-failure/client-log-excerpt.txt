@@ -1,0 +1,24 @@
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:16:47] [resourceLoad/WARN] [minecraft/ModelBakery]: Unable to bake item model: 'firearms:magazine_loader'
+java.lang.IllegalStateException: Multiple atlases used in model, expected minecraft:textures/atlas/blocks.png, but also got minecraft:textures/atlas/items.png
+[02:16:47] [resourceLoad/WARN] [minecraft/ModelBakery]: Unable to bake item model: 'firearms:gunsmith_bench'
+java.lang.IllegalStateException: Multiple atlases used in model, expected minecraft:textures/atlas/blocks.png, but also got minecraft:textures/atlas/items.png
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/magazine_loader, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/SimpleModelWrapper]: Rejecting block model firearms:block/gunsmith_bench, since it contains sprites from outside of supported atlas: {minecraft:textures/atlas/items.png=[firearms:item/carbine]}
+[02:17:21] [resourceLoad/WARN] [minecraft/ModelBakery]: Unable to bake item model: 'firearms:magazine_loader'
+java.lang.IllegalStateException: Multiple atlases used in model, expected minecraft:textures/atlas/blocks.png, but also got minecraft:textures/atlas/items.png
+[02:17:21] [resourceLoad/WARN] [minecraft/ModelBakery]: Unable to bake item model: 'firearms:gunsmith_bench'
+java.lang.IllegalStateException: Multiple atlases used in model, expected minecraft:textures/atlas/blocks.png, but also got minecraft:textures/atlas/items.png
