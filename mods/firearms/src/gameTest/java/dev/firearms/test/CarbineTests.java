@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class CarbineTests {
     static final Map<String,Consumer<GameTestHelper>> CASES=new LinkedHashMap<>();
     static {
-        SurvivalTests.install(CASES);AmmunitionTests.install(CASES);VisualTests.install(CASES);ShoulderTests.install(CASES);
+        SurvivalTests.install(CASES);AmmunitionTests.install(CASES);VisualTests.install(CASES);ShoulderTests.install(CASES);CaliberTests.install(CASES);
         CASES.put("magazine_load_conserves",h->{var p=player(h);var m=Firearms.magazine(28);p.getInventory().setItem(1,new ItemStack(Firearms.AMMO.get(),5));check(MagazineItem.loadOne(p,m)&&MagazineItem.loadOne(p,m),"load two");check(!MagazineItem.loadOne(p,m)&&Firearms.rounds(m)==30&&p.getInventory().getItem(1).getCount()==3,"full stops, no loss");h.succeed();});
         CASES.put("magazine_without_ammo",h->{var p=player(h);var m=Firearms.magazine(5);check(!MagazineItem.loadOne(p,m)&&Firearms.rounds(m)==5,"no free ammo");h.succeed();});
         CASES.put("empty_reload",h->{var p=player(h);p.getInventory().setItem(1,Firearms.magazine(30));check(GunService.reload(p),"start");advance(p,56);check(Firearms.rounds(p.getMainHandItem())==30&&p.getInventory().getItem(1).isEmpty(),"insert existing magazine");h.succeed();});

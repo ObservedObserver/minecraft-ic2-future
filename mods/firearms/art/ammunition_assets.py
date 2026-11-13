@@ -57,7 +57,10 @@ def generate(root,save):
         criteria={f'ingredient_{i}':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':[v]}]}} for i,v in enumerate(ingredients)}
         criteria['has_recipe']={'trigger':'minecraft:recipe_unlocked','conditions':{'recipes':['firearms:'+name]}}
         save(f'data/firearms/advancement/recipes/{name}.json',{'parent':'minecraft:recipes/root','criteria':criteria,'requirements':[list(criteria)],'rewards':{'recipes':['firearms:'+name]}})
-    for locale,labels in [('zh_cn',['铜弹壳','普通弹头','火药份']),('en_us',['Copper cartridge case','Standard projectile','Powder portion'])]:
+    for locale,labels in [('zh_cn',['5.56×45 mm 铜弹壳','5.56 mm 普通弹头','火药份']),('en_us',['5.56×45 mm Copper Case','5.56 mm Standard Projectile','Powder portion'])]:
         path=root/prefix/f'lang/{locale}.json';data=json.loads(path.read_text())
         for name,label in zip(['cartridge_case','standard_projectile','powder_charge'],labels):data['item.firearms.'+name]=label
+        data['caliber.firearms.556x45']='5.56×45 mm'
+        data['tooltip.firearms.caliber']='口径：%s' if locale=='zh_cn' else 'Caliber: %s'
+        data['tooltip.firearms.powder_portion']='通用火药份；用量由弹药配方决定' if locale=='zh_cn' else 'Shared powder portion; quantity depends on the cartridge recipe'
         save(prefix+f'lang/{locale}.json',data)

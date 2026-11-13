@@ -21,7 +21,7 @@ for name,els in [('rifle_round',[box([7,3,7],[9,10,9],5),box([7.3,10,7.3],[8.7,1
 for name in ['service_carbine','carbine_magazine','rifle_round']:save(a+'items/'+name+'.json',{'model':{'type':'minecraft:model','model':'firearms:item/'+name}})
 from model_assets import generate
 generate(ROOT,save)
-for locale,entries in [('zh_cn',{'itemGroup.firearms':'制式枪械 · 试玩','item.firearms.service_carbine':'制式卡宾枪','item.firearms.carbine_magazine':'卡宾枪弹匣','item.firearms.rifle_round':'标准步枪弹','key.firearms.reload':'更换卡宾枪弹匣'}),('en_us',{'itemGroup.firearms':'Service Carbine · Prototype','item.firearms.service_carbine':'Service Carbine','item.firearms.carbine_magazine':'Carbine Magazine','item.firearms.rifle_round':'Standard Rifle Round','key.firearms.reload':'Reload carbine'})]:save(a+'lang/'+locale+'.json',entries)
+for locale,entries in [('zh_cn',{'itemGroup.firearms':'制式枪械 · 试玩','item.firearms.service_carbine':'制式卡宾枪','item.firearms.carbine_magazine':'卡宾枪弹匣','item.firearms.rifle_round':'5.56×45 mm 标准弹','key.firearms.reload':'更换卡宾枪弹匣'}),('en_us',{'itemGroup.firearms':'Service Carbine · Prototype','item.firearms.service_carbine':'Service Carbine','item.firearms.carbine_magazine':'Carbine Magazine','item.firearms.rifle_round':'5.56×45 mm Standard Round','key.firearms.reload':'Reload carbine'})]:save(a+'lang/'+locale+'.json',entries)
 from audio_assets import generate as generate_audio
 generate_audio(ROOT,save)
 save('data/firearms/damage_type/bullet.json',{'message_id':'firearms.bullet','scaling':'never','exhaustion':.1})

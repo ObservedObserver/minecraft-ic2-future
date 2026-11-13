@@ -58,7 +58,7 @@ public final class GunService {
         if(!ready(p)) return denyReload(p);
         State s=state(p); if(s.gun!=null || p.tickCount<s.nextShot) return denyReload(p);
         int best=-1, count=0;
-        for(int i=0;i<36;i++) {var m=p.getInventory().getItem(i); if(m.is(Firearms.MAGAZINE.get()) && Firearms.rounds(m)>count) {best=i;count=Firearms.rounds(m);}}
+        for(int i=0;i<36;i++) {var m=p.getInventory().getItem(i); if(Ammunition.canReload(p.getMainHandItem(),m) && Firearms.rounds(m)>count) {best=i;count=Firearms.rounds(m);}}
         if(best<0) {feedback(p,6,0);return false;}
         var gun=p.getMainHandItem(); if(Firearms.rounds(gun)>=count) return denyReload(p);
         s.gun=gun;s.original=gun.copy();s.slot=best;s.magazine=p.getInventory().getItem(best).copy();

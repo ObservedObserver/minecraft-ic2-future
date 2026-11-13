@@ -23,20 +23,20 @@ public final class WorkshopEntity extends BaseContainerBlockEntity implements Wo
     @Override protected AbstractContainerMenu createMenu(int id,Inventory inv){return new WorkshopMenu(id,inv,getBlockPos(),loader,this);}
     @Override public boolean canPlaceItem(int slot,ItemStack s){return accepts(loader,slot,s);}
     public static boolean accepts(boolean loader,int slot,ItemStack s){
-        if(loader)return slot==0?s.is(Firearms.AMMO.get()):slot==1&&s.is(Firearms.MAGAZINE.get());
+        if(loader)return slot==0?Ammunition.cartridge(s)!=null:slot==1&&Ammunition.magazine(s)!=null;
         return switch(slot){case 0->s.is(Firearms.RECEIVER.get())||s.is(Firearms.CARBINE.get());case 1->s.is(Firearms.BARREL.get())||s.is(Firearms.REPAIR_KIT.get());case 2->s.is(Firearms.FURNITURE.get());case 3->s.is(Items.FLINT);default->false;};
     }
     @Override public int[] getSlotsForFace(Direction d){return !loader?new int[0]:d==Direction.DOWN?new int[]{OUTPUT}:d==Direction.UP?new int[]{0}:d==null?new int[]{0,1,OUTPUT}:new int[]{1};}
     @Override public boolean canPlaceItemThroughFace(int i,ItemStack s,Direction d){return loader&&i!=OUTPUT&&accepts(true,i,s);}
     @Override public boolean canTakeItemThroughFace(int i,ItemStack s,Direction d){return loader&&i==OUTPUT;}
     public boolean canLoad(boolean partial){
-        var mag=getItem(1);if(!loader||!getItem(OUTPUT).isEmpty()||!mag.is(Firearms.MAGAZINE.get()))return false;
-        int missing=30-Firearms.rounds(mag);
-        return missing==0||getItem(0).is(Firearms.AMMO.get())&&getItem(0).getCount()>=(partial?1:missing);
+        var mag=getItem(1);if(!loader||!getItem(OUTPUT).isEmpty()||Ammunition.magazine(mag)==null)return false;
+        int missing=Ammunition.magazineCapacity(mag)-Firearms.rounds(mag);
+        return missing==0||Ammunition.canLoad(mag,getItem(0))&&getItem(0).getCount()>=(partial?1:missing);
     }
     public boolean load(boolean partial){
         if(!canLoad(partial))return false;
-        var mag=getItem(1).copyWithCount(1);int n=Math.min(30-Firearms.rounds(mag),getItem(0).getCount());
+        var mag=getItem(1).copyWithCount(1);int n=Math.min(Ammunition.magazineCapacity(mag)-Firearms.rounds(mag),getItem(0).getCount());
         mag.set(Firearms.ROUNDS.get(),Firearms.rounds(mag)+n);
         getItem(0).shrink(n);getItem(1).shrink(1);items.set(OUTPUT,mag);progress=0;setChanged();return true;
     }

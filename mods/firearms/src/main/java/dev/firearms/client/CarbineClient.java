@@ -64,6 +64,9 @@ public final class CarbineClient {
         }));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e)->{
             var stack=e.getItemStack();
+            var caliber=Ammunition.caliber(stack);
+            if(caliber!=null)e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.caliber",net.minecraft.network.chat.Component.translatable("caliber."+caliber.getNamespace()+"."+caliber.getPath())));
+            if(stack.is(Firearms.POWDER.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.powder_portion"));
             if(stack.is(Firearms.CARBINE.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE+(CarbineItem.worn(stack)?" · 需要维修":"")));
             if(stack.is(Firearms.MAGAZINE.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("预装弹药 "+Firearms.rounds(stack)+" / 30 · 主手按住右键逐发补弹"));
             if(stack.is(Firearms.REPAIR_KIT.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("在枪械工作台恢复 500 耐久，保留枪内弹药"));

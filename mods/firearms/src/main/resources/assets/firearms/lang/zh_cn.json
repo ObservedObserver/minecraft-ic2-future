@@ -2,7 +2,7 @@
   "itemGroup.firearms": "制式枪械 · 试玩",
   "item.firearms.service_carbine": "制式卡宾枪",
   "item.firearms.carbine_magazine": "卡宾枪弹匣",
-  "item.firearms.rifle_round": "标准步枪弹",
+  "item.firearms.rifle_round": "5.56×45 mm 标准弹",
   "key.firearms.reload": "更换卡宾枪弹匣",
   "firearms.load_available": "装入现有弹药",
   "firearms.assemble_repair": "组装 / 维修",
@@ -23,7 +23,10 @@
   "item.firearms.repair_kit": "枪械维修包",
   "block.firearms.gunsmith_bench": "枪械工作台",
   "block.firearms.magazine_loader": "快速装弹台",
-  "item.firearms.cartridge_case": "铜弹壳",
-  "item.firearms.standard_projectile": "普通弹头",
-  "item.firearms.powder_charge": "火药份"
+  "item.firearms.cartridge_case": "5.56×45 mm 铜弹壳",
+  "item.firearms.standard_projectile": "5.56 mm 普通弹头",
+  "item.firearms.powder_charge": "火药份",
+  "caliber.firearms.556x45": "5.56×45 mm",
+  "tooltip.firearms.caliber": "口径：%s",
+  "tooltip.firearms.powder_portion": "通用火药份；用量由弹药配方决定"
 }

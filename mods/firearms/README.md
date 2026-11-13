@@ -1,6 +1,14 @@
-# 制式卡宾枪 local11 生存内测版
+# 制式卡宾枪 local12 生存内测版
 
-Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2。local11 增加背后第三人称越肩瞄准、近墙镜头避让、中心准星校正与持续瞄准姿势同步。local10 统一独立弹匣、手持补弹与工作台陈列弹匣，使用枪上同源弯曲轮廓、侧面筋条、深色底板和金属配色；保持原有容量与补弹规则。local9 改为原版灰色工作台菜单，重画火药份／三种组件／维修包图标，恢复第一人称枪托，加入第三人称举枪、墙面弹痕、抛壳和短暂曳光，并加强基础后坐力。制造、弹药、耐久、伤害、原生手臂和枪声保持。
+Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2。local12 将现有弹药明确为 5.56×45 mm，保留子弹／弹壳／弹头／弹匣的原 ID 和旧存档内容，统一装填兼容判断；通用火药份与当前成本不变。local11 增加背后第三人称越肩瞄准、近墙镜头避让、中心准星校正与持续瞄准姿势同步。local10 统一独立弹匣、手持补弹与工作台陈列弹匣，使用枪上同源弯曲轮廓、侧面筋条、深色底板和金属配色；保持原有容量与补弹规则。local9 改为原版灰色工作台菜单，重画火药份／三种组件／维修包图标，恢复第一人称枪托，加入第三人称举枪、墙面弹痕、抛壳和短暂曳光，并加强基础后坐力。制造、弹药、耐久、伤害、原生手臂和枪声保持。
+
+## local12 弹药口径
+
+现有标准步枪弹现在显示为“5.56×45 mm 标准弹”，铜弹壳为“5.56×45 mm 铜弹壳”，普通弹头为“5.56 mm 普通弹头”。枪、弹匣、成品弹与零件的提示标明口径；火药份是通用材料。
+
+旧库存直接继续使用，包括箱子里的子弹／零件、预装弹匣和枪内余弹，无需兑换或重新制造。原有物品 ID、数量、耐久、插匣状态、自定义名称和配方书发现规则保持；没有额外写入会把新旧散弹分成两叠的口径组件。当前只有普通 5.56 弹，未加入其他口径或钻石弹头。
+
+口径、弹头类型和弹匣规格在代码定义中分开；手装、装弹台与换弹走统一兼容判断。未来不同口径的材料产量和火药份消耗由各自配方确定，现有 5.56 配方作为成本基准，见 [弹药与扩展约定](../../docs/design/firearms-ammunition/standard-round.md)。
 
 ## local11 第三人称瞄准
 
@@ -69,10 +77,10 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 | 枪管组件 | 3 铁锭 | 1 |
 | 握持组件 | 2 铁锭 + 2 皮革 | 1 |
 | 卡宾枪弹匣 | 2 铁锭 + 1 铜锭 | 1 空匣 |
-| 铜弹壳 | 2 铜锭 | 64 个 |
-| 普通弹头 | 1 铜锭 + 1 铁锭 | 32 颗 |
+| 5.56×45 mm 铜弹壳 | 2 铜锭 | 64 个 |
+| 5.56 mm 普通弹头 | 1 铜锭 + 1 铁锭 | 32 颗 |
 | 火药份 | 1 原版火药 | 32 份 |
-| 标准步枪弹 | 1 铜弹壳 + 1 普通弹头 + 1 火药份 | 1 发 |
+| 5.56×45 mm 标准弹 | 1 铜弹壳 + 1 普通弹头 + 1 火药份 | 1 发 |
 | 枪械工作台 | 5 铁锭 + 2 红石 + 1 工作台 | 1 |
 | 快速装弹台 | 4 铁锭 + 1 铜锭 + 2 红石 + 1 漏斗 | 1 |
 | 枪械维修包 | 1 铁锭 + 1 铜锭 + 1 皮革 | 1 |
@@ -95,7 +103,7 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 
 在枪械工作台第一格放枪、第二格放维修包，另外两格留空，点击“组装 / 维修”。每包恢复 **500 耐久**，上限 2,000，保留名称、枪内弹药和插匣状态。完好的枪不消耗维修包；不足 500 的缺口也用一整包。当前不接原版铁砧、经验修补或耐久附魔。
 
-旧版卡宾枪首次升级视为满耐久，已有枪内弹药与预装弹匣保留。耐久和工作台库存正常存档；本轮完成正常保存、退出 JVM、重新进入后的对照。
+早于耐久系统的旧版卡宾枪首次升级视为满耐久；已有耐久数据的枪继续保留原耐久，已有枪内弹药与预装弹匣保留。耐久和工作台库存正常存档；本轮完成正常保存、退出 JVM、重新进入后的对照。
 
 ## 当前试玩参数
 
@@ -121,7 +129,7 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 python3 mods/firearms/art/build_assets.py
 ```
 
-构建产物：`build/libs/firearms-neoforge-26.3.0-local.11.jar`。第三人称瞄准加入独立输入与姿势同步，网络协议为 7，联机两端需使用匹配版本。
+构建产物：`build/libs/firearms-neoforge-26.3.0-local.12.jar`。网络格式沿用协议 7；本轮没有新增注册对象或保存组件，建议联机两端都更新到 local12，保持口径名称和提示一致。
 
 - `art/magazine_assets.py`：共用枪上弹匣的十个部件，派生独立物品、手装与工作台陈列；`MagazineGeometry.java` 为生成文件。空匣顶端不显示固定子弹，余弹数继续看提示。
 - `art/model_assets.py`：同一份几何生成世界物品模型、纹理和可动骨骼。不要直接修改生成的 `CarbineGeometry.java`。
@@ -137,6 +145,6 @@ python3 mods/firearms/art/build_assets.py
 
 ## 验证范围
 
-本轮见 [local11 越肩瞄准验证](../../docs/verification/carbine-local11/README.md)，此前见 [local10 弹匣一致性验证](../../docs/verification/carbine-local10/README.md)，此前见 [local9 表现与组合验证](../../docs/verification/carbine-local9/README.md)，此前弹药见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
+本轮见 [local12 口径与旧存档验证](../../docs/verification/carbine-local12/README.md)，此前见 [local11 越肩瞄准验证](../../docs/verification/carbine-local11/README.md)，此前见 [local10 弹匣一致性验证](../../docs/verification/carbine-local10/README.md)，此前见 [local9 表现与组合验证](../../docs/verification/carbine-local9/README.md)，此前弹药见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
 
 第一人称动作已实机检查，包含普通／纤细皮肤、左右手与独立袖子开关。左手持枪只镜像枪械布局，实际左右手仍使用各自的原版模型和皮肤 UV。第三人称已加入举枪姿势，尚无同步手臂换弹动画。十五模组组合已检查；本机 Complementary Reimagined r5.9.3 已检查越肩画面；Windows 物理输入、真实远程联机与完整光影兼容性尚未验收，延迟回执注入不能替代远程多人测试。完整内测包沿用局域网交付。
