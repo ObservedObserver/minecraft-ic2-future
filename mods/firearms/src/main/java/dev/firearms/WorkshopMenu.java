@@ -25,7 +25,7 @@ public final class WorkshopMenu extends AbstractContainerMenu {
     public static void open(Player p,WorkshopEntity e){if(p instanceof ServerPlayer s)s.openMenu(new SimpleMenuProvider((id,inv,player)->new WorkshopMenu(id,inv,e.getBlockPos(),e.loader,e),e.getDisplayName()),b->{b.writeBlockPos(e.getBlockPos());b.writeBoolean(e.loader);});}
     @Override public boolean stillValid(Player p){return p.level().isClientSide()||station!=null&&!station.isRemoved()&&p.isAlive()&&p.mayBuild()&&p.level().getBlockEntity(pos)==station&&p.level().mayInteract(p,pos)&&p.isWithinBlockInteractionRange(pos,0);}
     @Override public void broadcastChanges(){if(station!=null)data.set(0,station.progress);super.broadcastChanges();}
-    @Override public boolean clickMenuButton(Player p,int action){if(action!=0||station==null||!stillValid(p))return false;boolean ok=station.work();broadcastChanges();return ok;}
+    @Override public boolean clickMenuButton(Player p,int action){if((action!=0&&action!=1)||station==null||!stillValid(p))return false;boolean ok=action==1?station.removeOptic():station.work();broadcastChanges();return ok;}
     @Override public ItemStack quickMoveStack(Player p,int i){
         if(!stillValid(p)||i<0||i>=41)return ItemStack.EMPTY;
         var slot=slots.get(i);if(!slot.isActive()||!slot.hasItem())return ItemStack.EMPTY;

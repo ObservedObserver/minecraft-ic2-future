@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spyglass",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:glass"
+  ],
+  "result": {
+    "id": "firearms:scope_4x",
+    "count": 1
+  }
+}

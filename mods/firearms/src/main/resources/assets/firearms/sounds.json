@@ -82,5 +82,15 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "rifle_shot": {
+    "sounds": [
+      "firearms:rifle_shot"
+    ]
+  },
+  "rifle_distant": {
+    "sounds": [
+      "firearms:rifle_distant"
+    ]
   }
 }

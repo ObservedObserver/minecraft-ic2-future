@@ -22,7 +22,7 @@ public final class ShoulderAim {
     public static boolean eligible(Player player) {
         return player.isAlive()&&!player.isSpectator()&&!player.isPassenger()&&!player.isSleeping()
                 &&!player.isSwimming()&&!player.isFallFlying()&&player.getPose()!=Pose.SWIMMING
-                &&player.getMainHandItem().is(Firearms.CARBINE.get());
+                &&GunDefinitions.isGun(player.getMainHandItem());
     }
 
     public static Vec3 cameraPosition(Level level,Entity shooter,Vec3 eye,float yaw,float pitch,float blend) {
@@ -50,6 +50,7 @@ public final class ShoulderAim {
     }
 
     public static ShotSolution solveFromCamera(Level level,Entity shooter,Vec3 eye,Vec3 cameraPos,float yaw,float pitch) {
+        double range=shooter instanceof LivingEntity living?GunDefinitions.of(living.getMainHandItem()).range():RANGE;
         Vec3 forward=Vec3.directionFromRotation(pitch,yaw);
         if(!level.hasChunkAt(BlockPos.containing(eye))||!level.hasChunkAt(BlockPos.containing(cameraPos)))
             return new ShotSolution(cameraPos,eye.add(forward.scale(MIN_FORWARD)),forward,true);
@@ -57,7 +58,7 @@ public final class ShoulderAim {
         // Intersect the camera ray with the eye-centred range sphere. Moving the camera
         // backwards must never grant additional weapon range.
         double projection=offset.dot(forward);
-        double distance=Math.max(0,-projection+Math.sqrt(Math.max(0,projection*projection+RANGE*RANGE-offset.lengthSqr())));
+        double distance=Math.max(0,-projection+Math.sqrt(Math.max(0,projection*projection+range*range-offset.lengthSqr())));
         Vec3 end=loadedEnd(level,cameraPos,cameraPos.add(forward.scale(distance)));
         var cameraHit=level.clip(new ClipContext(cameraPos,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,shooter));
         if(cameraHit.getType()!=HitResult.Type.MISS) end=cameraHit.getLocation();
@@ -72,7 +73,7 @@ public final class ShoulderAim {
         boolean behind=target.subtract(eye).dot(forward)<MIN_FORWARD;
         if(behind) target=eye.add(forward.scale(MIN_FORWARD));
         Vec3 delta=target.subtract(eye);
-        if(delta.lengthSqr()>RANGE*RANGE) {delta=delta.normalize().scale(RANGE);target=eye.add(delta);}
+        if(delta.lengthSqr()>range*range) {delta=delta.normalize().scale(range);target=eye.add(delta);}
         Vec3 actualEnd=loadedEnd(level,eye,target);
         var actualHit=level.clip(new ClipContext(eye,actualEnd,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,shooter));
         boolean blocked=behind||actualEnd.distanceToSqr(target)>.0001

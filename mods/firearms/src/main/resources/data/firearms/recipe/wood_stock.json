@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "firearms:wood_stock",
+    "count": 1
+  }
+}

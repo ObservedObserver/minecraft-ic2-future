@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "firearms:case_792x57",
+    "firearms:projectile_792",
+    "firearms:powder_charge",
+    "firearms:powder_charge"
+  ],
+  "result": {
+    "id": "firearms:round_792x57",
+    "count": 1
+  }
+}

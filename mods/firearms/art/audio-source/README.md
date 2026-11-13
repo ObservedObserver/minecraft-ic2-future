@@ -1,8 +1,12 @@
 # 枪声素材入口
 
-local4 已接入用户在 `http://192.168.1.2:8765/` 提供的 GTA V 音频。只保存本枪使用的两份源文件，没有导入整个音效库；来源和校验值见 [provenance.json](provenance.json)。
+local4 已接入用户在 `http://192.168.1.2:8765/` 提供的 GTA V 音频。本目录只保存本枪使用的两份源文件；来源和校验值见 [provenance.json](provenance.json)。
+
+2026-11-13 已将服务提供的完整 638 个音频和 manifest 另行备份到本机 `.local/reference/gta5-weapon-sounds/2026-11-13/`，包含普通狙击与重狙素材。后续扩枪优先读取这份备份，详见 [素材库索引](../../../../docs/design/firearms-audio-library.md)。
 
 ## 当前选用
+
+local13 的 98K 另选 `snp_rifle_1.mp3`，流 29250624。`kar98k_assets.py` 生成单声道开火及低通空间声，来源见同目录清单。
 
 - `carbine_shot_1.mp3`：原文件 `spl_prog_ar_player_1.mp3`，流 26692708。
 - `carbine_shot_2.mp3`：原文件 `spl_prog_ar_player_5.mp3`，流 353710945。

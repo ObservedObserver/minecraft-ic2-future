@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "firearms:receiver",
+    "minecraft:iron_ingot",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "firearms:bolt_receiver",
+    "count": 1
+  }
+}

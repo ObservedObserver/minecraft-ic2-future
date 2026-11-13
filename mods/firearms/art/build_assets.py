@@ -45,3 +45,5 @@ generate_component_icons(ROOT,save)
 from shot_effect_assets import build as generate_shot_effects
 generate_shot_effects()
 print('Generated carbine assets')
+from kar98k_assets import generate as generate_kar98k
+generate_kar98k(ROOT,save)

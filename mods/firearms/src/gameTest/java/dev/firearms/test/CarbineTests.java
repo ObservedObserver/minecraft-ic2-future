@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class CarbineTests {
     static final Map<String,Consumer<GameTestHelper>> CASES=new LinkedHashMap<>();
     static {
-        SurvivalTests.install(CASES);AmmunitionTests.install(CASES);VisualTests.install(CASES);ShoulderTests.install(CASES);CaliberTests.install(CASES);
+        SurvivalTests.install(CASES);AmmunitionTests.install(CASES);VisualTests.install(CASES);ShoulderTests.install(CASES);CaliberTests.install(CASES);RifleTests.install(CASES);
         CASES.put("magazine_load_conserves",h->{var p=player(h);var m=Firearms.magazine(28);p.getInventory().setItem(1,new ItemStack(Firearms.AMMO.get(),5));check(MagazineItem.loadOne(p,m)&&MagazineItem.loadOne(p,m),"load two");check(!MagazineItem.loadOne(p,m)&&Firearms.rounds(m)==30&&p.getInventory().getItem(1).getCount()==3,"full stops, no loss");h.succeed();});
         CASES.put("magazine_without_ammo",h->{var p=player(h);var m=Firearms.magazine(5);check(!MagazineItem.loadOne(p,m)&&Firearms.rounds(m)==5,"no free ammo");h.succeed();});
         CASES.put("empty_reload",h->{var p=player(h);p.getInventory().setItem(1,Firearms.magazine(30));check(GunService.reload(p),"start");advance(p,56);check(Firearms.rounds(p.getMainHandItem())==30&&p.getInventory().getItem(1).isEmpty(),"insert existing magazine");h.succeed();});
@@ -37,7 +37,7 @@ public final class CarbineTests {
         CASES.put("cancel_after_visual_insertion",h->{var p=player(h);loaded(p,7);p.getInventory().setItem(1,Firearms.magazine(30));check(GunService.reload(p),"start");advance(p,31);GunService.cancel(p);advance(p,40);check(Firearms.rounds(p.getMainHandItem())==7&&Firearms.rounds(p.getInventory().getItem(1))==30,"animation must not mutate ownership before commit");h.succeed();});
         CASES.put("predicted_shot_during_reload_rejected",h->{var p=player(h);loaded(p,7);p.getInventory().setItem(1,Firearms.magazine(30));GunService.reload(p);advance(p,30);check(!GunService.fire(p,true,5)&&Firearms.rounds(p.getMainHandItem())==7,"visual seating is not ready to shoot");advance(p,14);check(GunService.fire(p,true,6)&&Firearms.rounds(p.getMainHandItem())==29,"completion permits fire");h.succeed();});
         CASES.put("components_save_reload",h->{var s=new ItemStack(Firearms.CARBINE.get());s.set(Firearms.ROUNDS.get(),17);s.set(Firearms.INSERTED.get(),true);var ops=h.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);var tag=ItemStack.CODEC.encodeStart(ops,s).getOrThrow();var copy=ItemStack.CODEC.parse(ops,tag).getOrThrow();check(Firearms.rounds(copy)==17&&copy.get(Firearms.INSERTED.get()),"components survive codec");h.succeed();});
-        CASES.put("distance_falloff",h->{check(Math.abs(GunService.damage(16,false)-3.5)<.001&&Math.abs(GunService.damage(48,false)-2.45)<.001&&Math.abs(GunService.damage(64,false)-1.4)<.001,"near/mid/far independent expected values");h.succeed();});
+        CASES.put("distance_falloff",h->{check(Math.abs(GunService.damage(16,false)-7)<.001&&Math.abs(GunService.damage(48,false)-4.9)<.001&&Math.abs(GunService.damage(64,false)-2.8)<.001,"near/mid/far independent expected values");h.succeed();});
         CASES.put("native_headshot",h->{var p=player(h);loaded(p,1);var skeleton=EntityTypes.SKELETON.create(h.getLevel(),EntitySpawnReason.COMMAND);skeleton.setNoAi(true);skeleton.setPos(p.getX(),p.getY(),p.getZ()+4);h.getLevel().addFreshEntity(skeleton);check(GunService.fire(p,true)&&!skeleton.isAlive(),"unarmoured skeleton headshot through real damage pipeline");skeleton.discard();h.succeed();});
         CASES.put("head_whitelist",h->{var z=EntityTypes.ZOMBIE.create(h.getLevel(),EntitySpawnReason.COMMAND);z.setPos(0,10,0);var b=z.getBoundingBox();check(GunService.isHead(z,new Vec3(0,b.maxY-.1,0))&&!GunService.isHead(z,new Vec3(0,10.5,0)),"head and body");var cow=EntityTypes.COW.create(h.getLevel(),EntitySpawnReason.COMMAND);check(!GunService.isHead(cow,cow.getEyePosition()),"unknown geometry not head");h.succeed();});
         CASES.put("body_damage_and_continuous_hits",h->shoot(h,false));
@@ -59,10 +59,10 @@ public final class CarbineTests {
     static void advance(ServerPlayer p,int n){p.tickCount+=n;GunService.tick(p);}
     static void shoot(GameTestHelper h,boolean wall) {
         var p=player(h);loaded(p,10);
-        var cow=EntityTypes.COW.create(h.getLevel(),EntitySpawnReason.COMMAND);cow.setNoAi(true);cow.setPos(p.getX(),p.getY()+.8,p.getZ()+4);h.getLevel().addFreshEntity(cow);float initial=cow.getHealth();
+        var cow=EntityTypes.COW.create(h.getLevel(),EntitySpawnReason.COMMAND);cow.setNoAi(true);cow.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(40);cow.setHealth(40);cow.setPos(p.getX(),p.getY()+.8,p.getZ()+4);h.getLevel().addFreshEntity(cow);float initial=cow.getHealth();
         // The shooter stands on an integer x edge; cover both sides of ADS spread.
         if(wall)for(int x=1;x<=3;x++)for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,4),Blocks.STONE);
         GunService.fire(p,true);advance(p,4);GunService.fire(p,true);
-        check(wall?cow.getHealth()==initial:Math.abs(cow.getHealth()-(initial-7))<.01,"two independent body hits, wall protection");cow.discard();h.succeed();
+        check(wall?cow.getHealth()==initial:Math.abs(cow.getHealth()-(initial-14))<.01,"two independent body hits, wall protection");cow.discard();h.succeed();
     }
 }

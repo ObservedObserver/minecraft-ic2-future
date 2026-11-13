@@ -1,6 +1,7 @@
 package dev.firearms.client;
 
 import dev.firearms.Firearms;
+import dev.firearms.GunDefinitions;
 import dev.firearms.AimPose;
 import java.util.LinkedHashMap;
 import net.minecraft.client.Minecraft;
@@ -27,7 +28,7 @@ public final class CarbineThirdPerson {
                 return hand == InteractionHand.MAIN_HAND && raised(entity)
                     ? HumanoidModel.ArmPose.valueOf("FIREARMS_CARBINE_AIM") : null;
             }
-        }, Firearms.CARBINE.get()));
+        }, Firearms.CARBINE.get(),Firearms.KAR98K.get()));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> clear());
         AimPose.receiver=packet->{
             var mc=Minecraft.getInstance();if(mc.level==null)return;
@@ -78,7 +79,7 @@ public final class CarbineThirdPerson {
 
     static boolean raised(LivingEntity entity) {
         var mc = Minecraft.getInstance();
-        if (mc.level == null || !entity.getMainHandItem().is(Firearms.CARBINE.get()) || !entity.isAlive()) return false;
+        if (mc.level == null || !GunDefinitions.isGun(entity.getMainHandItem()) || !entity.isAlive()) return false;
         checkLevel(mc.level);
         if (entity == mc.player && mc.gui.screen() == null && mc.isWindowActive()
             && (CarbineClient.isAiming() || mc.options.keyAttack.isDown()&&!CarbineClient.isReloading())) return true;

@@ -1,4 +1,6 @@
-# 制式卡宾枪 local12 生存内测版
+# 制式枪械 local13 生存内测版
+
+local13 新增 98K、7.92×57 mm 分件弹药与可装卸 4 倍镜，卡宾枪基础伤害调整为 7，全部枪械爆头统一 3 倍。98K 5 发内置弹仓、R 逐发补弹，单击射击并自动拉栓；制造、操作与配件结构见 [98K 说明](../../docs/design/firearms-98k.md)。
 
 Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依赖 IC2。local12 将现有弹药明确为 5.56×45 mm，保留子弹／弹壳／弹头／弹匣的原 ID 和旧存档内容，统一装填兼容判断；通用火药份与当前成本不变。local11 增加背后第三人称越肩瞄准、近墙镜头避让、中心准星校正与持续瞄准姿势同步。local10 统一独立弹匣、手持补弹与工作台陈列弹匣，使用枪上同源弯曲轮廓、侧面筋条、深色底板和金属配色；保持原有容量与补弹规则。local9 改为原版灰色工作台菜单，重画火药份／三种组件／维修包图标，恢复第一人称枪托，加入第三人称举枪、墙面弹痕、抛壳和短暂曳光，并加强基础后坐力。制造、弹药、耐久、伤害、原生手臂和枪声保持。
 
@@ -114,8 +116,8 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 | 到包时序 | 最多容许 1 tick 提前，下一次额度仍按原排程递增，连续请求不能提高持续射速 |
 | 瞄准视野 | 最大收窄约 20% |
 | 持续镜头上抬 | 瞄准每发 0.42°，腰射每发 0.72°；另有短暂回弹表现 |
-| 身体伤害 | 32 格内 3.5 点（1.75 心），到 64 格衰减至 1.4 点 |
-| 爆头 | 白名单类人生物碰撞箱上部 23%，6 倍伤害 |
+| 身体伤害 | 32 格内 7 点（3.5 心），到 64 格衰减至 2.8 点 |
+| 爆头 | 白名单类人生物碰撞箱上部 23%，3 倍伤害 |
 | 射程 | 64 格，不加载未运行区块，不穿墙、不破坏方块 |
 
 爆头白名单为僵尸、尸壳、溺尸、骷髅、流浪者、凋灵骷髅、掠夺者、卫道士、女巫。其他生物及玩家保持普通身体伤害，保留护甲、免疫与 PvP 限制。暮色 Boss 未逐个适配。独立子弹伤害类型绕过普通受伤间隔，不全局重置其他伤害的无敌时间。
@@ -129,7 +131,7 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 python3 mods/firearms/art/build_assets.py
 ```
 
-构建产物：`build/libs/firearms-neoforge-26.3.0-local.12.jar`。网络格式沿用协议 7；本轮没有新增注册对象或保存组件，建议联机两端都更新到 local12，保持口径名称和提示一致。
+构建产物：`build/libs/firearms-neoforge-26.3.0-local.13.jar`。网络协议 8；新增 98K、独立口径和 optic 组件，联机两端必须更新到 local13。
 
 - `art/magazine_assets.py`：共用枪上弹匣的十个部件，派生独立物品、手装与工作台陈列；`MagazineGeometry.java` 为生成文件。空匣顶端不显示固定子弹，余弹数继续看提示。
 - `art/model_assets.py`：同一份几何生成世界物品模型、纹理和可动骨骼。不要直接修改生成的 `CarbineGeometry.java`。
@@ -141,10 +143,10 @@ python3 mods/firearms/art/build_assets.py
 - `art/audio_assets.py`：按音频选择表导入素材及生成未替换的占位声音；使用 FFmpeg，游戏运行不需要它。
 - [枪声素材入口](art/audio-source/README.md)：当前选用两个完整单发变体，来源和处理参数可追溯，动作无需重做。
 
-`art/survival_assets.py` 维护组件和六项新配方，调用 `art/workshop_assets.py` 生成工作台模型与像素材质；两者均接入总生成器。没有添加其他枪、配件、故障率或复杂工业科技树。
+`art/survival_assets.py` 维护组件和六项新配方，调用 `art/workshop_assets.py` 生成工作台模型与像素材质；两者均接入总生成器。local13 另增加 98K 与瞄准镜，未添加故障率或复杂工业科技树。
 
 ## 验证范围
 
-本轮见 [local12 口径与旧存档验证](../../docs/verification/carbine-local12/README.md)，此前见 [local11 越肩瞄准验证](../../docs/verification/carbine-local11/README.md)，此前见 [local10 弹匣一致性验证](../../docs/verification/carbine-local10/README.md)，此前见 [local9 表现与组合验证](../../docs/verification/carbine-local9/README.md)，此前弹药见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
+本轮见 [local13 98K 验证](../../docs/verification/kar98k-local13/README.md)，此前见 [local12 口径与旧存档验证](../../docs/verification/carbine-local12/README.md)，此前见 [local11 越肩瞄准验证](../../docs/verification/carbine-local11/README.md)，此前见 [local10 弹匣一致性验证](../../docs/verification/carbine-local10/README.md)，此前见 [local9 表现与组合验证](../../docs/verification/carbine-local9/README.md)，此前弹药见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
 
 第一人称动作已实机检查，包含普通／纤细皮肤、左右手与独立袖子开关。左手持枪只镜像枪械布局，实际左右手仍使用各自的原版模型和皮肤 UV。第三人称已加入举枪姿势，尚无同步手臂换弹动画。十五模组组合已检查；本机 Complementary Reimagined r5.9.3 已检查越肩画面；Windows 物理输入、真实远程联机与完整光影兼容性尚未验收，延迟回执注入不能替代远程多人测试。完整内测包沿用局域网交付。

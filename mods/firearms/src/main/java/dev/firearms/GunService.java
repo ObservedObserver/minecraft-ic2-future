@@ -50,13 +50,14 @@ public final class GunService {
             s.nextAimBroadcast=player.tickCount+5;
         }
     }
-    private static boolean ready(ServerPlayer p) {return p.isAlive() && !p.isSpectator() && !p.isPassenger() && p.containerMenu==p.inventoryMenu && p.getMainHandItem().is(Firearms.CARBINE.get()) && !p.isUsingItem();}
+    private static boolean ready(ServerPlayer p) {return p.isAlive() && !p.isSpectator() && !p.isPassenger() && p.containerMenu==p.inventoryMenu && GunDefinitions.isGun(p.getMainHandItem()) && !p.isUsingItem();}
     public static void cancel(ServerPlayer p) {State s=state(p);s.gun=null;s.magazine=null;s.original=null;s.finish=0; feedback(p,5,Firearms.rounds(p.getMainHandItem()));}
     private static void feedback(ServerPlayer p,int k,int t) {PacketDistributor.sendToPlayer(p,new GunFeedback(k,t));}
     private static boolean denyReload(ServerPlayer p){feedback(p,9,0);return false;}
     public static boolean reload(ServerPlayer p) {
         if(!ready(p)) return denyReload(p);
         State s=state(p); if(s.gun!=null || p.tickCount<s.nextShot) return denyReload(p);
+        if(GunDefinitions.isRifle(p.getMainHandItem()))return startRifleReload(p,s)||denyReload(p);
         int best=-1, count=0;
         for(int i=0;i<36;i++) {var m=p.getInventory().getItem(i); if(Ammunition.canReload(p.getMainHandItem(),m) && Firearms.rounds(m)>count) {best=i;count=Firearms.rounds(m);}}
         if(best<0) {feedback(p,6,0);return false;}
@@ -67,11 +68,22 @@ public final class GunService {
         feedback(p,4,duration);
         return true;
     }
+    private static boolean startRifleReload(ServerPlayer p,State s) {
+        var gun=p.getMainHandItem();if(!GunDefinitions.isRifle(gun)||Firearms.rounds(gun)>=5)return false;
+        for(int i=0;i<36;i++)if(p.getInventory().getItem(i).is(Firearms.RIFLE_AMMO.get())) {
+            s.gun=gun;s.original=gun.copy();s.slot=i;s.magazine=p.getInventory().getItem(i).copy();s.start=p.tickCount;s.duration=18;s.finish=p.tickCount+18;setAimPose(p,false);feedback(p,4,18);return true;
+        }
+        feedback(p,6,0);return false;
+    }
     public static void tick(ServerPlayer p) {
         State s=STATES.get(p.getUUID());if(s==null)return;
         if(s.aiming&&!isAiming(p))setAimPose(p,false);
         if(s.gun==null)return;
         if(!ready(p)||p.getMainHandItem()!=s.gun||!ItemStack.matches(s.gun,s.original)||!ItemStack.matches(p.getInventory().getItem(s.slot),s.magazine)) {cancel(p);return;}
+        if(GunDefinitions.isRifle(s.gun)) {
+            if(p.tickCount>=s.finish){s.gun.set(Firearms.ROUNDS.get(),Firearms.rounds(s.gun)+1);p.getInventory().getItem(s.slot).shrink(1);p.getInventory().setChanged();p.level().playSound(null,p.blockPosition(),Firearms.LOAD.get(),SoundSource.PLAYERS,.6f,1);cancel(p);startRifleReload(p,s);}
+            return;
+        }
         var cue=ReloadTimeline.cue(p.tickCount-s.start,s.duration==EMPTY_RELOAD_TICKS);
         if(cue!=null)p.level().playSound(p,p.blockPosition(),cue,SoundSource.PLAYERS,.55f,1);
         if(p.tickCount>=s.finish) {
@@ -104,13 +116,13 @@ public final class GunService {
         if(!ready(p)||CarbineItem.worn(p.getMainHandItem())) return reject(p,sequence);
         State s=state(p); // Tolerate one tick of packet scheduling jitter without advancing the cadence budget.
         if(s.gun!=null||p.tickCount+1<s.nextShot) return reject(p,sequence);
-        s.nextShot=Math.max(p.tickCount,s.nextShot)+INTERVAL;
+        s.nextShot=Math.max(p.tickCount,s.nextShot)+GunDefinitions.of(p.getMainHandItem()).interval();
         ItemStack gun=p.getMainHandItem();int rounds=Firearms.rounds(gun);
         if(rounds==0) {PacketDistributor.sendToPlayer(p,new GunFeedback(3,0,sequence,0));return false;}
         gun.set(Firearms.WEAR.get(),CarbineItem.wear(gun)+1);
         gun.set(Firearms.ROUNDS.get(),rounds-1);p.getInventory().setChanged();
         var level=p.level();var rng=p.getRandom();
-        float spread=aiming?.15f:1.6f;
+        float spread=aiming?(GunDefinitions.isRifle(gun)?.045f:.15f):(GunDefinitions.isRifle(gun)?2.8f:1.6f);
         if(!p.onGround()) spread+=2; else if(p.getDeltaMovement().horizontalDistanceSqr()>.005) spread+=.6f;
         float pitch=p.getXRot(),yaw=p.getYRot();
         if(shoulderDirection!=null) {
@@ -120,8 +132,8 @@ public final class GunService {
         Vec3 direction=Vec3.directionFromRotation(pitch+(rng.nextFloat()-.5f)*spread,yaw+(rng.nextFloat()-.5f)*spread);
         Vec3 eye=p.getEyePosition();
         // Stop before any unloaded chunk; ray queries must not load terrain for a shot.
-        double range=64;
-        for(int d=1;d<=64;d++) if(!level.hasChunkAt(net.minecraft.core.BlockPos.containing(eye.add(direction.scale(d))))) {range=d-1;break;}
+        double range=GunDefinitions.of(gun).range();
+        for(int d=1;d<=GunDefinitions.of(gun).range();d++) if(!level.hasChunkAt(net.minecraft.core.BlockPos.containing(eye.add(direction.scale(d))))) {range=d-1;break;}
         Vec3 end=eye.add(direction.scale(range));
         if(shoulderDirection!=null)end=ShoulderAim.loadedEnd(level,eye,end);
         var block=level.clip(new ClipContext(eye,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
@@ -134,11 +146,11 @@ public final class GunService {
         int kind=0;
         if(target!=null && (!(target instanceof Player victim)||p.canHarmPlayer(victim))) {
             boolean head=isHead(target,hit);
-            float damage=damage(Math.sqrt(nearest),head);
+            float damage=GunDefinitions.damage(gun,Math.sqrt(nearest),head);
             var source=new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BULLET),p);
             if(target.hurtServer(level,source,damage)) kind=target.isAlive()?(head?2:1):7;
         }
-        level.playSound(sequence>=0?p:null,p.getX(),p.getY(),p.getZ(),Firearms.DISTANT.get(),SoundSource.PLAYERS,2f,.98f+rng.nextFloat()*.04f);
+        level.playSound(sequence>=0?p:null,p.getX(),p.getY(),p.getZ(),GunDefinitions.distant(gun),SoundSource.PLAYERS,2f,.98f+rng.nextFloat()*.04f);
         if(target==null&&block.getType()==HitResult.Type.BLOCK) {
             var state=level.getBlockState(block.getBlockPos());
             level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,state),hit.x,hit.y,hit.z,5,.025,.025,.025,.04);
@@ -147,7 +159,7 @@ public final class GunService {
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT));
         PacketDistributor.sendToPlayer(p,new GunFeedback(kind,0,sequence,rounds-1));return true;
     }
-    public static float damage(double distance,boolean head) {return (float)(3.5*Math.clamp(1-(distance-32)*.6/32,.4,1)*(head?6:1));}
+    public static float damage(double distance,boolean head) {return GunDefinitions.damage(new ItemStack(Firearms.CARBINE.get()),distance,head);}
     public static boolean isHead(LivingEntity entity,Vec3 hit) {
         // Explicit humanoid whitelist. Unknown mobs and all players keep body damage.
         var b=entity.getBoundingBox();return entity.getType().builtInRegistryHolder().is(HEADS)&&hit.y>=b.maxY-b.getYsize()*.23;

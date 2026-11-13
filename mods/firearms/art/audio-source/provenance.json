@@ -16,6 +16,14 @@
       "stream_hash": 353710945,
       "source_duration_sec": 0.4,
       "sha256": "12e0a09c5082516c087311ecee6b6268fc770f119d9cf64bb4a1ef499359895c"
+    },
+    {
+      "local_file": "snp_rifle_1.mp3",
+      "source_url": "http://192.168.1.2:8765/01_WEAPONS_PLAYER/snp_rifle_1.mp3",
+      "awc": "snp_rifle.awc",
+      "stream_hash": 29250624,
+      "source_duration_sec": 1.2,
+      "sha256": "6db97c5ae851b441ac3e619665a7aab3986df0fff8f5a477068705e44590039e"
     }
   ],
   "rights": "User-supplied GTA V audio. Personal study/private mod reference per supplied notes; no redistribution license granted by this project."

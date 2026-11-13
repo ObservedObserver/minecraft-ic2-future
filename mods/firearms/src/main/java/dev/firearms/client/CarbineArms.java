@@ -30,6 +30,15 @@ final class CarbineArms {
         renderer.getModel().leftSleeve.visible=avatar.showLeftSleeve;
         renderer.getModel().rightSleeve.visible=avatar.showRightSleeve;
     }
+    static void renderRifle(RenderHandEvent event,float mirror,float bolt,float reload) {
+        var avatar=event.getPlayerState().avatarRenderState;if(avatar==null||avatar.isInvisible||avatar.isSpectator)return;
+        AvatarRenderer<?> renderer=Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(avatar);
+        var main=Minecraft.getInstance().player.getMainArm();var support=main==HumanoidArm.RIGHT?HumanoidArm.LEFT:HumanoidArm.RIGHT;
+        float pressing=reload<0?0:(float)Math.sin(Math.PI*Math.clamp(reload/18,0,1));
+        arm(event,renderer,main,mirror,.4f+bolt*1.4f,-1.4f+bolt,3.5f+bolt*2,new Vector3f(.4f,-1,.5f));
+        arm(event,renderer,support,mirror,-.5f,-1.1f+pressing*3,-7+pressing*7,new Vector3f(-.35f,-1.3f,.5f));
+        renderer.getModel().leftSleeve.visible=avatar.showLeftSleeve;renderer.getModel().rightSleeve.visible=avatar.showRightSleeve;
+    }
     static void renderLoading(RenderHandEvent event,float phase,boolean loading,float mirror) {
         var avatar=event.getPlayerState().avatarRenderState;if(avatar==null||avatar.isInvisible||avatar.isSpectator)return;
         AvatarRenderer<?> renderer=Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(avatar);
