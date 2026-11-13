@@ -1,0 +1,1 @@
+5442 assertions passed; hip peak gun=1.0181576, rearward=0.7452734

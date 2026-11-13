@@ -1,0 +1,8 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.9.jar",
+  "sha256": "1054702c9c06b97748911859ef2637018e68b2bed589fe1fae2717908dad0d90",
+  "bytes": 276915,
+  "recipe_damage_data_sounds_native_arms_reload_inventory_preserved": true,
+  "client_and_server_test_JAR_identical": true,
+  "test_code_excluded": true
+}

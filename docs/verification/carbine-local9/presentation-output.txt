@@ -1,0 +1,1 @@
+First/third person views, native poses, live shots, effect queue bounds/block removal/lifetime passed.

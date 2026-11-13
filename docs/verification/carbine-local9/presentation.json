@@ -1,0 +1,38 @@
+{
+  "active": {
+    "marks": 5,
+    "casings": 5,
+    "tracers": 0,
+    "pose": "FIREARMS_CARBINE_AIM",
+    "received": 5
+  },
+  "settled": {
+    "marks": 5,
+    "casings": 0,
+    "tracers": 0,
+    "pose": "idle",
+    "received": 5
+  },
+  "bounded_replay": {
+    "marks": 128,
+    "casings": 96,
+    "tracers": 32,
+    "pose": "FIREARMS_CARBINE_AIM",
+    "received": 205
+  },
+  "block_removed": {
+    "marks": 0,
+    "casings": 96,
+    "tracers": 0,
+    "pose": "idle",
+    "received": 205
+  },
+  "expired": {
+    "marks": 0,
+    "casings": 0,
+    "tracers": 0,
+    "pose": "idle",
+    "received": 208
+  },
+  "vanilla_pose_aim_release_left_right": true
+}

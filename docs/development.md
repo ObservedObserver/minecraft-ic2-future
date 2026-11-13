@@ -1,5 +1,11 @@
 # 开发、测试与构建
 
+## 卡宾枪 local9 表现维护
+
+五项组件图标由 `art/component_icons.py` 管理，特效贴图由 `art/shot_effect_assets.py` 管理，两者均接入总生成器。原生双臂举枪使用 `CarbineThirdPerson` 与 `META-INF/enumextensions.json`，保留 mods TOML 的枚举声明。射击特效只在服务端有效开火后广播 `ShotVisual`，客户端不得自行判命中；痕迹／弹壳／曳光最多 128／96／32 个，随世界清理，不持久保存。协议 6。
+
+后坐持续上抬腰射／瞄准为 0.72°／0.42° 每发，枪身与镜头弹簧分离，自己的上抬不回送鼠标晃动。第一人称枪托已恢复，整枪位置前移。见 [local9 验证](verification/carbine-local9/README.md)。
+
 ## 制式卡宾枪 local8 弹药维护
 
 `art/ammunition_assets.py` 通过总生成器维护新弹药、弹壳／弹头模型、独立手装图集及四项分件配方／发现进度。铜色取自当前原版铜锭，记录见 [local8](verification/carbine-local8/README.md)。不要通过修改共享枪械纹理给子弹换色；工作台黄铜扣件与弹药颜色分开。

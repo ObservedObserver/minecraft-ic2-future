@@ -1,5 +1,9 @@
 # 累计修改与版本
 
+## 2026-11-13：卡宾枪 local9 视觉与后坐优化
+
+卡宾枪 local9 改原版灰色工作台 UI、五项组件像素图标，恢复第一人称枪托并调整近景位置；原生双臂第三人称举枪、服务端确认的墙面弹痕／抛壳／曳光和更强基础后坐。制造、伤害、库存和声音保持，协议 6。53 项最终 JAR、弹簧检查、十五模组实机与正常保存重进通过。完整包仅更新 firearms，其余十四个 JAR 原样；旧锁 `pack/history/mods-firearms-local8.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [验证与交付](verification/carbine-local9/README.md)。
+
 ## 2026-11-13：卡宾枪 local8 完整内测包与局域网托管
 
 2026-11-13，完整包 `Minecraft26.3-Mods-Firearms-local8.zip` 新增卡宾枪 local8，共 15 个生产 JAR，原 Utilities-local2 的 14 个逐字节保留。原生合成、R 换弹／射击、组枪／维修／逐发与漏斗补给、正常 JVM 保存重进、中文路径复制和完整 HTTP 下载校验通过。仅本次局域网内测；Windows、远程多人及光影未完整验收。旧锁 `pack/history/mods-utilities-local2.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。见 [交付与验证](verification/firearms-pack-local8/README.md)。
