@@ -1,6 +1,7 @@
 package dev.firearms.client;
 
 import dev.firearms.Firearms;
+import dev.firearms.AimPose;
 import java.util.LinkedHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /** Vanilla two-handed skin/armor pose; shot timestamps are cosmetic client state only. */
 public final class CarbineThirdPerson {
     private static final LinkedHashMap<Integer,Long> SHOTS = new LinkedHashMap<>();
+    private static final LinkedHashMap<Integer,Long> AIMS = new LinkedHashMap<>();
     private static Object level;
     private CarbineThirdPerson() {}
 
@@ -27,6 +29,14 @@ public final class CarbineThirdPerson {
             }
         }, Firearms.CARBINE.get()));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> clear());
+        AimPose.receiver=packet->{
+            var mc=Minecraft.getInstance();if(mc.level==null)return;
+            checkLevel(mc.level);
+            long now=mc.level.getGameTime();
+            AIMS.values().removeIf(until->until<now);
+            if(packet.aiming())AIMS.put(packet.entityId(),now+15);else AIMS.remove(packet.entityId());
+            while(AIMS.size()>128)AIMS.remove(AIMS.keySet().iterator().next());
+        };
     }
 
     /** NeoForge's enum-extension parameters; evaluated only when the client arm-pose enum loads. */
@@ -71,10 +81,11 @@ public final class CarbineThirdPerson {
         if (mc.level == null || !entity.getMainHandItem().is(Firearms.CARBINE.get()) || !entity.isAlive()) return false;
         checkLevel(mc.level);
         if (entity == mc.player && mc.gui.screen() == null && mc.isWindowActive()
-            && (mc.options.keyUse.isDown() || mc.options.keyAttack.isDown())) return true;
-        return SHOTS.getOrDefault(entity.getId(), Long.MIN_VALUE) >= mc.level.getGameTime();
+            && (CarbineClient.isAiming() || mc.options.keyAttack.isDown()&&!CarbineClient.isReloading())) return true;
+        return SHOTS.getOrDefault(entity.getId(), Long.MIN_VALUE) >= mc.level.getGameTime()
+            ||entity!=mc.player&&AIMS.getOrDefault(entity.getId(),Long.MIN_VALUE)>=mc.level.getGameTime();
     }
 
     private static void checkLevel(Object current) { if (level != current) { clear(); level = current; } }
-    private static void clear() { SHOTS.clear(); level = null; }
+    private static void clear() { SHOTS.clear(); AIMS.clear(); level = null; }
 }

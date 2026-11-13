@@ -16,6 +16,7 @@ sourceSets {
 }
 neoForge {
     version = '26.3.0.83'
+    validateAccessTransformers = true
     mods {
         firearms { sourceSet sourceSets.main }
         firearms_tests { sourceSet sourceSets.gameTest }

@@ -1,5 +1,7 @@
 package dev.firearms;
 
+import net.minecraft.server.level.ServerPlayer;
+
 import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -49,9 +51,9 @@ public final class Firearms {
         PARTICLES.register(bus); COMPONENTS.register(bus); BLOCKS.register(bus); ITEMS.register(bus); SOUNDS.register(bus); ENTITIES.register(bus); MENUS.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,WORKSHOP_ENTITY.get(),(station,side)->new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(station,side)));
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.firearms")).icon(() -> new ItemStack(CARBINE.get())).displayItems((p,out) -> { out.accept(CARBINE.get()); out.accept(MAGAZINE.get()); out.accept(magazine(30)); out.accept(AMMO.get());out.accept(CASE.get());out.accept(PROJECTILE.get());out.accept(POWDER.get());out.accept(RECEIVER.get());out.accept(BARREL.get());out.accept(FURNITURE.get());out.accept(REPAIR_KIT.get());out.accept(BENCH_ITEM.get());out.accept(LOADER_ITEM.get()); }).build()); TABS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("6").playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle).playToClient(ShotVisual.TYPE,ShotVisual.CODEC,ShotVisual::handle));
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("7").playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToServer(ShoulderInput.TYPE,ShoulderInput.CODEC,ShoulderInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle).playToClient(ShotVisual.TYPE,ShotVisual.CODEC,ShotVisual::handle).playToClient(AimPose.TYPE,AimPose.CODEC,AimPose::handle));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) GunService.tick(p); });
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> GunService.clear(e.getEntity().getUUID()));
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> GunService.clear(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> {if(e.getEntity() instanceof ServerPlayer p)GunService.clear(p);});
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {if(e.getEntity() instanceof ServerPlayer p)GunService.clear(p);});
     }
 }

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class CarbineTests {
     static final Map<String,Consumer<GameTestHelper>> CASES=new LinkedHashMap<>();
     static {
-        SurvivalTests.install(CASES);AmmunitionTests.install(CASES);VisualTests.install(CASES);
+        SurvivalTests.install(CASES);AmmunitionTests.install(CASES);VisualTests.install(CASES);ShoulderTests.install(CASES);
         CASES.put("magazine_load_conserves",h->{var p=player(h);var m=Firearms.magazine(28);p.getInventory().setItem(1,new ItemStack(Firearms.AMMO.get(),5));check(MagazineItem.loadOne(p,m)&&MagazineItem.loadOne(p,m),"load two");check(!MagazineItem.loadOne(p,m)&&Firearms.rounds(m)==30&&p.getInventory().getItem(1).getCount()==3,"full stops, no loss");h.succeed();});
         CASES.put("magazine_without_ammo",h->{var p=player(h);var m=Firearms.magazine(5);check(!MagazineItem.loadOne(p,m)&&Firearms.rounds(m)==5,"no free ammo");h.succeed();});
         CASES.put("empty_reload",h->{var p=player(h);p.getInventory().setItem(1,Firearms.magazine(30));check(GunService.reload(p),"start");advance(p,56);check(Firearms.rounds(p.getMainHandItem())==30&&p.getInventory().getItem(1).isEmpty(),"insert existing magazine");h.succeed();});
@@ -52,6 +52,7 @@ public final class CarbineTests {
         var p=h.makeMockServerPlayerInLevel();p.setGameMode(GameType.SURVIVAL);p.setPos(h.absoluteVec(new Vec3(2,2,2)));p.setYRot(0);p.setXRot(0);p.setOnGround(true);
         net.neoforged.neoforge.network.registration.ChannelAttributes.getOrCreateAdHocChannels(p.connection.getConnection()).add(GunFeedback.TYPE.id());
         net.neoforged.neoforge.network.registration.ChannelAttributes.getOrCreateAdHocChannels(p.connection.getConnection()).add(ShotVisual.TYPE.id());
+        net.neoforged.neoforge.network.registration.ChannelAttributes.getOrCreateAdHocChannels(p.connection.getConnection()).add(AimPose.TYPE.id());
         p.getInventory().clearContent();p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Firearms.CARBINE.get()));GunService.clear(p.getUUID());return p;
     }
     static void loaded(ServerPlayer p,int n){p.getMainHandItem().set(Firearms.ROUNDS.get(),n);p.getMainHandItem().set(Firearms.INSERTED.get(),true);}

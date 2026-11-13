@@ -13,6 +13,7 @@ public record GunInput(int action, boolean aiming, int sequence) implements Cust
             if(p.action==0) GunService.fire(player,p.aiming,p.sequence);
             else if(p.action==1) GunService.reload(player);
             else if(p.action==2) GunService.cancel(player);
+            else if(p.action==3) GunService.setAimPose(player,p.aiming);
         }
     }
 }

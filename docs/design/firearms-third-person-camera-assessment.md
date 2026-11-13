@@ -1,6 +1,6 @@
 # 卡宾枪第三人称越肩瞄准可行性评估
 
-2026-11-13，基于 firearms local10、Minecraft 26.3、NeoForge 26.3.0.83。仅评估，未实施相机或命中规则变更，完整内测包仍为 local10。
+2026-11-13，基于 firearms local10、Minecraft 26.3、NeoForge 26.3.0.83 的实施前评估。后续已按用户授权实现 local11，实际行为与验收见 [local11 记录](../verification/carbine-local11/README.md)。以下保留评估时的情况与取舍。
 
 ## 结论
 

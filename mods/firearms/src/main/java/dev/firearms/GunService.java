@@ -21,11 +21,35 @@ public final class GunService {
     public static final TagKey<EntityType<?>> HEADS = TagKey.create(Registries.ENTITY_TYPE,Firearms.id("headshot_targets"));
     private static final Map<UUID,State> STATES = new HashMap<>();
     public static final int INTERVAL=3, RELOAD_TICKS=44, EMPTY_RELOAD_TICKS=56;
+    public static final int AIM_POSE_TTL=15;
     private static final class State {
         int nextShot, finish, start, duration; ItemStack gun, magazine, original; int slot;
+        boolean aiming; int aimExpires, nextAimBroadcast;
+        net.minecraft.server.level.ServerLevel aimLevel;
+        ItemStack aimGun;
     }
     private static State state(ServerPlayer p) {return STATES.computeIfAbsent(p.getUUID(),k->new State());}
     public static void clear(UUID id) {STATES.remove(id);}
+    public static void clear(ServerPlayer player) {setAimPose(player,false);clear(player.getUUID());}
+    public static boolean isAiming(ServerPlayer player) {
+        State s=STATES.get(player.getUUID());
+        return s!=null&&s.aiming&&player.tickCount<s.aimExpires&&s.aimLevel==player.level()
+                &&s.aimGun==player.getMainHandItem()&&ready(player)&&ShoulderAim.eligible(player)&&s.gun==null;
+    }
+    public static void setAimPose(ServerPlayer player,boolean aiming) {
+        State existing=STATES.get(player.getUUID());
+        boolean raised=aiming&&ready(player)&&ShoulderAim.eligible(player)&&(existing==null||existing.gun==null);
+        if(existing==null&&!raised)return;
+        State s=state(player);
+        boolean changed=s.aiming!=raised;
+        s.aiming=raised;
+        if(raised) {s.aimExpires=player.tickCount+AIM_POSE_TTL;s.aimLevel=player.level();s.aimGun=player.getMainHandItem();}
+        else {s.aimExpires=0;s.aimLevel=null;s.aimGun=null;}
+        if(changed||raised&&player.tickCount>=s.nextAimBroadcast) {
+            PacketDistributor.sendToPlayersTrackingEntityAndSelf(player,new AimPose(player.getId(),raised));
+            s.nextAimBroadcast=player.tickCount+5;
+        }
+    }
     private static boolean ready(ServerPlayer p) {return p.isAlive() && !p.isSpectator() && !p.isPassenger() && p.containerMenu==p.inventoryMenu && p.getMainHandItem().is(Firearms.CARBINE.get()) && !p.isUsingItem();}
     public static void cancel(ServerPlayer p) {State s=state(p);s.gun=null;s.magazine=null;s.original=null;s.finish=0; feedback(p,5,Firearms.rounds(p.getMainHandItem()));}
     private static void feedback(ServerPlayer p,int k,int t) {PacketDistributor.sendToPlayer(p,new GunFeedback(k,t));}
@@ -39,11 +63,14 @@ public final class GunService {
         var gun=p.getMainHandItem(); if(Firearms.rounds(gun)>=count) return denyReload(p);
         s.gun=gun;s.original=gun.copy();s.slot=best;s.magazine=p.getInventory().getItem(best).copy();
         int duration=Firearms.rounds(gun)==0?EMPTY_RELOAD_TICKS:RELOAD_TICKS;s.finish=p.tickCount+duration;s.start=p.tickCount;s.duration=duration;
+        setAimPose(p,false);
         feedback(p,4,duration);
         return true;
     }
     public static void tick(ServerPlayer p) {
-        State s=STATES.get(p.getUUID());if(s==null||s.gun==null) return;
+        State s=STATES.get(p.getUUID());if(s==null)return;
+        if(s.aiming&&!isAiming(p))setAimPose(p,false);
+        if(s.gun==null)return;
         if(!ready(p)||p.getMainHandItem()!=s.gun||!ItemStack.matches(s.gun,s.original)||!ItemStack.matches(p.getInventory().getItem(s.slot),s.magazine)) {cancel(p);return;}
         var cue=ReloadTimeline.cue(p.tickCount-s.start,s.duration==EMPTY_RELOAD_TICKS);
         if(cue!=null)p.level().playSound(p,p.blockPosition(),cue,SoundSource.PLAYERS,.55f,1);
@@ -60,6 +87,20 @@ public final class GunService {
         return false;
     }
     public static boolean fire(ServerPlayer p, boolean aiming,int sequence) {
+        return fire(p,aiming,sequence,null);
+    }
+    public static boolean fireShoulder(ServerPlayer p,ShoulderInput input) {
+        if(!validShoulderInput(p,input))return reject(p,input.sequence());
+        var solution=ShoulderAim.solve(p.level(),p,p.getEyePosition(),input.yaw(),input.pitch(),input.blend());
+        return fire(p,input.aiming(),input.sequence(),solution.direction());
+    }
+    public static boolean validShoulderInput(ServerPlayer p,ShoulderInput input) {
+        return input.sequence()>=0&&Float.isFinite(input.blend())&&input.blend()>=0&&input.blend()<=1
+                &&Float.isFinite(input.yaw())&&Float.isFinite(input.pitch())&&Math.abs(input.pitch())<=90
+                &&Math.abs(net.minecraft.util.Mth.wrapDegrees(input.yaw()-p.getYRot()))<=8
+                &&Math.abs(input.pitch()-p.getXRot())<=8&&ShoulderAim.eligible(p)&&ready(p);
+    }
+    private static boolean fire(ServerPlayer p,boolean aiming,int sequence,Vec3 shoulderDirection) {
         if(!ready(p)||CarbineItem.worn(p.getMainHandItem())) return reject(p,sequence);
         State s=state(p); // Tolerate one tick of packet scheduling jitter without advancing the cadence budget.
         if(s.gun!=null||p.tickCount+1<s.nextShot) return reject(p,sequence);
@@ -71,12 +112,18 @@ public final class GunService {
         var level=p.level();var rng=p.getRandom();
         float spread=aiming?.15f:1.6f;
         if(!p.onGround()) spread+=2; else if(p.getDeltaMovement().horizontalDistanceSqr()>.005) spread+=.6f;
-        Vec3 direction=Vec3.directionFromRotation(p.getXRot()+(rng.nextFloat()-.5f)*spread,p.getYRot()+(rng.nextFloat()-.5f)*spread);
+        float pitch=p.getXRot(),yaw=p.getYRot();
+        if(shoulderDirection!=null) {
+            pitch=(float)-Math.toDegrees(Math.atan2(shoulderDirection.y,Math.sqrt(shoulderDirection.horizontalDistanceSqr())));
+            yaw=(float)Math.toDegrees(Math.atan2(-shoulderDirection.x,shoulderDirection.z));
+        }
+        Vec3 direction=Vec3.directionFromRotation(pitch+(rng.nextFloat()-.5f)*spread,yaw+(rng.nextFloat()-.5f)*spread);
         Vec3 eye=p.getEyePosition();
         // Stop before any unloaded chunk; ray queries must not load terrain for a shot.
         double range=64;
         for(int d=1;d<=64;d++) if(!level.hasChunkAt(net.minecraft.core.BlockPos.containing(eye.add(direction.scale(d))))) {range=d-1;break;}
         Vec3 end=eye.add(direction.scale(range));
+        if(shoulderDirection!=null)end=ShoulderAim.loadedEnd(level,eye,end);
         var block=level.clip(new ClipContext(eye,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
         if(block.getType()!=HitResult.Type.MISS) end=block.getLocation();
         LivingEntity target=null; Vec3 hit=end;double nearest=eye.distanceToSqr(end);
