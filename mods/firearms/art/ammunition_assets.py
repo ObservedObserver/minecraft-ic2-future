@@ -47,10 +47,6 @@ def generate(root,save):
     for index,c in enumerate([COLORS[2],COLORS[1],COLORS[3],COLORS[0]]):
         x=192+(index%2)*24;y=128+(index//2)*24;d.rectangle((x,y,x+23,y+23),fill=c);d.line((x+2,y,x+2,y+23),fill=COLORS[4]);d.line((x+9,y,x+9,y+23),fill=COLORS[0])
     hand.save(root/prefix/'textures/item/magazine_loading.png')
-    # Colour the visible round on the loose magazine without changing the gun model atlas.
-    mag=json.loads((root/prefix/'models/item/carbine_magazine.json').read_text());mag['textures']['ammo']='firearms:item/ammunition'
-    for face in mag['elements'][-1]['faces'].values():face['texture']='#ammo';face['uv']=[4,0,6,16]
-    save(prefix+'models/item/carbine_magazine.json',mag)
     recipes={
         'cartridge_case':(['minecraft:copper_ingot','minecraft:copper_ingot'],'cartridge_case',64),
         'standard_projectile':(['minecraft:copper_ingot','minecraft:iron_ingot'],'standard_projectile',32),

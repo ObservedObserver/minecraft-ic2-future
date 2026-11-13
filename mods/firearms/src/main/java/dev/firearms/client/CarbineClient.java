@@ -131,7 +131,7 @@ public final class CarbineClient {
         float phase=loading?(p.getTicksUsingItem()+e.getPartialTick())%MagazineItem.LOAD_TICKS:0;
         float side=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
         if(loadingModel==null)loadingModel=new MagazineLoadingModel();
-        var pose=e.getPoseStack();pose.pushPose();pose.translate(.12f*side,-.22f,-.62f);pose.rotateDegrees(Axis.YP,-12*side);pose.scale(.75f*side,.75f,.75f);
+        var pose=e.getPoseStack();pose.pushPose();pose.translate(.12f*side,-.19f,-.62f);pose.rotateDegrees(Axis.YP,-30*side);pose.scale(.75f*side,.75f,.75f);
         e.getSubmitNodeCollector().submitModel(loadingModel,new MagazineLoadingModel.Frame(phase,loading),pose,Firearms.id("textures/item/magazine_loading.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
         CarbineArms.renderLoading(e,phase,loading,side);pose.popPose();
     }

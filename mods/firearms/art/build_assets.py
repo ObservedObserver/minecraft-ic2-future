@@ -16,7 +16,7 @@ def chunk(t,d):return struct.pack('>I',len(d))+t+d+struct.pack('>I',binascii.crc
 p=ROOT/a/'textures/item/palette.png';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',32,32,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b''))
 def box(lo,hi,c):
  return {'from':lo,'to':hi,'faces':{f:{'uv':[c*2,0,c*2+2,8],'texture':'#body'} for f in ['north','south','east','west','up','down']}}
-for name,els in [('carbine_magazine',[box([6,2,6],[10,13,10],1),box([5.8,2,5.8],[10.2,3,10.2],3),box([6.4,13,6.4],[9.6,14,9.6],5)]),('rifle_round',[box([7,3,7],[9,10,9],5),box([7.3,10,7.3],[8.7,12,8.7],4),box([7.6,12,7.6],[8.4,13,8.4],4)])]:
+for name,els in [('rifle_round',[box([7,3,7],[9,10,9],5),box([7.3,10,7.3],[8.7,12,8.7],4),box([7.6,12,7.6],[8.4,13,8.4],4)])]:
  save(a+'models/item/'+name+'.json',{'textures':{'body':'firearms:item/palette','particle':'firearms:item/palette'},'elements':els,'display':{'gui':{'rotation':[15,30,0]},'firstperson_righthand':{'rotation':[0,0,0],'scale':[.7,.7,.7]}}})
 for name in ['service_carbine','carbine_magazine','rifle_round']:save(a+'items/'+name+'.json',{'model':{'type':'minecraft:model','model':'firearms:item/'+name}})
 from model_assets import generate
@@ -38,6 +38,8 @@ from survival_assets import generate as generate_survival
 generate_survival(ROOT,save)
 from ammunition_assets import generate as generate_ammunition
 generate_ammunition(ROOT,save)
+from magazine_assets import generate as generate_magazines
+generate_magazines(ROOT,save)
 from component_icons import generate as generate_component_icons
 generate_component_icons(ROOT,save)
 from shot_effect_assets import build as generate_shot_effects

@@ -55,12 +55,8 @@ def generate(root, save):
     b('body',-.91,-.3,-2.1,.04,.07,.45,10)
     b('bolt',-.9,.4,3,1.8,.18,.3,2)
     # Curved silhouette approximated with narrow steps rather than one large cuboid.
-    b('magazine',-.63,-3.2,-2.7,1.26,1.8,2.3,1)
-    b('magazine',-.63,-4.5,-2.9,1.26,1.4,2.3,1)
-    b('magazine',-.63,-5.4,-3.2,1.26,1,2.3,1)
-    b('magazine',-.7,-5.65,-3.35,1.4,.27,2.55,3)
-    for x in [-.66,.63]:
-        for z in [-2.45,-1.65,-.85]:b('magazine',x,-4.9,z,.035,2.7,.12,3)
+    from magazine_assets import magazine_cubes
+    groups['magazine'].extend(magazine_cubes())
     b('stock',-.5,-.45,3.7,1,1,4.4,2)
     b('stock',-.83,-1.5,6.5,1.66,2.2,4,4)
     b('stock',-.7,.5,6.7,1.4,.35,2.8,0)

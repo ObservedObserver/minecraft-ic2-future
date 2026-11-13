@@ -7,6 +7,7 @@ Run standalone with build/check, or through the firearms asset generator.
 from pathlib import Path
 import json,sys,tempfile
 from PIL import Image,ImageDraw
+from magazine_assets import magazine_cubes,loose_cubes,element as magazine_element
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources'
 PREFIX='assets/firearms/'
 PALETTE={'armor':('#535e54','#707a68','#3d473f'),'steel':('#78858a','#b0bab9','#4c595f'),
@@ -54,7 +55,13 @@ def generate(root,save):
             d.rectangle((0,0,31,31),outline=hi);d.rectangle((3,3,28,28),fill=lo)
             for x in range(7,29,7):d.line((x,5,x,26),fill=base)
         p=root/PREFIX/tex/f'{name}.png';p.parent.mkdir(parents=True,exist_ok=True);im.save(p)
+    # Item and block textures use separate atlases. Keep identical gun pixels
+    # under the block path so these display parts resolve in the block atlas.
+    magazine_atlas=root/PREFIX/'textures/item/carbine.png'
+    if not magazine_atlas.is_file():magazine_atlas=ROOT/PREFIX/'textures/item/carbine.png'
+    (root/PREFIX/tex/'magazine.png').write_bytes(magazine_atlas.read_bytes())
     textures={k:f'firearms:block/workshop/{k}' for k in PALETTE};textures['particle']=textures['armor']
+    textures['magazine']='firearms:block/workshop/magazine'
     def model(loader):
         els=[]
         def box(name,lo,hi,material='armor',overrides=None):
@@ -88,7 +95,12 @@ def generate(root,save):
             box('display receiver',[5,10.7,5.5],[8.5,11.7,6.8],'dark')
             box('display handguard',[8.5,10.7,5.6],[10.8,11.35,6.7],'dark')
             box('display barrel',[10.8,10.9,5.95],[13.6,11.25,6.35],'steel')
-            box('display mag',[6.5,10.7,6.8],[7.5,11.2,8.2],'rubber')
+            # The display gun points east and lies on its side. Map gun -Z to
+            # table +X and gun -Y to table +Z, keeping the feed end in its receiver.
+            for i,(x,y,z,w,h,d,c) in enumerate(magazine_cubes()):
+                cube=(-z-d,x,-y-h,d,w,h,c)
+                part=magazine_element(cube,.34,(6.3625,10.95,6.324),'magazine')
+                part['name']=f'display magazine {i}';els.append(part)
             box('display rail',[5.5,11.7,5.9],[8,11.95,6.4],'steel')
             for x in (9,9.7,10.4):box('guard grooves',[x,11.35,5.6],[x+.2,11.5,6.7],'rubber')
             # Rear tool caddy / separated tools, with steel vice on the right corner.
@@ -123,8 +135,12 @@ def generate(root,save):
             box('polished ram',[7.25,9.5,9.8],[8.75,11.4,10.8],'steel')
             box('press shoe',[6.8,9.2,9.3],[9.2,9.7,11.4],'dark')
             box('magazine locator',[6,8.3,7],[10,8.7,11.3],'armor')
-            box('sample magazine',[7,8.7,7.6],[9,10.5,9.8],'dark')
-            box('sample feed lips',[6.8,10.5,7.4],[9.2,10.8,10],'copper')
+            # Same magazine in the loading jig, with its broad ribbed side
+            # facing the player. The floorplate rests on the existing locator.
+            for i,(x,y,z,w,h,d,c) in enumerate(loose_cubes()):
+                cube=(-z-d,y,x,d,h,w,c)
+                part=magazine_element(cube,.46,(7.1375,11.299,8.7),'magazine')
+                part['name']=f'sample magazine {i}';els.append(part)
             # Ammo hopper nested within block bounds, with visible brass feed channels.
             box('feed tray floor',[4.5,14,4],[11.5,14.4,10.5],'dark')
             for x in (4,11.5):box('feed side',[x,14.4,3.5],[x+.5,16,11],'armor')

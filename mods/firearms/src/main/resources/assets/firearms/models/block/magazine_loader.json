@@ -14,7 +14,8 @@
     "vent": "firearms:block/workshop/vent",
     "port": "firearms:block/workshop/port",
     "tray": "firearms:block/workshop/tray",
-    "particle": "firearms:block/workshop/armor"
+    "particle": "firearms:block/workshop/armor",
+    "magazine": "firearms:block/workshop/magazine"
   },
   "elements": [
     {
@@ -1950,142 +1951,901 @@
       }
     },
     {
-      "name": "sample magazine",
       "from": [
-        7,
-        8.7,
-        7.6
+        7.3215,
+        9.827,
+        8.4102
       ],
       "to": [
-        9,
-        10.5,
-        9.8
+        8.3795,
+        10.655,
+        8.9898
       ],
       "faces": {
         "north": {
-          "texture": "#dark",
           "uv": [
+            4,
             0,
-            0,
-            2,
-            1.8000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "south": {
-          "texture": "#dark",
           "uv": [
+            4,
             0,
-            0,
-            2,
-            1.8000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "east": {
-          "texture": "#dark",
           "uv": [
+            4,
             0,
-            0,
-            2.200000000000001,
-            1.8000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "west": {
-          "texture": "#dark",
           "uv": [
+            4,
             0,
-            0,
-            2.200000000000001,
-            1.8000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "up": {
-          "texture": "#dark",
           "uv": [
+            4,
             0,
-            0,
-            2,
-            2.200000000000001
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "down": {
-          "texture": "#dark",
           "uv": [
+            4,
             0,
-            0,
-            2,
-            2.200000000000001
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         }
-      }
+      },
+      "name": "sample magazine 0"
     },
     {
-      "name": "sample feed lips",
       "from": [
-        6.8,
-        10.5,
-        7.4
+        7.4135,
+        9.229,
+        8.4102
       ],
       "to": [
-        9.2,
-        10.8,
-        10
+        8.4715,
+        9.873,
+        8.9898
       ],
       "faces": {
         "north": {
-          "texture": "#copper",
           "uv": [
+            4,
             0,
-            0,
-            2.3999999999999995,
-            0.3000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "south": {
-          "texture": "#copper",
           "uv": [
+            4,
             0,
-            0,
-            2.3999999999999995,
-            0.3000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "east": {
-          "texture": "#copper",
           "uv": [
+            4,
             0,
-            0,
-            2.5999999999999996,
-            0.3000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "west": {
-          "texture": "#copper",
           "uv": [
+            4,
             0,
-            0,
-            2.5999999999999996,
-            0.3000000000000007
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "up": {
-          "texture": "#copper",
           "uv": [
+            4,
             0,
-            0,
-            2.3999999999999995,
-            2.5999999999999996
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         },
         "down": {
-          "texture": "#copper",
           "uv": [
+            4,
             0,
-            0,
-            2.3999999999999995,
-            2.5999999999999996
-          ]
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
         }
-      }
+      },
+      "name": "sample magazine 1"
+    },
+    {
+      "from": [
+        7.5515,
+        8.815,
+        8.4102
+      ],
+      "to": [
+        8.6095,
+        9.275,
+        8.9898
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 2"
+    },
+    {
+      "from": [
+        7.5055,
+        8.7,
+        8.378
+      ],
+      "to": [
+        8.6785,
+        8.8242,
+        9.022
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 3"
+    },
+    {
+      "from": [
+        8.2093,
+        9.045,
+        8.3964
+      ],
+      "to": [
+        8.2645,
+        10.287,
+        8.4125
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 4"
+    },
+    {
+      "from": [
+        7.8413,
+        9.045,
+        8.3964
+      ],
+      "to": [
+        7.8965,
+        10.287,
+        8.4125
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 5"
+    },
+    {
+      "from": [
+        7.4733,
+        9.045,
+        8.3964
+      ],
+      "to": [
+        7.5285,
+        10.287,
+        8.4125
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 6"
+    },
+    {
+      "from": [
+        8.2093,
+        9.045,
+        8.9898
+      ],
+      "to": [
+        8.2645,
+        10.287,
+        9.0059
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 7"
+    },
+    {
+      "from": [
+        7.8413,
+        9.045,
+        8.9898
+      ],
+      "to": [
+        7.8965,
+        10.287,
+        9.0059
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 8"
+    },
+    {
+      "from": [
+        7.4733,
+        9.045,
+        8.9898
+      ],
+      "to": [
+        7.5285,
+        10.287,
+        9.0059
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 9"
+    },
+    {
+      "from": [
+        7.3215,
+        10.655,
+        8.4102
+      ],
+      "to": [
+        8.3795,
+        10.6665,
+        8.9898
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 10"
+    },
+    {
+      "from": [
+        7.3905,
+        10.6665,
+        8.4102
+      ],
+      "to": [
+        8.3335,
+        10.7401,
+        8.4976
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 11"
+    },
+    {
+      "from": [
+        7.3905,
+        10.6665,
+        8.9024
+      ],
+      "to": [
+        8.3335,
+        10.7401,
+        8.9898
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            7.8,
+            3.8
+          ],
+          "texture": "#magazine"
+        }
+      },
+      "name": "sample magazine 12"
     },
     {
       "name": "feed tray floor",
