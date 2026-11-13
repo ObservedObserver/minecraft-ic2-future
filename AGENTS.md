@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：IC2 local33 流体单元尾量灌装
+## 2026-11-13 当前交付：枪械 local13 98K 与瞄准镜
+
+枪械 local13 新增 98K、7.92×57 mm 分件弹药和可装卸 4 倍镜。5 发内置弹仓，R 每 18 tick 补一发，单击射击、24 tick 拉栓间隔；已完成颗保留，未完成颗可取消。卡宾枪基础身体伤害 7，98K 24，爆头统一三倍，继续原版护甲和类人生物标签判定。原生手臂与旧 5.56 库存保留，协议 8，两端同更。85 项最终 JAR、十五模组实际按键／合成／工作台与正常保存重进对照通过。完整包 `Minecraft26.3-Mods-Firearms-local13.zip` 仅替换 firearms，其余十四个 JAR 与 FluidCells-local33 一致。旧锁 `pack/history/mods-fluidcells-local33.lock.json`，LAN 仍 http://192.168.1.6:8778/。`GunDefinitions` 定义枪械参数，`Attachments` 管理 optic 类型与倍率；新弹药不允许进入旧弹匣，98K 不使用可拆匣。美术源 `kar98k_model.py`，本地狙击素材已随必要源文件保存。首版固定倍率方形视窗，无画中画／变倍／远端完整拉栓。两次退出有暮色配置阶段玩家读取异常，服务器保存及新 JVM 数据对照通过，日志保留；Windows、真实远程与完整光影未全验。见 [验证交付](docs/verification/kar98k-local13/README.md)及[玩法](docs/design/firearms-98k.md)。
+
+## 2026-11-13 历史交付：IC2 local33 流体单元尾量灌装
 
 完整包 `Minecraft26.3-Mods-FluidCells-local33.zip` 仅替换 IC2，其他十四个 JAR 与 UU-local32 一致。流体单元可一次装入 1–1000 mB，仍按实际存量整只排空。部分灌装复用 `Fluid` 保存数据，满单元保留旧 ID。储罐批量处理必须分别结算不同组件的成品。665 项最终 JAR 原生测试、干净复制与下载核对见 [local33 验证](docs/verification/fluid-cells-local33/README.md)。
 

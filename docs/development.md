@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local13 多枪与 optic
+
+`GunDefinitions.Profile` 共用容量、射速、伤害、射程和栓动标记；`Attachments.Optic` 共用配件 ID 与倍率，`firearms:optic` 保存装镜类型，无镜旧物品没有新增默认组件。98K 在服务器每 18 tick 校验原枪与供弹槽快照后扣一颗、写一颗，随后重新建立下一颗快照；取消不回滚已完成颗。不得把卡宾枪原子换匣误改为此逻辑。`kar98k_assets.py` 与 `kar98k_model.py` 接入总生成器，声音源取仓库内备份选样，构建不访问 LAN。见 [设计](design/firearms-98k.md)及[验证](verification/kar98k-local13/README.md)。
+
 ## 卡宾枪 local12 口径与保存兼容
 
 `Ammunition` 由现有物品定义查询口径、弹头类型和弹匣家族；手装、机器装填与换弹统一使用其兼容入口。保持 `rifle_round`、`cartridge_case`、`standard_projectile`、`carbine_magazine`、`service_carbine` 的 ID，不新增每叠物品组件，旧余弹解释为普通 5.56。语言同时维护 `build_assets.py`、`ammunition_assets.py` 与生成 JSON。火药份保持通用。未来新增口径要有独立成本，不能重复注册相同无序输入；优先在既有工作台增加配方选择。未来新弹头须保存弹种并在换弹完成时原子交换；当前 30 发组件范围与 UI 也不是任意容量接口。真实旧版夹具先在 local11 正常保存，再升级对照，不能仅用新代码构造旧数据替代。见 [设计](design/firearms-ammunition/standard-round.md)和[验证](verification/carbine-local12/README.md)。

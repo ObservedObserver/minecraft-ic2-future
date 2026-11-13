@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：IC2 local33 流体单元尾量灌装
+## 2026-11-13 最新：枪械 local13 完整内测包
+
+枪械 local13 新增 98K、7.92×57 mm 分件弹药和可装卸 4 倍镜。5 发内置弹仓，R 每 18 tick 补一发，单击射击、24 tick 拉栓间隔；已完成颗保留，未完成颗可取消。卡宾枪基础身体伤害 7，98K 24，爆头统一三倍，继续原版护甲和类人生物标签判定。原生手臂与旧 5.56 库存保留，协议 8，两端同更。85 项最终 JAR、十五模组实际按键／合成／工作台与正常保存重进对照通过。`Minecraft26.3-Mods-Firearms-local13.zip`，15 个生产 JAR，只更新 firearms，其余十四个与 FluidCells-local33 一致。中文路径解压复制及新旧完整 HTTP 下载通过，旧锁 `pack/history/mods-fluidcells-local33.lock.json`。[LAN](http://192.168.1.6:8778/) · [验证安装](verification/kar98k-local13/README.md)。
+
+## 2026-11-13 此前：IC2 local33 流体单元尾量灌装
 
 `Minecraft26.3-Mods-FluidCells-local33.zip` 包含 15 个 JAR。IC2 local33 支持装入 1–1000 mB，旧满单元可以继续使用。客户端和服务端均更新 IC2。旧锁归档为 `pack/history/mods-uu-local32.lock.json`。[局域网首页](http://192.168.1.6:8778/) · [验收与安装](verification/fluid-cells-local33/README.md)
 

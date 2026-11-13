@@ -1,6 +1,8 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整内测包为 **Minecraft26.3-Mods-FluidCells-local33.zip**，共 15 个模组。空流体单元可装入 1–1000 mB，储罐不足 1000 mB 的尾量也能收取。其余 14 个 JAR 沿用 UU-local32。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](docs/verification/fluid-cells-local33/README.md)
+最新完整内测包为 **Minecraft26.3-Mods-Firearms-local13.zip**，15 个模组。新增 98K、7.92×57 mm 与可装卸 4 倍镜，统一三倍爆头；保留卡宾枪手感、原生手臂、旧库存和 IC2 local33 修复。其他十四个 JAR 原样。[局域网下载](http://192.168.1.6:8778/) · [玩法](docs/design/firearms-98k.md) · [验证安装](docs/verification/kar98k-local13/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-FluidCells-local33.zip**，共 15 个模组。空流体单元可装入 1–1000 mB，储罐不足 1000 mB 的尾量也能收取。其余 14 个 JAR 沿用 UU-local32。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](docs/verification/fluid-cells-local33/README.md)
 
 此前完整内测包为 **Minecraft26.3-Mods-UU-local32.zip**，共 15 个模组。IC2 local32 修复联机模式存储水晶显示 `∞ B` 的问题，铱矿石默认显示 120 mB，旧水晶可继续使用。其余 14 个 JAR 与 Firearms-local12 一致。联机两端都更新 IC2。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](docs/verification/uu-local32/README.md)
 

@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## 枪械 local13 内测边界
+
+98K 首版仅固定 4 倍镜、方形遮罩，无画中画／调零／变倍；第三人称继承举枪，未同步完整拉栓／逐发装填，抛壳仍用开火时点。其他配件和卡宾枪装镜未开放。爆头沿用类人生物标签，不将所有生物上部自动视作头。两次十五模组客户端退出有暮色 TravellersWingsStatePacket 配置阶段异常，发生于服务器保存后，随后 JVM 关闭；重进数据对照通过，原始日志保留，本轮未修改暮色。Windows、真实多人、完整光影和全部姿态组合仍需验证。见 [记录](verification/kar98k-local13/README.md)。
+
 ## IC2 联机水晶显示 ∞ B，local32 已修复
 
 local32 服务端会在登录时发送 UU 价格，旧水晶无需重新扫描。新客户端连接 local31 服务端时，水晶显示“暂无 UU 物质价格”，仍可在复制机界面查看价格。见 [local32 验证](verification/uu-local32/README.md)和 [local31 复现](verification/uu-crystal-audit/README.md)。

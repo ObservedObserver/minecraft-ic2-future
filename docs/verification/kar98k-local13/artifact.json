@@ -1,0 +1,14 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.13.jar",
+  "sha256": "6b05b3ff56d23013e1dbc8250b3a96143293635ffb29f51577a6f2904be06a25",
+  "bytes": 427401,
+  "protocol": 8,
+  "tested_client_sha256": "88db776b17aa11d941bc3c627bae9aff9847451068de49912786f953e87346cc",
+  "final_vs_client_only_notice_changed": [
+    "THIRD_PARTY_AUDIO.md"
+  ],
+  "all_runtime_entries_match_client": true,
+  "other_fourteen_JARs_identical_to_base": true,
+  "legacy_non_language_resources_unchanged": 120,
+  "production_tests_excluded": true
+}

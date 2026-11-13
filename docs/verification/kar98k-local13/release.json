@@ -1,0 +1,12 @@
+{
+  "package": ".local/releases/Minecraft26.3-Mods-Firearms-local13.zip",
+  "bytes": 80201544,
+  "sha256": "35eebc9c566012914aa729a406239c38afa675b4c6ad850698db0b119325da45",
+  "mod_count": 15,
+  "unchanged_previous_jars": 14,
+  "source_commit": "807a41de4e0a3ee7c9638bdfe98d8bb488f3c7a1",
+  "zip_integrity": true,
+  "chinese_path_extract_and_copy": true,
+  "production_runtime_matches_client_test": true,
+  "client_jar_difference": "Only THIRD_PARTY_AUDIO.md attribution; all runtime entries identical"
+}
