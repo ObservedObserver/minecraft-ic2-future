@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "FIREARMS_CARBINE_AIM",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/firearms/client/CarbineThirdPerson",
+        "method": "armPoseParameter"
+      }
+    }
+  ]
+}

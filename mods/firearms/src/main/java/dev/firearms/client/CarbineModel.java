@@ -16,7 +16,6 @@ final class CarbineModel extends Model<CarbineModel.Frame> {
     @Override public void setupAnim(Frame s) {
         resetPose();
         for(String name:new String[]{"body","stock","magazine","bolt","flash"})root().getChild(name).visible=!s.flashPass();
-        root().getChild("stock").visible=false;
         root().getChild("flash").visible=s.flashPass();
         if(s.flashPass())return;
         var mag=root().getChild("magazine");var bolt=root().getChild("bolt");

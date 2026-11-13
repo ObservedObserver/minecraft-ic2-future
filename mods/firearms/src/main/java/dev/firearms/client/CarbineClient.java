@@ -30,6 +30,8 @@ public final class CarbineClient {
     private static final CarbineMotion motion=new CarbineMotion();
     private static float movement,walkPhase;
     public CarbineClient(IEventBus bus) {
+        CarbineThirdPerson.install(bus);
+        ShotEffects.install(bus);
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.WORKSHOP_MENU.get(),WorkshopScreen::new));
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
@@ -108,7 +110,7 @@ public final class CarbineClient {
         float walk=(float)Math.sin(walkPhase)*movement*.007f*(1-.85f*aim);
         float swayScale=1-.88f*aim;
         var pose=e.getPoseStack();pose.pushPose();
-        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+.1625f*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,-.72f+.10f*aim+.046f*motion.back.value+.025f*raise);
+        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+.1625f*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,-.77f-.05f*aim+.046f*motion.back.value+.025f*raise);
         pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*25+motion.lateral.value*.65f)*side);
         pose.rotateDegrees(Axis.XP,2.1f*recoil-5*raise-.65f*seat);
         pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
@@ -162,7 +164,7 @@ public final class CarbineClient {
             // Presentation starts with input; only the server can spend ammo or confirm a hit.
             sound(Firearms.SHOT.get(),.85f,.985f+p.getRandom().nextFloat()*.03f);
             animate();motion.fire(aim);recoil=motion.gun.value;camera=motion.camera.value;shotTime=System.nanoTime();
-            p.setXRot(Math.max(-90,p.getXRot()-(wantsAim?.12f:.24f)));
+            p.setXRot(Math.max(-90,p.getXRot()-CarbineMotion.aimKick(wantsAim)));
             lastPitch=p.getXRot(); // Do not feed our own recoil back into mouse sway.
             ClientPacketDistributor.sendToServer(new GunInput(0,wantsAim,id));
         }

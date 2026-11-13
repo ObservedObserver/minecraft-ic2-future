@@ -6,6 +6,7 @@ modId="firearms"
 version="${version}"
 displayName="Service Carbine"
 authors="minecraft26-modpack contributors"
+enumExtensions="META-INF/enumextensions.json"
 description='''One configurable service carbine prototype.'''
 [[dependencies.firearms]]
 modId="neoforge"

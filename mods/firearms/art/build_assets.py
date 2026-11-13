@@ -38,4 +38,8 @@ from survival_assets import generate as generate_survival
 generate_survival(ROOT,save)
 from ammunition_assets import generate as generate_ammunition
 generate_ammunition(ROOT,save)
+from component_icons import generate as generate_component_icons
+generate_component_icons(ROOT,save)
+from shot_effect_assets import build as generate_shot_effects
+generate_shot_effects()
 print('Generated carbine assets')

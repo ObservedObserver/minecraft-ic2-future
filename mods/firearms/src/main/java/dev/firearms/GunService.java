@@ -96,6 +96,8 @@ public final class GunService {
             var state=level.getBlockState(block.getBlockPos());
             level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,state),hit.x,hit.y,hit.z,5,.025,.025,.025,.04);
         }
+        boolean surface=target==null&&block.getType()==HitResult.Type.BLOCK;
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT));
         PacketDistributor.sendToPlayer(p,new GunFeedback(kind,0,sequence,rounds-1));return true;
     }
     public static float damage(double distance,boolean head) {return (float)(3.5*Math.clamp(1-(distance-32)*.6/32,.4,1)*(head?6:1));}

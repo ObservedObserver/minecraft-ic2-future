@@ -24,6 +24,8 @@ public final class Firearms {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
+    public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES=DeferredRegister.create(Registries.PARTICLE_TYPE,ID);
+    public static final DeferredHolder<net.minecraft.core.particles.ParticleType<?>,net.minecraft.core.particles.SimpleParticleType> IMPACT=PARTICLES.register("impact_mark",()->new net.minecraft.core.particles.SimpleParticleType(false)), CASING=PARTICLES.register("ejected_casing",()->new net.minecraft.core.particles.SimpleParticleType(false)), TRACER=PARTICLES.register("shot_trace",()->new net.minecraft.core.particles.SimpleParticleType(false));
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ROUNDS = COMPONENTS.register("rounds", () -> DataComponentType.<Integer>builder().persistent(Codec.intRange(0,30)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> INSERTED = COMPONENTS.register("inserted", () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
@@ -44,10 +46,10 @@ public final class Firearms {
     public static int rounds(ItemStack s) { return Math.clamp(s.getOrDefault(ROUNDS.get(),0),0,30); }
     public static ItemStack magazine(int n) { ItemStack s = new ItemStack(MAGAZINE.get()); s.set(ROUNDS.get(),Math.clamp(n,0,30)); return s; }
     public Firearms(IEventBus bus) {
-        COMPONENTS.register(bus); BLOCKS.register(bus); ITEMS.register(bus); SOUNDS.register(bus); ENTITIES.register(bus); MENUS.register(bus);
+        PARTICLES.register(bus); COMPONENTS.register(bus); BLOCKS.register(bus); ITEMS.register(bus); SOUNDS.register(bus); ENTITIES.register(bus); MENUS.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,WORKSHOP_ENTITY.get(),(station,side)->new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(station,side)));
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.firearms")).icon(() -> new ItemStack(CARBINE.get())).displayItems((p,out) -> { out.accept(CARBINE.get()); out.accept(MAGAZINE.get()); out.accept(magazine(30)); out.accept(AMMO.get());out.accept(CASE.get());out.accept(PROJECTILE.get());out.accept(POWDER.get());out.accept(RECEIVER.get());out.accept(BARREL.get());out.accept(FURNITURE.get());out.accept(REPAIR_KIT.get());out.accept(BENCH_ITEM.get());out.accept(LOADER_ITEM.get()); }).build()); TABS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("5").playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle));
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("6").playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle).playToClient(ShotVisual.TYPE,ShotVisual.CODEC,ShotVisual::handle));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) GunService.tick(p); });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> GunService.clear(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> GunService.clear(e.getEntity().getUUID()));
