@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：枪械 local19 红点镜轮廓
+## 2026-11-13 当前交付：枪械 local20 红点镜占屏比例
+
+枪械 local20 按参考图占屏比例将整套红点镜缩至 local19 的 60%。16∶9 实机外框从 23.4% 屏宽降至 13.8%，参考图人工估计约 13.7%。围绕原瞄线中心缩放，APERTURE_Y、抵肩距离、红点与原生手臂保持；四部件窄导轨支座连接缩小的镜体，79 部件同源生成。91 项最终 JAR、十五模组 30／60 FPS、三种画幅、左右手、射击换弹、旧世界库存与保存重进通过。仅 RedDotGeometry、两个模型 JSON 和版本元数据变化，其他 60 个生产类、137 个资源字节保持。协议 11，完整包 Minecraft26.3-Mods-Firearms-local20.zip 仅更新 firearms，其他十四个 JAR 与 local19 一致；旧锁 pack/history/mods-firearms-local19.lock.json。LAN 仍 http://192.168.1.6:8778/。Windows、远端多人与完整光影未新增验收。见 [参考与实机对照](docs/verification/carbine-local20/README.md)。
+
+## 2026-11-13 历史交付：枪械 local19 红点镜轮廓
 
 枪械 local19 按参考图把红点镜做扁并缩小：外框宽度约为 local18 的 85.5%、高度 74.9%，宽高比 1.33∶1，边框与支脚同步调整。镜框中心高度重新对齐，抵肩深度、安装位置、原生手臂与玩法保持。75 个部件同源生成第一／第三人称和物品模型。91 项最终 JAR、十五模组 30／60 FPS、不同画面比例、左右手、连射换弹与保存重进通过。137 个其他资源和 58 个其他生产类与 local18 字节相同；两处客户端类仅内联镜框高度常量变化。协议 11，完整包 Minecraft26.3-Mods-Firearms-local19.zip 只替换 firearms，其余十四个 JAR 保留；旧锁 pack/history/mods-firearms-local18.lock.json，LAN 仍 http://192.168.1.6:8778/。本轮未新增 Windows、远端多人或完整光影验收。见 [验证交付](docs/verification/carbine-local19/README.md)。
 

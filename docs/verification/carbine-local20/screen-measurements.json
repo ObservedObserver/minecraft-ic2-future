@@ -1,0 +1,32 @@
+{
+  "local19": {
+    "image_size": [
+      2560,
+      1440
+    ],
+    "upper_hood_bounds": [
+      981,
+      495,
+      1578,
+      720
+    ],
+    "width_fraction": 0.23359375,
+    "symmetric_height_estimate": 0.3125
+  },
+  "local20": {
+    "image_size": [
+      2560,
+      1440
+    ],
+    "upper_hood_bounds": [
+      1103,
+      586,
+      1456,
+      720
+    ],
+    "width_fraction": 0.13828125,
+    "symmetric_height_estimate": 0.18611111111111112
+  },
+  "reference_approximate_width_fraction": 0.13714285714285715,
+  "comparison": "same 16:9 aspect; full HUD screenshot, no crop or resize"
+}

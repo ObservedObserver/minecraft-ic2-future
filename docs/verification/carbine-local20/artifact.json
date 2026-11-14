@@ -1,0 +1,18 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.20.jar",
+  "sha256": "546ba702a1064ad3799469252dd1c79a3390271579e72be7afbe7b15ca99999b",
+  "bytes": 620386,
+  "protocol": 11,
+  "client_used_final_JAR": true,
+  "packaged_tests_used_final_JAR": true,
+  "other_fourteen_JARs_identical_to_local19": true,
+  "previous_assets_data_unchanged": 137,
+  "unchanged_class_count": 60,
+  "changed_entries": [
+    "dev/firearms/client/RedDotGeometry.class",
+    "META-INF/neoforge.mods.toml",
+    "assets/firearms/models/item/red_dot_sight.json",
+    "assets/firearms/models/item/service_carbine_red_dot.json"
+  ],
+  "production_tests_excluded": true
+}

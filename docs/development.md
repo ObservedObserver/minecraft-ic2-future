@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local20 红点镜占屏验收
+
+`COMPACT_SCALE` 围绕固定瞄线中心缩放镜框和镜体，窄支座维持与导轨接触。后续尺寸调整必须用相同画幅的完整实机截图对照参考图，不能只报告模型缩放百分比。`measure_view.py` 测量靶场天空背景下外框宽度，`check_geometry.py` 核对投影、接触点和同源坐标。见 [local20](verification/carbine-local20/README.md)。
+
 ## 枪械 local19 红点镜轮廓参数
 
 `HOOD_CENTRE_Y`、两轴直线段半长与圆角半径共同定义镜框轮廓，`APERTURE_Y` 随中心高度生成。保持圆角角度为原版支持的旋转值，并同步支脚接触点。缩小镜框时保持 local18 抵肩深度及后段安装位置；生成器复核坐标一致性及枪托投影下边界。见 [local19](verification/carbine-local19/README.md)。

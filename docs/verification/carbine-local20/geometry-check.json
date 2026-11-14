@@ -1,0 +1,40 @@
+{
+  "user_reference": {
+    "image_pixels": [
+      700,
+      394
+    ],
+    "approximate_manual_hood_bounds": [
+      305,
+      159,
+      401,
+      237
+    ],
+    "width_fraction": 0.13714285714285715,
+    "height_fraction": 0.19796954314720813
+  },
+  "comparison_aspect": "16:9",
+  "projection_hud_fov": 70,
+  "old_projected_bounds": [
+    0.38331739087108785,
+    0.3435540436260395,
+    0.6166826091289122,
+    0.6564459563739604
+  ],
+  "new_projected_bounds": [
+    0.4308434060597738,
+    0.4072760751639424,
+    0.5691565939402262,
+    0.5927239248360575
+  ],
+  "old_width_fraction": 0.2333652182578243,
+  "old_height_fraction": 0.31289191274792094,
+  "new_width_fraction": 0.13831318788045244,
+  "new_height_fraction": 0.18544784967211514,
+  "optic_scale_relative_to_local19": 0.6,
+  "approved_view_sources_and_aperture_height_unchanged": true,
+  "same_first_and_third_person_geometry": true,
+  "riser_connected_to_saddle_and_rail": true,
+  "repeatable_generation": true,
+  "parts": 79
+}
