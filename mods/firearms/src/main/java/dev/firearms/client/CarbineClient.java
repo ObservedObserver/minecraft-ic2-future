@@ -32,6 +32,10 @@ public final class CarbineClient {
     private static RedDotModel redDotModel;
     private static net.minecraft.world.item.Item heldType;
     private static MagazineLoadingModel loadingModel;
+    // First-person eye relief. Pull the receiver toward the eye for shouldered ADS;
+    // the buttstock then lies below/behind the view instead of filling its centre.
+    // A taller reflex sight needs less pullback than the low iron sight line.
+    private static final float HIP_DEPTH=-.77f, IRON_AIM_DEPTH=-.27f, REFLEX_AIM_DEPTH=-.32f;
     private static final CarbineMotion motion=new CarbineMotion();
     private static final ScopeMotion scopeMotion=new ScopeMotion();
     private static float movement,walkPhase;
@@ -145,7 +149,7 @@ public final class CarbineClient {
         float swayScale=1-.88f*aim;
         boolean redDot=Attachments.redDot(p.getMainHandItem());
         var pose=e.getPoseStack();pose.pushPose();
-        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+(.1625f-(redDot?ReflexSight.AIM_DROP:0))*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,-.77f-.05f*aim+.046f*motion.back.value+.025f*raise);
+        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+(.1625f-(redDot?ReflexSight.AIM_DROP:0))*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,HIP_DEPTH+((redDot?REFLEX_AIM_DEPTH:IRON_AIM_DEPTH)-HIP_DEPTH)*aim+.046f*motion.back.value+.025f*raise);
         pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*25+motion.lateral.value*.65f)*side);
         pose.rotateDegrees(Axis.XP,2.1f*recoil-5*raise-.65f*seat);
         pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
