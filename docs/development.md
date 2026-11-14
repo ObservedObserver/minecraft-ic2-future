@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local18 第一人称观察位置
+
+`CarbineClient` 分开声明腰射、机瞄和红点抵肩深度，沿既有 aim 值插值。瞄具高度和眼睛距离必须同时校准，不能为了让第一人称显示枪托而把整枪推远。完整 stock 组仍参与渲染，瞄准时自然落在手部投影下边界外。原生手部投影固定 70 度，不随世界 FOV 设置一起变化。见 [实机与产物核对](verification/carbine-local18/README.md)。
+
 ## 枪械 local17 红点镜安装坐标
 
 `red_dot_assets.MOUNT_Z` 统一第一人称与物品模型的纵向安装位置；独立配件模型居中时要减去安装偏移。镜框中心高度仍由生成器统一提供。`model_assets.rear_sight_cubes()` 供两种表示识别原照门，第一人称拆成独立 `rear_sight` 组，装镜时不绘制；裸枪 JSON 几何逐字节保持。不能仅移动第一人称镜体，造成远端安装位置不同。见 [local17](verification/carbine-local17/README.md)。

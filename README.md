@@ -1,6 +1,8 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整内测包为 **Minecraft26.3-Mods-Firearms-local17.zip**，15 个模组。红点镜移到机匣后段、握把上方，按新位置调整镜体与开镜高度；第一／第三人称安装位置统一。原生手臂、后坐及旧库存保留。其他十四个 JAR 与 local16 一致。[局域网下载](http://192.168.1.6:8778/) · [位置与验收](docs/verification/carbine-local17/README.md)。
+最新完整内测包为 **Minecraft26.3-Mods-Firearms-local18.zip**，15 个模组。卡宾枪第一人称改为抵肩瞄准，机瞄与红点视线越过枪托；原生手臂与平滑换弹过渡保留。其他十四个 JAR 与 local17 一致。[局域网下载](http://192.168.1.6:8778/) · [画面与验收](docs/verification/carbine-local18/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local17.zip**，15 个模组。红点镜移到机匣后段、握把上方，按新位置调整镜体与开镜高度；第一／第三人称安装位置统一。原生手臂、后坐及旧库存保留。其他十四个 JAR 与 local16 一致。[局域网下载](http://192.168.1.6:8778/) · [位置与验收](docs/verification/carbine-local17/README.md)。
 
 此前完整内测包为 **Minecraft26.3-Mods-Firearms-local16.zip**，15 个模组。卡宾枪新增可装卸红点镜，细化镜框、底座与金属细节，并按反馈缩小比例；右键瞄准显示中心红点。保留原生手臂、旧库存及射击规则。其余十四个 JAR 与 local15 一致。[局域网下载](http://192.168.1.6:8778/) · [使用与验证](docs/verification/carbine-local16/README.md)。
 

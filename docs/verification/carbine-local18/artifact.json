@@ -1,0 +1,31 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.18.jar",
+  "sha256": "bce95df4a108a0e4deb39156148083830441b98483893aacc24b783b8ab3c534",
+  "bytes": 619896,
+  "protocol": 11,
+  "client_used_final_JAR": true,
+  "other_fourteen_JARs_identical_to_local17": true,
+  "previous_assets_data_unchanged": 139,
+  "unchanged_class_count": 60,
+  "changed_entries": [
+    "dev/firearms/client/CarbineClient.class",
+    "META-INF/neoforge.mods.toml"
+  ],
+  "full_ADS_stock_bottom_plane_margins": {
+    "irons": [
+      -0.006859758912724424,
+      -0.10304688022141872,
+      -0.10251783531489693,
+      -0.22102407190402568,
+      -0.1811472455018532
+    ],
+    "reflex": [
+      -0.02122594450223894,
+      -0.11741306581093323,
+      -0.11688402090441145,
+      -0.2353902574935402,
+      -0.1955134310913677
+    ]
+  },
+  "production_tests_excluded": true
+}

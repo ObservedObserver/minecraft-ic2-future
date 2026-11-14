@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Firearms-local17.zip",
+  "package": "Minecraft26.3-Mods-Firearms-local18.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "sha256": "8e91b971eab2f7362a3d49359e8f650d0f9739c0abbbe63ef41251380892642a"
     },
     {
-      "file": "mods/firearms-neoforge-26.3.0-local.17.jar",
-      "bytes": 619833,
-      "sha256": "d6115e1c5767f9d8ce7c2a0a8dda2229412d628d0c95206e1b811499513db263"
+      "file": "mods/firearms-neoforge-26.3.0-local.18.jar",
+      "bytes": 619896,
+      "sha256": "bce95df4a108a0e4deb39156148083830441b98483893aacc24b783b8ab3c534"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
@@ -320,10 +320,10 @@
     "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.2",
-    "firearms": "26.3.0-local.17"
+    "firearms": "26.3.0-local.18"
   },
-  "scope": "Fifteen-mod LAN test bundle: firearms local17 moves the carbine reflex sight to the rear receiver rail, reduces its physical size and removes the covered rear aperture in the fitted model; fourteen Firearms-local16 JARs unchanged.",
-  "source_commit": "a5791b2edcb6249be711fbdbf897bab16471b300",
+  "scope": "Fifteen-mod LAN test bundle: firearms local18 corrects first-person shouldered ADS depth for both iron and reflex sights; stock stays below the ADS frame while hip and reload poses are preserved; fourteen Firearms-local17 JARs unchanged.",
+  "source_commit": "51bfa50830acb47eebcb00bc60dd584cd8fd4db8",
   "release_date": "2026-11-13",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "1cc57353d9e9020bce3d297cb8824ae863783445",
-  "source_state": "Firearms local17 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
+  "base_source_commit": "a5791b2edcb6249be711fbdbf897bab16471b300",
+  "source_state": "Firearms local18 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -385,11 +385,11 @@
     "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
   "firearms": {
-    "version": "26.3.0-local.17",
+    "version": "26.3.0-local.18",
     "source": "mods/firearms",
-    "commit": "a5791b2edcb6249be711fbdbf897bab16471b300",
+    "commit": "51bfa50830acb47eebcb00bc60dd584cd8fd4db8",
     "protocol": 11,
-    "source_archive_sha256": "78cb44a1ab2b495cf58f942544422960a1da3c27cfd3098b20d6b9d4275ae8f4",
+    "source_archive_sha256": "b2e22a2b4adcad3728a8b7b78fb3dcdf49fe72df96995291f47ccdd11138b562",
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
   "ic2": {
@@ -399,6 +399,6 @@
     "source_archive_sha256": "15d25733fe963c9203f733367382633dbaa7d051d3f80e279f8b37993802ce51",
     "license": "AGPL-3.0"
   },
-  "package_bytes": 80577322,
-  "package_sha256": "b64a05a889e008ce08c8928252845ccd185c39d1f6e272215071d176d3aea58f"
+  "package_bytes": 80577472,
+  "package_sha256": "5be7982ed34e7cef3bd50c072516253d36cd15cb63c4bee685d0fe645d5171ac"
 }

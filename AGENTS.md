@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：枪械 local17 红点镜后置安装
+## 2026-11-13 当前交付：枪械 local18 第一人称抵肩瞄准
+
+枪械 local18 修正卡宾枪第一人称抵肩观察位置：机瞄和红点瞄准时收回整枪，视线越过枪托，松开与换弹沿原有过渡回到持枪位置。完整几何、原生手臂、后坐和玩法保持。仅 CarbineClient 与版本元数据改变，139 个资源和其他 60 个生产类与 local17 字节一致。91 项最终 JAR、十五模组 30／60 FPS、不同屏幕比例与 FOV、原生左右手、连射换弹和保存重进通过。完整包 Minecraft26.3-Mods-Firearms-local18.zip 仅替换 firearms，其余十四个 JAR 保留；协议 11。旧锁 pack/history/mods-firearms-local17.lock.json，LAN 仍 http://192.168.1.6:8778/。本轮未重复远端多人、Windows 或完整光影验证。见 [验证交付](docs/verification/carbine-local18/README.md)。
+
+## 2026-11-13 历史交付：枪械 local17 红点镜后置安装
 
 枪械 local17 将红点镜移到机匣后段、握把上方，镜体按新安装距离缩小，开镜高度同步计算。第一人称与物品模型共用 MOUNT_Z，独立配件图标抵消安装位移；原后照门拆成独立组，装镜时隐藏、裸枪恢复。原生手臂、声音、后坐和全部玩法类保持，协议仍为 11。最终 91 项、十五模组双 JVM、原生合成／装拆／维修／射击／换弹及保存重进通过；首次旧越肩 48 格用例偶发失败留档，补诊断后同生产 JAR 全量通过，原因未定位。完整包 Minecraft26.3-Mods-Firearms-local17.zip 仅替换 firearms，其余十四个与 local16 字节一致，旧锁 pack/history/mods-firearms-local16.lock.json；LAN 仍 http://192.168.1.6:8778/。Windows、高延迟与完整光影未全验，暮色退出配置异常仍保留。见 [验证交付](docs/verification/carbine-local17/README.md)。
 
