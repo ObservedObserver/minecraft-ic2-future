@@ -1,0 +1,564 @@
+{
+  "palace": {
+    "locate": [
+      -743,
+      0,
+      296
+    ],
+    "bounds": [
+      -769,
+      34,
+      284,
+      -687,
+      171,
+      334
+    ],
+    "pieces": [
+      {
+        "box": [
+          -744,
+          40,
+          296,
+          -734,
+          70,
+          306
+        ],
+        "type": "twilightforest:tfitmai"
+      },
+      {
+        "box": [
+          -733,
+          40,
+          295,
+          -696,
+          46,
+          304
+        ],
+        "type": "twilightforest:tfitbri"
+      },
+      {
+        "box": [
+          -708,
+          40,
+          296,
+          -698,
+          50,
+          306
+        ],
+        "type": "twilightforest:tfitent"
+      },
+      {
+        "box": [
+          -697,
+          36,
+          296,
+          -687,
+          40,
+          306
+        ],
+        "type": "twilightforest:tfitst"
+      },
+      {
+        "box": [
+          -708,
+          36,
+          307,
+          -698,
+          40,
+          317
+        ],
+        "type": "twilightforest:tfitst"
+      },
+      {
+        "box": [
+          -708,
+          36,
+          285,
+          -698,
+          40,
+          295
+        ],
+        "type": "twilightforest:tfitst"
+      },
+      {
+        "box": [
+          -708,
+          50,
+          296,
+          -698,
+          66,
+          306
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -744,
+          70,
+          296,
+          -734,
+          86,
+          306
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -744,
+          36,
+          296,
+          -734,
+          40,
+          306
+        ],
+        "type": "twilightforest:tfutilitypiece"
+      },
+      {
+        "box": [
+          -746,
+          50,
+          307,
+          -736,
+          80,
+          317
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -746,
+          80,
+          307,
+          -736,
+          96,
+          317
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -746,
+          34,
+          307,
+          -736,
+          50,
+          317
+        ],
+        "type": "twilightforest:tfitbea"
+      },
+      {
+        "box": [
+          -757,
+          60,
+          310,
+          -747,
+          90,
+          320
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -757,
+          90,
+          310,
+          -747,
+          106,
+          320
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -757,
+          44,
+          310,
+          -747,
+          60,
+          320
+        ],
+        "type": "twilightforest:tfitbea"
+      },
+      {
+        "box": [
+          -755,
+          80,
+          321,
+          -745,
+          120,
+          331
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -755,
+          120,
+          321,
+          -745,
+          136,
+          331
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -755,
+          34,
+          321,
+          -745,
+          80,
+          331
+        ],
+        "type": "twilightforest:tfutilitypiece"
+      },
+      {
+        "box": [
+          -744,
+          90,
+          323,
+          -734,
+          120,
+          333
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -744,
+          120,
+          323,
+          -734,
+          136,
+          333
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -744,
+          34,
+          323,
+          -734,
+          90,
+          333
+        ],
+        "type": "twilightforest:tfutilitypiece"
+      },
+      {
+        "box": [
+          -733,
+          110,
+          320,
+          -719,
+          150,
+          334
+        ],
+        "type": "twilightforest:tfitboss"
+      },
+      {
+        "box": [
+          -733,
+          150,
+          320,
+          -719,
+          171,
+          334
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -733,
+          89,
+          320,
+          -719,
+          110,
+          334
+        ],
+        "type": "twilightforest:tfitbea"
+      },
+      {
+        "box": [
+          -768,
+          70,
+          313,
+          -758,
+          100,
+          323
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -768,
+          100,
+          313,
+          -758,
+          116,
+          323
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -768,
+          54,
+          313,
+          -758,
+          70,
+          323
+        ],
+        "type": "twilightforest:tfitbea"
+      },
+      {
+        "box": [
+          -758,
+          80,
+          299,
+          -748,
+          110,
+          309
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -758,
+          110,
+          299,
+          -748,
+          126,
+          309
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -758,
+          34,
+          299,
+          -748,
+          80,
+          309
+        ],
+        "type": "twilightforest:tfutilitypiece"
+      },
+      {
+        "box": [
+          -769,
+          100,
+          302,
+          -759,
+          140,
+          312
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -769,
+          140,
+          302,
+          -759,
+          156,
+          312
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -769,
+          34,
+          302,
+          -759,
+          100,
+          312
+        ],
+        "type": "twilightforest:tfutilitypiece"
+      },
+      {
+        "box": [
+          -757,
+          90,
+          288,
+          -747,
+          110,
+          298
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -757,
+          110,
+          288,
+          -747,
+          126,
+          298
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -757,
+          74,
+          288,
+          -747,
+          90,
+          298
+        ],
+        "type": "twilightforest:tfitbea"
+      },
+      {
+        "box": [
+          -768,
+          100,
+          284,
+          -758,
+          140,
+          294
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -768,
+          140,
+          284,
+          -758,
+          156,
+          294
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -768,
+          34,
+          284,
+          -758,
+          100,
+          294
+        ],
+        "type": "twilightforest:tfutilitypiece"
+      },
+      {
+        "box": [
+          -746,
+          100,
+          284,
+          -736,
+          120,
+          294
+        ],
+        "type": "twilightforest:tfitwin"
+      },
+      {
+        "box": [
+          -746,
+          120,
+          284,
+          -736,
+          136,
+          294
+        ],
+        "type": "twilightforest:tfitroof"
+      },
+      {
+        "box": [
+          -746,
+          84,
+          284,
+          -736,
+          100,
+          294
+        ],
+        "type": "twilightforest:tfitbea"
+      }
+    ],
+    "bossSpawners": [
+      [
+        -726,
+        144,
+        327
+      ]
+    ],
+    "spawnCandidatePositions": {
+      "twilightforest:snow_guardian": 129,
+      "twilightforest:stable_ice_core": 129,
+      "twilightforest:unstable_ice_core": 129
+    },
+    "spawnRulePassedPositions": {
+      "twilightforest:snow_guardian": 107,
+      "twilightforest:stable_ice_core": 107,
+      "twilightforest:unstable_ice_core": 107
+    }
+  },
+  "cave": {
+    "locate": [
+      -503,
+      0,
+      264
+    ],
+    "bounds": [
+      -538,
+      1,
+      230,
+      -470,
+      19,
+      298
+    ],
+    "pieces": [
+      {
+        "box": [
+          -538,
+          1,
+          230,
+          -470,
+          19,
+          298
+        ],
+        "type": "twilightforest:tfyeti"
+      }
+    ],
+    "bossSpawners": [
+      [
+        -504,
+        3,
+        264
+      ]
+    ],
+    "spawnCandidatePositions": {
+      "twilightforest:yeti": 224
+    },
+    "spawnRulePassedPositions": {
+      "twilightforest:yeti": 222
+    }
+  },
+  "caveNaturalMobPeak": {
+    "twilightforest:ice_crystal": 0,
+    "twilightforest:snow_guardian": 0,
+    "twilightforest:snow_queen": 0,
+    "twilightforest:stable_ice_core": 0,
+    "twilightforest:unstable_ice_core": 0,
+    "twilightforest:yeti": 9
+  },
+  "palaceNaturalMobPeak": {
+    "twilightforest:ice_crystal": 0,
+    "twilightforest:snow_guardian": 29,
+    "twilightforest:snow_queen": 0,
+    "twilightforest:stable_ice_core": 18,
+    "twilightforest:unstable_ice_core": 6,
+    "twilightforest:yeti": 0
+  },
+  "queenEncounterMobPeak": {
+    "twilightforest:ice_crystal": 0,
+    "twilightforest:snow_guardian": 32,
+    "twilightforest:snow_queen": 1,
+    "twilightforest:stable_ice_core": 23,
+    "twilightforest:unstable_ice_core": 13,
+    "twilightforest:yeti": 0
+  },
+  "queenSpawnerConsumed": true
+}

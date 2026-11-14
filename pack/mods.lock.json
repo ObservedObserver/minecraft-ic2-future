@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-TwilightForest-local8.zip",
+  "package": "Minecraft26.3-Mods-TwilightForest-local9.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -65,9 +65,9 @@
       "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3"
     },
     {
-      "file": "mods/twilightforest-26.3-4.9-local.8-universal.jar",
-      "bytes": 26379078,
-      "sha256": "4099cdb979728a6215e06f3eed5efa65549b947f94b3fb267c491592adfca777"
+      "file": "mods/twilightforest-26.3-4.9-local.9-universal.jar",
+      "bytes": 26381186,
+      "sha256": "df3872391688db9245a56ddc0a102da2a81f9c806d4f56e20657bd6668adab0d"
     },
     {
       "file": "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
@@ -314,7 +314,7 @@
   },
   "source_versions": {
     "ic2": "26.3.0-local.33",
-    "twilightforest": "4.9-local.8",
+    "twilightforest": "4.9-local.9",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
     "ic2_infrastructure": "26.3.0-local.4",
@@ -322,8 +322,8 @@
     "client_utilities": "26.3.0-local.2",
     "firearms": "26.3.0-local.26"
   },
-  "scope": "Twilight Forest local8 restores dark forest trees in new chunks. Fourteen Firearms-local26 JARs are byte-identical.",
-  "source_commit": "7568c1fb639adac0f271b9a70f73722de991b490",
+  "scope": "Twilight Forest local9 restores surface thorns while preserving Final Castle pieces. Fourteen Twilight Forest local8 bundle JARs are byte-identical.",
+  "source_commit": "8c6feb078a183421a3863738e9ece973326b17a3",
   "release_date": "2026-11-14",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "70e3b05e7428978bfe1c9012f8eb7cda87ab3c81",
-  "source_state": "Twilight Forest local8 from recorded commit. Existing fourteen mod artifacts and source archives retained.",
+  "base_source_commit": "7568c1fb639adac0f271b9a70f73722de991b490",
+  "source_state": "Twilight Forest local9 from recorded commit. Existing fourteen mod artifacts and source archives retained.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -401,10 +401,10 @@
   },
   "twilightforest": {
     "source": "mods/twilightforest",
-    "version": "4.9-local.8",
-    "commit": "7568c1fb639adac0f271b9a70f73722de991b490",
-    "source_archive_sha256": "5683cdb909b4ccd6839e2c3dc3438871c381692a4b5c6a7333bc67e0d7b3d5cd"
+    "version": "4.9-local.9",
+    "commit": "8c6feb078a183421a3863738e9ece973326b17a3",
+    "source_archive_sha256": "54d12682209f1b3294ec6c8207cf27982f1e93c13ae37f79bbc98da461657206"
   },
-  "package_bytes": 103100449,
-  "package_sha256": "c843e8f9de439675d8cccd65053698baa628071552456b19d052750581a98869"
+  "package_bytes": 103103447,
+  "package_sha256": "e5cc3f8005892cd419af1273b16ffa9ea676c1efd397cff61d29b335aa79c457"
 }

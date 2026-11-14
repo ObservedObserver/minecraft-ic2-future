@@ -1,0 +1,336 @@
+{
+  "42": {
+    "samples": {
+      "thornlands": {
+        "before": {
+          "counts": {
+            "columns": 4430,
+            "deadrockAboveFloorHeight": 4329,
+            "thornBlocks": 139,
+            "twilightforest:canopy_wood": 8
+          },
+          "sampleCenter": [
+            416,
+            -528
+          ]
+        },
+        "after": {
+          "sampleCenter": [
+            416,
+            -528
+          ],
+          "counts": {
+            "columns": 4408,
+            "deadrockAboveFloorHeight": 3301,
+            "thornBlocks": 15593
+          }
+        }
+      },
+      "final_plateau": {
+        "before": {
+          "counts": {
+            "columns": 4967,
+            "deadrockAboveFloorHeight": 4967
+          },
+          "sampleCenter": [
+            464,
+            -592
+          ]
+        },
+        "after": {
+          "sampleCenter": [
+            464,
+            -592
+          ],
+          "counts": {
+            "columns": 5025,
+            "deadrockAboveFloorHeight": 4983,
+            "thornBlocks": 601
+          }
+        }
+      },
+      "dark_forest": {
+        "before": {
+          "counts": {
+            "canopyColumns": 5766,
+            "columns": 5814,
+            "darkTrunkColumns": 141,
+            "minecraft:birch_log": 95,
+            "minecraft:oak_log": 74,
+            "twilightforest:dark_log": 1502,
+            "twilightforest:dark_wood": 5267,
+            "twilightforest:twilight_oak_wood": 9
+          },
+          "sampleCenter": [
+            176,
+            176
+          ]
+        },
+        "after": {
+          "sampleCenter": [
+            176,
+            176
+          ],
+          "counts": {
+            "canopyColumns": 5766,
+            "columns": 5814,
+            "darkTrunkColumns": 141,
+            "minecraft:birch_log": 95,
+            "minecraft:oak_log": 74,
+            "twilightforest:dark_log": 1502,
+            "twilightforest:dark_wood": 5267,
+            "twilightforest:twilight_oak_wood": 9
+          }
+        }
+      },
+      "dark_forest_center": {
+        "before": {
+          "counts": {
+            "canopyColumns": 4812,
+            "columns": 4812,
+            "darkTrunkColumns": 142,
+            "minecraft:birch_log": 72,
+            "minecraft:oak_log": 39,
+            "twilightforest:dark_log": 1496,
+            "twilightforest:dark_wood": 5092
+          },
+          "sampleCenter": [
+            400,
+            304
+          ]
+        },
+        "after": {
+          "sampleCenter": [
+            400,
+            304
+          ],
+          "counts": {
+            "canopyColumns": 4812,
+            "columns": 4812,
+            "darkTrunkColumns": 142,
+            "minecraft:birch_log": 72,
+            "minecraft:oak_log": 39,
+            "twilightforest:dark_log": 1496,
+            "twilightforest:dark_wood": 5092
+          }
+        }
+      }
+    },
+    "castlesCompared": {
+      "[552, 0, -775]": {
+        "coordinates": [
+          552,
+          0,
+          -775
+        ],
+        "bounds": [
+          -858,
+          -26,
+          -899,
+          699,
+          214,
+          -548
+        ],
+        "pieceCount": 224,
+        "piecesSha256": "cb2063fe8c9e9ae93bca4c8ecb38640944bf43dfeb61f55f4f90d59da481b5f3",
+        "castleBlockCount": 561287,
+        "castleBlockDigest": "494489b3172dcd173ce7d1bf43e60e17166ce3fc9df5ee294830cb121daec871",
+        "keepBlockDigest": "48c14958732d4b9dd7cc9f40b10c9b165add5356fefd222da7ca7a4ecba0d5d2",
+        "deadrockBelowKeepDigest": "d0b4eb8c02f057bff9543be3678cf8d5ea57d6f455b5ee04711a693941ca452d",
+        "outerDeadrockDigestBefore": "6b8fc28eec50551764804492f0ab03cd4c94eb2c475a56498a45a49370676949",
+        "outerDeadrockDigestAfter": "29307e6d7e804c2d3129307b3e588a3a6a1efb2e5e5e96cab54ad54f983f56f5"
+      },
+      "[1576, 0, 2568]": {
+        "coordinates": [
+          1576,
+          0,
+          2568
+        ],
+        "bounds": [
+          1423,
+          -26,
+          2420,
+          2700,
+          214,
+          2734
+        ],
+        "pieceCount": 221,
+        "piecesSha256": "81bde5c003d274f1e2787b105097e2c05283c7041d93e971ea15ee0a2adbcd44",
+        "castleBlockCount": 403785,
+        "castleBlockDigest": "7397614d885e3147c51fbdc750b4a6218884040a01a1e1e277478bded758a273",
+        "keepBlockDigest": "dffa31eba280efb5464399dd282a8461aa1206934799b4eed42c33d8a8bbf250",
+        "deadrockBelowKeepDigest": "2ccc20ae94996bd61bb7a35e9519ebadbf0d945c85e2455b9b05ab3fd976636c",
+        "outerDeadrockDigestBefore": "7ec67b9e08c4e3e5fb66c1e66b1bb27f764ec5a4fe33a5ab72192729124bd75c",
+        "outerDeadrockDigestAfter": "34ab680105f86304480f065d4aa90a04cb1a0fb499fee00469617926c3d692ff"
+      }
+    }
+  },
+  "9135": {
+    "samples": {
+      "thornlands": {
+        "before": {
+          "counts": {
+            "columns": 3905,
+            "deadrockAboveFloorHeight": 3783,
+            "thornBlocks": 148,
+            "twilightforest:canopy_wood": 1,
+            "twilightforest:twilight_oak_wood": 13
+          },
+          "sampleCenter": [
+            128,
+            -592
+          ]
+        },
+        "after": {
+          "counts": {
+            "columns": 3827,
+            "deadrockAboveFloorHeight": 2904,
+            "thornBlocks": 12743,
+            "twilightforest:canopy_wood": 1,
+            "twilightforest:twilight_oak_wood": 44
+          },
+          "sampleCenter": [
+            128,
+            -592
+          ]
+        }
+      },
+      "final_plateau": {
+        "before": {
+          "counts": {
+            "columns": 3468,
+            "deadrockAboveFloorHeight": 3360,
+            "thornBlocks": 83
+          },
+          "sampleCenter": [
+            288,
+            -656
+          ]
+        },
+        "after": {
+          "counts": {
+            "columns": 3469,
+            "deadrockAboveFloorHeight": 3355,
+            "thornBlocks": 181
+          },
+          "sampleCenter": [
+            288,
+            -656
+          ]
+        }
+      },
+      "dark_forest": {
+        "before": {
+          "counts": {
+            "canopyColumns": 4812,
+            "columns": 4818,
+            "darkTrunkColumns": 128,
+            "minecraft:birch_log": 48,
+            "minecraft:oak_log": 38,
+            "twilightforest:dark_log": 1342,
+            "twilightforest:dark_wood": 4632
+          },
+          "sampleCenter": [
+            320,
+            336
+          ]
+        },
+        "after": {
+          "counts": {
+            "canopyColumns": 4813,
+            "columns": 4820,
+            "darkTrunkColumns": 128,
+            "minecraft:birch_log": 48,
+            "minecraft:oak_log": 38,
+            "twilightforest:dark_log": 1341,
+            "twilightforest:dark_wood": 4637
+          },
+          "sampleCenter": [
+            320,
+            336
+          ]
+        }
+      },
+      "dark_forest_center": {
+        "before": {
+          "counts": {
+            "canopyColumns": 5286,
+            "columns": 5286,
+            "darkTrunkColumns": 144,
+            "minecraft:birch_log": 78,
+            "minecraft:oak_log": 78,
+            "twilightforest:dark_log": 1538,
+            "twilightforest:dark_wood": 5422
+          },
+          "sampleCenter": [
+            416,
+            384
+          ]
+        },
+        "after": {
+          "counts": {
+            "canopyColumns": 5286,
+            "columns": 5286,
+            "darkTrunkColumns": 144,
+            "minecraft:birch_log": 78,
+            "minecraft:oak_log": 78,
+            "twilightforest:dark_log": 1538,
+            "twilightforest:dark_wood": 5419
+          },
+          "sampleCenter": [
+            416,
+            384
+          ]
+        }
+      }
+    },
+    "castlesCompared": {
+      "[264, 0, -759]": {
+        "coordinates": [
+          264,
+          0,
+          -759
+        ],
+        "bounds": [
+          -898,
+          -26,
+          -955,
+          367,
+          207,
+          -597
+        ],
+        "pieceCount": 186,
+        "piecesSha256": "e5cee236914affb2ad91cba7291179685dcacc9bf6672365dabb005ce96528e0",
+        "castleBlockCount": 404385,
+        "castleBlockDigest": "5eb0710c9da4e8ed32c3f201f80b3c8651e72084feae5ac6e07f68351a5b43b1",
+        "keepBlockDigest": "4773219aeee2e0b169ce83d00b1625f2e6eccddc3ec22d42d43de8b05df9f3aa",
+        "deadrockBelowKeepDigest": "4a25d7bff59d4f56d374101e071d2cf005885bdc62f3e8b7494df06c4b43df02",
+        "outerDeadrockDigestBefore": "9320549626d6d5cb408dae8a73148686892f10a699809400fb75daa97726ec9e",
+        "outerDeadrockDigestAfter": "9320549626d6d5cb408dae8a73148686892f10a699809400fb75daa97726ec9e"
+      },
+      "[520, 0, 1272]": {
+        "coordinates": [
+          520,
+          0,
+          1272
+        ],
+        "bounds": [
+          300,
+          -26,
+          1058,
+          1314,
+          214,
+          1426
+        ],
+        "pieceCount": 202,
+        "piecesSha256": "c46cd3f704507c3e8fe0540618f0040335bee397b08e56596069664d7b7498c3",
+        "castleBlockCount": 369027,
+        "castleBlockDigest": "88356774810db51ec2393311feb912fc6e94ab2821fb609ebc70eb575fa82133",
+        "keepBlockDigest": "283aa7b79806ac69c294e4d265946ef50fac8f60ad7f2286a4c2392c30e9b7c3",
+        "deadrockBelowKeepDigest": "2d405b0752e2be19c52a25d58f70a4339905671a7dcaba71b43d5188cb3aa4bd",
+        "outerDeadrockDigestBefore": "21f5ec87224911514c46447e7c729024a996828cfe1a2f4d25c4fb0315f9ba0f",
+        "outerDeadrockDigestAfter": "16f40d9dd9fd4e7865f5c2601298f1ba2d0bc0c49f67d61c2288c35300bcc129"
+      }
+    }
+  }
+}

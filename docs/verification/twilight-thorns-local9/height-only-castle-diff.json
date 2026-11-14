@@ -1,0 +1,126 @@
+{
+  "[552, 0, -775]": [
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "twilightforest:brown_thorns",
+      "count": 391,
+      "example": [
+        540,
+        54,
+        -880
+      ]
+    },
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "minecraft:air",
+      "count": 217,
+      "example": [
+        540,
+        54,
+        -879
+      ]
+    },
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "twilightforest:thorn_leaves",
+      "count": 24,
+      "example": [
+        540,
+        58,
+        -878
+      ]
+    },
+    {
+      "old": "twilightforest:yellow_castle_rune_brick",
+      "new": "twilightforest:brown_thorns",
+      "count": 15,
+      "example": [
+        632,
+        53,
+        -783
+      ]
+    },
+    {
+      "old": "twilightforest:blue_castle_rune_brick",
+      "new": "minecraft:air",
+      "count": 5,
+      "example": [
+        607,
+        53,
+        -669
+      ]
+    },
+    {
+      "old": "twilightforest:yellow_castle_rune_brick",
+      "new": "minecraft:air",
+      "count": 3,
+      "example": [
+        638,
+        57,
+        -783
+      ]
+    },
+    {
+      "old": "twilightforest:blue_castle_rune_brick",
+      "new": "twilightforest:brown_thorns",
+      "count": 1,
+      "example": [
+        607,
+        58,
+        -669
+      ]
+    },
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "twilightforest:thorn_rose",
+      "count": 1,
+      "example": [
+        633,
+        56,
+        -782
+      ]
+    },
+    {
+      "old": "twilightforest:yellow_castle_rune_brick",
+      "new": "twilightforest:thorn_leaves",
+      "count": 1,
+      "example": [
+        638,
+        60,
+        -783
+      ]
+    }
+  ],
+  "[1576, 0, 2568]": [
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "twilightforest:brown_thorns",
+      "count": 47,
+      "example": [
+        1602,
+        55,
+        2678
+      ]
+    },
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "minecraft:air",
+      "count": 18,
+      "example": [
+        1602,
+        55,
+        2680
+      ]
+    },
+    {
+      "old": "twilightforest:castle_brick",
+      "new": "twilightforest:thorn_leaves",
+      "count": 2,
+      "example": [
+        1637,
+        54,
+        2646
+      ]
+    }
+  ]
+}
