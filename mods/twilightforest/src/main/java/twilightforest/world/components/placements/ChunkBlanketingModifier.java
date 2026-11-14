@@ -40,7 +40,8 @@ public class ChunkBlanketingModifier implements PlacementModifier {
 	}
 
 	public static ChunkBlanketingModifier addThorns(HolderSet<Biome> thorns) {
-		return new ChunkBlanketingModifier(0.7f, Heightmap.Types.OCEAN_FLOOR_WG, Optional.of(thorns));
+		// Deadrock is visible terrain even when the ocean-floor heightmap skips it.
+		return new ChunkBlanketingModifier(0.7f, Heightmap.Types.WORLD_SURFACE_WG, Optional.of(thorns));
 	}
 
 	public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos placement) {

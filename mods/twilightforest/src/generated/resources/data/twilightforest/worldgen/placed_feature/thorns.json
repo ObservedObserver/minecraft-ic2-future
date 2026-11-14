@@ -4,7 +4,7 @@
     {
       "type": "twilightforest:chunk_blanketing",
       "biome_lock": "twilightforest:thornlands",
-      "heightmap": "OCEAN_FLOOR_WG",
+      "heightmap": "WORLD_SURFACE_WG",
       "integrity": 0.7
     },
     {
