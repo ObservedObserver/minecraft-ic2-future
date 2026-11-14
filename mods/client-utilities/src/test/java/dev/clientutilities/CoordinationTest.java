@@ -88,6 +88,23 @@ class CoordinationTest {
         c.wallsRange=100; c.normalize(); assertEquals(4.5,c.wallsRange);
         c.wallsRange=-1; c.normalize(); assertEquals(0,c.wallsRange);
     }
+    @Test void freshAndLegacyConfigurationsKeepTheViewFree() throws Exception {
+        Path path = temporary.resolve("settings.json");
+        assertFalse(ClientConfig.load(path).faceTarget);
+        for (boolean oldRotation : new boolean[] {true, false}) {
+            Files.writeString(path, "{\"rotate\":" + oldRotation + ",\"range\":2.5}");
+            var config = ClientConfig.load(path);
+            assertFalse(config.faceTarget);
+            assertEquals(2.5, config.range);
+        }
+    }
+    @Test void explicitlyFollowingTargetsSurvivesSaveAndReload() throws Exception {
+        Path path = temporary.resolve("settings.json");
+        var config = new ClientConfig();
+        config.faceTarget = true;
+        config.save(path);
+        assertTrue(ClientConfig.load(path).faceTarget);
+    }
     private FishingCycle.Action tick(FishingCycle cycle, int tick, int hook, boolean bite) {
         return cycle.tick(tick, hook, bite, hook >= 0, false, true, 6, 14);
     }

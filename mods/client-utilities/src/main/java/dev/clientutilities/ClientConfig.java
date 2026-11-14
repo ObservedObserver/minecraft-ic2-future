@@ -15,7 +15,8 @@ public final class ClientConfig {
     public double wallsRange = 3.5;
     public boolean autoCast = true;
     public boolean switchRod = true;
-    public boolean rotate = true;
+    // Use a new key so the old default ("rotate": true) does not carry over.
+    public boolean faceTarget = false;
     public boolean players = false;
     public boolean animals = false;
     public boolean ignoreNamed = true;

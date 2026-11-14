@@ -41,7 +41,7 @@ public final class UtilitiesScreen extends Screen {
         } else if (page == 3) {
             int col = (panelWidth - 8) / 2, right = left + col + 8;
             button("攻击距离：" + String.format(Locale.ROOT, "%.1f 格", c.range), left, top + 58, col, () -> { c.range = c.range >= 4.5 ? 1 : Math.round((c.range + .5) * 2) / 2.0; changed(); });
-            button("可见转向：" + yes(c.rotate), right, top + 58, col, () -> { c.rotate = !c.rotate; changed(); });
+            button("攻击视角：" + (c.faceTarget ? "跟随目标" : "自由"), right, top + 58, col, () -> { c.faceTarget = !c.faceTarget; changed(); });
             button("隔墙攻击：" + yes(c.throughWalls), left, top + 83, col, () -> { c.throughWalls = !c.throughWalls; changed(); });
             var wallsButton = button("隔墙距离：" + String.format(Locale.ROOT, "%.1f 格", c.wallsRange), right, top + 83, col, () -> { c.wallsRange = c.wallsRange >= 4.5 ? 0 : Math.round((c.wallsRange + .5) * 2) / 2.0; changed(); });
             wallsButton.active = c.throughWalls;

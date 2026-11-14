@@ -182,7 +182,7 @@ public final class Controller {
             .filter(t -> t.point() != null).findFirst().orElse(null);
         if (selected == null) { status = "攻击 · 无目标"; return false; }
         LivingEntity target = selected.entity();
-        if (ClientUtilities.config.rotate) {
+        if (ClientUtilities.config.faceTarget) {
             var delta = selected.point().subtract(p.getEyePosition());
             p.setYRot((float) Math.toDegrees(Math.atan2(delta.z, delta.x)) - 90);
             p.setXRot((float) -Math.toDegrees(Math.atan2(delta.y, Math.sqrt(delta.x * delta.x + delta.z * delta.z))));
