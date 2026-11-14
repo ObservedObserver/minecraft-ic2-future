@@ -21,6 +21,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 @Mod(value=Firearms.ID,dist=Dist.CLIENT)
 public final class CarbineClient {
     public static final KeyMapping RELOAD=new KeyMapping("key.firearms.reload",InputConstants.KEY_R,KeyMapping.Category.MISC);
+    private static int reloadCapacity=30;
     private static int clock,nextShot,reloadRequestUntil,reloadStart=-1,reloadLength,hitUntil,hitKind,sequence,localRounds=-1,observedRounds=-1,slot=-1;
     private static boolean equipped,triggerArmed,wantsAim,poseAiming;
     private static int nextPose;
@@ -53,7 +54,7 @@ public final class CarbineClient {
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
             var mc=Minecraft.getInstance();if(mc.player==null||mc.gui.screen()!=null||mc.gui.hud.isHidden())return;
             var stack=mc.player.getMainHandItem();boolean gun=GunDefinitions.isGun(stack);
-            if(!gun&&!stack.is(Firearms.MAGAZINE.get()))return;
+            if(!gun&&Ammunition.magazine(stack)==null)return;
             int x=g.guiWidth()/2,y=g.guiHeight()/2;
             if(gun&&reloadStart<0) {
                 boolean blocked=ShoulderCamera.blocked();
@@ -62,7 +63,7 @@ public final class CarbineClient {
                 if(blocked)g.text(mc.font,"射线受阻",x-mc.font.width("射线受阻")/2,y+13,0xffed8d72);
             }
             int count=gun&&localRounds>=0?localRounds:Firearms.rounds(stack);
-            String text=gun?String.format("%02d / %d   [R] 补弹",count,GunDefinitions.of(stack).capacity()):"弹匣  "+count+" / 30   按住右键装填";
+            String text=gun?String.format("%02d / %d   [R] 补弹",count,Firearms.capacity(stack)):"弹匣  "+count+" / "+Ammunition.magazineCapacity(stack)+"   按住右键装填";
             g.text(mc.font,text,g.guiWidth()-mc.font.width(text)-18,g.guiHeight()-48,0xffded6c6);
             if(gun&&reloadStart<0)g.text(mc.font,CarbineItem.worn(stack)?"需要维修":"耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE,g.guiWidth()-160,g.guiHeight()-61,CarbineItem.worn(stack)?0xffed8d72:0xffb9c4bb);
             else if(!gun)g.text(mc.font,"按住右键逐发装弹 · 0.6秒 / 发",g.guiWidth()-190,g.guiHeight()-61,0xffb9c4bb);
@@ -86,7 +87,7 @@ public final class CarbineClient {
             var optic=Attachments.optic(stack);
             if(optic!=null)e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.optic_installed",new net.minecraft.world.item.ItemStack(Attachments.item(optic)).getHoverName()));
             if(stack.is(Firearms.RED_DOT.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.red_dot"));
-            if(stack.is(Firearms.MAGAZINE.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("预装弹药 "+Firearms.rounds(stack)+" / 30 · 主手按住右键逐发补弹"));
+            if(Ammunition.magazine(stack)!=null)e.getToolTip().add(net.minecraft.network.chat.Component.literal("预装弹药 "+Firearms.rounds(stack)+" / "+Ammunition.magazineCapacity(stack)+" · 主手按住右键逐发补弹"));
             if(stack.is(Firearms.REPAIR_KIT.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("在枪械工作台恢复 500 耐久，保留枪内弹药"));
         });
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered e)-> {
@@ -137,13 +138,14 @@ public final class CarbineClient {
     }
     private static void render(RenderHandEvent e) {
         var mc=Minecraft.getInstance();var p=mc.player;
-        if(p!=null&&p.getMainHandItem().is(Firearms.MAGAZINE.get())) {renderMagazine(e);return;}
+        if(p!=null&&Ammunition.magazine(p.getMainHandItem())!=null) {renderMagazine(e);return;}
         if(p==null||!GunDefinitions.isGun(p.getMainHandItem()))return;
         e.setCanceled(true);if(e.getHand()==InteractionHand.OFF_HAND)return;
         animate();if(GunDefinitions.isRifle(p.getMainHandItem())){renderRifle(e);return;}if(model==null)model=new CarbineModel();
         float side=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
         float time=clock+e.getPartialTick(),r=reloadStart<0?-1:Math.min(reloadLength,time-reloadStart);
-        float raise=CarbineReloadPose.raise(r,reloadLength),seat=CarbineReloadPose.seat(r);
+        float animation=ReloadTimeline.animation(r,reloadLength==0?44:reloadLength);
+        float raise=CarbineReloadPose.raise(animation,ReloadTimeline.empty(reloadLength)?56:44),seat=CarbineReloadPose.seat(animation);
         float breath=(float)Math.sin(time*.075)*.0012f*(1-.8f*aim);
         float walk=(float)Math.sin(walkPhase)*movement*.007f*(1-.85f*aim);
         float swayScale=1-.88f*aim;
@@ -155,14 +157,14 @@ public final class CarbineClient {
         pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
         // Mirror geometry for the vanilla left-hand preference, keeping the sight centered.
         pose.scale(.85f*side,.85f,.85f);
-        var frame=new CarbineModel.Frame(r,reloadLength,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false,redDot);
+        var frame=new CarbineModel.Frame(animation,ReloadTimeline.empty(reloadLength)?56:44,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false,redDot,animation>=22&&reloadStart>=0?reloadCapacity:Firearms.magazineType(p.getMainHandItem()));
         e.getSubmitNodeCollector().submitModel(model,frame,pose,Firearms.id("textures/item/carbine.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
         if(redDot){
             if(redDotModel==null)redDotModel=new RedDotModel();
             e.getSubmitNodeCollector().submitModel(redDotModel,Boolean.TRUE,pose,Firearms.id("textures/item/red_dot_sight.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
         }
         if(System.nanoTime()-shotTime<42_000_000L&&reloadStart<0) {
-            e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(r,reloadLength,recoil,true,true,redDot),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
+            e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(animation,ReloadTimeline.empty(reloadLength)?56:44,recoil,true,true,redDot,Firearms.magazineType(p.getMainHandItem())),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
         }
         CarbineArms.render(e,frame,side);
         pose.popPose();
@@ -189,7 +191,7 @@ public final class CarbineClient {
         float side=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT?1:-1;
         if(loadingModel==null)loadingModel=new MagazineLoadingModel();
         var pose=e.getPoseStack();pose.pushPose();pose.translate(.12f*side,-.19f,-.62f);pose.rotateDegrees(Axis.YP,-30*side);pose.scale(.75f*side,.75f,.75f);
-        e.getSubmitNodeCollector().submitModel(loadingModel,new MagazineLoadingModel.Frame(phase,loading),pose,Firearms.id("textures/item/magazine_loading.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
+        e.getSubmitNodeCollector().submitModel(loadingModel,new MagazineLoadingModel.Frame(phase,loading,Ammunition.magazineCapacity(p.getMainHandItem())),pose,Firearms.id("textures/item/magazine_loading.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
         CarbineArms.renderLoading(e,phase,loading,side);pose.popPose();
     }
     public static void tick() {
@@ -210,7 +212,7 @@ public final class CarbineClient {
         pose(isAiming());
         if(!pending.isEmpty()&&clock-pending.values().iterator().next()>40){pending.clear();localRounds=Firearms.rounds(p.getMainHandItem());}
         if(reloadStart>=0) {
-            var cue=GunDefinitions.isRifle(p.getMainHandItem())?null:ReloadTimeline.cue(clock-reloadStart,reloadLength==GunService.EMPTY_RELOAD_TICKS);
+            var cue=GunDefinitions.isRifle(p.getMainHandItem())?null:ReloadTimeline.cue(clock-reloadStart,reloadLength);
             if(cue!=null)sound(cue,.65f,1);
         }
         if(RELOAD.consumeClick()&&reloadStart<0){pose(false);reloadRequestUntil=clock+60;ClientPacketDistributor.sendToServer(new GunInput(1,wantsAim));return;}
@@ -245,7 +247,7 @@ public final class CarbineClient {
         }
         if(packet.kind()>=4&&packet.kind()<=6||packet.kind()==9)reloadRequestUntil=0;
         if(packet.kind()==9)return;
-        if(packet.kind()==4){reloadLength=packet.ticks();reloadStart=clock;wantsAim=false;return;}
+        if(packet.kind()==4){reloadCapacity=packet.magazineCapacity()>0?packet.magazineCapacity():30;reloadLength=packet.ticks();reloadStart=clock;wantsAim=false;return;}
         if(packet.kind()==5){reloadStart=-1;localRounds=packet.ticks();pending.clear();return;}
         if(packet.kind()==6){mc.gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.literal(GunDefinitions.isRifle(mc.player.getMainHandItem())?"需要 7.92×57 mm 子弹":"需要预装好的备用弹匣"),true);return;}
         if(packet.kind()==3||packet.kind()==8){RifleActions.reject(packet.sequence());return;}

@@ -24,7 +24,7 @@ public final class Ammunition {
     }
 
     public static MagazineSpec magazine(ItemStack stack) {
-        return stack.is(Firearms.MAGAZINE.get())?CARBINE_MAGAZINE:null;
+        return stack.is(Firearms.MAGAZINE.get())?CARBINE_MAGAZINE:stack.is(Firearms.EXTENDED_MAGAZINE.get())?new MagazineSpec(CALIBER_556X45,CARBINE_FAMILY,45):stack.is(Firearms.DRUM_MAGAZINE.get())?new MagazineSpec(CALIBER_556X45,CARBINE_FAMILY,100):null;
     }
 
     public static int magazineCapacity(ItemStack stack) {
@@ -36,7 +36,7 @@ public final class Ammunition {
     public static Identifier caliber(ItemStack stack) {
         if(stack.is(Firearms.RIFLE_AMMO.get())||stack.is(Firearms.RIFLE_CASE.get())||stack.is(Firearms.RIFLE_PROJECTILE.get())||GunDefinitions.isRifle(stack))return CALIBER_792X57;
         return stack.is(Firearms.AMMO.get())||stack.is(Firearms.CASE.get())
-                ||stack.is(Firearms.PROJECTILE.get())||stack.is(Firearms.MAGAZINE.get())
+                ||stack.is(Firearms.PROJECTILE.get())||magazine(stack)!=null
                 ||stack.is(Firearms.CARBINE.get())?CALIBER_556X45:null;
     }
 

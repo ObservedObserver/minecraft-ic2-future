@@ -20,7 +20,7 @@ public final class GunService {
     public static final ResourceKey<DamageType> BULLET = ResourceKey.create(Registries.DAMAGE_TYPE,Firearms.id("bullet"));
     public static final TagKey<EntityType<?>> HEADS = TagKey.create(Registries.ENTITY_TYPE,Firearms.id("headshot_targets"));
     private static final Map<UUID,State> STATES = new HashMap<>();
-    public static final int INTERVAL=3, RELOAD_TICKS=44, EMPTY_RELOAD_TICKS=56;
+    public static final int INTERVAL=3, RELOAD_TICKS=26, EMPTY_RELOAD_TICKS=34;
     public static final int AIM_POSE_TTL=15;
     private static final class State {
         int nextShot, finish, start, duration; ItemStack gun, magazine, original; int slot;
@@ -63,9 +63,9 @@ public final class GunService {
         if(best<0) {feedback(p,6,0);return false;}
         var gun=p.getMainHandItem(); if(Firearms.rounds(gun)>=count) return denyReload(p);
         s.gun=gun;s.original=gun.copy();s.slot=best;s.magazine=p.getInventory().getItem(best).copy();
-        int duration=Firearms.rounds(gun)==0?EMPTY_RELOAD_TICKS:RELOAD_TICKS;s.finish=p.tickCount+duration;s.start=p.tickCount;s.duration=duration;
+        int duration=ReloadTimeline.duration(Ammunition.magazineCapacity(s.magazine),Firearms.rounds(gun)==0);s.finish=p.tickCount+duration;s.start=p.tickCount;s.duration=duration;
         setAimPose(p,false);
-        feedback(p,4,duration);
+        PacketDistributor.sendToPlayer(p,new GunFeedback(4,duration,-1,-1,Ammunition.magazineCapacity(s.magazine)));
         return true;
     }
     private static boolean startRifleReload(ServerPlayer p,State s) {
@@ -84,12 +84,12 @@ public final class GunService {
             if(p.tickCount>=s.finish){s.gun.set(Firearms.ROUNDS.get(),Firearms.rounds(s.gun)+1);p.getInventory().getItem(s.slot).shrink(1);p.getInventory().setChanged();p.level().playSound(null,p.blockPosition(),Firearms.LOAD.get(),SoundSource.PLAYERS,.6f,1);cancel(p);startRifleReload(p,s);}
             return;
         }
-        var cue=ReloadTimeline.cue(p.tickCount-s.start,s.duration==EMPTY_RELOAD_TICKS);
+        var cue=ReloadTimeline.cue(p.tickCount-s.start,s.duration);
         if(cue!=null)p.level().playSound(p,p.blockPosition(),cue,SoundSource.PLAYERS,.55f,1);
         if(p.tickCount>=s.finish) {
             // One atomic exchange: the replacement's slot always accommodates the old magazine.
-            ItemStack old=s.gun.getOrDefault(Firearms.INSERTED.get(),false)?Firearms.magazine(Firearms.rounds(s.gun)):ItemStack.EMPTY;
-            s.gun.set(Firearms.ROUNDS.get(),Firearms.rounds(s.magazine));s.gun.set(Firearms.INSERTED.get(),true);
+            ItemStack old=s.gun.getOrDefault(Firearms.INSERTED.get(),false)?Firearms.magazine(Firearms.rounds(s.gun),Firearms.magazineType(s.gun)):ItemStack.EMPTY;
+            s.gun.set(Firearms.MAGAZINE_CAPACITY.get(),Ammunition.magazineCapacity(s.magazine));s.gun.set(Firearms.ROUNDS.get(),Firearms.rounds(s.magazine));s.gun.set(Firearms.INSERTED.get(),true);
             p.getInventory().setItem(s.slot,old);p.getInventory().setChanged();cancel(p);
         }
     }

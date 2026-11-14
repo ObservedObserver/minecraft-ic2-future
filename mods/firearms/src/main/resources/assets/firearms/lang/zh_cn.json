@@ -39,5 +39,8 @@
   "caliber.firearms.792x57": "7.92×57 mm",
   "item.firearms.red_dot_sight": "红点瞄准镜",
   "tooltip.firearms.optic_installed": "已安装 %s · 第一人称右键瞄准",
-  "tooltip.firearms.red_dot": "制式卡宾枪配件 · 1 倍开放式红点 · 枪械工作台装卸"
+  "tooltip.firearms.red_dot": "制式卡宾枪配件 · 1 倍开放式红点 · 枪械工作台装卸",
+  "item.firearms.extended_magazine": "45 发扩容弹匣",
+  "item.firearms.drum_magazine": "100 发弹鼓",
+  "item.firearms.magazine_shell": "弹鼓壳片"
 }

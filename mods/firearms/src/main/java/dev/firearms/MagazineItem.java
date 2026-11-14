@@ -31,6 +31,6 @@ public final class MagazineItem extends Item {
         return false;
     }
     @Override public boolean isBarVisible(ItemStack s) {return true;}
-    @Override public int getBarWidth(ItemStack s) {return Math.round(13f*Firearms.rounds(s)/30);}
+    @Override public int getBarWidth(ItemStack s) {return Math.round(13f*Firearms.rounds(s)/Ammunition.magazineCapacity(s));}
     @Override public int getBarColor(ItemStack s) {return 0xe3bc76;}
 }

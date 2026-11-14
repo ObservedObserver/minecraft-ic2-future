@@ -81,7 +81,7 @@ final class CaliberTests {
         cases.put("caliber_legacy_reload_remains_atomic",h->{
             var p=player(h);var gunData=loaded(17,true);gunData.putString("minecraft:custom_name","Legacy carbine");
             var gun=legacy(h,"service_carbine",1,gunData);p.setItemInHand(InteractionHand.MAIN_HAND,gun);p.getInventory().setItem(1,legacy(h,"carbine_magazine",1,loaded(30,false)));
-            check(GunService.reload(p),"old loaded gun accepts old compatible spare");advance(p,43);
+            check(GunService.reload(p),"old loaded gun accepts old compatible spare");advance(p,25);
             check(Firearms.rounds(gun)==17&&Firearms.rounds(p.getInventory().getItem(1))==30,"no exchange before final tick");advance(p,1);
             check(Firearms.rounds(gun)==30&&Firearms.rounds(p.getInventory().getItem(1))==17,"atomic old magazine exchange conserves 47 rounds");
             check(CarbineItem.wear(gun)==333&&gun.getHoverName().getString().equals("Legacy carbine")&&gun.getOrDefault(Firearms.INSERTED.get(),false),"reload retains gun wear and custom name");

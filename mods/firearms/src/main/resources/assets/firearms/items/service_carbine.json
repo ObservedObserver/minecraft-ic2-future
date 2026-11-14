@@ -2,19 +2,68 @@
   "model": {
     "type": "minecraft:select",
     "property": "minecraft:component",
-    "component": "firearms:optic",
+    "component": "firearms:magazine_capacity",
     "cases": [
       {
-        "when": "firearms:red_dot_sight",
+        "when": 45,
         "model": {
-          "type": "minecraft:model",
-          "model": "firearms:item/service_carbine_red_dot"
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "firearms:optic",
+          "cases": [
+            {
+              "when": "firearms:red_dot_sight",
+              "model": {
+                "type": "minecraft:model",
+                "model": "firearms:item/service_carbine_red_dot_45"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "firearms:item/service_carbine_45"
+          }
+        }
+      },
+      {
+        "when": 100,
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "firearms:optic",
+          "cases": [
+            {
+              "when": "firearms:red_dot_sight",
+              "model": {
+                "type": "minecraft:model",
+                "model": "firearms:item/service_carbine_red_dot_100"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "firearms:item/service_carbine_100"
+          }
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "firearms:item/service_carbine"
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "firearms:optic",
+      "cases": [
+        {
+          "when": "firearms:red_dot_sight",
+          "model": {
+            "type": "minecraft:model",
+            "model": "firearms:item/service_carbine_red_dot"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "firearms:item/service_carbine"
+      }
     }
   }
 }

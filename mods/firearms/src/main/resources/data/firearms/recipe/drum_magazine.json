@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "firearms:magazine_shell",
+    "firearms:magazine_shell",
+    "firearms:magazine_shell",
+    "firearms:magazine_shell",
+    "firearms:magazine_shell",
+    "firearms:magazine_shell",
+    "firearms:magazine_shell",
+    "firearms:magazine_shell"
+  ],
+  "result": {
+    "id": "firearms:drum_magazine",
+    "count": 1
+  }
+}

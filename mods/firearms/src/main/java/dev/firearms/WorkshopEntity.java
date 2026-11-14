@@ -42,8 +42,11 @@ public final class WorkshopEntity extends BaseContainerBlockEntity implements Wo
     }
     public void tick(){
         if(level==null||level.isClientSide()||!loader)return;
-        if(!canLoad(false)){if(progress!=0){progress=0;setChanged();}return;}
-        if(++progress>=CYCLE)load(false);else setChanged();
+        if(!(canLoad(false)||Ammunition.magazineCapacity(getItem(1))>64&&canLoad(true))){if(progress!=0){progress=0;setChanged();}return;}
+        if(++progress>=CYCLE){
+            if(canLoad(false))load(false);
+            else {var mag=getItem(1);int n=Math.min(Ammunition.magazineCapacity(mag)-Firearms.rounds(mag),getItem(0).getCount());mag.set(Firearms.ROUNDS.get(),Firearms.rounds(mag)+n);getItem(0).shrink(n);progress=0;setChanged();}
+        }else setChanged();
     }
     public boolean work(){
         if(loader)return load(true);

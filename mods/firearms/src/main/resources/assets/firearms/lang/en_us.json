@@ -39,5 +39,8 @@
   "caliber.firearms.792x57": "7.92×57 mm",
   "item.firearms.red_dot_sight": "Red Dot Sight",
   "tooltip.firearms.optic_installed": "Installed: %s · hold use to aim in first person",
-  "tooltip.firearms.red_dot": "Service carbine optic · 1× reflex sight · fit/remove at gunsmith bench"
+  "tooltip.firearms.red_dot": "Service carbine optic · 1× reflex sight · fit/remove at gunsmith bench",
+  "item.firearms.extended_magazine": "45-round Extended Magazine",
+  "item.firearms.drum_magazine": "100-round Drum Magazine",
+  "item.firearms.magazine_shell": "Drum Shell Blank"
 }
