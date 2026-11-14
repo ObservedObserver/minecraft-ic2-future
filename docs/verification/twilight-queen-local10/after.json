@@ -1,0 +1,23 @@
+[
+  {
+    "dimension": "twilightforest:twilight_forest",
+    "queenUuid": "16622b17-541f-4f28-bcf0-12c31b9148dd",
+    "queenHealth": 200.0,
+    "shieldParts": 7,
+    "ticksWithShieldSync": 49,
+    "returnedToTitle": true,
+    "worldUnloaded": true,
+    "lateUpdateError": ""
+  },
+  {
+    "dimension": "twilightforest:twilight_forest",
+    "queenUuid": "16622b17-541f-4f28-bcf0-12c31b9148dd",
+    "queenHealth": 200.0,
+    "shieldParts": 7,
+    "ticksWithShieldSync": 54,
+    "ignoredPreviousConnection": true,
+    "returnedToTitle": true,
+    "worldUnloaded": true,
+    "lateUpdateError": ""
+  }
+]

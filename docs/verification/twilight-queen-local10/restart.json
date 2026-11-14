@@ -1,0 +1,12 @@
+[
+  {
+    "dimension": "twilightforest:twilight_forest",
+    "queenUuid": "16622b17-541f-4f28-bcf0-12c31b9148dd",
+    "queenHealth": 200.0,
+    "shieldParts": 7,
+    "ticksWithShieldSync": 51,
+    "returnedToTitle": true,
+    "worldUnloaded": true,
+    "lateUpdateError": ""
+  }
+]

@@ -1,0 +1,17 @@
+[04:02:57] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: twilightforest:update_multipart_entity
+java.util.concurrent.CompletionException: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) [?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1828) [?:?] {}
+	at TRANSFORMER/neoforge@26.3.0.83/net.neoforged.neoforge.network.handling.QueuedPacket$CustomPayload.handle(QueuedPacket.java:17)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.network.PacketProcessor.processQueuedPackets(PacketProcessor.java:52)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1198)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:938)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:294)
+	at net.neoforged.fml.startup.Client.main(Client.java:19)
+Caused by: java.lang.UnsupportedOperationException: Cannot retrieve the client player during the configuration phase.
+	at TRANSFORMER/neoforge@26.3.0.83/net.neoforged.neoforge.client.network.handling.ClientPayloadContext.player(ClientPayloadContext.java:65)
+	at TRANSFORMER/twilightforest@4.9-local.9/twilightforest.network.UpdateTFMultipartPacket.lambda$handle$0(UpdateTFMultipartPacket.java:64)
+	at TRANSFORMER/neoforge@26.3.0.83/net.neoforged.neoforge.client.network.handling.ClientPayloadContext.enqueueWork(ClientPayloadContext.java:34)
+	at TRANSFORMER/twilightforest@4.9-local.9/twilightforest.network.UpdateTFMultipartPacket.handle(UpdateTFMultipartPacket.java:62)
