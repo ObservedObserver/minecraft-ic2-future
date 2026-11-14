@@ -1,0 +1,11 @@
+{
+  "baseline": "Minecraft26.3-Mods-Firearms-local25.zip",
+  "changed_entries": [
+    "META-INF/neoforge.mods.toml",
+    "dev/firearms/client/ReflexProjection.class",
+    "dev/firearms/client/ReflexSight$Dot.class",
+    "dev/firearms/client/ReflexSight.class"
+  ],
+  "all_assets_data_identical": true,
+  "all_server_classes_identical": true
+}

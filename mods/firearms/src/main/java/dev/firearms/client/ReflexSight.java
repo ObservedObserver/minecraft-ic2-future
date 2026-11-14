@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
-import org.joml.Matrix4f;
+import com.mojang.blaze3d.systems.RenderSystem;
 import org.joml.Vector3f;
 
 /** The aiming ray intersects a physical lens plane; no red dot is painted outside that aperture. */
@@ -24,18 +24,14 @@ final class ReflexSight {
     }
     static void render(RenderHandEvent event,float aim){
         var player=Minecraft.getInstance().player;if(player==null)return;
-        var inverse=new Matrix4f(event.getPoseStack().last().pose()).invert();
-        Vector3f origin=inverse.transformPosition(new Vector3f()).mul(16);
+        var camera=Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
         var look=player.getLookAngle();
-        Vector3f direction=inverse.transformDirection(new Vector3f((float)look.x,(float)look.y,(float)look.z));
-        float z=2.62f;if(Math.abs(direction.z)<1e-5f)return;
-        float t=(z-origin.z)/direction.z;if(t<=0)return;
-        float x=origin.x+direction.x*t,y=origin.y+direction.y*t;
-        float dy=y-RedDotGeometry.APERTURE_Y;
-        // Inset ellipse is wholly inside the bevelled lens, including the dot's radius.
-        if(x*x/(.48f*.48f)+dy*dy/(.32f*.32f)>1)return;
+        var point=ReflexProjection.lensPoint(RenderSystem.getModelViewStack(),event.getPoseStack().last().pose(),
+                camera.viewRotationMatrix,camera.projectionMatrix,camera.hudFov,
+                new Vector3f((float)look.x,(float)look.y,(float)look.z),RedDotGeometry.APERTURE_Y);
+        if(point==null)return;
         if(model==null)model=new Dot();
-        event.getSubmitNodeCollector().submitModel(model,new Vector3f(x,y,z),event.getPoseStack(),Firearms.id("textures/item/red_dot_sight.png"),15728880,OverlayTexture.NO_OVERLAY,0);
+        event.getSubmitNodeCollector().submitModel(model,point,event.getPoseStack(),Firearms.id("textures/item/red_dot_sight.png"),15728880,OverlayTexture.NO_OVERLAY,0);
     }
     private static final class Dot extends Model<Vector3f> {
         Dot(){super(bake(),RenderTypes::entityTranslucentEmissive);}

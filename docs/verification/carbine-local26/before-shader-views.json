@@ -1,0 +1,602 @@
+[
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 36.399998,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 199,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      7.550000011920929
+    ],
+    "center_ray_entity": "entity.minecraft.cow",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 208,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "speed": 0.03000000044703484,
+    "sprinting": false,
+    "world_tick": 128,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "63": {
+        "held": "firearms:service_carbine",
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.5378323,
+          1.8726647,
+          -0.074486256
+        ],
+        "native_item_empty": false,
+        "right_sleeve": true,
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.5329641,
+          0.87266463,
+          0.074486256
+        ],
+        "skin": "SLIM",
+        "optic": "firearms:red_dot_sight",
+        "left_sleeve": true
+      }
+    },
+    "others": [],
+    "name": "south"
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 36.399998,
+    "pitch": 0.0,
+    "yaw": 90.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 312,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -63.5,
+      102.61999988555908,
+      0.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 246,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "speed": 0.03000000044703484,
+    "sprinting": false,
+    "world_tick": 166,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "63": {
+        "held": "firearms:service_carbine",
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.4502823,
+          1.8726647,
+          -0.014985245
+        ],
+        "native_item_empty": false,
+        "right_sleeve": true,
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.620514,
+          0.87266463,
+          0.014985245
+        ],
+        "skin": "SLIM",
+        "optic": "firearms:red_dot_sight",
+        "left_sleeve": true
+      }
+    },
+    "others": [],
+    "name": "west"
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      -1.7484555314695172e-07,
+      0.0,
+      -1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 36.399998,
+    "pitch": 0.0,
+    "yaw": -180.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 429,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.4999888098845986,
+      102.61999988555908,
+      -63.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 285,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "speed": 0.03000000044703484,
+    "sprinting": false,
+    "world_tick": 205,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "63": {
+        "held": "firearms:service_carbine",
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.5456344,
+          1.8726647,
+          -0.095555715
+        ],
+        "native_item_empty": false,
+        "right_sleeve": true,
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.525162,
+          0.87266463,
+          0.095555715
+        ],
+        "skin": "SLIM",
+        "optic": "firearms:red_dot_sight",
+        "left_sleeve": true
+      }
+    },
+    "others": [],
+    "name": "north"
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 36.399998,
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 543,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      64.5,
+      102.61999988555908,
+      0.5
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 323,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "speed": 0.03000000044703484,
+    "sprinting": false,
+    "world_tick": 243,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "63": {
+        "held": "firearms:service_carbine",
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.4736278,
+          1.8726647,
+          -0.0005216561
+        ],
+        "native_item_empty": false,
+        "right_sleeve": true,
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.5971686,
+          0.87266463,
+          0.0005216561
+        ],
+        "skin": "SLIM",
+        "optic": "firearms:red_dot_sight",
+        "left_sleeve": true
+      }
+    },
+    "others": [],
+    "name": "east"
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      -0.5416752099990845,
+      0.6427875757217407,
+      0.5416752099990845
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 36.399998,
+    "pitch": -40.0,
+    "yaw": 45.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 657,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -34.167213439941406,
+      143.7584047317505,
+      35.167213439941406
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 361,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "speed": 0.03000000044703484,
+    "sprinting": false,
+    "world_tick": 281,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "63": {
+        "held": "firearms:service_carbine",
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -2.196799,
+          0.12733537,
+          -0.09942527
+        ],
+        "native_item_empty": false,
+        "right_sleeve": true,
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -2.2702606,
+          -0.87266463,
+          0.09942527
+        ],
+        "skin": "SLIM",
+        "optic": "firearms:red_dot_sight",
+        "left_sleeve": true
+      }
+    },
+    "others": [],
+    "name": "up"
+  },
+  {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.5416750907897949,
+      -0.6427875757217407,
+      -0.5416754484176636
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 36.399998,
+    "pitch": 40.0,
+    "yaw": -135.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 773,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      1.8651688648530196,
+      101.0,
+      -0.8651697661727218
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "BLOCK",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 400,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "speed": 0.03000000044703484,
+    "sprinting": false,
+    "world_tick": 320,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "63": {
+        "held": "firearms:service_carbine",
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -0.82873553,
+          1.8726647,
+          -0.006217316
+        ],
+        "native_item_empty": false,
+        "right_sleeve": true,
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -0.8457975,
+          0.87266463,
+          0.006217316
+        ],
+        "skin": "SLIM",
+        "optic": "firearms:red_dot_sight",
+        "left_sleeve": true
+      }
+    },
+    "others": [],
+    "name": "down"
+  }
+]
