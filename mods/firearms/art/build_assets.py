@@ -51,3 +51,6 @@ from red_dot_assets import generate as generate_red_dot
 generate_red_dot(ROOT,save)
 from expanded_magazines import generate as generate_expanded_magazines
 generate_expanded_magazines(ROOT,save)
+
+from inventory_icons import generate as generate_inventory_icons
+generate_inventory_icons(ROOT,save)

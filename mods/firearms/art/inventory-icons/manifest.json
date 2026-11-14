@@ -1,0 +1,122 @@
+[
+  {
+    "id": "scope_4x",
+    "label": "四倍镜",
+    "png": "icons/scope_4x.png",
+    "svg": "svg/scope_4x.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "red_dot_sight",
+    "label": "红点瞄准镜",
+    "png": "icons/red_dot_sight.png",
+    "svg": "svg/red_dot_sight.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "service_carbine",
+    "label": "制式卡宾枪",
+    "png": "icons/service_carbine.png",
+    "svg": "svg/service_carbine.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "kar98k",
+    "label": "98K",
+    "png": "icons/kar98k.png",
+    "svg": "svg/kar98k.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "wood_stock",
+    "label": "步枪木托",
+    "png": "icons/wood_stock.png",
+    "svg": "svg/wood_stock.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "furniture",
+    "label": "握持组件",
+    "png": "icons/furniture.png",
+    "svg": "svg/furniture.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "receiver",
+    "label": "机匣组件",
+    "png": "icons/receiver.png",
+    "svg": "svg/receiver.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "bolt_receiver",
+    "label": "栓动机匣",
+    "png": "icons/bolt_receiver.png",
+    "svg": "svg/bolt_receiver.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "barrel_assembly",
+    "label": "枪管组件",
+    "png": "icons/barrel_assembly.png",
+    "svg": "svg/barrel_assembly.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "carbine_magazine",
+    "label": "标准弹匣 · 30",
+    "png": "icons/carbine_magazine.png",
+    "svg": "svg/carbine_magazine.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "extended_magazine",
+    "label": "加长弹匣 · 45",
+    "png": "icons/extended_magazine.png",
+    "svg": "svg/extended_magazine.svg",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "drum_magazine",
+    "label": "弹鼓 · 100",
+    "png": "icons/drum_magazine.png",
+    "svg": "svg/drum_magazine.svg",
+    "size": [
+      128,
+      128
+    ]
+  }
+]
