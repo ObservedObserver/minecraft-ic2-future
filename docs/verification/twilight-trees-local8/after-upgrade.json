@@ -1,0 +1,84 @@
+{
+  "worldSeed": 42,
+  "blocksMotionInHeightmap": {
+    "twilightforest:dark_leaves": true,
+    "twilightforest:deadrock": false,
+    "twilightforest:giant_leaves": false,
+    "twilightforest:giant_log": false,
+    "twilightforest:hardened_dark_leaves": true
+  },
+  "twilightforest:dark_forest": {
+    "counts": {
+      "canopyColumns": 5644,
+      "canopyColumnsRejectedAsWater": 5644,
+      "columns": 5835,
+      "minecraft:oak_log": 1,
+      "twilightforest:twilight_oak_wood": 9
+    },
+    "sampleCenter": [
+      176,
+      176
+    ]
+  },
+  "twilightforest:dark_forest_center": {
+    "counts": {
+      "canopyColumns": 4812,
+      "canopyColumnsRejectedAsWater": 4812,
+      "columns": 4812
+    },
+    "sampleCenter": [
+      400,
+      304
+    ]
+  },
+  "twilightforest:forest": {
+    "counts": {
+      "columns": 3031,
+      "minecraft:birch_log": 5,
+      "minecraft:stripped_birch_log": 5,
+      "minecraft:stripped_birch_wood": 23,
+      "twilightforest:canopy_log": 377,
+      "twilightforest:canopy_wood": 549,
+      "twilightforest:twilight_oak_log": 71
+    },
+    "sampleCenter": [
+      192,
+      -416
+    ]
+  },
+  "twilightforest:snowy_forest": {
+    "counts": {
+      "columns": 1477,
+      "minecraft:spruce_log": 1082
+    },
+    "sampleCenter": [
+      -336,
+      256
+    ]
+  },
+  "twilightforest:swamp": {
+    "counts": {
+      "columns": 7363,
+      "minecraft:oak_log": 1,
+      "twilightforest:mangrove_log": 328,
+      "twilightforest:mangrove_wood": 417,
+      "twilightforest:twilight_oak_log": 19
+    },
+    "sampleCenter": [
+      -416,
+      -416
+    ]
+  },
+  "twilightforest:thornlands": {
+    "counts": {
+      "columns": 4430,
+      "deadrockAboveFloorHeight": 4329,
+      "thornBlocks": 139,
+      "twilightforest:canopy_wood": 8
+    },
+    "sampleCenter": [
+      416,
+      -528
+    ]
+  }
+}

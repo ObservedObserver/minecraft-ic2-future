@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Firearms-local26.zip",
+  "package": "Minecraft26.3-Mods-TwilightForest-local8.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -65,9 +65,9 @@
       "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3"
     },
     {
-      "file": "mods/twilightforest-26.3-4.9-local.7-universal.jar",
-      "bytes": 26378820,
-      "sha256": "70e15b531dfc64ca82f5484471e91ce908b9671db69bc89956bdf393ac4138fa"
+      "file": "mods/twilightforest-26.3-4.9-local.8-universal.jar",
+      "bytes": 26379078,
+      "sha256": "4099cdb979728a6215e06f3eed5efa65549b947f94b3fb267c491592adfca777"
     },
     {
       "file": "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
@@ -314,7 +314,7 @@
   },
   "source_versions": {
     "ic2": "26.3.0-local.33",
-    "twilightforest": "4.9-local.7",
+    "twilightforest": "4.9-local.8",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
     "ic2_infrastructure": "26.3.0-local.4",
@@ -322,8 +322,8 @@
     "client_utilities": "26.3.0-local.2",
     "firearms": "26.3.0-local.26"
   },
-  "scope": "Fifteen-mod LAN test bundle: firearms local26 fixes shader hand-space red-dot projection and ADS FOV alignment; assets and gameplay unchanged; fourteen Firearms-local25 JARs unchanged.",
-  "source_commit": "70e3b05e7428978bfe1c9012f8eb7cda87ab3c81",
+  "scope": "Twilight Forest local8 restores dark forest trees in new chunks. Fourteen Firearms-local26 JARs are byte-identical.",
+  "source_commit": "7568c1fb639adac0f271b9a70f73722de991b490",
   "release_date": "2026-11-14",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "bcc5463c4a346e0cdcfcaf1e6bbd0a0ac1c8e368",
-  "source_state": "Firearms local26 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
+  "base_source_commit": "70e3b05e7428978bfe1c9012f8eb7cda87ab3c81",
+  "source_state": "Twilight Forest local8 from recorded commit. Existing fourteen mod artifacts and source archives retained.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -399,6 +399,12 @@
     "source_archive_sha256": "15d25733fe963c9203f733367382633dbaa7d051d3f80e279f8b37993802ce51",
     "license": "AGPL-3.0"
   },
-  "package_bytes": 80858459,
-  "package_sha256": "958f73ba92821e7abe2b1ada4ee2d8f6597d2c26ed72e24537642b4a2dda1bc4"
+  "twilightforest": {
+    "source": "mods/twilightforest",
+    "version": "4.9-local.8",
+    "commit": "7568c1fb639adac0f271b9a70f73722de991b490",
+    "source_archive_sha256": "5683cdb909b4ccd6839e2c3dc3438871c381692a4b5c6a7333bc67e0d7b3d5cd"
+  },
+  "package_bytes": 103100449,
+  "package_sha256": "c843e8f9de439675d8cccd65053698baa628071552456b19d052750581a98869"
 }

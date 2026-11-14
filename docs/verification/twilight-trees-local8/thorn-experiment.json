@@ -1,0 +1,90 @@
+{
+  "worldSeed": 42,
+  "blocksMotionInHeightmap": {
+    "twilightforest:dark_leaves": true,
+    "twilightforest:deadrock": true,
+    "twilightforest:giant_leaves": false,
+    "twilightforest:giant_log": false,
+    "twilightforest:hardened_dark_leaves": true
+  },
+  "twilightforest:dark_forest": {
+    "counts": {
+      "canopyColumns": 5766,
+      "columns": 5814,
+      "darkTrunkColumns": 141,
+      "minecraft:birch_log": 95,
+      "minecraft:oak_log": 74,
+      "twilightforest:dark_log": 1502,
+      "twilightforest:dark_wood": 5267,
+      "twilightforest:twilight_oak_wood": 9
+    },
+    "sampleCenter": [
+      176,
+      176
+    ]
+  },
+  "twilightforest:dark_forest_center": {
+    "counts": {
+      "canopyColumns": 4812,
+      "columns": 4812,
+      "darkTrunkColumns": 142,
+      "minecraft:birch_log": 72,
+      "minecraft:oak_log": 39,
+      "twilightforest:dark_log": 1496,
+      "twilightforest:dark_wood": 5092
+    },
+    "sampleCenter": [
+      400,
+      304
+    ]
+  },
+  "twilightforest:forest": {
+    "counts": {
+      "columns": 3030,
+      "minecraft:birch_log": 5,
+      "minecraft:stripped_birch_log": 5,
+      "minecraft:stripped_birch_wood": 23,
+      "twilightforest:canopy_log": 321,
+      "twilightforest:canopy_wood": 470,
+      "twilightforest:twilight_oak_log": 117
+    },
+    "sampleCenter": [
+      192,
+      -416
+    ]
+  },
+  "twilightforest:snowy_forest": {
+    "counts": {
+      "columns": 1478,
+      "minecraft:spruce_log": 1082
+    },
+    "sampleCenter": [
+      -336,
+      256
+    ]
+  },
+  "twilightforest:swamp": {
+    "counts": {
+      "columns": 7363,
+      "minecraft:oak_log": 1,
+      "twilightforest:mangrove_log": 313,
+      "twilightforest:mangrove_wood": 385,
+      "twilightforest:twilight_oak_log": 19
+    },
+    "sampleCenter": [
+      -416,
+      -416
+    ]
+  },
+  "twilightforest:thornlands": {
+    "counts": {
+      "columns": 4383,
+      "thornBlocks": 15288,
+      "twilightforest:canopy_wood": 6
+    },
+    "sampleCenter": [
+      416,
+      -528
+    ]
+  }
+}
