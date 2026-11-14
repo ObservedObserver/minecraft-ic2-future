@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：枪械 local14 开镜与拉栓
+## 2026-11-13 当前交付：枪械 local15 第三人称拉栓
+
+枪械 local15 补齐 98K 第三人称原生双臂拉栓，旁观者枪栓、机械声与延迟抛壳共用 RifleCycle。越肩人物靠左下，机瞄与镜内保留中心白点；瞄准散布缩小、腰射增大，新增淡烟轨迹并修正视觉枪口起点。保持伤害、后坐弹簧、库存、制造及第一人称原生手臂。协议 10，两端同更。86 项最终 JAR、十五模组双 JVM 回环联机、30／60 FPS 单机、镜头碰撞、左右手和保存重进通过。完整包 Minecraft26.3-Mods-Firearms-local15.zip 仅替换 firearms，其他十四个 JAR 与 local14 一致，旧锁 pack/history/mods-firearms-local14.lock.json；LAN 仍 http://192.168.1.6:8778/。新增玩家渲染层须清除原静态枪提交并恢复操作手姿态，不能让整枪随拉栓手漂移。淡烟最多 24 条／48 面片，切世界清空。固定右肩与 4 倍镜；Windows、异地延迟和完整光影未全验，暮色退出配置异常仍在。见 [验证交付](docs/verification/kar98k-local15/README.md)。
+
+## 2026-11-13 历史交付：枪械 local14 开镜与拉栓
 
 枪械 local14 按用户 GTA 截图改为圆形镜面、柔和暗角、绿色分段环与平滑开镜。开枪后退镜拉栓，持续右键自动回镜；第 6／12／18／20 tick 的抬栓／抽壳／推栓／锁闭声音共用动作时间线，第 12 tick 才抛壳。保持 MC 原生手臂，迟到确认等待、切槽取消，表现不扣物品。协议 9，两端同更。85 项最终 JAR、30／60 FPS 十五模组实机、三种画幅、延迟注入、左右手皮肤／袖子及保存重进通过。完整包 `Minecraft26.3-Mods-Firearms-local14.zip` 仅更新 firearms，其他十四个 JAR 与 local13 一致；旧锁 `pack/history/mods-firearms-local13.lock.json`，LAN 仍 http://192.168.1.6:8778/。镜面在最底层并结束 GUI stratum，防止 Xaero HUD 被批次排序遮住。`RifleCycle`／`RifleActions` 统一第一人称动作与服务端确认的特效；仍无画中画、变倍和完整第三人称拉栓。暮色退出异常仍在，Windows、真实远程和完整光影未全验。见 [验证交付](docs/verification/kar98k-local14/README.md)。
 

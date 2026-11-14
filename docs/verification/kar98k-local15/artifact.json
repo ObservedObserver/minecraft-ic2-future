@@ -1,0 +1,21 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.15.jar",
+  "sha256": "d3dad15a38f5f66a40010531c9407936d470dcb4dbf42a6ba8089b8b261039c3",
+  "bytes": 582662,
+  "protocol": 10,
+  "both_clients_used_final_JAR": true,
+  "other_fourteen_JARs_identical_to_local14": true,
+  "all_previous_assets_data_unchanged": 160,
+  "unchanged_classes": [
+    "client/CarbineArms",
+    "client/CarbineMotion",
+    "client/ScopeMotion",
+    "client/ScopeOverlay",
+    "RifleCycle",
+    "Ammunition",
+    "Attachments",
+    "WorkshopEntity",
+    "MagazineItem"
+  ],
+  "production_tests_excluded": true
+}

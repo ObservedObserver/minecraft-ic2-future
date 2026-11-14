@@ -1,0 +1,1292 @@
+{
+  "cycle_30": {
+    "sounds": {
+      "firearms:rifle_shot": 1279,
+      "firearms:rifle_unlock": 1285,
+      "firearms:rifle_extract": 1291,
+      "firearms:rifle_feed": 1297,
+      "firearms:rifle_lock": 1299
+    },
+    "camera": {
+      "camera": [
+        0.5,
+        102.61999988555908,
+        0.5
+      ],
+      "eye": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "forward": [
+        -0.0,
+        0.01832493208348751,
+        0.9998320937156677
+      ],
+      "camera_offset": [
+        0.0,
+        -1.1920928955078125e-07,
+        0.0
+      ],
+      "shoulder_active": false,
+      "local_avatar_hidden": false,
+      "shoulder_blend": 0.0,
+      "shoulder_blocked": false,
+      "shoulder_yaw": 0.0,
+      "shoulder_pitch": 0.0,
+      "camera_distance": 1.1920928955078125e-07,
+      "pov": "FIRST_PERSON",
+      "fov": 17.500004,
+      "pitch": -1.05,
+      "yaw": 0.0,
+      "detached": false,
+      "slot": 0,
+      "held": "firearms:kar98k",
+      "screen": "",
+      "active_window": true,
+      "passenger": false,
+      "spectator": false,
+      "frame": 3125,
+      "center_intersects_player": false,
+      "center_ray_end": [
+        0.5,
+        103.79279553890228,
+        64.48925399780273
+      ],
+      "center_ray_entity": "",
+      "center_ray_block": "MISS",
+      "camera_in_solid": false,
+      "eye_to_center_blocked": false,
+      "aim": 0.99999994,
+      "recoil": 2.377345e-30,
+      "camera_kick": 4.2517004e-25,
+      "localRounds": 4,
+      "reloadStart": -1,
+      "clock": 1412,
+      "bolt_age": -1.0,
+      "bolt_pose": {
+        "lift": 0.0,
+        "travel": 0.0,
+        "grip": 0.0,
+        "lower": 0.0
+      },
+      "casings": 1,
+      "tracers": 0,
+      "smoke": 0,
+      "world_tick": 1332,
+      "third_poses": {
+        "204": {
+          "right": [
+            -5.0,
+            2.0,
+            0.0,
+            0.007886108,
+            0.0,
+            0.008296482
+          ],
+          "left": [
+            5.0,
+            2.0,
+            0.0,
+            -0.007886108,
+            0.0,
+            -0.008296482
+          ],
+          "held": "minecraft:air",
+          "skin": "WIDE",
+          "left_sleeve": true,
+          "right_sleeve": true
+        },
+        "44": {
+          "right": [
+            -5.0,
+            2.0,
+            0.0,
+            -0.27353555,
+            0.0,
+            0.09544842
+          ],
+          "left": [
+            5.0,
+            2.0,
+            0.0,
+            -0.040623713,
+            0.0,
+            -0.09544842
+          ],
+          "held": "firearms:kar98k",
+          "skin": "SLIM",
+          "left_sleeve": true,
+          "right_sleeve": true
+        }
+      },
+      "others": [],
+      "last_visual": {
+        "face": -1,
+        "start": [
+          0.5,
+          102.62000000476837,
+          0.5
+        ],
+        "end": [
+          0.518216022363049,
+          102.61089199358685,
+          95.5
+        ]
+      },
+      "received_shots": 5
+    }
+  },
+  "cycle_60": {
+    "sounds": {
+      "firearms:rifle_shot": 1368,
+      "firearms:rifle_unlock": 1374,
+      "firearms:rifle_extract": 1380,
+      "firearms:rifle_feed": 1386,
+      "firearms:rifle_lock": 1388
+    },
+    "camera": {
+      "camera": [
+        0.5,
+        102.61999988555908,
+        0.5
+      ],
+      "eye": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "forward": [
+        -0.0,
+        0.036643706262111664,
+        0.9993283748626709
+      ],
+      "camera_offset": [
+        0.0,
+        -1.1920928955078125e-07,
+        0.0
+      ],
+      "shoulder_active": false,
+      "local_avatar_hidden": false,
+      "shoulder_blend": 0.0,
+      "shoulder_blocked": false,
+      "shoulder_yaw": 0.0,
+      "shoulder_pitch": 0.0,
+      "camera_distance": 1.1920928955078125e-07,
+      "pov": "FIRST_PERSON",
+      "fov": 17.500004,
+      "pitch": -2.1,
+      "yaw": 0.0,
+      "detached": false,
+      "slot": 0,
+      "held": "firearms:kar98k",
+      "screen": "",
+      "active_window": true,
+      "passenger": false,
+      "spectator": false,
+      "frame": 3343,
+      "center_intersects_player": false,
+      "center_ray_end": [
+        0.5,
+        104.96519708633423,
+        64.45701599121094
+      ],
+      "center_ray_entity": "",
+      "center_ray_block": "MISS",
+      "camera_in_solid": false,
+      "eye_to_center_blocked": false,
+      "aim": 0.99999994,
+      "recoil": 5.7782045e-31,
+      "camera_kick": 1.3231798e-25,
+      "localRounds": 3,
+      "reloadStart": -1,
+      "clock": 1501,
+      "bolt_age": -1.0,
+      "bolt_pose": {
+        "lift": 0.0,
+        "travel": 0.0,
+        "grip": 0.0,
+        "lower": 0.0
+      },
+      "casings": 1,
+      "tracers": 0,
+      "smoke": 0,
+      "world_tick": 1421,
+      "third_poses": {
+        "204": {
+          "right": [
+            -5.0,
+            2.0,
+            0.0,
+            0.007886108,
+            0.0,
+            0.008296482
+          ],
+          "left": [
+            5.0,
+            2.0,
+            0.0,
+            -0.007886108,
+            0.0,
+            -0.008296482
+          ],
+          "held": "minecraft:air",
+          "skin": "WIDE",
+          "left_sleeve": true,
+          "right_sleeve": true
+        },
+        "44": {
+          "right": [
+            -5.0,
+            2.0,
+            0.0,
+            -0.27353555,
+            0.0,
+            0.09544842
+          ],
+          "left": [
+            5.0,
+            2.0,
+            0.0,
+            -0.040623713,
+            0.0,
+            -0.09544842
+          ],
+          "held": "firearms:kar98k",
+          "skin": "SLIM",
+          "left_sleeve": true,
+          "right_sleeve": true
+        }
+      },
+      "others": [],
+      "last_visual": {
+        "face": -1,
+        "start": [
+          0.5,
+          102.62000000476837,
+          0.5
+        ],
+        "end": [
+          0.5273193547036499,
+          104.3777458127588,
+          95.48373180627823
+        ]
+      },
+      "received_shots": 6
+    }
+  },
+  "left_native_arms": {
+    "LEFT": {
+      "canceled": false,
+      "width": 3.0,
+      "model": "SLIM",
+      "sleeve": true,
+      "skin": "carbine_probe:textures/test_skin.png"
+    },
+    "RIGHT": {
+      "canceled": false,
+      "width": 3.0,
+      "model": "SLIM",
+      "sleeve": false,
+      "skin": "carbine_probe:textures/test_skin.png"
+    }
+  },
+  "right_native_arms": {
+    "RIGHT": {
+      "canceled": false,
+      "width": 4.0,
+      "model": "WIDE",
+      "sleeve": false,
+      "skin": "carbine_probe:textures/test_skin.png"
+    },
+    "LEFT": {
+      "canceled": false,
+      "width": 4.0,
+      "model": "WIDE",
+      "sleeve": true,
+      "skin": "carbine_probe:textures/test_skin.png"
+    }
+  },
+  "camera_clear": {
+    "camera": [
+      -0.3999999999999998,
+      103.07999988555908,
+      -1.5499999999999998
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.8999999999999998,
+      0.4599998807907042,
+      -2.05
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 2.285628992274875,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000343,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 3575,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -0.3999999999999998,
+      103.07999988555908,
+      62.45
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1579,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1499,
+    "third_poses": {
+      "204": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          0.007886108,
+          0.0,
+          0.008296482
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.007886108,
+          0.0,
+          -0.008296482
+        ],
+        "held": "minecraft:air",
+        "skin": "WIDE",
+        "left_sleeve": true,
+        "right_sleeve": true
+      },
+      "44": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.5757545,
+          0.0,
+          0.0008108504
+        ],
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.4950418,
+          1.0,
+          -0.0008108504
+        ],
+        "held": "firearms:service_carbine",
+        "skin": "SLIM",
+        "left_sleeve": true,
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5273193547036499,
+        104.3777458127588,
+        95.48373180627823
+      ]
+    },
+    "received_shots": 6
+  },
+  "camera_rear": {
+    "camera": [
+      0.3401408314841464,
+      102.70170568280052,
+      0.13587633838055568
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.15985916851585358,
+      0.08170567803215079,
+      -0.3641236616194443
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": true,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 0.40597636942613435,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000763,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 3676,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.3401408314841464,
+      102.70170568280052,
+      64.13587633838056
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999976,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1613,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1533,
+    "third_poses": {
+      "204": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          0.007886108,
+          0.0,
+          0.008296482
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.007886108,
+          0.0,
+          -0.008296482
+        ],
+        "held": "minecraft:air",
+        "skin": "WIDE",
+        "left_sleeve": true,
+        "right_sleeve": true
+      },
+      "44": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -0.27322215,
+          0.0,
+          0.033838786
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.040937122,
+          0.0,
+          -0.033838786
+        ],
+        "held": "firearms:service_carbine",
+        "skin": "SLIM",
+        "left_sleeve": true,
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5273193547036499,
+        104.3777458127588,
+        95.48373180627823
+      ]
+    },
+    "received_shots": 6
+  },
+  "camera_side": {
+    "camera": [
+      0.11575058758170742,
+      102.81639402968399,
+      -0.3752347727305555
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.3842494124182926,
+      0.19639402491561953,
+      -0.8752347727305555
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": true,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 0.9758350943489721,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.00078,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 3757,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.11575058758170742,
+      102.81639402968399,
+      63.62476522726944
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999976,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1640,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1560,
+    "third_poses": {
+      "204": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          0.007886108,
+          0.0,
+          0.008296482
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.007886108,
+          0.0,
+          -0.008296482
+        ],
+        "held": "minecraft:air",
+        "skin": "WIDE",
+        "left_sleeve": true,
+        "right_sleeve": true
+      },
+      "44": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -0.29705328,
+          0.0,
+          0.09229645
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.017106012,
+          0.0,
+          -0.09229645
+        ],
+        "held": "firearms:service_carbine",
+        "skin": "SLIM",
+        "left_sleeve": true,
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5273193547036499,
+        104.3777458127588,
+        95.48373180627823
+      ]
+    },
+    "received_shots": 6
+  },
+  "camera_ceiling": {
+    "camera": [
+      -0.032075723280976076,
+      102.89194969968047,
+      -0.7119502585844457
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.5320757232809761,
+      0.2719496949120952,
+      -1.2119502585844457
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.3512529893216372,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.00091,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 3837,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -0.032075723280976076,
+      102.89194969968047,
+      63.288049741415556
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999976,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1667,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1587,
+    "third_poses": {
+      "204": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          0.007886108,
+          0.0,
+          0.008296482
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.007886108,
+          0.0,
+          -0.008296482
+        ],
+        "held": "minecraft:air",
+        "skin": "WIDE",
+        "left_sleeve": true,
+        "right_sleeve": true
+      },
+      "44": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.5949391,
+          0.0,
+          0.043137986
+        ],
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.4758573,
+          1.0,
+          -0.043137986
+        ],
+        "held": "firearms:service_carbine",
+        "skin": "SLIM",
+        "left_sleeve": true,
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5273193547036499,
+        104.3777458127588,
+        95.48373180627823
+      ]
+    },
+    "received_shots": 6
+  },
+  "camera_narrow": {
+    "camera": [
+      0.3401408314841464,
+      102.70170568280052,
+      0.13587633838055568
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.15985916851585358,
+      0.08170567803215079,
+      -0.3641236616194443
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": true,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 0.40597636942613435,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000748,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 3917,
+    "center_intersects_player": true,
+    "center_ray_end": [
+      0.3401408314841464,
+      102.70170568280052,
+      64.13587633838056
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.9999998,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1694,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1614,
+    "third_poses": {
+      "204": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          0.007886108,
+          0.0,
+          0.008296482
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.007886108,
+          0.0,
+          -0.008296482
+        ],
+        "held": "minecraft:air",
+        "skin": "WIDE",
+        "left_sleeve": true,
+        "right_sleeve": true
+      },
+      "44": {
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -0.30995062,
+          0.0,
+          0.080359414
+        ],
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.0042086677,
+          0.0,
+          -0.080359414
+        ],
+        "held": "firearms:service_carbine",
+        "skin": "SLIM",
+        "left_sleeve": true,
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5273193547036499,
+        104.3777458127588,
+        95.48373180627823
+      ]
+    },
+    "received_shots": 6
+  },
+  "bounded_effects": {
+    "marks": 0,
+    "casings": 96,
+    "tracers": 32,
+    "smoke": 24,
+    "pose": "FIREARMS_CARBINE_AIM",
+    "received": 208
+  },
+  "saved_state": {
+    "inventory": [
+      {
+        "item": "firearms:kar98k",
+        "count": 1,
+        "rounds": 5,
+        "wear": 0,
+        "optic": "firearms:scope_4x",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:round_792x57",
+        "count": 35,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:scope_4x",
+        "count": 1,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      }
+    ],
+    "frozen": false
+  }
+}

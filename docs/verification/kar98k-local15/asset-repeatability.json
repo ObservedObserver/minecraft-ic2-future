@@ -1,0 +1,13 @@
+{
+  "particle_assets_reproducible": true,
+  "sha256": {
+    "mods/firearms/src/main/resources/assets/firearms/particles/shot_trace.json": "7cc712a220665ff0f53c9c858e400b4b1b15a8fb5ee97db7cfecbae239749b8e",
+    "mods/firearms/src/main/resources/assets/firearms/particles/impact_mark.json": "0bb27699d3135a1866836cb16708b00761b17b2fc7cc5ccf1a65eafb30cfbaed",
+    "mods/firearms/src/main/resources/assets/firearms/particles/ejected_casing.json": "21fab4b0a5eab85c9ab2f8704ac642e7e896d4e025ae727369f59c52fcf81169",
+    "mods/firearms/src/main/resources/assets/firearms/particles/shot_smoke.json": "ccbdf18bdc76f6bd664ffdf2f8745751c374298aa0dbb4462f76518ea9444d02",
+    "mods/firearms/src/main/resources/assets/firearms/textures/particle/ejected_casing.png": "d7e13b0335bbb9b7a6ae1f249dc25e7c3968eb8b6101cc089d2e815770cf4b3a",
+    "mods/firearms/src/main/resources/assets/firearms/textures/particle/impact_mark.png": "ae8b27d35a03bb3e24a9aece7f5304103e1dd535f58f9035f07ec050729ca5f2",
+    "mods/firearms/src/main/resources/assets/firearms/textures/particle/shot_trace.png": "527e0d85b3df8a6edf625a3b41044ad98349e4f74a2c0ec611bb6e3fe7e68204",
+    "mods/firearms/src/main/resources/assets/firearms/textures/particle/shot_smoke.png": "ffced9be3ed28ccb8d8ba61898d831bdf54e0b395fae2c6ca9e8ddf1f3c6738d"
+  }
+}

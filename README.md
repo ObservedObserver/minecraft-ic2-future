@@ -1,6 +1,8 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整内测包为 **Minecraft26.3-Mods-Firearms-local14.zip**，15 个模组。98K 改为圆形瞄准视野和平滑开镜，拉栓、抛壳与四段机械声同步，继续使用 MC 原生手臂。其余十四个 JAR 与 local13 一致。[局域网下载](http://192.168.1.6:8778/) · [验证安装](docs/verification/kar98k-local14/README.md)。
+最新完整内测包为 **Minecraft26.3-Mods-Firearms-local15.zip**，15 个模组。98K 第三人称拉栓、抛壳与声音同步，原生手臂保持；越肩角色靠左下、第一人称瞄准白点、瞄准精度与淡烟轨迹已更新。其余十四个 JAR 与 local14 一致。[局域网下载](http://192.168.1.6:8778/) · [验证安装](docs/verification/kar98k-local15/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local14.zip**，15 个模组。98K 改为圆形瞄准视野和平滑开镜，拉栓、抛壳与四段机械声同步，继续使用 MC 原生手臂。其余十四个 JAR 与 local13 一致。[局域网下载](http://192.168.1.6:8778/) · [验证安装](docs/verification/kar98k-local14/README.md)。
 
 此前完整内测包为 **Minecraft26.3-Mods-Firearms-local13.zip**，15 个模组。新增 98K、7.92×57 mm 与可装卸 4 倍镜，统一三倍爆头；保留卡宾枪手感、原生手臂、旧库存和 IC2 local33 修复。其他十四个 JAR 原样。[局域网下载](http://192.168.1.6:8778/) · [玩法](docs/design/firearms-98k.md) · [验证安装](docs/verification/kar98k-local13/README.md)。
 

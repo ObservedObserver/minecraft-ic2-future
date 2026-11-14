@@ -1,0 +1,51 @@
+{
+  "shooter-right": {
+    "mechanical_ticks": {
+      "unlock": 931,
+      "extract": 937,
+      "feed": 943,
+      "lock": 945
+    },
+    "case_at_extraction": true,
+    "one_case": true,
+    "smoke": true,
+    "frames": 24
+  },
+  "observer-right": {
+    "mechanical_ticks": {
+      "unlock": 123,
+      "extract": 129,
+      "feed": 135,
+      "lock": 137
+    },
+    "case_at_extraction": true,
+    "one_case": true,
+    "smoke": true,
+    "frames": 23
+  },
+  "shooter-left": {
+    "mechanical_ticks": {
+      "unlock": 1025,
+      "extract": 1031,
+      "feed": 1037,
+      "lock": 1039
+    },
+    "case_at_extraction": true,
+    "one_case": true,
+    "smoke": true,
+    "frames": 24
+  },
+  "observer-left": {
+    "mechanical_ticks": {
+      "unlock": 217,
+      "extract": 223,
+      "feed": 229,
+      "lock": 231
+    },
+    "case_at_extraction": true,
+    "one_case": true,
+    "smoke": true,
+    "frames": 23
+  },
+  "remote_switch_cancel": true
+}

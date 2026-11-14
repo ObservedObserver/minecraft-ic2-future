@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local15 第三人称维护
+
+`RifleThirdPerson` 独立渲染同源枪模，在 RenderPlayer.Pre 清除原静态持物提交，操作手拉栓时枪身保持固定握点，渲染层退出前恢复原生手臂 pose。`RifleActions.age` 按射手共用动作／声音／抽壳相位，不另开计时器。相机偏移须同时改共享 `ShoulderAim`，维持眼睛遮挡和射程限制；`GunDefinitions.spread` 为两种服务端射击入口共用散布规则。烟雾仅作有界短期表现。见 [local15](verification/kar98k-local15/README.md)。
+
 ## 枪械 local14 动作与镜面维护
 
 `RifleCycle` 的解锁、纵向移动、手部接触与声音节点共用 tick 相位。`RifleActions` 按 ShotVisual 的动作标记和序号接通服务端确认，不能在客户端预测时直接生成弹壳。新回执迟到时从伸手阶段恢复，拒绝／切槽／界面／失焦／换世界清理，动画不能改库存。镜面用等比例正方形纹理，`ScopeOverlay` 结束自身 GUI stratum，否则现代 GUI 批次排序会让后续 Xaero HUD 被遮挡。生成源 `art/scope_assets.py` 与 `audio_assets.py`，原生手臂入口保持。见 [local14 验证](verification/kar98k-local14/README.md)。
