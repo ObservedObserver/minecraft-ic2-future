@@ -302,9 +302,6 @@ public final class EventHandlerForge {
       Identifier.fromNamespaceAndPath("ic2", "nano_saber_damage");
   private static final Identifier NANO_SABER_SPEED =
       Identifier.fromNamespaceAndPath("ic2", "nano_saber_speed");
-  private static final Identifier CHARGED_ARMOR =
-      Identifier.fromNamespaceAndPath("ic2", "charged_armor");
-
   // Dynamic per-stack attribute modifiers (1.21 replacement for the removed Forge
   // getAttributeModifiers hook).
   @SubscribeEvent
@@ -338,11 +335,14 @@ public final class EventHandlerForge {
       if (protection != null
           && ElectricItem.manager.getCharge(stack) >= electric.getEnergyPerDamage()) {
         EquipmentSlot slot = electric.getEquipmentSlot();
+        // The entity stores modifiers by ID, so each equipped piece needs its own ID.
+        Identifier modifierId =
+            Identifier.fromNamespaceAndPath("ic2", "charged_armor." + slot.getSerializedName());
         event.removeAllModifiersFor(Attributes.ARMOR);
         event.addModifier(
             Attributes.ARMOR,
             new AttributeModifier(
-                CHARGED_ARMOR, protection[slot.getIndex()], AttributeModifier.Operation.ADD_VALUE),
+                modifierId, protection[slot.getIndex()], AttributeModifier.Operation.ADD_VALUE),
             EquipmentSlotGroup.bySlot(slot));
       }
     }

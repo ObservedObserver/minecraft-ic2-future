@@ -12,8 +12,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
 
 public final class ArmorGameTests {
   private static final String EMPTY = "gametest/empty3x3x3";
@@ -65,6 +67,44 @@ public final class ArmorGameTests {
   }
 
   @GameTest(template = EMPTY)
+  public static void chargedArmorAddsProtectionFromEverySlot(GameTestHelper helper) {
+    Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+    player.setPos(Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 1, 1))));
+
+    player.setItemSlot(EquipmentSlot.HEAD, chargedArmor(Ic2Items.NANO_HELMET));
+    player.setItemSlot(EquipmentSlot.CHEST, chargedArmor(Ic2Items.NANO_CHESTPLATE));
+    player.setItemSlot(EquipmentSlot.LEGS, chargedArmor(Ic2Items.NANO_LEGGINGS));
+    player.setItemSlot(EquipmentSlot.FEET, chargedArmor(Ic2Items.NANO_BOOTS));
+    player.tick();
+    helper.assertValueEqual(player.getArmorValue(), 20, "charged nano suit armor");
+
+    player.setItemSlot(EquipmentSlot.HEAD, chargedArmor(Ic2Items.QUANTUM_HELMET));
+    player.tick();
+    helper.assertValueEqual(player.getArmorValue(), 20, "mixed nano and quantum armor");
+
+    ItemStack quantumChest = chargedArmor(Ic2Items.QUANTUM_CHESTPLATE);
+    player.setItemSlot(EquipmentSlot.CHEST, quantumChest);
+    player.setItemSlot(EquipmentSlot.LEGS, chargedArmor(Ic2Items.QUANTUM_LEGGINGS));
+    player.setItemSlot(EquipmentSlot.FEET, chargedArmor(Ic2Items.QUANTUM_BOOTS));
+    player.tick();
+    helper.assertValueEqual(player.getArmorValue(), 20, "charged quantum suit armor");
+
+    double charge = ElectricItem.manager.getCharge(quantumChest);
+    ElectricItem.manager.discharge(quantumChest, charge - 19999.0, 4, true, false, false);
+    player.tick();
+    helper.assertValueEqual(player.getArmorValue(), 12, "quantum chest below its armor threshold");
+
+    ElectricItem.manager.charge(quantumChest, 1.0, 4, true, false);
+    player.tick();
+    helper.assertValueEqual(player.getArmorValue(), 20, "quantum chest back at its armor threshold");
+
+    player.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+    player.tick();
+    helper.assertValueEqual(player.getArmorValue(), 17, "quantum boots removed");
+    helper.succeed();
+  }
+
+  @GameTest(template = EMPTY)
   public static void nightVisionGogglesRunFromEquippedHelmetSlot(GameTestHelper helper) {
     Player player = helper.makeMockPlayer(GameType.SURVIVAL);
     ItemStack goggles =
@@ -90,6 +130,10 @@ public final class ArmorGameTests {
   private static void assertMaxDamage(
       GameTestHelper helper, ItemStack stack, int expected, String piece) {
     helper.assertValueEqual(stack.getMaxDamage(), expected, piece + " max durability");
+  }
+
+  private static ItemStack chargedArmor(Item item) {
+    return ElectricItemManager.getCharged(item, Double.POSITIVE_INFINITY);
   }
 
   private static void assertArmorProtection(
