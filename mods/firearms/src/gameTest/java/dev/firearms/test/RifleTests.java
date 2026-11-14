@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import static dev.firearms.test.CarbineTests.*;
 public final class RifleTests {
  static void install(Map<String,Consumer<GameTestHelper>> tests){
+  RifleRangeTests.install(tests);
   tests.put("aim_accuracy_actual_server_hits",h->{
    var p=player(h);p.setPos(p.getX(),290,p.getZ());p.setNoGravity(true);p.setOnGround(true);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
    for(int z=0;z<=48;z+=8)h.getLevel().getChunk(BlockPos.containing(p.position().add(0,0,z)));

@@ -1,0 +1,9 @@
+{
+  "baseline_package": "Minecraft26.3-Mods-Firearms-local23.zip",
+  "baseline_jar_sha256": "e9f48b5c6c90fb1e08eab07a84d12be0088c499f234dc217ad459e1effddf45c",
+  "changed_entries": [
+    "META-INF/neoforge.mods.toml",
+    "dev/firearms/GunDefinitions.class"
+  ],
+  "all_assets_and_other_classes_identical": true
+}

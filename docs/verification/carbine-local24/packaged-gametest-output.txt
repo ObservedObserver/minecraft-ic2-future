@@ -1,0 +1,286 @@
+2026-11-14T08:54:33.059229Z main WARN Advanced terminal features are not available in this environment
+[00:54:33] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 79ms
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 12.0.12 (DEDICATED_SERVER in DEV)
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/carbine-local24/packaged-tests
+[00:54:33] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 113) in 8ms
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/12.0.12/f097a25d6289aa0b289e7cdb6de83a5c8c72f77e/loader-12.0.12.jar
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/12.0.12/8437387fd35033b1ea0d3fac7cc28ced4efdc6b/earlydisplay-12.0.12.jar
+[00:54:33] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[00:54:33] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[00:54:33] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[00:54:33] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Carbine integration tests 1 (firearms_tests)
+		Minecraft 26.3 (minecraft)
+		NeoForge 26.3.0.83 (neoforge)
+		Service Carbine 26.3.0-local.24 (firearms)
+[00:54:33] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=SERVER
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/2328cb825050917085401a7160df511fea8e66c1/neoforge-26.3.0.83-universal.jar > net.neoforged.neoforge-coremods-26.3.0.83.jar
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - firearms (jar(mods/firearms-neoforge-26.3.0-local.24.jar))
+ - firearms_tests (jar(mods/firearms-neoforge-26.3.0-local.24-gametest.jar))
+ - minecraft (composite(filtered(jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/moddev/artifacts/minecraft-patched-26.3.0.83.jar)), filtered(jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/mods/firearms/build/moddev/artifacts/minecraft-patched-26.3.0.83.jar))))
+ - mixinextras.neoforge (jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/2328cb825050917085401a7160df511fea8e66c1/neoforge-26.3.0.83-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.cache/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.83/2328cb825050917085401a7160df511fea8e66c1/neoforge-26.3.0.83-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+[00:54:33] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 10ms
+[00:54:33] [main/INFO] [minecraft/GameTestMainUtil]: Running GameTestMain with cwd '/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/carbine-local24/packaged-tests', universe path 'gametestserver'
+[00:54:33] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[00:54:35] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.83, for MC 26.3
+[00:54:35] [modloading-worker-0/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[00:54:36] [Worker-Main-2/INFO] [minecraft/AdvancementTree]: Loaded 1887 advancements
+[00:54:36] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[00:54:36] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[00:54:36] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[00:54:36] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[00:54:36] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 181 ms
+[00:54:36] [Server thread/INFO] [minecraft/GameTestServer]: Each test that matches firearms:* will be run 1 times (total: 108)
+[00:54:36] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[00:54:36] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[00:54:36] [Server thread/INFO] [minecraft/GameTestServer]: 108 tests are now running at position 11459177, 4, 7123196!
+[00:54:36] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'firearms:tests' batch 0 (50 tests)...
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 1 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 3 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 4 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 8 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 9 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 10 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 11 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 12 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 16 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 18 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 19 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 21 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 22 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 23 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 24 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 25 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 26 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 27 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++_++++++++++++++++++++++++++                                                          ]
+[00:54:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++_++++++++++++++++++++++++++                                                          ]
+[00:54:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++_++++++++++++++++++++++++++                                                          ]
+[00:54:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'firearms:tests' batch 1 (50 tests)...
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 28 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 29 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 30 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 36 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 38 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 39 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 41 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 42 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 43 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 48 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 53 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 59 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 65 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 66 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 67 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 68 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 69 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 75 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 95 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 96 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 97 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 99 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 100 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 101 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Diamonds!]
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 102 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 103 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 104 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 105 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 106 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 107 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 108 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 109 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 110 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 112 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 113 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 114 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 115 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 116 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 117 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 118 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 119 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 120 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 121 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 122 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 123 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 124 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 125 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 126 at (0.0, 0.0, 0.0)
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'firearms:tests' batch 2 (8 tests)...
+[00:54:37] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++        ]
+[00:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Diamonds!]
+[00:54:38] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 127 at (0.0, 0.0, 0.0)
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:38] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 128 at (0.0, 0.0, 0.0)
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:38] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 129 at (0.0, 0.0, 0.0)
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:38] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 131 at (0.0, 0.0, 0.0)
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:38] [Server thread/INFO] [minecraft/PlayerList]: test-mock-player[embedded] logged in with entity id 135 at (0.0, 0.0, 0.0)
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player joined the game
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player has made the advancement [Monster Hunter]
+[00:54:38] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[00:54:38] [Server thread/INFO] [minecraft/GameTestServer]: ========= 108 GAME TESTS COMPLETE IN 1.529 s ======================
+[00:54:38] [Server thread/INFO] [minecraft/GameTestServer]: All 108 required tests passed :)
+[00:54:38] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: test-mock-player lost connection: Server closed
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: test-mock-player left the game
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[00:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[00:54:38] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
