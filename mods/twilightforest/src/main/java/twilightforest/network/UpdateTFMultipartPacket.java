@@ -1,5 +1,7 @@
 package twilightforest.network;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -60,8 +62,14 @@ public record UpdateTFMultipartPacket(int entityId, @Nullable Entity entity, @Nu
 
 	public static void handle(UpdateTFMultipartPacket message, IPayloadContext ctx) {
 		ctx.enqueueWork(() -> {
+			Minecraft client = Minecraft.getInstance();
+			ClientLevel level = client.level;
+			if (level == null || client.getConnection() != ctx.listener()) {
+				return;
+			}
+
 			int eId = message.entity != null && message.entityId <= 0 ? message.entity.getId() : message.entityId; // Account for Singleplayer
-			Entity ent = ctx.player().level().getEntity(eId);
+			Entity ent = level.getEntity(eId);
 			if (ent != null && message.data != null) {
 				TFPart.forEachPart(ent, (part, index) -> {
 					PartDataHolder data = message.data.get(index);
