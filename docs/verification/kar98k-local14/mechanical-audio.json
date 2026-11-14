@@ -1,0 +1,30 @@
+[
+  {
+    "codec_name": "vorbis",
+    "channels": 1,
+    "sample_rate": "44100",
+    "duration": "0.120000",
+    "file": "rifle_unlock.ogg"
+  },
+  {
+    "codec_name": "vorbis",
+    "channels": 1,
+    "sample_rate": "44100",
+    "duration": "0.160000",
+    "file": "rifle_extract.ogg"
+  },
+  {
+    "codec_name": "vorbis",
+    "channels": 1,
+    "sample_rate": "44100",
+    "duration": "0.120000",
+    "file": "rifle_feed.ogg"
+  },
+  {
+    "codec_name": "vorbis",
+    "channels": 1,
+    "sample_rate": "44100",
+    "duration": "0.130000",
+    "file": "rifle_lock.ogg"
+  }
+]

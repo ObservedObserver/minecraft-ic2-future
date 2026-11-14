@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local14 动作与镜面维护
+
+`RifleCycle` 的解锁、纵向移动、手部接触与声音节点共用 tick 相位。`RifleActions` 按 ShotVisual 的动作标记和序号接通服务端确认，不能在客户端预测时直接生成弹壳。新回执迟到时从伸手阶段恢复，拒绝／切槽／界面／失焦／换世界清理，动画不能改库存。镜面用等比例正方形纹理，`ScopeOverlay` 结束自身 GUI stratum，否则现代 GUI 批次排序会让后续 Xaero HUD 被遮挡。生成源 `art/scope_assets.py` 与 `audio_assets.py`，原生手臂入口保持。见 [local14 验证](verification/kar98k-local14/README.md)。
+
 ## 枪械 local13 多枪与 optic
 
 `GunDefinitions.Profile` 共用容量、射速、伤害、射程和栓动标记；`Attachments.Optic` 共用配件 ID 与倍率，`firearms:optic` 保存装镜类型，无镜旧物品没有新增默认组件。98K 在服务器每 18 tick 校验原枪与供弹槽快照后扣一颗、写一颗，随后重新建立下一颗快照；取消不回滚已完成颗。不得把卡宾枪原子换匣误改为此逻辑。`kar98k_assets.py` 与 `kar98k_model.py` 接入总生成器，声音源取仓库内备份选样，构建不访问 LAN。见 [设计](design/firearms-98k.md)及[验证](verification/kar98k-local13/README.md)。

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "firearms:rifle_shot",
+    "tick": 137
+  },
+  {
+    "id": "firearms:rifle_unlock",
+    "tick": 143
+  },
+  {
+    "id": "firearms:rifle_extract",
+    "tick": 149
+  },
+  {
+    "id": "firearms:rifle_feed",
+    "tick": 155
+  },
+  {
+    "id": "firearms:rifle_lock",
+    "tick": 157
+  }
+]

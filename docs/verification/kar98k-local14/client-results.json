@@ -1,0 +1,922 @@
+{
+  "upgraded_inventory": {
+    "inventory": [
+      {
+        "item": "firearms:kar98k",
+        "count": 1,
+        "rounds": 5,
+        "wear": 0,
+        "optic": "firearms:scope_4x",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:round_792x57",
+        "count": 35,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:scope_4x",
+        "count": 1,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      }
+    ],
+    "frozen": false
+  },
+  "cycle60-final": {
+    "sound_offsets": {
+      "firearms:rifle_shot": 0,
+      "firearms:rifle_unlock": 6,
+      "firearms:rifle_extract": 12,
+      "firearms:rifle_feed": 18,
+      "firearms:rifle_lock": 20
+    },
+    "single_delayed_case": true,
+    "automatic_return_to_scope": true,
+    "frames": 196
+  },
+  "cycle30-final": {
+    "sound_offsets": {
+      "firearms:rifle_shot": 0,
+      "firearms:rifle_unlock": 6,
+      "firearms:rifle_extract": 12,
+      "firearms:rifle_feed": 18,
+      "firearms:rifle_lock": 20
+    },
+    "single_delayed_case": true,
+    "automatic_return_to_scope": true,
+    "frames": 100
+  },
+  "late_confirmation": {
+    "single_case": true,
+    "sounds": {
+      "firearms:rifle_shot": 436,
+      "firearms:rifle_unlock": 450,
+      "firearms:rifle_extract": 456,
+      "firearms:rifle_feed": 462,
+      "firearms:rifle_lock": 464
+    }
+  },
+  "switch_cancel": true,
+  "left_native_arms": {
+    "LEFT": {
+      "model": "SLIM",
+      "sleeve": true,
+      "skin": "carbine_probe:textures/test_skin.png",
+      "canceled": false,
+      "width": 3.0
+    },
+    "RIGHT": {
+      "model": "SLIM",
+      "sleeve": false,
+      "skin": "carbine_probe:textures/test_skin.png",
+      "canceled": false,
+      "width": 3.0
+    }
+  },
+  "right_native_arms": {
+    "RIGHT": {
+      "model": "WIDE",
+      "sleeve": false,
+      "skin": "carbine_probe:textures/test_skin.png",
+      "canceled": false,
+      "width": 4.0
+    },
+    "LEFT": {
+      "model": "WIDE",
+      "sleeve": true,
+      "skin": "carbine_probe:textures/test_skin.png",
+      "canceled": false,
+      "width": 4.0
+    }
+  },
+  "carbine_immediate_casing": true,
+  "saved_state": {
+    "inventory": [
+      {
+        "item": "firearms:kar98k",
+        "count": 1,
+        "rounds": 5,
+        "wear": 0,
+        "optic": "firearms:scope_4x",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:round_792x57",
+        "count": 35,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:scope_4x",
+        "count": 1,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      }
+    ],
+    "frozen": false
+  },
+  "played_sounds": [
+    {
+      "pitch": 0.99986386,
+      "file": "firearms:sounds/rifle_shot.ogg",
+      "id": "firearms:rifle_shot",
+      "volume": 0.85,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_unlock.ogg",
+      "id": "firearms:rifle_unlock",
+      "volume": 0.5,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_extract.ogg",
+      "id": "firearms:rifle_extract",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_feed.ogg",
+      "id": "firearms:rifle_feed",
+      "volume": 0.48,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_lock.ogg",
+      "id": "firearms:rifle_lock",
+      "volume": 0.6,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 0.99778426,
+      "file": "firearms:sounds/rifle_shot.ogg",
+      "id": "firearms:rifle_shot",
+      "volume": 0.85,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_unlock.ogg",
+      "id": "firearms:rifle_unlock",
+      "volume": 0.5,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_extract.ogg",
+      "id": "firearms:rifle_extract",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_feed.ogg",
+      "id": "firearms:rifle_feed",
+      "volume": 0.48,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_lock.ogg",
+      "id": "firearms:rifle_lock",
+      "volume": 0.6,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 0.9854338,
+      "file": "firearms:sounds/rifle_shot.ogg",
+      "id": "firearms:rifle_shot",
+      "volume": 0.85,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_unlock.ogg",
+      "id": "firearms:rifle_unlock",
+      "volume": 0.5,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_extract.ogg",
+      "id": "firearms:rifle_extract",
+      "volume": 0.65,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_feed.ogg",
+      "id": "firearms:rifle_feed",
+      "volume": 0.48,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_lock.ogg",
+      "id": "firearms:rifle_lock",
+      "volume": 0.6,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0075682,
+      "file": "firearms:sounds/rifle_shot.ogg",
+      "id": "firearms:rifle_shot",
+      "volume": 0.85,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/rifle_unlock.ogg",
+      "id": "firearms:rifle_unlock",
+      "volume": 0.5,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0091671,
+      "file": "firearms:sounds/carbine_shot_1.ogg",
+      "id": "firearms:carbine_shot",
+      "volume": 0.85,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0112106,
+      "file": "firearms:sounds/carbine_shot_2.ogg",
+      "id": "firearms:carbine_shot",
+      "volume": 0.85,
+      "looping": false,
+      "relative": true
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/magazine_load.ogg",
+      "id": "firearms:magazine_load",
+      "volume": 0.6,
+      "looping": false,
+      "relative": false
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/magazine_load.ogg",
+      "id": "firearms:magazine_load",
+      "volume": 0.6,
+      "looping": false,
+      "relative": false
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/magazine_load.ogg",
+      "id": "firearms:magazine_load",
+      "volume": 0.6,
+      "looping": false,
+      "relative": false
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/magazine_load.ogg",
+      "id": "firearms:magazine_load",
+      "volume": 0.6,
+      "looping": false,
+      "relative": false
+    },
+    {
+      "pitch": 1.0,
+      "file": "firearms:sounds/magazine_load.ogg",
+      "id": "firearms:magazine_load",
+      "volume": 0.6,
+      "looping": false,
+      "relative": false
+    }
+  ]
+}

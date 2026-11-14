@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：枪械 local13 完整内测包
+## 2026-11-13 最新：枪械 local14 完整内测包
+
+`Minecraft26.3-Mods-Firearms-local14.zip` 为 15 个生产 JAR，98K 圆形镜面、平滑开镜、拉栓与抛壳／机械声同步。只有 firearms 更新，其余十四个与 Firearms-local13 一致，旧锁 `pack/history/mods-firearms-local13.lock.json`。协议 9，联机两端同时更新，退出后移出旧版并直接复制全部 JAR。验证与下载见 [local14](verification/kar98k-local14/README.md)和 [LAN 首页](http://192.168.1.6:8778/)。
+
+## 2026-11-13 此前：枪械 local13 完整内测包
 
 枪械 local13 新增 98K、7.92×57 mm 分件弹药和可装卸 4 倍镜。5 发内置弹仓，R 每 18 tick 补一发，单击射击、24 tick 拉栓间隔；已完成颗保留，未完成颗可取消。卡宾枪基础身体伤害 7，98K 24，爆头统一三倍，继续原版护甲和类人生物标签判定。原生手臂与旧 5.56 库存保留，协议 8，两端同更。85 项最终 JAR、十五模组实际按键／合成／工作台与正常保存重进对照通过。`Minecraft26.3-Mods-Firearms-local13.zip`，15 个生产 JAR，只更新 firearms，其余十四个与 FluidCells-local33 一致。中文路径解压复制及新旧完整 HTTP 下载通过，旧锁 `pack/history/mods-fluidcells-local33.lock.json`。[LAN](http://192.168.1.6:8778/) · [验证安装](verification/kar98k-local13/README.md)。
 

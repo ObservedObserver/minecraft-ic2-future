@@ -1,0 +1,13 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.14.jar",
+  "sha256": "5c99fb6d4abb5f0ce38cad480f82efbcfa1d7720184f6abbd135aa279d897286",
+  "bytes": 574949,
+  "protocol": 9,
+  "tested_client_sha256": "5c99fb6d4abb5f0ce38cad480f82efbcfa1d7720184f6abbd135aa279d897286",
+  "all_runtime_entries_match_client": true,
+  "exact_client_JAR_match": true,
+  "other_fourteen_JARs_identical_to_base": true,
+  "old_assets_and_data_except_sound_event_list_unchanged": 153,
+  "damage_profiles_identical": true,
+  "production_tests_excluded": true
+}
