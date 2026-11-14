@@ -92,6 +92,8 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS).add(TFBlocks.ARCTIC_FUR_BLOCK.get());
 		this.toolTierTags();
 		this.tag(BlockTags.FEATURES_CANNOT_REPLACE).addTag(TFBlockTags.COMMON_PROTECTIONS).add(TFBlocks.LIVEROOT_BLOCK.get(), TFBlocks.MANGROVE_ROOT.get(), TFBlocks.SINISTER_SPAWNER.get());
+		// The suspended canopy must count for OCEAN_FLOOR, or dry columns fail the tree water-depth filter.
+		this.tag(BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP).add(TFBlocks.HARDENED_DARK_LEAVES.get());
 		this.tag(BlockTags.FROG_PREFER_JUMP_TO).add(TFBlocks.HUGE_LILY_PAD.get());
 		this.tag(BlockTags.SCULK_REPLACEABLE).add(TFBlocks.TROLLSTEINN.get());
 		this.tag(BlockTags.REPLACEABLE_BY_TREES).add(
