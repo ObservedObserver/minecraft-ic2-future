@@ -16,3 +16,7 @@
 壳片初稿与 7.92 弹头使用相同无序原料，旧配方测试发现冲突，已改为 6 铁 3 铜 → 3 壳片，最终原生配方测试通过。首轮客户端脚本误用 hold attack，实际只按了瞄准，已修正为 hold fire 后重验。重进脚本一次命令拼写错误已修正，错误记录保留。
 
 首个新世界启动停留在创建流程，正式检查使用独立复制的 local20 靶场，未修改用户世界。第三人称检查仅本机；未新增 Windows、真实远程多人、光影、多画幅和左右手专项验收。弹鼓手装沿用原生双臂与原接触点，较大的鼓体下缘在近景可能出屏。完整第三人称卡宾枪换弹动作仍未加入。
+
+## 交付
+
+完整包 `Minecraft26.3-Mods-Firearms-local21.zip` 已通过中文路径解压复制和完整 HTTP 下载 SHA-256 校验，旧 local20 下载保持。见 release.json / download.json；旧锁归档于 pack/history/mods-firearms-local20.lock.json。下载：http://192.168.1.6:8778/Minecraft26.3-Mods-Firearms-local21.zip 。
