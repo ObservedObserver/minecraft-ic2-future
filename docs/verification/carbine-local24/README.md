@@ -26,3 +26,7 @@
 射程仍受服务器已加载区块和墙体限制，瞄准镜倍率只改变视野。保留原版护甲、三倍爆头标签及散布，移动或离地仍可能偏离目标。不新增弹道下坠或穿透。协议仍为 12，联机双方一起更新以保持共享射程一致。未新增 Windows、光影或真实远程多人验收。
 
 安装方法见 [installation.md](installation.md)。其他十四个模组保持 local23 的已锁定 JAR。
+
+## 交付
+
+完整包 `Minecraft26.3-Mods-Firearms-local24.zip` 含 15 个生产 JAR，仅替换 firearms。中文路径解压复制与完整 HTTP 下载哈希通过，旧 local23 包仍可下载。清单见 release.json / download.json，旧锁归档为 pack/history/mods-firearms-local23.lock.json。
