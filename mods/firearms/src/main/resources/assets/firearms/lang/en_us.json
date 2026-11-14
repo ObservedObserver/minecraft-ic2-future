@@ -14,7 +14,7 @@
   "firearms.slot.magazine": "Magazine",
   "firearms.slot.output": "Output",
   "firearms.slot.body_gun": "Body/Gun",
-  "firearms.slot.barrel_kit": "Tube/Kit",
+  "firearms.slot.barrel_kit": "Barrel/part",
   "firearms.slot.furniture": "Grip",
   "firearms.slot.flint": "Flint",
   "item.firearms.receiver": "Receiver assembly",
@@ -36,5 +36,8 @@
   "item.firearms.bolt_receiver": "Bolt-action Receiver",
   "item.firearms.wood_stock": "Rifle Wood Stock",
   "item.firearms.scope_4x": "4× Scope",
-  "caliber.firearms.792x57": "7.92×57 mm"
+  "caliber.firearms.792x57": "7.92×57 mm",
+  "item.firearms.red_dot_sight": "Red Dot Sight",
+  "tooltip.firearms.optic_installed": "Installed: %s · hold use to aim in first person",
+  "tooltip.firearms.red_dot": "Service carbine optic · 1× reflex sight · fit/remove at gunsmith bench"
 }

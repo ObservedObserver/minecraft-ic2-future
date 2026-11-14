@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:glass_pane",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "firearms:red_dot_sight",
+    "count": 1
+  }
+}

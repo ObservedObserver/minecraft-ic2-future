@@ -29,6 +29,7 @@ public final class CarbineClient {
     private static final LinkedHashMap<Integer,Integer> pending=new LinkedHashMap<>();
     private static CarbineModel model;
     private static RifleModel rifleModel;
+    private static RedDotModel redDotModel;
     private static net.minecraft.world.item.Item heldType;
     private static MagazineLoadingModel loadingModel;
     private static final CarbineMotion motion=new CarbineMotion();
@@ -43,7 +44,7 @@ public final class CarbineClient {
         bus.addListener((RegisterGuiLayersEvent e)->e.registerBelowAll(Firearms.id("scope_view"),(g,dt)->{
             var mc=Minecraft.getInstance();
             if(mc.player!=null&&mc.gui.screen()==null&&mc.options.getCameraType().isFirstPerson()
-                    &&Attachments.optic(mc.player.getMainHandItem())!=null)ScopeOverlay.render(g,aim);
+                    &&Attachments.magnified(mc.player.getMainHandItem()))ScopeOverlay.render(g,aim);
         }));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
             var mc=Minecraft.getInstance();if(mc.player==null||mc.gui.screen()!=null||mc.gui.hud.isHidden())return;
@@ -52,7 +53,8 @@ public final class CarbineClient {
             int x=g.guiWidth()/2,y=g.guiHeight()/2;
             if(gun&&reloadStart<0) {
                 boolean blocked=ShoulderCamera.blocked();
-                g.fill(x-2,y-2,x+2,y+2,blocked?0xffed8d72:0x88303030);g.fill(x-1,y-1,x+1,y+1,0xffeeeeee);
+                if(Attachments.redDot(stack)&&mc.options.getCameraType().isFirstPerson())ReflexSight.reticle(g,aim,blocked);
+                else {g.fill(x-2,y-2,x+2,y+2,blocked?0xffed8d72:0x88303030);g.fill(x-1,y-1,x+1,y+1,0xffeeeeee);}
                 if(blocked)g.text(mc.font,"射线受阻",x-mc.font.width("射线受阻")/2,y+13,0xffed8d72);
             }
             int count=gun&&localRounds>=0?localRounds:Firearms.rounds(stack);
@@ -77,7 +79,9 @@ public final class CarbineClient {
             if(stack.is(Firearms.POWDER.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.powder_portion"));
             if(GunDefinitions.isGun(stack))e.getToolTip().add(net.minecraft.network.chat.Component.literal("耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE+(CarbineItem.worn(stack)?" · 需要维修":"")));
             if(GunDefinitions.isRifle(stack))e.getToolTip().add(net.minecraft.network.chat.Component.literal("5 发内置弹仓 · R 逐发补弹 · 单击开火"));
-            if(Attachments.optic(stack)!=null)e.getToolTip().add(net.minecraft.network.chat.Component.literal("已安装 4 倍瞄准镜 · 第一人称右键开镜"));
+            var optic=Attachments.optic(stack);
+            if(optic!=null)e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.optic_installed",new net.minecraft.world.item.ItemStack(Attachments.item(optic)).getHoverName()));
+            if(stack.is(Firearms.RED_DOT.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.red_dot"));
             if(stack.is(Firearms.MAGAZINE.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("预装弹药 "+Firearms.rounds(stack)+" / 30 · 主手按住右键逐发补弹"));
             if(stack.is(Firearms.REPAIR_KIT.get()))e.getToolTip().add(net.minecraft.network.chat.Component.literal("在枪械工作台恢复 500 耐久，保留枪内弹药"));
         });
@@ -89,7 +93,7 @@ public final class CarbineClient {
             var p=Minecraft.getInstance().player;
             if(p!=null&&GunDefinitions.isGun(p.getMainHandItem())&&e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR))e.setCanceled(true);
         });
-        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-(Attachments.optic(e.getPlayer().getMainHandItem())!=null&&Minecraft.getInstance().options.getCameraType().isFirstPerson()?1-1/Attachments.optic(e.getPlayer().getMainHandItem()).magnification():.20f)*aim));});
+        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-(Attachments.magnified(e.getPlayer().getMainHandItem())&&Minecraft.getInstance().options.getCameraType().isFirstPerson()?1-1/Attachments.optic(e.getPlayer().getMainHandItem()).magnification():.20f)*aim));});
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles e)-> {
             if(!equipped)return;animate();
             float pitch=e.getPitch()-camera;
@@ -139,8 +143,9 @@ public final class CarbineClient {
         float breath=(float)Math.sin(time*.075)*.0012f*(1-.8f*aim);
         float walk=(float)Math.sin(walkPhase)*movement*.007f*(1-.85f*aim);
         float swayScale=1-.88f*aim;
+        boolean redDot=Attachments.redDot(p.getMainHandItem());
         var pose=e.getPoseStack();pose.pushPose();
-        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+.1625f*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,-.77f-.05f*aim+.046f*motion.back.value+.025f*raise);
+        pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+(.1625f-(redDot?ReflexSight.AIM_DROP:0))*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,-.77f-.05f*aim+.046f*motion.back.value+.025f*raise);
         pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*25+motion.lateral.value*.65f)*side);
         pose.rotateDegrees(Axis.XP,2.1f*recoil-5*raise-.65f*seat);
         pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
@@ -148,6 +153,10 @@ public final class CarbineClient {
         pose.scale(.85f*side,.85f,.85f);
         var frame=new CarbineModel.Frame(r,reloadLength,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false);
         e.getSubmitNodeCollector().submitModel(model,frame,pose,Firearms.id("textures/item/carbine.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
+        if(redDot){
+            if(redDotModel==null)redDotModel=new RedDotModel();
+            e.getSubmitNodeCollector().submitModel(redDotModel,Boolean.TRUE,pose,Firearms.id("textures/item/red_dot_sight.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
+        }
         if(System.nanoTime()-shotTime<42_000_000L&&reloadStart<0) {
             e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(r,reloadLength,recoil,true,true),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
         }

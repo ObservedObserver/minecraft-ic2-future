@@ -14,7 +14,7 @@
   "firearms.slot.magazine": "弹匣",
   "firearms.slot.output": "成品",
   "firearms.slot.body_gun": "机匣/枪",
-  "firearms.slot.barrel_kit": "管/修包",
+  "firearms.slot.barrel_kit": "枪管/配件",
   "firearms.slot.furniture": "握持件",
   "firearms.slot.flint": "燧石",
   "item.firearms.receiver": "机匣组件",
@@ -36,5 +36,8 @@
   "item.firearms.bolt_receiver": "栓动机匣",
   "item.firearms.wood_stock": "步枪木托",
   "item.firearms.scope_4x": "4 倍瞄准镜",
-  "caliber.firearms.792x57": "7.92×57 mm"
+  "caliber.firearms.792x57": "7.92×57 mm",
+  "item.firearms.red_dot_sight": "红点瞄准镜",
+  "tooltip.firearms.optic_installed": "已安装 %s · 第一人称右键瞄准",
+  "tooltip.firearms.red_dot": "制式卡宾枪配件 · 1 倍开放式红点 · 枪械工作台装卸"
 }

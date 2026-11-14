@@ -47,3 +47,5 @@ generate_shot_effects()
 print('Generated carbine assets')
 from kar98k_assets import generate as generate_kar98k
 generate_kar98k(ROOT,save)
+from red_dot_assets import generate as generate_red_dot
+generate_red_dot(ROOT,save)
