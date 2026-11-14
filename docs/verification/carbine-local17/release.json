@@ -1,0 +1,11 @@
+{
+  "package": ".local/releases/Minecraft26.3-Mods-Firearms-local17.zip",
+  "bytes": 80577322,
+  "sha256": "b64a05a889e008ce08c8928252845ccd185c39d1f6e272215071d176d3aea58f",
+  "mod_count": 15,
+  "unchanged_previous_jars": 14,
+  "source_commit": "a5791b2edcb6249be711fbdbf897bab16471b300",
+  "zip_integrity": true,
+  "chinese_path_extract_and_copy": true,
+  "production_runtime_matches_client_test": true
+}

@@ -1,0 +1,31 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.17.jar",
+  "sha256": "d6115e1c5767f9d8ce7c2a0a8dda2229412d628d0c95206e1b811499513db263",
+  "bytes": 619833,
+  "protocol": 11,
+  "both_clients_used_final_JAR": true,
+  "other_fourteen_JARs_identical_to_local16": true,
+  "previous_assets_data_unchanged": 166,
+  "intentionally_updated_resources": [
+    "assets/firearms/models/item/red_dot_sight.json",
+    "assets/firearms/models/item/service_carbine_red_dot.json"
+  ],
+  "unchanged_classes": [
+    "client/CarbineArms",
+    "client/CarbineMotion",
+    "client/ScopeMotion",
+    "client/ScopeOverlay",
+    "RifleCycle",
+    "Ammunition",
+    "GunDefinitions",
+    "GunService",
+    "ShoulderAim",
+    "client/RifleActions",
+    "MagazineItem",
+    "Attachments",
+    "WorkshopEntity",
+    "Firearms",
+    "client/CarbineReloadPose"
+  ],
+  "production_tests_excluded": true
+}

@@ -1,0 +1,18 @@
+{
+  "repeatable_geometry": true,
+  "bare_carbine_model_unchanged": true,
+  "rearward_offset": 2.05,
+  "scale": 0.55,
+  "aperture_y": 2.5765000000000002,
+  "rear_receiver_mount_z": [
+    1.6334999999999997,
+    3.2021
+  ],
+  "receiver_z": [
+    -3.5,
+    3.7
+  ],
+  "sight_parts": 75,
+  "covered_rear_sight_parts": 3,
+  "same_geometry_first_and_third_person": true
+}

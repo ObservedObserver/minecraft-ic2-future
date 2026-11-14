@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：枪械 local16 卡宾枪红点镜
+## 2026-11-13 当前交付：枪械 local17 红点镜后置安装
+
+枪械 local17 将红点镜移到机匣后段、握把上方，镜体按新安装距离缩小，开镜高度同步计算。第一人称与物品模型共用 MOUNT_Z，独立配件图标抵消安装位移；原后照门拆成独立组，装镜时隐藏、裸枪恢复。原生手臂、声音、后坐和全部玩法类保持，协议仍为 11。最终 91 项、十五模组双 JVM、原生合成／装拆／维修／射击／换弹及保存重进通过；首次旧越肩 48 格用例偶发失败留档，补诊断后同生产 JAR 全量通过，原因未定位。完整包 Minecraft26.3-Mods-Firearms-local17.zip 仅替换 firearms，其余十四个与 local16 字节一致，旧锁 pack/history/mods-firearms-local16.lock.json；LAN 仍 http://192.168.1.6:8778/。Windows、高延迟与完整光影未全验，暮色退出配置异常仍保留。见 [验证交付](docs/verification/carbine-local17/README.md)。
+
+## 2026-11-13 历史交付：枪械 local16 卡宾枪红点镜
 
 枪械 local16 为卡宾枪新增可装卸 1 倍红点镜，两铁锭＋玻璃板＋红石粉合成，枪械工作台装拆。按参考图细化薄镜框、倒角与夹座，并依反馈将配件缩小到初次精修版的 68%；同源开镜中心高度同步调整，枪身不缩放。白点渐变为红点，通透视野，保留原生手臂、射击规则和旧库存。4 倍镜仍只用于 98K，未知 optic ID 不覆盖，物品模型按组件精确值选择。协议 11，两端同更。91 项最终 JAR、十五模组双 JVM 回环联机、真实合成／装拆／维修／换弹和保存重进通过。完整包 Minecraft26.3-Mods-Firearms-local16.zip 只替换 firearms，其他十四个 JAR 与 local15 一致，旧锁 pack/history/mods-firearms-local15.lock.json；LAN 仍 http://192.168.1.6:8778/。Windows、远程高延迟与完整光影未全验，既有暮色退出配置异常仍保留。见 [验证交付](docs/verification/carbine-local16/README.md)与[设计](docs/design/firearms-red-dot.md)。
 

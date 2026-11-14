@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local17 红点镜安装坐标
+
+`red_dot_assets.MOUNT_Z` 统一第一人称与物品模型的纵向安装位置；独立配件模型居中时要减去安装偏移。镜框中心高度仍由生成器统一提供。`model_assets.rear_sight_cubes()` 供两种表示识别原照门，第一人称拆成独立 `rear_sight` 组，装镜时不绘制；裸枪 JSON 几何逐字节保持。不能仅移动第一人称镜体，造成远端安装位置不同。见 [local17](verification/carbine-local17/README.md)。
+
 ## 枪械 local16 红点镜维护
 
 `Attachments` 区分光学配件类型与倍率，卡宾枪只装红点、98K 只装 4 倍镜。装拆保留物品组件，未知 optic ID 不覆盖。原版组件选择器精确匹配 ID，避免任意组件触发镜体模型。`art/red_dot_assets.py` 同源生成第一人称和物品几何，镜框采用原版允许的旋转盒体。`RedDotGeometry.APERTURE_Y` 与配件缩放一起生成，`ReflexSight` 用它对齐中心；不能只缩小模型而遗漏开镜高度。独立图集不改枪身与原生手臂。见 [设计](design/firearms-red-dot.md)及[验收](verification/carbine-local16/README.md)。
