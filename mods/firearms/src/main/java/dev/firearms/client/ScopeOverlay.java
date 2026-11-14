@@ -19,5 +19,12 @@ final class ScopeOverlay {
         g.blit(RenderPipelines.GUI_TEXTURED,Firearms.id("textures/gui/scope_4x.png"),x,y,0,0,size,size,1024,1024,1024,1024,(alpha<<24)|0xffffff);
         // Keep subsequent HUD renderables above the translucent full-screen mask.
         g.nextStratum();
+        if(aim>.9f){
+            String label=String.format(java.util.Locale.ROOT,"%.1f×  ·  滚轮调焦",ScopeZoom.target());
+            var font=net.minecraft.client.Minecraft.getInstance().font;
+            int left=(w-font.width(label))/2;
+            g.fill(left-4,h-75,left+font.width(label)+4,h-60,0xa0000000);
+            g.text(font,label,left,h-72,0xffd7ded5,false);
+        }
     }
 }

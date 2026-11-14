@@ -1,0 +1,9 @@
+{
+  "changed": [
+    "META-INF/neoforge.mods.toml",
+    "dev/firearms/client/CarbineClient.class",
+    "dev/firearms/client/ScopeOverlay.class",
+    "dev/firearms/client/ScopeZoom.class"
+  ],
+  "all_gameplay_and_assets_unchanged": true
+}

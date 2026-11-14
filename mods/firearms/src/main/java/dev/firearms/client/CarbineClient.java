@@ -98,13 +98,14 @@ public final class CarbineClient {
             var p=Minecraft.getInstance().player;
             if(p!=null&&GunDefinitions.isGun(p.getMainHandItem())&&e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR))e.setCanceled(true);
         });
-        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-(Attachments.magnified(e.getPlayer().getMainHandItem())&&Minecraft.getInstance().options.getCameraType().isFirstPerson()?1-1/Attachments.optic(e.getPlayer().getMainHandItem()).magnification():.20f)*aim));});
+        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-(Attachments.magnified(e.getPlayer().getMainHandItem())&&Minecraft.getInstance().options.getCameraType().isFirstPerson()?1-1/ScopeZoom.magnification():.20f)*aim));});
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles e)-> {
             if(!equipped||Minecraft.getInstance().options.getCameraType().isFirstPerson())return;animate();
             float pitch=e.getPitch()-camera;
             e.setPitch(ShoulderCamera.active()?Math.clamp(pitch,-90,90):pitch);
             e.setYaw(e.getYaw()+motion.lateral.value*.12f);
         });
+        NeoForge.EVENT_BUS.addListener(ScopeZoom::scroll);
         NeoForge.EVENT_BUS.addListener(CarbineClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->tick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e)->reset());
@@ -113,7 +114,7 @@ public final class CarbineClient {
     private static void sound(SoundEvent sound,float volume,float pitch) {
         Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(sound.location(),SoundSource.PLAYERS,volume,pitch,SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true));
     }
-    private static void reset(){equipped=false;triggerArmed=false;wantsAim=poseAiming=false;nextPose=0;aim=recoil=camera=swayX=swayY=lookX=lookY=movement=walkPhase=0;motion.clear();scopeMotion.clear();RifleActions.cancelLocal();reloadStart=-1;localRounds=observedRounds=-1;slot=-1;hitUntil=nextShot=reloadRequestUntil=0;lastFrame=shotTime=0;pending.clear();}
+    private static void reset(){equipped=false;triggerArmed=false;wantsAim=poseAiming=false;nextPose=0;aim=recoil=camera=swayX=swayY=lookX=lookY=movement=walkPhase=0;motion.clear();scopeMotion.clear();ScopeZoom.clear();RifleActions.cancelLocal();reloadStart=-1;localRounds=observedRounds=-1;slot=-1;hitUntil=nextShot=reloadRequestUntil=0;lastFrame=shotTime=0;pending.clear();}
     static boolean isReloading(){return reloadStart>=0;}
     public static float aimBlend(){return equipped?aim:0;}
     public static boolean isAiming(){return equipped&&wantsAim&&reloadStart<0;}
@@ -131,7 +132,7 @@ public final class CarbineClient {
             scopeMotion.step(dt,wantsAim&&reloadStart<0&&!RifleCycle.lowersSight(RifleActions.localAge(0)));
             aim=scopeMotion.value;
         } else aim+=((wantsAim&&reloadStart<0?1:0)-aim)*(1-(float)Math.exp(-dt*18));
-        motion.step(dt);recoil=motion.gun.value;camera=motion.camera.value;
+        ScopeZoom.step(dt);motion.step(dt);recoil=motion.gun.value;camera=motion.camera.value;
         float speed=mc.player==null?0:(float)Math.min(1,mc.player.getDeltaMovement().horizontalDistance()*5);
         movement+=(speed-movement)*(1-(float)Math.exp(-dt*10));
         walkPhase+=dt*13.6f*movement;
