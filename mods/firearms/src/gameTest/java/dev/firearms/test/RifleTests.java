@@ -10,6 +10,21 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import static dev.firearms.test.CarbineTests.*;
 public final class RifleTests {
  static void install(Map<String,Consumer<GameTestHelper>> tests){
+  tests.put("aim_accuracy_actual_server_hits",h->{
+   var p=player(h);p.setPos(p.getX(),290,p.getZ());p.setNoGravity(true);p.setOnGround(true);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+   for(int z=0;z<=48;z+=8)h.getLevel().getChunk(BlockPos.containing(p.position().add(0,0,z)));
+   var target=EntityTypes.COW.create(h.getLevel(),EntitySpawnReason.COMMAND);target.setNoAi(true);target.setNoGravity(true);
+   target.setPos(p.getX(),p.getEyeY()-.65,p.getZ()+40);target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);h.getLevel().addFreshEntity(target);
+   for(var item:new Item[]{Firearms.CARBINE.get(),Firearms.KAR98K.get()}) {
+    int[] hits=new int[2];
+    for(int aim=0;aim<2;aim++) {
+     p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(item));GunService.clear(p);p.getRandom().setSeed(34291);p.setXRot(0);p.setYRot(0);
+     for(int n=0;n<60;n++) {target.setHealth(1000);target.setInvulnerableTime(0);loaded(p,5);check(GunService.fire(p,aim==1),"accuracy shot accepted");if(target.getHealth()<1000)hits[aim]++;advance(p,GunDefinitions.of(p.getMainHandItem()).interval());}
+    }
+    check(hits[1]>=58&&hits[0]<=40&&hits[1]>hits[0]*1.5,"ADS concentrates hits on a 40m target: "+item+" hip="+hits[0]+" ADS="+hits[1]);
+   }
+   target.discard();h.succeed();
+  });
   tests.put("rifle_native_recipes",h->{
    var cases=AmmunitionTests.craft(h,Items.COPPER_INGOT,Items.COPPER_INGOT,Items.COPPER_INGOT,Items.IRON_NUGGET);check(cases.is(Firearms.RIFLE_CASE.get())&&cases.getCount()==32,"case cost");
    var heads=AmmunitionTests.craft(h,Items.IRON_INGOT,Items.IRON_INGOT,Items.COPPER_INGOT);check(heads.is(Firearms.RIFLE_PROJECTILE.get())&&heads.getCount()==16,"projectile cost");

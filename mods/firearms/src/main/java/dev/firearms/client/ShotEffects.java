@@ -17,25 +17,27 @@ import org.joml.Quaternionf;
 
 /** Bounded, unsaved client particles driven only by accepted server shots. */
 public final class ShotEffects {
-    private static SpriteSet markSprites,caseSprites,traceSprites;
+    private static SpriteSet markSprites,caseSprites,traceSprites,smokeSprites;
     private static ClientLevel world;
-    private static final ArrayDeque<Particle> marks=new ArrayDeque<>(),casings=new ArrayDeque<>(),tracers=new ArrayDeque<>();
+    private static final ArrayDeque<Particle> marks=new ArrayDeque<>(),casings=new ArrayDeque<>(),tracers=new ArrayDeque<>(),smoke=new ArrayDeque<>();
     public static void install(IEventBus bus){
         bus.addListener((RegisterParticleProvidersEvent e)->{
             e.registerSpriteSet(Firearms.IMPACT.get(),sprites->{markSprites=sprites;return (o,l,x,y,z,dx,dy,dz,r)->null;});
             e.registerSpriteSet(Firearms.CASING.get(),sprites->{caseSprites=sprites;return (o,l,x,y,z,dx,dy,dz,r)->null;});
             e.registerSpriteSet(Firearms.TRACER.get(),sprites->{traceSprites=sprites;return (o,l,x,y,z,dx,dy,dz,r)->null;});
+            e.registerSpriteSet(Firearms.SMOKE.get(),sprites->{smokeSprites=sprites;return (o,l,x,y,z,dx,dy,dz,r)->null;});
         });
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->{
             var level=Minecraft.getInstance().level;
             if(level!=world){clear();world=level;}
             RifleActions.tick();
             marks.removeIf(p->!p.isAlive());casings.removeIf(p->!p.isAlive());tracers.removeIf(p->!p.isAlive());
+            smoke.removeIf(p->!p.isAlive());
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e)->clear());
         ShotVisual.receiver=ShotEffects::receive;
     }
-    private static void clear(){RifleActions.clear();for(var group:java.util.List.of(marks,casings,tracers)){group.forEach(Particle::remove);group.clear();}world=null;}
+    private static void clear(){RifleActions.clear();for(var group:java.util.List.of(marks,casings,tracers,smoke)){group.forEach(Particle::remove);group.clear();}world=null;}
     private static void add(ArrayDeque<Particle> group,Particle particle,int limit){
         group.removeIf(p->!p.isAlive());while(group.size()>=limit)group.removeFirst().remove();
         group.addLast(particle);Minecraft.getInstance().particleEngine.add(particle);
@@ -48,9 +50,20 @@ public final class ShotEffects {
         CarbineThirdPerson.shot(shot.shooter());
         Vec3 forward=shot.end().subtract(shot.start()).normalize();
         Vec3 side=new Vec3(-forward.z,0,forward.x).normalize().scale(shot.leftHand()?-1:1);
-        Vec3 muzzle=shot.start().add(forward.scale(.45)).add(side.scale(.16)).add(0,-.18,0);
+        boolean first=shot.shooter()==mc.player.getId()&&mc.options.getCameraType().isFirstPerson();
+        double reach=first?(shot.boltAction()?.85:.65):(shot.boltAction()?1.65:1.45);
+        Vec3 muzzle=shot.start().add(forward.scale(reach)).add(side.scale(first?.16:.30)).add(0,shot.boltAction()?-.30:-.22,0);
+        // Held models extend much farther than the eye ray's old 0.45-block offset.
+        // If the barrel would enter nearby cover, keep the short visual on the hit side.
+        if(shot.start().distanceTo(shot.end())<reach+.25)muzzle=shot.end().subtract(forward.scale(.18));
+        var muzzleHit=level.clip(new net.minecraft.world.level.ClipContext(shot.start(),muzzle,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,mc.player));
+        if(muzzleHit.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)muzzle=muzzleHit.getLocation().subtract(forward.scale(.04));
         // Do not start a cosmetic streak beyond a very close authoritative impact.
-        if(shot.start().distanceToSqr(shot.end())>.7*.7)add(tracers,new Trace(level,muzzle,shot.end()),32);
+        if(shot.start().distanceToSqr(shot.end())>.7*.7){
+            add(tracers,new Trace(level,muzzle,shot.end()),32);
+            if(smokeSprites!=null)add(smoke,new SmokeTrail(level,muzzle,shot.end()),24);
+        }
         Vec3 eject=shot.start().add(forward.scale(.20)).add(side.scale(.23)).add(0,-.17,0);
         if(shot.boltAction())RifleActions.confirm(shot);
         else add(casings,new Casing(level,eject,side.scale(.13).add(forward.scale(.025)).add(0,.10,0)),96);
@@ -109,6 +122,32 @@ public final class ShotEffects {
             }
         }
         @Override protected int getLightCoords(float partial){return 15728880;}
+        @Override protected Layer getLayer(){return Layer.TRANSLUCENT;}
+    }
+    /** At most 48 small soft quads for the first 10 metres; no entities or ballistic simulation. */
+    private static final class SmokeTrail extends SingleQuadParticle {
+        private final Vec3 start,direction;
+        private final double distance;
+        private final float phase;
+        SmokeTrail(ClientLevel level,Vec3 start,Vec3 end){
+            super(level,start.x,start.y,start.z,smokeSprites.first());this.start=start;
+            direction=end.subtract(start).normalize();distance=Math.min(10,start.distanceTo(end));
+            phase=random.nextFloat()*6.28f;hasPhysics=false;lifetime=12;
+            setBoundingBox(new net.minecraft.world.phys.AABB(start,start.add(direction.scale(distance))).inflate(.25));
+        }
+        @Override public void tick(){if(age++>=lifetime)remove();}
+        @Override public void extract(QuadParticleRenderState state,Camera camera,float partial){
+            float t=age+partial,f=Math.clamp(t/lifetime,0,1);
+            alpha=.32f*(1-f)*(1-f);quadSize=.10f+.04f*f;
+            Quaternionf q=new Quaternionf(camera.rotation());
+            double head=Math.min(distance,24*(t+.1));
+            int count=Math.min(48,(int)Math.ceil(head/.22));
+            for(int i=0;i<count;i++){
+                double d=(i+.5)*head/count;
+                Vec3 pos=start.add(direction.scale(d)).add(Math.sin(phase+d)*f*.025,f*.075,Math.cos(phase+d)*f*.025).subtract(camera.position());
+                extractRotatedQuad(state,q,(float)pos.x,(float)pos.y,(float)pos.z,partial);
+            }
+        }
         @Override protected Layer getLayer(){return Layer.TRANSLUCENT;}
     }
 }

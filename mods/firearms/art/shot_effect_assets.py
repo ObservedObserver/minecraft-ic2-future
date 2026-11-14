@@ -14,7 +14,12 @@ def build():
     d.rectangle((5,2,10,13),fill='#6d3421');d.rectangle((6,3,9,12),fill='#c15a36');d.line((6,3,6,12),fill='#fc9982');d.line((9,3,9,12),fill='#8e422b');d.rectangle((4,13,11,14),fill='#e77c56');d.line((5,2,10,2),fill='#e77c56')
     trace=Image.new('RGBA',(8,8));d=ImageDraw.Draw(trace)
     d.rectangle((1,2,6,5),fill=(239,190,117,45));d.rectangle((2,3,5,4),fill=(255,230,178,145));d.rectangle((3,3,4,4),fill=(255,247,222,235))
-    for name,image in [('impact_mark',mark),('ejected_casing',casing),('shot_trace',trace)]:
+    smoke=Image.new('RGBA',(16,16))
+    for y in range(16):
+        for x in range(16):
+            radius=((x-7.5)**2+(y-7.5)**2)**.5/7.5
+            smoke.putpixel((x,y),(210,215,218,round(160*max(0,1-radius)**1.6)))
+    for name,image in [('impact_mark',mark),('ejected_casing',casing),('shot_trace',trace),('shot_smoke',smoke)]:
         image.save(out/(name+'.png'))
         (definitions/(name+'.json')).write_text(json.dumps({'textures':['firearms:'+name]},indent=2)+'\n')
 if __name__=='__main__':build()

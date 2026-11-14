@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** The client camera and the authoritative server shot use the same geometry. */
 public final class ShoulderAim {
-    public static final double RANGE=64, IDLE_DISTANCE=4, AIM_DISTANCE=2.2, SHOULDER=.65, HEIGHT=.18;
+    public static final double RANGE=64, IDLE_DISTANCE=4, AIM_DISTANCE=2.05, SHOULDER=.90, HEIGHT=.46;
     private static final double CAMERA_RADIUS=.1, CLEARANCE=.04, MIN_FORWARD=.25;
     private ShoulderAim() {}
 

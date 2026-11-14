@@ -86,7 +86,7 @@ final class ShoulderTests {
         cases.put("shoulder_camera_wall_clearance",h->{
             var p=elevated(h,160);loadLane(p,8);Vec3 eye=p.getEyePosition();
             var open=ShoulderAim.cameraPosition(p.level(),p,eye,0,0,1);
-            check(open.distanceTo(eye.add(-.65,.18,-2.2))<.0001,"open-space shoulder offset");
+            check(open.distanceTo(eye.add(-.90,.46,-2.05))<.0001,"open-space lower-left avatar composition");
             BlockPos origin=BlockPos.containing(eye);int wallZ=origin.getZ()-1;
             for(int x=-2;x<=1;x++)for(int y=-1;y<=1;y++)p.level().setBlock(new BlockPos(origin.getX()+x,origin.getY()+y,wallZ),Blocks.STONE.defaultBlockState(),3);
             var clipped=ShoulderAim.cameraPosition(p.level(),p,eye,0,0,1);

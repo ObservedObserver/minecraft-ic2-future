@@ -37,7 +37,10 @@ final class RifleActions {
     }
     static void cancelLocal(){var p=Minecraft.getInstance().player;if(p!=null)cycles.remove(p.getId());}
     static float localAge(float partial) {
-        var p=Minecraft.getInstance().player;var c=p==null?null:cycles.get(p.getId());
+        var p=Minecraft.getInstance().player;return p==null?-1:age(p.getId(),partial);
+    }
+    static float age(int entityId,float partial) {
+        var c=cycles.get(entityId);
         return c==null?-1:Math.min(c.shot==null?3:RifleCycle.END,clock-c.start+partial);
     }
     static void clear(){cycles.clear();clock=0;}

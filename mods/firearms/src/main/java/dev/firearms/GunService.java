@@ -122,8 +122,7 @@ public final class GunService {
         gun.set(Firearms.WEAR.get(),CarbineItem.wear(gun)+1);
         gun.set(Firearms.ROUNDS.get(),rounds-1);p.getInventory().setChanged();
         var level=p.level();var rng=p.getRandom();
-        float spread=aiming?(GunDefinitions.isRifle(gun)?.045f:.15f):(GunDefinitions.isRifle(gun)?2.8f:1.6f);
-        if(!p.onGround()) spread+=2; else if(p.getDeltaMovement().horizontalDistanceSqr()>.005) spread+=.6f;
+        float spread=GunDefinitions.spread(gun,aiming,p.onGround(),p.getDeltaMovement().horizontalDistanceSqr()>.005);
         float pitch=p.getXRot(),yaw=p.getYRot();
         if(shoulderDirection!=null) {
             pitch=(float)-Math.toDegrees(Math.atan2(shoulderDirection.y,Math.sqrt(shoulderDirection.horizontalDistanceSqr())));

@@ -50,10 +50,9 @@ public final class CarbineClient {
             var stack=mc.player.getMainHandItem();boolean gun=GunDefinitions.isGun(stack);
             if(!gun&&!stack.is(Firearms.MAGAZINE.get()))return;
             int x=g.guiWidth()/2,y=g.guiHeight()/2;
-            boolean scope=gun&&Attachments.optic(stack)!=null&&mc.options.getCameraType().isFirstPerson();
-            if(gun&&(!scope||ScopeOverlay.opacity(aim)<.2f)&&(aim<.85f||ShoulderCamera.active()||GunDefinitions.isRifle(stack))&&reloadStart<0) {
+            if(gun&&reloadStart<0) {
                 boolean blocked=ShoulderCamera.blocked();
-                g.fill(x-2,y-2,x+2,y+2,0x88303030);g.fill(x-1,y-1,x+1,y+1,blocked?0xffed8d72:0xffeeeeee);
+                g.fill(x-2,y-2,x+2,y+2,blocked?0xffed8d72:0x88303030);g.fill(x-1,y-1,x+1,y+1,0xffeeeeee);
                 if(blocked)g.text(mc.font,"射线受阻",x-mc.font.width("射线受阻")/2,y+13,0xffed8d72);
             }
             int count=gun&&localRounds>=0?localRounds:Firearms.rounds(stack);

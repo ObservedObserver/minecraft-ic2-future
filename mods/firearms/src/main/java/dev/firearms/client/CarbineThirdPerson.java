@@ -29,6 +29,7 @@ public final class CarbineThirdPerson {
                     ? HumanoidModel.ArmPose.valueOf("FIREARMS_CARBINE_AIM") : null;
             }
         }, Firearms.CARBINE.get(),Firearms.KAR98K.get()));
+        RifleThirdPerson.install(bus);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> clear());
         AimPose.receiver=packet->{
             var mc=Minecraft.getInstance();if(mc.level==null)return;
@@ -64,6 +65,10 @@ public final class CarbineThirdPerson {
         // Move the supporting elbow forward so its unscaled native hand meets the fore-end.
         // AvatarRenderer.renderHand resets ModelPart pose before first-person submission.
         support.z = -5;
+        if (state instanceof net.minecraft.client.renderer.entity.state.AvatarRenderState avatar
+                && GunDefinitions.isRifle(state.getMainHandItemStack())) {
+            RifleThirdPerson.pose(model, avatar, arm);
+        }
     }
 
     /** Called for accepted shots, including other players visible to this client. */
@@ -81,6 +86,7 @@ public final class CarbineThirdPerson {
         var mc = Minecraft.getInstance();
         if (mc.level == null || !GunDefinitions.isGun(entity.getMainHandItem()) || !entity.isAlive()) return false;
         checkLevel(mc.level);
+        if(GunDefinitions.isRifle(entity.getMainHandItem())&&RifleActions.age(entity.getId(),0)>=0)return true;
         if (entity == mc.player && mc.gui.screen() == null && mc.isWindowActive()
             && (CarbineClient.isAiming() || mc.options.keyAttack.isDown()&&!CarbineClient.isReloading())) return true;
         return SHOTS.getOrDefault(entity.getId(), Long.MIN_VALUE) >= mc.level.getGameTime()
