@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：枪械 local18 完整内测包
+## 2026-11-13 最新：枪械 local19 完整内测包
+
+`Minecraft26.3-Mods-Firearms-local19.zip` 共 15 个生产 JAR，仅更新 firearms。红点镜做扁、缩小并对齐中心，保持抵肩距离。其余十四个 JAR 与 local18 一致，旧锁 `pack/history/mods-firearms-local18.lock.json`。协议仍为 11，直接复制全部 JAR。见 [验证安装](verification/carbine-local19/README.md)与 [LAN 首页](http://192.168.1.6:8778/)。
+
+## 2026-11-13 此前：枪械 local18 完整内测包
 
 `Minecraft26.3-Mods-Firearms-local18.zip` 共 15 个生产 JAR，仅更新 firearms。修正卡宾枪第一人称机瞄与红点抵肩观察位置。其余十四个 JAR 与 local17 一致，旧锁 `pack/history/mods-firearms-local17.lock.json`。协议仍为 11，直接复制全部 JAR。见 [验证安装](verification/carbine-local18/README.md)与 [LAN 首页](http://192.168.1.6:8778/)。
 

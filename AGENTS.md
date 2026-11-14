@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：枪械 local18 第一人称抵肩瞄准
+## 2026-11-13 当前交付：枪械 local19 红点镜轮廓
+
+枪械 local19 按参考图把红点镜做扁并缩小：外框宽度约为 local18 的 85.5%、高度 74.9%，宽高比 1.33∶1，边框与支脚同步调整。镜框中心高度重新对齐，抵肩深度、安装位置、原生手臂与玩法保持。75 个部件同源生成第一／第三人称和物品模型。91 项最终 JAR、十五模组 30／60 FPS、不同画面比例、左右手、连射换弹与保存重进通过。137 个其他资源和 58 个其他生产类与 local18 字节相同；两处客户端类仅内联镜框高度常量变化。协议 11，完整包 Minecraft26.3-Mods-Firearms-local19.zip 只替换 firearms，其余十四个 JAR 保留；旧锁 pack/history/mods-firearms-local18.lock.json，LAN 仍 http://192.168.1.6:8778/。本轮未新增 Windows、远端多人或完整光影验收。见 [验证交付](docs/verification/carbine-local19/README.md)。
+
+## 2026-11-13 历史交付：枪械 local18 第一人称抵肩瞄准
 
 枪械 local18 修正卡宾枪第一人称抵肩观察位置：机瞄和红点瞄准时收回整枪，视线越过枪托，松开与换弹沿原有过渡回到持枪位置。完整几何、原生手臂、后坐和玩法保持。仅 CarbineClient 与版本元数据改变，139 个资源和其他 60 个生产类与 local17 字节一致。91 项最终 JAR、十五模组 30／60 FPS、不同屏幕比例与 FOV、原生左右手、连射换弹和保存重进通过。完整包 Minecraft26.3-Mods-Firearms-local18.zip 仅替换 firearms，其余十四个 JAR 保留；协议 11。旧锁 pack/history/mods-firearms-local17.lock.json，LAN 仍 http://192.168.1.6:8778/。本轮未重复远端多人、Windows 或完整光影验证。见 [验证交付](docs/verification/carbine-local18/README.md)。
 

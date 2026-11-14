@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local19 红点镜轮廓参数
+
+`HOOD_CENTRE_Y`、两轴直线段半长与圆角半径共同定义镜框轮廓，`APERTURE_Y` 随中心高度生成。保持圆角角度为原版支持的旋转值，并同步支脚接触点。缩小镜框时保持 local18 抵肩深度及后段安装位置；生成器复核坐标一致性及枪托投影下边界。见 [local19](verification/carbine-local19/README.md)。
+
 ## 枪械 local18 第一人称观察位置
 
 `CarbineClient` 分开声明腰射、机瞄和红点抵肩深度，沿既有 aim 值插值。瞄具高度和眼睛距离必须同时校准，不能为了让第一人称显示枪托而把整枪推远。完整 stock 组仍参与渲染，瞄准时自然落在手部投影下边界外。原生手部投影固定 70 度，不随世界 FOV 设置一起变化。见 [实机与产物核对](verification/carbine-local18/README.md)。
