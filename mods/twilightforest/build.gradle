@@ -312,6 +312,7 @@ sourceSets.main.resources {
 
 processResources {
 	def ver = project.version
+	inputs.property("modVersion", ver)
 	filesMatching("META-INF/neoforge.mods.toml") {
 		expand([
 			'file': [
