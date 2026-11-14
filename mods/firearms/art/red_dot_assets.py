@@ -12,7 +12,13 @@ SCALE = .55
 # +Z is toward the charging handle and stock. Mount over the rear receiver rail.
 MOUNT_Z = 2.05
 RAIL_Y = 1.02
-APERTURE_Y = RAIL_Y + (3.85 - RAIL_Y) * SCALE
+# A shallow, wide window above the existing rail saddle. Keep eye relief and
+# mounting depth unchanged; derive ADS height from the actual window centre.
+HOOD_CENTRE_Y = 3.43
+HOOD_HALF_STRAIGHT_X = .92
+HOOD_HALF_STRAIGHT_Y = .48
+HOOD_RADIUS = .78
+APERTURE_Y = RAIL_Y + (HOOD_CENTRE_Y - RAIL_Y) * SCALE
 
 def cubes():
     # Cuboids may rotate around their own centre. Keep angles in vanilla's supported set.
@@ -50,18 +56,21 @@ def cubes():
     b(-.065,2.20,1.05,.13,.025,.06,5)
     # Rounded rectangular hood: true diagonal facets replace the old stair-step silhouette.
     points=[]
-    for cx,cy,start in [(1.12,3.02,-90),(1.12,4.68,0),(-1.12,4.68,90),(-1.12,3.02,180)]:
+    for cx,cy,start in [(HOOD_HALF_STRAIGHT_X,HOOD_CENTRE_Y-HOOD_HALF_STRAIGHT_Y,-90),
+                        (HOOD_HALF_STRAIGHT_X,HOOD_CENTRE_Y+HOOD_HALF_STRAIGHT_Y,0),
+                        (-HOOD_HALF_STRAIGHT_X,HOOD_CENTRE_Y+HOOD_HALF_STRAIGHT_Y,90),
+                        (-HOOD_HALF_STRAIGHT_X,HOOD_CENTRE_Y-HOOD_HALF_STRAIGHT_Y,180)]:
         for degree in [start,start+45,start+90]:
             angle=math.radians(degree)
-            points.append((cx+.87*math.cos(angle),cy+.87*math.sin(angle)))
+            points.append((cx+HOOD_RADIUS*math.cos(angle),cy+HOOD_RADIUS*math.sin(angle)))
     for i,(ax,ay) in enumerate(points):
         bx,by=points[(i+1)%len(points)]
-        beam(ax,ay,bx,by,.205,.10,.57,0)
+        beam(ax,ay,bx,by,.180,.10,.57,0)
         # Narrow bevels on the front and rear edges show machined metal without a bright outline.
-        beam(ax,ay,bx,by,.145,.685,.055,1)
-        beam(ax,ay,bx,by,.125,.035,.055,4)
+        beam(ax,ay,bx,by,.120,.685,.055,1)
+        beam(ax,ay,bx,by,.105,.035,.055,4)
     # Two braced feet and small screw heads anchor the hood to the body.
-    for x in [-1.71,1.40]:
+    for x in [-1.45,1.14]:
         b(x,1.88,.02,.31,.50,.76,0)
         b(x+.055,2.06,.79,.20,.20,.035,2,45)
         b(x+.065,2.14,.833,.18,.035,.018,3)
