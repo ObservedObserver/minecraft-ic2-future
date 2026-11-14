@@ -12,7 +12,7 @@ def generate(root,save):
         for clip in clips:
             if Path(clip['file']).name!=clip['file']:raise ValueError('Audio sources must be local filenames')
             if not (source_dir/clip['file']).is_file():raise FileNotFoundError(source_dir/clip['file'])
-    durations={'carbine_shot':.48,'carbine_distant':.65,'carbine_reload':.18,'mag_out':.24,'mag_in':.24,'bolt':.28,'carbine_empty':.09,'magazine_load':.1,'hit':.08,'headshot':.11}
+    durations={'rifle_unlock':.12,'rifle_extract':.16,'rifle_feed':.12,'rifle_lock':.13,'carbine_shot':.48,'carbine_distant':.65,'carbine_reload':.18,'mag_out':.24,'mag_in':.24,'bolt':.28,'carbine_empty':.09,'magazine_load':.1,'hit':.08,'headshot':.11}
     def pulse(t,start,decay,freq,noise,body,n):
         u=t-start
         return 0 if u<0 else (noise*n+body*math.sin(2*math.pi*freq*u))*math.exp(-u*decay)
@@ -35,6 +35,10 @@ def generate(root,save):
                 elif name=='mag_out':v=pulse(t,0,85,1900,.35,.09,n)+pulse(t,.045,24,430,.16,.07,mid)
                 elif name=='mag_in':v=pulse(t,.006,65,320,.45,.34,n)+pulse(t,.045,110,2100,.24,.12,n)
                 elif name=='bolt':v=pulse(t,0,30,920,.3,.1,n)+pulse(t,.085,85,270,.6,.32,n)+pulse(t,.109,120,2400,.13,.1,n)
+                elif name=='rifle_unlock':v=pulse(t,0,85,1200,.24,.12,n)+pulse(t,.025,70,410,.12,.10,mid)
+                elif name=='rifle_extract':v=pulse(t,0,42,850,.22,.08,mid)+pulse(t,.016,90,2200,.28,.11,n)
+                elif name=='rifle_feed':v=pulse(t,0,60,600,.25,.13,mid)+pulse(t,.03,95,1600,.13,.07,n)
+                elif name=='rifle_lock':v=pulse(t,0,90,300,.42,.29,n)+pulse(t,.023,120,1850,.18,.08,n)
                 elif name=='carbine_empty':v=pulse(t,0,110,1450,.33,.12,n)
                 elif name=='magazine_load':v=pulse(t,0,95,2300,.27,.07,n)+pulse(t,.03,95,650,.2,.08,n)
                 else:v=pulse(t,0,90,1700 if name=='headshot' else 1000,.32,.08,n)

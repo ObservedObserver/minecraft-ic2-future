@@ -66,9 +66,9 @@ def generate(root, save):
     for name,cubes in groups.items():
         source.append('  root.addOrReplaceChild("'+name+'",CubeListBuilder.create()')
         for x,y,z,w,h,d,c in cubes:
-            nums=','.join(f'{v:.4f}f' for v in (x,y,z,w,h,d))
+            nums=','.join(f'{v:.4f}f' for v in (x,y-.6 if name=='bolt' else y,z,w,h,d))
             source.append(f'   .texOffs({c%4*64},{c//4*64}).addBox({nums})')
-        source.append('   ,PartPose.ZERO);')
+        source.append('   ,'+('PartPose.offset(0,.6f,0)' if name=='bolt' else 'PartPose.ZERO')+');')
     source+=['  return LayerDefinition.create(mesh,256,256).bakeRoot();',' }','}']
     out=root.parent/'java/dev/firearms/client/RifleGeometry.java';out.write_text('\n'.join(source)+'\n')
     return groups

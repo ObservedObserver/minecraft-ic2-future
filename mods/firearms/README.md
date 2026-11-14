@@ -1,4 +1,6 @@
-# 制式枪械 local13 生存内测版
+# 制式枪械 local14 生存内测版
+
+local14 打磨 98K 圆形镜面、开镜过渡和拉栓。抬栓／抽壳／推栓／锁闭共用动作与音效时间线，弹壳在后拉时飞出；持续按右键自动回镜，MC 原生手臂保持。协议 9，两端同步更新。
 
 local13 新增 98K、7.92×57 mm 分件弹药与可装卸 4 倍镜，卡宾枪基础伤害调整为 7，全部枪械爆头统一 3 倍。98K 5 发内置弹仓、R 逐发补弹，单击射击并自动拉栓；制造、操作与配件结构见 [98K 说明](../../docs/design/firearms-98k.md)。
 
@@ -131,7 +133,7 @@ Minecraft 26.3 / NeoForge 26.3.0.83 / Java 25。独立模组 `firearms`，不依
 python3 mods/firearms/art/build_assets.py
 ```
 
-构建产物：`build/libs/firearms-neoforge-26.3.0-local.13.jar`。网络协议 8；新增 98K、独立口径和 optic 组件，联机两端必须更新到 local13。
+构建产物：`build/libs/firearms-neoforge-26.3.0-local.14.jar`。网络协议 9；ShotVisual 增加动作类型与射击序号，联机两端必须更新到 local14。
 
 - `art/magazine_assets.py`：共用枪上弹匣的十个部件，派生独立物品、手装与工作台陈列；`MagazineGeometry.java` 为生成文件。空匣顶端不显示固定子弹，余弹数继续看提示。
 - `art/model_assets.py`：同一份几何生成世界物品模型、纹理和可动骨骼。不要直接修改生成的 `CarbineGeometry.java`。
@@ -147,6 +149,6 @@ python3 mods/firearms/art/build_assets.py
 
 ## 验证范围
 
-本轮见 [local13 98K 验证](../../docs/verification/kar98k-local13/README.md)，此前见 [local12 口径与旧存档验证](../../docs/verification/carbine-local12/README.md)，此前见 [local11 越肩瞄准验证](../../docs/verification/carbine-local11/README.md)，此前见 [local10 弹匣一致性验证](../../docs/verification/carbine-local10/README.md)，此前见 [local9 表现与组合验证](../../docs/verification/carbine-local9/README.md)，此前弹药见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
+本轮见 [local14 开镜与拉栓验证](../../docs/verification/kar98k-local14/README.md)，此前见 [local13 98K 验证](../../docs/verification/kar98k-local13/README.md)，此前见 [local12 口径与旧存档验证](../../docs/verification/carbine-local12/README.md)，此前见 [local11 越肩瞄准验证](../../docs/verification/carbine-local11/README.md)，此前见 [local10 弹匣一致性验证](../../docs/verification/carbine-local10/README.md)，此前见 [local9 表现与组合验证](../../docs/verification/carbine-local9/README.md)，此前弹药见 [local8 弹药与合成验证](../../docs/verification/carbine-local8/README.md)，工作台美术见 [local7](../../docs/verification/carbine-local7/README.md)。生存流程见 [local6 生存流程与验证](../../docs/verification/carbine-local6/README.md)，射击调校见 [local5](../../docs/verification/carbine-local5/README.md)，枪声来源见 [local4](../../docs/verification/carbine-local4/README.md)。验证使用独立生产 JAR、测试存档和临时观察探针；探针和 GameTest 不进入生产包。
 
 第一人称动作已实机检查，包含普通／纤细皮肤、左右手与独立袖子开关。左手持枪只镜像枪械布局，实际左右手仍使用各自的原版模型和皮肤 UV。第三人称已加入举枪姿势，尚无同步手臂换弹动画。十五模组组合已检查；本机 Complementary Reimagined r5.9.3 已检查越肩画面；Windows 物理输入、真实远程联机与完整光影兼容性尚未验收，延迟回执注入不能替代远程多人测试。完整内测包沿用局域网交付。

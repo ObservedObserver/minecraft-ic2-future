@@ -29,12 +29,13 @@ public final class ShotEffects {
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->{
             var level=Minecraft.getInstance().level;
             if(level!=world){clear();world=level;}
+            RifleActions.tick();
             marks.removeIf(p->!p.isAlive());casings.removeIf(p->!p.isAlive());tracers.removeIf(p->!p.isAlive());
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e)->clear());
         ShotVisual.receiver=ShotEffects::receive;
     }
-    private static void clear(){for(var group:java.util.List.of(marks,casings,tracers)){group.forEach(Particle::remove);group.clear();}world=null;}
+    private static void clear(){RifleActions.clear();for(var group:java.util.List.of(marks,casings,tracers)){group.forEach(Particle::remove);group.clear();}world=null;}
     private static void add(ArrayDeque<Particle> group,Particle particle,int limit){
         group.removeIf(p->!p.isAlive());while(group.size()>=limit)group.removeFirst().remove();
         group.addLast(particle);Minecraft.getInstance().particleEngine.add(particle);
@@ -51,9 +52,17 @@ public final class ShotEffects {
         // Do not start a cosmetic streak beyond a very close authoritative impact.
         if(shot.start().distanceToSqr(shot.end())>.7*.7)add(tracers,new Trace(level,muzzle,shot.end()),32);
         Vec3 eject=shot.start().add(forward.scale(.20)).add(side.scale(.23)).add(0,-.17,0);
-        add(casings,new Casing(level,eject,side.scale(.13).add(forward.scale(.025)).add(0,.10,0)),96);
+        if(shot.boltAction())RifleActions.confirm(shot);
+        else add(casings,new Casing(level,eject,side.scale(.13).add(forward.scale(.025)).add(0,.10,0)),96);
         if(shot.face()>=0&&shot.face()<6&&level.hasChunkAt(shot.block())&&Block.getId(level.getBlockState(shot.block()))==shot.blockState())
             add(marks,new Mark(level,shot),128);
+    }
+    static void ejectRifle(ShotVisual shot,net.minecraft.world.entity.LivingEntity shooter) {
+        var mc=Minecraft.getInstance();if(mc.level==null||caseSprites==null||shooter.level()!=mc.level)return;
+        // Use the current extraction port, not the location where the player fired half a second ago.
+        Vec3 forward=shooter.getLookAngle(),side=new Vec3(-forward.z,0,forward.x).normalize().scale(shot.leftHand()?-1:1);
+        Vec3 at=shooter.getEyePosition().add(forward.scale(.70)).add(side.scale(.20)).add(0,-.30,0);
+        add(casings,new Casing(mc.level,at,side.scale(.09).add(forward.scale(-.015)).add(0,.15,0)).scale(.55f),96);
     }
     private static final class Mark extends SingleQuadParticle {
         private final ShotVisual shot;

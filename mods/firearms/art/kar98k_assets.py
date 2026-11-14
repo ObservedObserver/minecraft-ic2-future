@@ -2,9 +2,10 @@
 import json,subprocess
 from pathlib import Path
 from kar98k_model import generate as model
+from scope_assets import generate as scope
 
 def generate(root,save):
- model(root,save);a='assets/firearms/';data='data/firearms/'
+ scope(root);model(root,save);a='assets/firearms/';data='data/firearms/'
  names={'kar98k':('98K','98K'),'round_792x57':('7.92×57 mm 标准弹','7.92×57 mm Standard Round'),'case_792x57':('7.92×57 mm 铜弹壳','7.92×57 mm Copper Case'),'projectile_792':('7.92 mm 普通弹头','7.92 mm Standard Projectile'),'bolt_receiver':('栓动机匣','Bolt-action Receiver'),'wood_stock':('步枪木托','Rifle Wood Stock'),'scope_4x':('4 倍瞄准镜','4× Scope')}
  for locale,i in [('zh_cn',0),('en_us',1)]:
   path=root/a/'lang'/f'{locale}.json';d=json.loads(path.read_text());d.update({'item.firearms.'+n:v[i] for n,v in names.items()});d.update({'caliber.firearms.792x57':'7.92×57 mm','key.firearms.reload':['枪械换弹 / 补弹','Reload weapon'][i],'firearms.bench_hint':['机匣 + 枪管 + 握持件 + 燧石','Receiver + barrel + stock + flint'][i],'firearms.repair_hint':['枪 + 维修包 / 瞄准镜，余槽留空','Gun + kit / scope; other slots empty'][i],'firearms.assemble_repair':['组装 / 维修 / 装镜','Assemble / repair / scope'][i]});save(a+'lang/'+locale+'.json',d)

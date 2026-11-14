@@ -31,11 +31,11 @@ public final class RifleGeometry {
    .texOffs(128,0).addBox(-0.8800f,-1.9000f,7.8000f,0.0600f,0.5000f,0.5000f)
    ,PartPose.ZERO);
   root.addOrReplaceChild("bolt",CubeListBuilder.create()
-   .texOffs(128,0).addBox(-0.3800f,0.4500f,-0.1000f,0.7600f,0.3000f,2.9000f)
-   .texOffs(128,0).addBox(0.3500f,0.5000f,2.0000f,1.1000f,0.2000f,0.3000f)
-   .texOffs(64,0).addBox(1.2000f,-0.2500f,2.0000f,0.2300f,0.9000f,0.3000f)
-   .texOffs(128,0).addBox(1.1000f,-0.5000f,1.9000f,0.5000f,0.5000f,0.5000f)
-   ,PartPose.ZERO);
+   .texOffs(128,0).addBox(-0.3800f,-0.1500f,-0.1000f,0.7600f,0.3000f,2.9000f)
+   .texOffs(128,0).addBox(0.3500f,-0.1000f,2.0000f,1.1000f,0.2000f,0.3000f)
+   .texOffs(64,0).addBox(1.2000f,-0.8500f,2.0000f,0.2300f,0.9000f,0.3000f)
+   .texOffs(128,0).addBox(1.1000f,-1.1000f,1.9000f,0.5000f,0.5000f,0.5000f)
+   ,PartPose.offset(0,.6f,0));
   root.addOrReplaceChild("scope",CubeListBuilder.create()
    .texOffs(64,0).addBox(-0.5500f,0.8500f,-1.4000f,1.1000f,0.7000f,0.4500f)
    .texOffs(64,0).addBox(-0.5500f,0.8500f,1.3000f,1.1000f,0.7000f,0.4500f)

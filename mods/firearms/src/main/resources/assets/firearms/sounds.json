@@ -92,5 +92,37 @@
     "sounds": [
       "firearms:rifle_distant"
     ]
+  },
+  "rifle_unlock": {
+    "sounds": [
+      {
+        "name": "firearms:rifle_unlock",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rifle_extract": {
+    "sounds": [
+      {
+        "name": "firearms:rifle_extract",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rifle_feed": {
+    "sounds": [
+      {
+        "name": "firearms:rifle_feed",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rifle_lock": {
+    "sounds": [
+      {
+        "name": "firearms:rifle_lock",
+        "attenuation_distance": 16
+      }
+    ]
   }
 }
