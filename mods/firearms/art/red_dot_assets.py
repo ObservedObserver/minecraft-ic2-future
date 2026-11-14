@@ -19,6 +19,10 @@ HOOD_HALF_STRAIGHT_X = .92
 HOOD_HALF_STRAIGHT_Y = .48
 HOOD_RADIUS = .78
 APERTURE_Y = RAIL_Y + (HOOD_CENTRE_Y - RAIL_Y) * SCALE
+# Match the reference's ~14% screen-width hood at 16:9, rather than scaling
+# only its outline. Scale the entire optic around its sight line, preserving
+# the approved eye relief and height; a narrow riser connects it to the rail.
+COMPACT_SCALE = .60
 
 def cubes():
     # Cuboids may rotate around their own centre. Keep angles in vanilla's supported set.
@@ -88,11 +92,27 @@ def cubes():
         b(x,1.50,1.66,.17,.17,.025,1,45)
         b(x+.015,1.565,1.69,.14,.025,.012,3)
     # Size the physical attachment against the receiver; do not shrink the whole gun.
-    return [(x*SCALE,RAIL_Y+(y-RAIL_Y)*SCALE,MOUNT_Z+.48+(z-.48)*SCALE,w*SCALE,h*SCALE,d*SCALE,c,angle)
-            for x,y,z,w,h,d,c,angle in parts]
+    mounted=[(x*SCALE,RAIL_Y+(y-RAIL_Y)*SCALE,MOUNT_Z+.48+(z-.48)*SCALE,w*SCALE,h*SCALE,d*SCALE,c,angle)
+             for x,y,z,w,h,d,c,angle in parts]
+    compact=[(x*COMPACT_SCALE,APERTURE_Y+(y-APERTURE_Y)*COMPACT_SCALE,
+              MOUNT_Z+.48+(z-MOUNT_Z-.48)*COMPACT_SCALE,
+              w*COMPACT_SCALE,h*COMPACT_SCALE,d*COMPACT_SCALE,c,angle)
+             for x,y,z,w,h,d,c,angle in mounted]
+    # Open-sided rail adapter. Its top overlaps the smaller saddle, so the
+    # optic remains physically attached without lowering the eye onto stock.
+    saddle_y=APERTURE_Y+(RAIL_Y-APERTURE_Y)*COMPACT_SCALE
+    compact += [(-.56,RAIL_Y,MOUNT_Z+.05,1.12,.12,.86,3,0),
+                (-.42,saddle_y-.09,MOUNT_Z+.05,.84,.11,.86,1,0)]
+    for x in [-.36,.24]:
+        compact.append((x,RAIL_Y+.10,MOUNT_Z+.12,.12,saddle_y-RAIL_Y-.08,.72,0,0))
+    return compact
 
 def generate(root,save):
     a='assets/firearms/';parts=cubes();rng=random.Random(1616)
+    # Centre the standalone icon on the complete model, including its riser.
+    y_edges=[y+h/2+sign*(abs(w*math.sin(math.radians(angle)))+abs(h*math.cos(math.radians(angle))))/2
+             for x,y,z,w,h,d,c,angle in parts for sign in [-1,1]]
+    icon_centre_y=(min(y_edges)+max(y_edges))/2
     palette=[(37,44,48),(65,74,78),(112,122,124),(15,20,23),(27,34,37),(87,43,35),(195,58,43),(47,63,65)]
     image=Image.new('RGBA',(256,128))
     for y in range(128):
@@ -102,7 +122,7 @@ def generate(root,save):
     texture=root/a/'textures/item/red_dot_sight.png';texture.parent.mkdir(parents=True,exist_ok=True);image.save(texture)
     def element(v,standalone=False):
         x,y,z,w,h,d,c,angle=v;u=c%4*4;vv=c//4*8
-        offset=(8,8-(RAIL_Y+(3.42-RAIL_Y)*SCALE),8-.48-MOUNT_Z) if standalone else (8,9,4)
+        offset=(8,8-icon_centre_y,8-.48-MOUNT_Z) if standalone else (8,9,4)
         result={'from':[x+offset[0],y+offset[1],z+offset[2]],'to':[x+w+offset[0],y+h+offset[1],z+d+offset[2]],
             'faces':{f:{'uv':[u,vv,u+3.8,vv+7.8],'texture':'#optic'} for f in ['north','south','east','west','up','down']}}
         if angle:result['rotation']={'origin':[x+w/2+offset[0],y+h/2+offset[1],z+d/2+offset[2]],'axis':'z','angle':angle,'rescale':False}

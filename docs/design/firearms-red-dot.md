@@ -6,6 +6,8 @@ local18 继续修正第一人称抵肩观察位置。此前瞄准把整枪推远
 
 local19 按参考图将镜框做扁、缩小。外框宽约为 local18 的 85.5%，高约为 74.9%，宽高比约 1.33∶1，细化边缘厚度并收拢支脚。`HOOD_CENTRE_Y`、两轴直线段半长与圆角半径共同定义轮廓；镜框降低后的中心高度重新生成到 `APERTURE_Y`，开镜继续对准中央红点。抵肩距离、安装纵向位置和枪械本身保持。
 
+local20 以参考图的实际占屏比例为准，将整套镜框和镜体缩到 local19 的 60%。16∶9 画面中外框宽约占 14%，此前约 23%；参考图人工估计约 13.7%。缩放围绕原有瞄线中心，`APERTURE_Y`、抵肩深度和安装中心保持。新增窄导轨支座连接缩小后的镜体，避免降低瞄线让枪托重新进入画面。独立配件图标按完整几何重新居中。
+
 镜片中央保持通透。第一人称按右键时，白色中心点平滑过渡为小红点，带微弱光晕；松开回到白点。红点对应屏幕中心射线，枪身及镜框仍跟随后坐，不改变原有伤害、散布、后坐和射速。保持卡宾枪已有的轻微瞄准聚焦，不启用 98K 的 4 倍放大或黑色圆形遮罩。
 
 ## 制造与安装
@@ -23,4 +25,4 @@ local19 按参考图将镜框做扁、缩小。外框宽约为 local18 的 85.5%
 
 `mods/firearms/art/red_dot_assets.py` 生成同源第一人称几何、物品模型、贴图、配方和发现规则。几何使用原版支持的 0／22.5／45 度旋转盒体，避免台阶式圆角；镜框中心高度同时生成到 `RedDotGeometry.APERTURE_Y`，缩放后开镜仍对准中心点。`MOUNT_Z` 统一第一人称和已装镜物品模型的前后位置，独立配件图标会抵消这段安装位移；不能只改第一人称把镜体移近。`model_assets.rear_sight_cubes()` 供两种视角共同识别原后照门，裸枪几何保持。独立图集不改枪身或原生手臂贴图。
 
-协议 11，联机两端更新。最新模型与完整包见 [local19](../verification/carbine-local19/README.md)，抵肩观察位置见 [local18](../verification/carbine-local18/README.md)，安装位置验收见 [local17](../verification/carbine-local17/README.md)，初次配件接入见 [local16](../verification/carbine-local16/README.md)。
+协议 11，联机两端更新。最新占屏比例与完整包见 [local20](../verification/carbine-local20/README.md)，前一轮轮廓调整见 [local19](../verification/carbine-local19/README.md)，抵肩观察位置见 [local18](../verification/carbine-local18/README.md)，安装位置验收见 [local17](../verification/carbine-local17/README.md)，初次配件接入见 [local16](../verification/carbine-local16/README.md)。
