@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 /** Immutable frame snapshots prevent deferred render submissions sharing mutable animation state. */
 final class CarbineModel extends Model<CarbineModel.Frame> {
-    record Frame(float reload,float duration,float recoil,boolean inserted,boolean flashPass) {}
+    record Frame(float reload,float duration,float recoil,boolean inserted,boolean flashPass,boolean optic) {}
     record Grip(float x,float y,float z) {}
     CarbineModel(){super(CarbineGeometry.bake(),RenderTypes::entityCutout);}
     static float smooth(float a,float b,float t){return CarbineReloadPose.smooth(a,b,t);}
@@ -17,6 +17,7 @@ final class CarbineModel extends Model<CarbineModel.Frame> {
         resetPose();
         for(String name:new String[]{"body","stock","magazine","bolt","flash"})root().getChild(name).visible=!s.flashPass();
         root().getChild("flash").visible=s.flashPass();
+        root().getChild("rear_sight").visible=!s.flashPass()&&!s.optic();
         if(s.flashPass())return;
         var mag=root().getChild("magazine");var bolt=root().getChild("bolt");
         bolt.z=s.recoil()*.35f;

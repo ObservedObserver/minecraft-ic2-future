@@ -151,14 +151,14 @@ public final class CarbineClient {
         pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
         // Mirror geometry for the vanilla left-hand preference, keeping the sight centered.
         pose.scale(.85f*side,.85f,.85f);
-        var frame=new CarbineModel.Frame(r,reloadLength,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false);
+        var frame=new CarbineModel.Frame(r,reloadLength,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false,redDot);
         e.getSubmitNodeCollector().submitModel(model,frame,pose,Firearms.id("textures/item/carbine.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
         if(redDot){
             if(redDotModel==null)redDotModel=new RedDotModel();
             e.getSubmitNodeCollector().submitModel(redDotModel,Boolean.TRUE,pose,Firearms.id("textures/item/red_dot_sight.png"),e.getPackedLight(),OverlayTexture.NO_OVERLAY,0);
         }
         if(System.nanoTime()-shotTime<42_000_000L&&reloadStart<0) {
-            e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(r,reloadLength,recoil,true,true),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
+            e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(r,reloadLength,recoil,true,true,redDot),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
         }
         CarbineArms.render(e,frame,side);
         pose.popPose();

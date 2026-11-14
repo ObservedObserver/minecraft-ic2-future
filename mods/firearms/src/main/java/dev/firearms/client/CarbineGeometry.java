@@ -57,9 +57,6 @@ public final class CarbineGeometry {
    .texOffs(128,0).addBox(-0.5700f,0.9000f,1.6900f,1.1400f,0.1200f,0.2800f)
    .texOffs(128,0).addBox(-0.5700f,0.9000f,2.2800f,1.1400f,0.1200f,0.2800f)
    .texOffs(128,0).addBox(-0.5700f,0.9000f,2.8700f,1.1400f,0.1200f,0.2800f)
-   .texOffs(192,0).addBox(-0.4200f,1.0300f,2.3000f,0.1600f,0.6500f,0.5000f)
-   .texOffs(192,0).addBox(0.2600f,1.0300f,2.3000f,0.1600f,0.6500f,0.5000f)
-   .texOffs(64,0).addBox(-0.4200f,1.0300f,2.3000f,0.8400f,0.1600f,0.5000f)
    .texOffs(192,0).addBox(-0.0750f,1.0100f,-10.3000f,0.1500f,0.6300f,0.2200f)
    .texOffs(128,0).addBox(-0.3600f,1.0200f,-10.3000f,0.0800f,0.4000f,0.2200f)
    .texOffs(128,0).addBox(0.2800f,1.0200f,-10.3000f,0.0800f,0.4000f,0.2200f)
@@ -105,6 +102,11 @@ public final class CarbineGeometry {
    .texOffs(192,128).addBox(-0.0800f,-0.0800f,-19.6000f,0.1600f,0.1600f,1.6000f)
    .texOffs(192,128).addBox(-0.6500f,-0.0700f,-18.9000f,1.3000f,0.1400f,0.4000f)
    .texOffs(192,192).addBox(-0.0700f,-0.6500f,-18.9000f,0.1400f,1.3000f,0.4000f)
+   ,PartPose.ZERO);
+  root.addOrReplaceChild("rear_sight",CubeListBuilder.create()
+   .texOffs(192,0).addBox(-0.4200f,1.0300f,2.3000f,0.1600f,0.6500f,0.5000f)
+   .texOffs(192,0).addBox(0.2600f,1.0300f,2.3000f,0.1600f,0.6500f,0.5000f)
+   .texOffs(64,0).addBox(-0.4200f,1.0300f,2.3000f,0.8400f,0.1600f,0.5000f)
    ,PartPose.ZERO);
   return LayerDefinition.create(mesh,256,256).bakeRoot();
  }

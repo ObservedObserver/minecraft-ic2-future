@@ -60,7 +60,7 @@ final class ShoulderTests {
             for(int distance:new int[]{2,16,48}) {
                 var target=cow(h,p,distance);float health=target.getHealth();
                 var solution=ShoulderAim.solve(p.level(),p,p.getEyePosition(),0,0,1);
-                check(!solution.blocked()&&target.getBoundingBox().inflate(.001).contains(solution.target()),"camera finds target at "+distance);
+                check(!solution.blocked()&&target.getBoundingBox().inflate(.001).contains(solution.target()),"camera finds target at "+distance+"; box="+target.getBoundingBox()+"; solution="+solution);
                 check(target.getBoundingBox().clip(p.getEyePosition(),p.getEyePosition().add(solution.direction().scale(64))).isPresent(),"eye ray converges at "+distance);
                 check(GunService.fireShoulder(p,input(distance))&&target.getHealth()<health,"actual server shot hits crosshair target at "+distance);
                 target.discard();advance(p,3);

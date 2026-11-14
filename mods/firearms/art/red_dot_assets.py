@@ -8,7 +8,9 @@ def item_selector(optic,model,fallback):
         'cases':[{'when':'firearms:'+optic,'model':{'type':'minecraft:model','model':'firearms:item/'+model}}],
         'fallback':{'type':'minecraft:model','model':'firearms:item/'+fallback}}}
 
-SCALE = .68
+SCALE = .55
+# +Z is toward the charging handle and stock. Mount over the rear receiver rail.
+MOUNT_Z = 2.05
 RAIL_Y = 1.02
 APERTURE_Y = RAIL_Y + (3.85 - RAIL_Y) * SCALE
 
@@ -77,7 +79,7 @@ def cubes():
         b(x,1.50,1.66,.17,.17,.025,1,45)
         b(x+.015,1.565,1.69,.14,.025,.012,3)
     # Size the physical attachment against the receiver; do not shrink the whole gun.
-    return [(x*SCALE,RAIL_Y+(y-RAIL_Y)*SCALE,.48+(z-.48)*SCALE,w*SCALE,h*SCALE,d*SCALE,c,angle)
+    return [(x*SCALE,RAIL_Y+(y-RAIL_Y)*SCALE,MOUNT_Z+.48+(z-.48)*SCALE,w*SCALE,h*SCALE,d*SCALE,c,angle)
             for x,y,z,w,h,d,c,angle in parts]
 
 def generate(root,save):
@@ -91,17 +93,21 @@ def generate(root,save):
     texture=root/a/'textures/item/red_dot_sight.png';texture.parent.mkdir(parents=True,exist_ok=True);image.save(texture)
     def element(v,standalone=False):
         x,y,z,w,h,d,c,angle=v;u=c%4*4;vv=c//4*8
-        offset=(8,8-(RAIL_Y+(3.42-RAIL_Y)*SCALE),8-.48) if standalone else (8,9,4)
+        offset=(8,8-(RAIL_Y+(3.42-RAIL_Y)*SCALE),8-.48-MOUNT_Z) if standalone else (8,9,4)
         result={'from':[x+offset[0],y+offset[1],z+offset[2]],'to':[x+w+offset[0],y+h+offset[1],z+d+offset[2]],
             'faces':{f:{'uv':[u,vv,u+3.8,vv+7.8],'texture':'#optic'} for f in ['north','south','east','west','up','down']}}
         if angle:result['rotation']={'origin':[x+w/2+offset[0],y+h/2+offset[1],z+d/2+offset[2]],'axis':'z','angle':angle,'rescale':False}
         return result
     save(a+'models/item/red_dot_sight.json',{'textures':{'optic':'firearms:item/red_dot_sight','particle':'firearms:item/red_dot_sight'},
         'elements':[element(v,True) for v in parts],'display':{
-            'gui':{'rotation':[12,160,-8],'scale':[3.0,3.0,3.0]},'ground':{'scale':[.8,.8,.8]},
+            'gui':{'rotation':[12,160,-8],'scale':[3.7,3.7,3.7]},'ground':{'scale':[.8,.8,.8]},
             'firstperson_righthand':{'rotation':[0,25,0],'translation':[0,0,0],'scale':[1.5,1.5,1.5]},'fixed':{'scale':[1.5,1.5,1.5]}}})
     save(a+'items/red_dot_sight.json',{'model':{'type':'minecraft:model','model':'firearms:item/red_dot_sight'}})
     mounted=json.loads((root/a/'models/item/service_carbine.json').read_text())
+    from model_assets import rear_sight_cubes
+    rear_bounds={(x+8,y+9,z+4,x+w+8,y+h+9,z+d+4) for x,y,z,w,h,d,c in rear_sight_cubes()}
+    # The optic replaces the rear aperture at this mounting position; the bare model keeps it.
+    mounted['elements']=[e for e in mounted['elements'] if tuple(e['from']+e['to']) not in rear_bounds]
     mounted['textures']['optic']='firearms:item/red_dot_sight';mounted['elements'] += [element(v) for v in parts]
     save(a+'models/item/service_carbine_red_dot.json',mounted)
     save(a+'items/service_carbine.json',item_selector('red_dot_sight','service_carbine_red_dot','service_carbine'))
