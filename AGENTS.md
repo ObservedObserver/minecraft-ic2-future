@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-13 当前交付：枪械 local15 第三人称拉栓
+## 2026-11-13 当前交付：枪械 local16 卡宾枪红点镜
+
+枪械 local16 为卡宾枪新增可装卸 1 倍红点镜，两铁锭＋玻璃板＋红石粉合成，枪械工作台装拆。按参考图细化薄镜框、倒角与夹座，并依反馈将配件缩小到初次精修版的 68%；同源开镜中心高度同步调整，枪身不缩放。白点渐变为红点，通透视野，保留原生手臂、射击规则和旧库存。4 倍镜仍只用于 98K，未知 optic ID 不覆盖，物品模型按组件精确值选择。协议 11，两端同更。91 项最终 JAR、十五模组双 JVM 回环联机、真实合成／装拆／维修／换弹和保存重进通过。完整包 Minecraft26.3-Mods-Firearms-local16.zip 只替换 firearms，其他十四个 JAR 与 local15 一致，旧锁 pack/history/mods-firearms-local15.lock.json；LAN 仍 http://192.168.1.6:8778/。Windows、远程高延迟与完整光影未全验，既有暮色退出配置异常仍保留。见 [验证交付](docs/verification/carbine-local16/README.md)与[设计](docs/design/firearms-red-dot.md)。
+
+## 2026-11-13 历史交付：枪械 local15 第三人称拉栓
 
 枪械 local15 补齐 98K 第三人称原生双臂拉栓，旁观者枪栓、机械声与延迟抛壳共用 RifleCycle。越肩人物靠左下，机瞄与镜内保留中心白点；瞄准散布缩小、腰射增大，新增淡烟轨迹并修正视觉枪口起点。保持伤害、后坐弹簧、库存、制造及第一人称原生手臂。协议 10，两端同更。86 项最终 JAR、十五模组双 JVM 回环联机、30／60 FPS 单机、镜头碰撞、左右手和保存重进通过。完整包 Minecraft26.3-Mods-Firearms-local15.zip 仅替换 firearms，其他十四个 JAR 与 local14 一致，旧锁 pack/history/mods-firearms-local14.lock.json；LAN 仍 http://192.168.1.6:8778/。新增玩家渲染层须清除原静态枪提交并恢复操作手姿态，不能让整枪随拉栓手漂移。淡烟最多 24 条／48 面片，切世界清空。固定右肩与 4 倍镜；Windows、异地延迟和完整光影未全验，暮色退出配置异常仍在。见 [验证交付](docs/verification/kar98k-local15/README.md)。
 

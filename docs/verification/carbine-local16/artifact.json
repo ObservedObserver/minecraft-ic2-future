@@ -1,0 +1,29 @@
+{
+  "file": "firearms-neoforge-26.3.0-local.16.jar",
+  "sha256": "e131ff18e377d597e384f9c25ecc778b28c339b2eb5d82592384d16823159a2a",
+  "bytes": 619793,
+  "protocol": 11,
+  "both_clients_used_final_JAR": true,
+  "other_fourteen_JARs_identical_to_local15": true,
+  "previous_assets_data_unchanged": 158,
+  "intentionally_updated_resources": [
+    "assets/firearms/items/kar98k.json",
+    "assets/firearms/items/service_carbine.json",
+    "assets/firearms/lang/en_us.json",
+    "assets/firearms/lang/zh_cn.json"
+  ],
+  "unchanged_classes": [
+    "client/CarbineArms",
+    "client/CarbineMotion",
+    "client/ScopeMotion",
+    "client/ScopeOverlay",
+    "RifleCycle",
+    "Ammunition",
+    "GunDefinitions",
+    "GunService",
+    "ShoulderAim",
+    "client/RifleActions",
+    "MagazineItem"
+  ],
+  "production_tests_excluded": true
+}

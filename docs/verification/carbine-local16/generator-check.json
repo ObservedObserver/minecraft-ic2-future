@@ -1,0 +1,11 @@
+{
+  "all_visual_and_gameplay_outputs_repeatable": true,
+  "existing_audio_generator_variance_restored": {
+    "sounds.json": "JSON ordering only",
+    "sounds/rifle_shot.ogg": "Same decoded PCM; container bytes regenerated",
+    "sounds/rifle_distant.ogg": "Same decoded PCM; container bytes regenerated"
+  },
+  "audio_unchanged_in_candidate": true,
+  "final_compact_red_dot_repeatable": true,
+  "attachment_scale": 0.68
+}

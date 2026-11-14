@@ -1,0 +1,1884 @@
+{
+  "native_crafting": {
+    "inventory": [
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:red_dot_sight",
+        "count": 2,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      }
+    ],
+    "frozen": false
+  },
+  "installed": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "firearms:service_carbine",
+      "count": 1,
+      "rounds": 30,
+      "wear": 123,
+      "optic": "firearms:red_dot_sight",
+      "inserted": true,
+      "custom_name": "旧存档卡宾枪"
+    }
+  ],
+  "detached": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "firearms:red_dot_sight",
+      "count": 1,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "firearms:service_carbine",
+      "count": 1,
+      "rounds": 30,
+      "wear": 123,
+      "optic": "",
+      "inserted": true,
+      "custom_name": "旧存档卡宾枪"
+    }
+  ],
+  "repaired": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "rounds": 0,
+      "wear": 0,
+      "optic": "",
+      "inserted": false,
+      "custom_name": ""
+    },
+    {
+      "item": "firearms:service_carbine",
+      "count": 1,
+      "rounds": 30,
+      "wear": 0,
+      "optic": "firearms:red_dot_sight",
+      "inserted": true,
+      "custom_name": "旧存档卡宾枪"
+    }
+  ],
+  "ads": {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 56.00017,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 3756,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      13.550000011920929
+    ],
+    "center_ray_entity": "entity.minecraft.cow",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1396,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1315,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {},
+    "others": []
+  },
+  "burst_30": {
+    "frames": 39,
+    "sounds": [
+      {
+        "tick": 1332,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1333,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1335,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1336,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1338,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1339,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1341,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1342,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1344,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1345,
+        "id": "firearms:hit"
+      }
+    ],
+    "after": {
+      "inventory": [
+        {
+          "item": "firearms:service_carbine",
+          "count": 1,
+          "rounds": 25,
+          "wear": 128,
+          "optic": "firearms:red_dot_sight",
+          "inserted": true,
+          "custom_name": "旧存档卡宾枪"
+        },
+        {
+          "item": "firearms:carbine_magazine",
+          "count": 1,
+          "rounds": 30,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "firearms:red_dot_sight",
+          "count": 1,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "firearms:repair_kit",
+          "count": 1,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "firearms:scope_4x",
+          "count": 1,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        }
+      ],
+      "frozen": false
+    }
+  },
+  "burst_60": {
+    "frames": 39,
+    "sounds": [
+      {
+        "tick": 1399,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1400,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1402,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1403,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1405,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1406,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1408,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1409,
+        "id": "firearms:hit"
+      },
+      {
+        "tick": 1411,
+        "id": "firearms:carbine_shot"
+      },
+      {
+        "tick": 1412,
+        "id": "firearms:hit"
+      }
+    ],
+    "after": {
+      "inventory": [
+        {
+          "item": "firearms:service_carbine",
+          "count": 1,
+          "rounds": 20,
+          "wear": 133,
+          "optic": "firearms:red_dot_sight",
+          "inserted": true,
+          "custom_name": "旧存档卡宾枪"
+        },
+        {
+          "item": "firearms:carbine_magazine",
+          "count": 1,
+          "rounds": 30,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "firearms:red_dot_sight",
+          "count": 1,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "firearms:repair_kit",
+          "count": 1,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "firearms:scope_4x",
+          "count": 1,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        },
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "rounds": 0,
+          "wear": 0,
+          "optic": "",
+          "inserted": false,
+          "custom_name": ""
+        }
+      ],
+      "frozen": false
+    }
+  },
+  "native_reload": {
+    "item": "firearms:service_carbine",
+    "count": 1,
+    "rounds": 30,
+    "wear": 133,
+    "optic": "firearms:red_dot_sight",
+    "inserted": true,
+    "custom_name": "旧存档卡宾枪"
+  },
+  "left_arms": {
+    "LEFT": {
+      "canceled": false,
+      "width": 3.0,
+      "model": "SLIM",
+      "sleeve": true,
+      "skin": "carbine_probe:textures/test_skin.png"
+    },
+    "RIGHT": {
+      "canceled": false,
+      "width": 3.0,
+      "model": "SLIM",
+      "sleeve": false,
+      "skin": "carbine_probe:textures/test_skin.png"
+    }
+  },
+  "right_arms": {
+    "RIGHT": {
+      "canceled": false,
+      "width": 4.0,
+      "model": "WIDE",
+      "sleeve": false,
+      "skin": "carbine_probe:textures/test_skin.png"
+    },
+    "LEFT": {
+      "canceled": false,
+      "width": 4.0,
+      "model": "WIDE",
+      "sleeve": true,
+      "skin": "carbine_probe:textures/test_skin.png"
+    }
+  },
+  "third_person": {
+    "camera": [
+      -0.3999999999999998,
+      103.07999988555908,
+      -1.5499999999999998
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      -0.8999999999999998,
+      0.4599998807907042,
+      -2.05
+    ],
+    "shoulder_active": true,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 1.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": -1.4e-45,
+    "camera_distance": 2.285628992274875,
+    "pov": "THIRD_PERSON_BACK",
+    "fov": 56.000004,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": true,
+    "slot": 0,
+    "held": "firearms:service_carbine",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 4565,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      -0.3999999999999998,
+      103.07999988555908,
+      62.45
+    ],
+    "center_ray_entity": "",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.99999994,
+    "recoil": 1.4e-45,
+    "camera_kick": 1.4e-45,
+    "localRounds": 30,
+    "reloadStart": -1,
+    "clock": 1699,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1618,
+    "optic": "firearms:red_dot_sight",
+    "magnified": false,
+    "third_poses": {
+      "41": {
+        "native_item_empty": false,
+        "left": [
+          5.0,
+          2.0,
+          -5.0,
+          -1.5499916,
+          1.0,
+          -0.07254049
+        ],
+        "held": "firearms:service_carbine",
+        "left_sleeve": true,
+        "optic": "firearms:red_dot_sight",
+        "skin": "SLIM",
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -1.5208048,
+          0.0,
+          0.07254049
+        ],
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5062557660478464,
+        103.01047628217316,
+        13.550000011920929
+      ]
+    },
+    "received_shots": 10
+  },
+  "four_x_regression": {
+    "camera": [
+      0.5,
+      102.61999988555908,
+      0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      0.5
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_offset": [
+      0.0,
+      -1.1920928955078125e-07,
+      0.0
+    ],
+    "shoulder_active": false,
+    "local_avatar_hidden": false,
+    "shoulder_blend": 0.0,
+    "shoulder_blocked": false,
+    "shoulder_yaw": 0.0,
+    "shoulder_pitch": 0.0,
+    "camera_distance": 1.1920928955078125e-07,
+    "pov": "FIRST_PERSON",
+    "fov": 17.501783,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "detached": false,
+    "slot": 0,
+    "held": "firearms:kar98k",
+    "screen": "",
+    "active_window": true,
+    "passenger": false,
+    "spectator": false,
+    "frame": 4810,
+    "center_intersects_player": false,
+    "center_ray_end": [
+      0.5,
+      102.61999988555908,
+      13.550000011920929
+    ],
+    "center_ray_entity": "entity.minecraft.cow",
+    "center_ray_block": "MISS",
+    "camera_in_solid": false,
+    "eye_to_center_blocked": false,
+    "aim": 0.9999999,
+    "recoil": 0.0,
+    "camera_kick": 0.0,
+    "localRounds": 5,
+    "reloadStart": -1,
+    "clock": 1781,
+    "bolt_age": -1.0,
+    "bolt_pose": {
+      "lift": 0.0,
+      "travel": 0.0,
+      "grip": 0.0,
+      "lower": 0.0
+    },
+    "casings": 0,
+    "tracers": 0,
+    "smoke": 0,
+    "world_tick": 1700,
+    "optic": "firearms:scope_4x",
+    "magnified": true,
+    "third_poses": {
+      "41": {
+        "native_item_empty": false,
+        "left": [
+          5.0,
+          2.0,
+          0.0,
+          -0.007113585,
+          0.0,
+          -0.0005237311
+        ],
+        "held": "firearms:service_carbine",
+        "left_sleeve": true,
+        "optic": "firearms:red_dot_sight",
+        "skin": "SLIM",
+        "right": [
+          -5.0,
+          2.0,
+          0.0,
+          -0.3070457,
+          0.0,
+          0.0005237311
+        ],
+        "right_sleeve": true
+      }
+    },
+    "others": [],
+    "last_visual": {
+      "face": -1,
+      "start": [
+        0.5,
+        102.62000000476837,
+        0.5
+      ],
+      "end": [
+        0.5062557660478464,
+        103.01047628217316,
+        13.550000011920929
+      ]
+    },
+    "received_shots": 10
+  },
+  "saved_state": {
+    "inventory": [
+      {
+        "item": "firearms:service_carbine",
+        "count": 1,
+        "rounds": 27,
+        "wear": 126,
+        "optic": "firearms:red_dot_sight",
+        "inserted": true,
+        "custom_name": "旧存档卡宾枪"
+      },
+      {
+        "item": "firearms:carbine_magazine",
+        "count": 1,
+        "rounds": 30,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:red_dot_sight",
+        "count": 1,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:repair_kit",
+        "count": 1,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "firearms:scope_4x",
+        "count": 1,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "rounds": 0,
+        "wear": 0,
+        "optic": "",
+        "inserted": false,
+        "custom_name": ""
+      }
+    ],
+    "frozen": false
+  }
+}

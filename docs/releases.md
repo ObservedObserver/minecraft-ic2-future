@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-13 最新：枪械 local15 完整内测包
+## 2026-11-13 最新：枪械 local16 完整内测包
+
+`Minecraft26.3-Mods-Firearms-local16.zip` 共 15 个生产 JAR，仅更新 firearms。新增可装卸卡宾枪红点镜、精修紧凑配件模型与中心红点。原生手臂、旧库存和射击规则保持；其他十四个 JAR 与 local15 一致，旧锁 `pack/history/mods-firearms-local15.lock.json`。协议 11，两端同更；直接复制全部 JAR。见 [验证安装](verification/carbine-local16/README.md)与 [LAN 首页](http://192.168.1.6:8778/)。
+
+## 2026-11-13 此前：枪械 local15 完整内测包
 
 `Minecraft26.3-Mods-Firearms-local15.zip` 共 15 个生产 JAR，仅更新 firearms。新增 98K 第三人称拉栓／抛壳／机械声同步、左下人物构图、瞄准白点、更明显的瞄准精度差与淡烟轨迹。其他十四个 JAR 与 local14 一致，旧锁 `pack/history/mods-firearms-local14.lock.json`。协议 10，两端同更；直接复制全部 JAR。见 [验证安装](verification/kar98k-local15/README.md)与 [LAN 首页](http://192.168.1.6:8778/)。
 

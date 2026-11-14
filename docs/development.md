@@ -1,5 +1,9 @@
 # 开发、测试与构建
 
+## 枪械 local16 红点镜维护
+
+`Attachments` 区分光学配件类型与倍率，卡宾枪只装红点、98K 只装 4 倍镜。装拆保留物品组件，未知 optic ID 不覆盖。原版组件选择器精确匹配 ID，避免任意组件触发镜体模型。`art/red_dot_assets.py` 同源生成第一人称和物品几何，镜框采用原版允许的旋转盒体。`RedDotGeometry.APERTURE_Y` 与配件缩放一起生成，`ReflexSight` 用它对齐中心；不能只缩小模型而遗漏开镜高度。独立图集不改枪身与原生手臂。见 [设计](design/firearms-red-dot.md)及[验收](verification/carbine-local16/README.md)。
+
 ## 枪械 local15 第三人称维护
 
 `RifleThirdPerson` 独立渲染同源枪模，在 RenderPlayer.Pre 清除原静态持物提交，操作手拉栓时枪身保持固定握点，渲染层退出前恢复原生手臂 pose。`RifleActions.age` 按射手共用动作／声音／抽壳相位，不另开计时器。相机偏移须同时改共享 `ShoulderAim`，维持眼睛遮挡和射程限制；`GunDefinitions.spread` 为两种服务端射击入口共用散布规则。烟雾仅作有界短期表现。见 [local15](verification/kar98k-local15/README.md)。

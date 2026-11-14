@@ -1,0 +1,81 @@
+{
+  "recipe": {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      "minecraft:iron_ingot",
+      "minecraft:iron_ingot",
+      "minecraft:glass_pane",
+      "minecraft:redstone"
+    ],
+    "result": {
+      "id": "firearms:red_dot_sight",
+      "count": 1
+    }
+  },
+  "discovery": {
+    "parent": "minecraft:recipes/root",
+    "criteria": {
+      "ingredient_0": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": [
+                "minecraft:glass_pane"
+              ]
+            }
+          ]
+        }
+      },
+      "ingredient_1": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": [
+                "minecraft:iron_ingot"
+              ]
+            }
+          ]
+        }
+      },
+      "ingredient_2": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": [
+                "minecraft:redstone"
+              ]
+            }
+          ]
+        }
+      },
+      "has_recipe": {
+        "trigger": "minecraft:recipe_unlocked",
+        "conditions": {
+          "recipes": [
+            "firearms:red_dot_sight"
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "ingredient_0",
+        "ingredient_1",
+        "ingredient_2",
+        "has_recipe"
+      ]
+    ],
+    "rewards": {
+      "recipes": [
+        "firearms:red_dot_sight"
+      ]
+    }
+  },
+  "model_parts": 75,
+  "vanilla_rotation_angles": true,
+  "scale": 0.68,
+  "aperture_height": 2.9444
+}
