@@ -13,3 +13,6 @@ check_artifact.py 验证最终 JAR 与已交付 local24 只差十二个 GUI 选�
 - 最终 JAR 108 项原生 GameTests 通过。
 - 十五模组实机确认物品栏与制造台正确使用新图标，见 inventory-icons.png / workbench-icons.png；原生按键射击两把枪与滚轮调焦通过，见 client-results.json。
 - 两把枪的第一／第三人称持枪截图见 held-carbine.png / held-rifle-third.png。
+
+- 正常保存后重启 JVM，枪、瞄具、弹药、耐久及移速恢复检查通过，见 restart-results.json。
+- 完整十五模组包仅更新 firearms，其余十四个 JAR 保持 local24 字节。中文路径解压复制、完整 HTTP 下载哈希及旧包保留通过，见 release.json / download.json。旧锁为 pack/history/mods-firearms-local24.lock.json。

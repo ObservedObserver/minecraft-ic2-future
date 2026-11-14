@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Firearms-local24.zip",
+  "package": "Minecraft26.3-Mods-Firearms-local25.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "sha256": "8e91b971eab2f7362a3d49359e8f650d0f9739c0abbbe63ef41251380892642a"
     },
     {
-      "file": "mods/firearms-neoforge-26.3.0-local.24.jar",
-      "bytes": 659395,
-      "sha256": "0d7010ae9f31c3b96fa4814d201640b4162d41d81ab6084c9b91a638a1e35e5e"
+      "file": "mods/firearms-neoforge-26.3.0-local.25.jar",
+      "bytes": 726377,
+      "sha256": "738929f514e49bed7e949288cd40dca525ff6a86670f20cc903f5f9123851620"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.4.jar",
@@ -320,10 +320,10 @@
     "ic2_infrastructure": "26.3.0-local.4",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.2",
-    "firearms": "26.3.0-local.24"
+    "firearms": "26.3.0-local.25"
   },
-  "scope": "Fifteen-mod LAN test bundle: firearms local24 extends the 98K range to 160 blocks with continued damage falloff beyond 96 blocks; fourteen Firearms-local23 JARs unchanged.",
-  "source_commit": "eaa83797e976bc3fb4537582d7511a8e4bfad4ee",
+  "scope": "Fifteen-mod LAN test bundle: firearms local25 adds twelve approved dedicated GUI icons; held models and gameplay unchanged; fourteen Firearms-local24 JARs unchanged.",
+  "source_commit": "bcc5463c4a346e0cdcfcaf1e6bbd0a0ac1c8e368",
   "release_date": "2026-11-14",
   "shader": {
     "bundled": false,
@@ -348,8 +348,8 @@
     "source": "mods/packaging",
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
   },
-  "base_source_commit": "eed9367fb871138a1f6e9deeb1e2e5b1ab03d7be",
-  "source_state": "Firearms local24 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
+  "base_source_commit": "eaa83797e976bc3fb4537582d7511a8e4bfad4ee",
+  "source_state": "Firearms local25 from recorded commit. Fourteen other production JARs and their existing source archives retained unchanged.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -385,11 +385,11 @@
     "source_archive_sha256": "4b22be246de057aad16022f1088b296c9f7aa7a99bba9cbce44e0906d06d947f"
   },
   "firearms": {
-    "version": "26.3.0-local.24",
+    "version": "26.3.0-local.25",
     "source": "mods/firearms",
-    "commit": "eaa83797e976bc3fb4537582d7511a8e4bfad4ee",
+    "commit": "bcc5463c4a346e0cdcfcaf1e6bbd0a0ac1c8e368",
     "protocol": 12,
-    "source_archive_sha256": "5e94f778851c0cbfc5d0d5d63dfcade4fc8555c10bcf09247fd261d3eeed2d61",
+    "source_archive_sha256": "bd783d611a660816cb56986c9011ca3fa7559fd6e67e1e80c15ebb4d49fd09ad",
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
   "ic2": {
@@ -399,6 +399,6 @@
     "source_archive_sha256": "15d25733fe963c9203f733367382633dbaa7d051d3f80e279f8b37993802ce51",
     "license": "AGPL-3.0"
   },
-  "package_bytes": 80649474,
-  "package_sha256": "a4ab95d3adfd927ae30cba56b73c138e09fb73eba6fa81b1078a7fcabcf203d2"
+  "package_bytes": 80856437,
+  "package_sha256": "395ec370fb9b60835225f7a502942c9a2ec825cbcddcee1263639c82e6f9f976"
 }
