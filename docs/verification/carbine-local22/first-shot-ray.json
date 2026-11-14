@@ -1,0 +1,7 @@
+{
+  "pitch_degrees": -0.021972655426394753,
+  "yaw_degrees": 7.107281043294128e-15,
+  "expected_center": 0,
+  "allowed_spread_per_axis": 0.05,
+  "before_recoil": true
+}

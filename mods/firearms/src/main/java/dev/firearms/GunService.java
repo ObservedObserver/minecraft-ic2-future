@@ -42,7 +42,7 @@ public final class GunService {
         if(existing==null&&!raised)return;
         State s=state(player);
         boolean changed=s.aiming!=raised;
-        s.aiming=raised;
+        s.aiming=raised;AimMovement.apply(player,raised);
         if(raised) {s.aimExpires=player.tickCount+AIM_POSE_TTL;s.aimLevel=player.level();s.aimGun=player.getMainHandItem();}
         else {s.aimExpires=0;s.aimLevel=null;s.aimGun=null;}
         if(changed||raised&&player.tickCount>=s.nextAimBroadcast) {
@@ -78,6 +78,7 @@ public final class GunService {
     public static void tick(ServerPlayer p) {
         State s=STATES.get(p.getUUID());if(s==null)return;
         if(s.aiming&&!isAiming(p))setAimPose(p,false);
+        AimMovement.apply(p,isAiming(p));
         if(s.gun==null)return;
         if(!ready(p)||p.getMainHandItem()!=s.gun||!ItemStack.matches(s.gun,s.original)||!ItemStack.matches(p.getInventory().getItem(s.slot),s.magazine)) {cancel(p);return;}
         if(GunDefinitions.isRifle(s.gun)) {
@@ -156,6 +157,7 @@ public final class GunService {
         }
         boolean surface=target==null&&block.getType()==HitResult.Type.BLOCK;
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT,GunDefinitions.isRifle(gun),sequence));
+        if(surface&&level.getBlockState(block.getBlockPos()).is(BulletBlocks.FRAGILE))p.gameMode.destroyBlock(block.getBlockPos());
         PacketDistributor.sendToPlayer(p,new GunFeedback(kind,0,sequence,rounds-1));return true;
     }
     public static float damage(double distance,boolean head) {return GunDefinitions.damage(new ItemStack(Firearms.CARBINE.get()),distance,head);}

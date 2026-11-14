@@ -100,7 +100,7 @@ public final class CarbineClient {
         });
         NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-(Attachments.magnified(e.getPlayer().getMainHandItem())&&Minecraft.getInstance().options.getCameraType().isFirstPerson()?1-1/Attachments.optic(e.getPlayer().getMainHandItem()).magnification():.20f)*aim));});
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles e)-> {
-            if(!equipped)return;animate();
+            if(!equipped||Minecraft.getInstance().options.getCameraType().isFirstPerson())return;animate();
             float pitch=e.getPitch()-camera;
             e.setPitch(ShoulderCamera.active()?Math.clamp(pitch,-90,90):pitch);
             e.setYaw(e.getYaw()+motion.lateral.value*.12f);
@@ -115,7 +115,8 @@ public final class CarbineClient {
     }
     private static void reset(){equipped=false;triggerArmed=false;wantsAim=poseAiming=false;nextPose=0;aim=recoil=camera=swayX=swayY=lookX=lookY=movement=walkPhase=0;motion.clear();scopeMotion.clear();RifleActions.cancelLocal();reloadStart=-1;localRounds=observedRounds=-1;slot=-1;hitUntil=nextShot=reloadRequestUntil=0;lastFrame=shotTime=0;pending.clear();}
     static boolean isReloading(){return reloadStart>=0;}
-    static boolean isAiming(){return equipped&&wantsAim&&reloadStart<0;}
+    public static float aimBlend(){return equipped?aim:0;}
+    public static boolean isAiming(){return equipped&&wantsAim&&reloadStart<0;}
     private static void pose(boolean aiming) {
         if(aiming!=poseAiming||aiming&&clock>=nextPose) {
             ClientPacketDistributor.sendToServer(new GunInput(3,aiming));
@@ -146,15 +147,15 @@ public final class CarbineClient {
         float time=clock+e.getPartialTick(),r=reloadStart<0?-1:Math.min(reloadLength,time-reloadStart);
         float animation=ReloadTimeline.animation(r,reloadLength==0?44:reloadLength);
         float raise=CarbineReloadPose.raise(animation,ReloadTimeline.empty(reloadLength)?56:44),seat=CarbineReloadPose.seat(animation);
-        float breath=(float)Math.sin(time*.075)*.0012f*(1-.8f*aim);
-        float walk=(float)Math.sin(walkPhase)*movement*.007f*(1-.85f*aim);
-        float swayScale=1-.88f*aim;
+        float breath=(float)Math.sin(time*.075)*.0012f*(1-aim);
+        float walk=(float)Math.sin(walkPhase)*movement*.007f*(1-.98f*aim);
+        float swayScale=1-.98f*aim;
         boolean redDot=Attachments.redDot(p.getMainHandItem());
         var pose=e.getPoseStack();pose.pushPose();
         pose.translate((.3f*(1-aim)+swayX*swayScale-.085f*raise)*side,-.25f+(.1625f-(redDot?ReflexSight.AIM_DROP:0))*aim+breath+walk+.085f*raise+swayY*swayScale+.004f*seat,HIP_DEPTH+((redDot?REFLEX_AIM_DEPTH:IRON_AIM_DEPTH)-HIP_DEPTH)*aim+.046f*motion.back.value+.025f*raise);
-        pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*25+motion.lateral.value*.65f)*side);
-        pose.rotateDegrees(Axis.XP,2.1f*recoil-5*raise-.65f*seat);
-        pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35+motion.lateral.value*.8f+walk*20)*side);
+        pose.rotateDegrees(Axis.YP,(10*(1-aim)+swayX*25*swayScale+motion.lateral.value*.65f*(1-aim))*side);
+        pose.rotateDegrees(Axis.XP,2.1f*recoil*(1-.85f*aim)-5*raise-.65f*seat);
+        pose.rotateDegrees(Axis.ZP,(-18*raise+swayX*35*swayScale+motion.lateral.value*.8f*(1-aim)+walk*20)*side);
         // Mirror geometry for the vanilla left-hand preference, keeping the sight centered.
         pose.scale(.85f*side,.85f,.85f);
         var frame=new CarbineModel.Frame(animation,ReloadTimeline.empty(reloadLength)?56:44,recoil,p.getMainHandItem().getOrDefault(Firearms.INSERTED.get(),false),false,redDot,animation>=22&&reloadStart>=0?reloadCapacity:Firearms.magazineType(p.getMainHandItem()));
@@ -166,6 +167,7 @@ public final class CarbineClient {
         if(System.nanoTime()-shotTime<42_000_000L&&reloadStart<0) {
             e.getSubmitNodeCollector().submitModel(model,new CarbineModel.Frame(animation,ReloadTimeline.empty(reloadLength)?56:44,recoil,true,true,redDot,Firearms.magazineType(p.getMainHandItem())),pose,Firearms.id("textures/item/carbine.png"),15728880,OverlayTexture.NO_OVERLAY,0);
         }
+        if(redDot&&aim>.8f&&reloadStart<0)ReflexSight.render(e,aim);
         CarbineArms.render(e,frame,side);
         pose.popPose();
     }
@@ -197,7 +199,7 @@ public final class CarbineClient {
     public static void tick() {
         clock++;var mc=Minecraft.getInstance();var p=mc.player;
         boolean valid=p!=null&&mc.level!=null&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&mc.gui.screen()==null&&mc.isWindowActive()&&GunDefinitions.isGun(p.getMainHandItem());
-        if(!valid){if(equipped&&p!=null){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}reset();while(RELOAD.consumeClick()){}return;}
+        if(!valid){if(p!=null)AimMovement.apply(p,false);if(equipped&&p!=null){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}reset();while(RELOAD.consumeClick()){}return;}
         if(!equipped||slot!=p.getInventory().getSelectedSlot()||heldType!=p.getMainHandItem().getItem()) {
             if(equipped){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}
             reset();heldType=p.getMainHandItem().getItem();slot=p.getInventory().getSelectedSlot();lastYaw=p.getYRot();lastPitch=p.getXRot();localRounds=observedRounds=Firearms.rounds(p.getMainHandItem());
@@ -209,6 +211,7 @@ public final class CarbineClient {
         lookY=Math.clamp((p.getXRot()-lastPitch)*.002f,-.025f,.025f);lastYaw=p.getYRot();lastPitch=p.getXRot();
         if(!mc.options.keyAttack.isDown())triggerArmed=true;
         wantsAim=mc.options.keyUse.isDown();
+        AimMovement.apply(p,isAiming());
         pose(isAiming());
         if(!pending.isEmpty()&&clock-pending.values().iterator().next()>40){pending.clear();localRounds=Firearms.rounds(p.getMainHandItem());}
         if(reloadStart>=0) {
@@ -229,13 +232,17 @@ public final class CarbineClient {
                 mc.getConnection().send(new ServerboundMovePlayerPacket.Rot(p.getYRot(),p.getXRot(),p.onGround(),p.horizontalCollision));
                 ClientPacketDistributor.sendToServer(shot);
             }
+            if(!shoulder){
+                mc.getConnection().send(new ServerboundMovePlayerPacket.Rot(p.getYRot(),p.getXRot(),p.onGround(),p.horizontalCollision));
+                ClientPacketDistributor.sendToServer(new GunInput(0,wantsAim,id));
+            }
             // Presentation starts with input; only the server can spend ammo or confirm a hit.
             sound(GunDefinitions.shot(p.getMainHandItem()),.85f,.985f+p.getRandom().nextFloat()*.03f);
             if(GunDefinitions.isRifle(p.getMainHandItem())){triggerArmed=false;RifleActions.predict(id);}
             animate();motion.fire(aim);if(GunDefinitions.isRifle(p.getMainHandItem()))motion.fire(aim);recoil=motion.gun.value;camera=motion.camera.value;shotTime=System.nanoTime();
             p.setXRot(Math.max(-90,p.getXRot()-CarbineMotion.aimKick(wantsAim)*(GunDefinitions.isRifle(p.getMainHandItem())?2.5f:1)));
             lastPitch=p.getXRot(); // Do not feed our own recoil back into mouse sway.
-            if(!shoulder)ClientPacketDistributor.sendToServer(new GunInput(0,wantsAim,id));
+
         }
     }
     public static void feedback(GunFeedback packet) {
