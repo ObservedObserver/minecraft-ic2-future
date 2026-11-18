@@ -1,0 +1,16 @@
+{
+  "jar": "firearms-neoforge-26.3.0-local.28.jar",
+  "sha256": "2e8257913e06dc49ce18793ca5963730c97882629ad029bd8744ece34c957202",
+  "compared_with": "firearms-neoforge-26.3.0-local.27.jar",
+  "identical_class_count": 75,
+  "changed_files": [
+    "META-INF/neoforge.mods.toml",
+    "assets/firearms/models/block/heavy_machine_gun.json",
+    "assets/firearms/models/item/ammo_belt.json",
+    "assets/firearms/models/item/heavy_machine_gun.json",
+    "assets/firearms/models/item/heavy_machine_gun_upper.json"
+  ],
+  "added_files": [
+    "assets/firearms/textures/block/heavy_machine_gun.png"
+  ]
+}

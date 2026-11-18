@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-11-18 当前交付：重型机枪 local28 美术
+
+完整包 `Minecraft26.3-Mods-Firearms-local28.zip` 更新枪械模组。固定底座、可转动上半部和物品栏套件共用美术源 `mods/firearms/art/heavy_machine_gun_art.py`。修改部件时，物品栏套件须同时平移几何和旋转原点。与 local27 比对的 75 个生产类字节一致，协议 13。实机对照、113 项原生测试及完整包校验见 [交付记录](docs/verification/heavy-machine-gun-local28/README.md)。
+
 ## 2026-11-18 枪械 local27 固定机枪台
 
 机枪台持有一条 150 发弹链。骑乘实体只同步余弹显示，每次射击由方块实体核对当前乘客、扣弹并控制射速。弹链共用装弹台和手装逻辑，独立的供弹类型防止卡宾枪装入弹链。协议 13。独立 JAR、113 项原生用例、十五模组输入与保存重启见 [验证记录](docs/verification/heavy-machine-gun-local27/README.md)。

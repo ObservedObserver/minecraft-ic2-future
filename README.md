@@ -1,5 +1,7 @@
 # Minecraft 26.3 模组维护仓库
 
+最新完整内测包为 **Minecraft26.3-Mods-Firearms-local28.zip**。固定重型机枪配有四脚支架、侧挂弹箱和 150 发弹链，可原地旋转射击。[局域网下载](http://192.168.1.6:8778/) · [实机新旧对照与安装](docs/verification/heavy-machine-gun-local28/README.md)。
+
 最新完整内测包为 **Minecraft26.3-Mods-Firearms-local20.zip**，15 个模组。整套红点镜缩至前版六成，宽屏外框从约 23% 屏宽降到约 14%，接近参考图；抵肩距离与原生手臂保持。其他十四个 JAR 与 local19 一致。[局域网下载](http://192.168.1.6:8778/) · [参考图与实机对照](docs/verification/carbine-local20/README.md)。
 
 此前完整内测包为 **Minecraft26.3-Mods-Firearms-local19.zip**，15 个模组。红点镜改为略扁的圆角轮廓，外框宽约缩小 15%、高约缩小 25%；抵肩距离、安装位置与原生手臂保持。其他十四个 JAR 与 local18 一致。[局域网下载](http://192.168.1.6:8778/) · [画面对比与验收](docs/verification/carbine-local19/README.md)。

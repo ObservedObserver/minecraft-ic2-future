@@ -1,0 +1,14 @@
+{
+  "firing": {
+    "mounted": true,
+    "yaw": 0.0,
+    "rounds": 141,
+    "health": 28.0
+  },
+  "after_reload": {
+    "mounted": true,
+    "yaw": 0.0,
+    "rounds": 141,
+    "health": 28.0
+  }
+}
