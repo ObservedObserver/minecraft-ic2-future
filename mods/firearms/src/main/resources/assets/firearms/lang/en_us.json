@@ -42,5 +42,13 @@
   "tooltip.firearms.red_dot": "Service carbine optic · 1× reflex sight · fit/remove at gunsmith bench",
   "item.firearms.extended_magazine": "45-round Extended Magazine",
   "item.firearms.drum_magazine": "100-round Drum Magazine",
-  "item.firearms.magazine_shell": "Drum Shell Blank"
+  "item.firearms.magazine_shell": "Drum Shell Blank",
+  "block.firearms.heavy_machine_gun": "Heavy Machine Gun",
+  "entity.firearms.gunner_seat": "Gunner Seat",
+  "item.firearms.ammo_belt": "Machine Gun Belt",
+  "hud.firearms.mounted": "Belt %s / %s   ·   %s to dismount",
+  "message.firearms.belt_only": "Load standard rounds into a belt first",
+  "message.firearms.belt_rounds": "Emplacement ammunition %s / %s",
+  "message.firearms.occupied": "Emplacement occupied",
+  "tooltip.firearms.heavy_machine_gun": "Place, then use with an empty hand to operate or a belt to load"
 }

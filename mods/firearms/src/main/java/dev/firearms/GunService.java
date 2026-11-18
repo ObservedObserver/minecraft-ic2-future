@@ -122,7 +122,7 @@ public final class GunService {
         if(rounds==0) {PacketDistributor.sendToPlayer(p,new GunFeedback(3,0,sequence,0));return false;}
         gun.set(Firearms.WEAR.get(),CarbineItem.wear(gun)+1);
         gun.set(Firearms.ROUNDS.get(),rounds-1);p.getInventory().setChanged();
-        var level=p.level();var rng=p.getRandom();
+        var rng=p.getRandom();
         float spread=GunDefinitions.spread(gun,aiming,p.onGround(),p.getDeltaMovement().horizontalDistanceSqr()>.005);
         float pitch=p.getXRot(),yaw=p.getYRot();
         if(shoulderDirection!=null) {
@@ -130,12 +130,18 @@ public final class GunService {
             yaw=(float)Math.toDegrees(Math.atan2(-shoulderDirection.x,shoulderDirection.z));
         }
         Vec3 direction=Vec3.directionFromRotation(pitch+(rng.nextFloat()-.5f)*spread,yaw+(rng.nextFloat()-.5f)*spread);
+        int kind = resolveShot(p, GunDefinitions.of(gun), direction, sequence, shoulderDirection!=null);
+        PacketDistributor.sendToPlayer(p,new GunFeedback(kind,0,sequence,rounds-1));return true;
+    }
+
+    static int resolveShot(ServerPlayer p, GunDefinitions.Profile profile, Vec3 direction, int sequence, boolean shoulder) {
+        var level=p.level();
         Vec3 eye=p.getEyePosition();
         // Stop before any unloaded chunk; ray queries must not load terrain for a shot.
-        double range=GunDefinitions.of(gun).range();
-        for(int d=1;d<=GunDefinitions.of(gun).range();d++) if(!level.hasChunkAt(net.minecraft.core.BlockPos.containing(eye.add(direction.scale(d))))) {range=d-1;break;}
+        double range=profile.range();
+        for(int d=1;d<=profile.range();d++) if(!level.hasChunkAt(net.minecraft.core.BlockPos.containing(eye.add(direction.scale(d))))) {range=d-1;break;}
         Vec3 end=eye.add(direction.scale(range));
-        if(shoulderDirection!=null)end=ShoulderAim.loadedEnd(level,eye,end);
+        if(shoulder)end=ShoulderAim.loadedEnd(level,eye,end);
         var block=level.clip(new ClipContext(eye,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
         if(block.getType()!=HitResult.Type.MISS) end=block.getLocation();
         LivingEntity target=null; Vec3 hit=end;double nearest=eye.distanceToSqr(end);
@@ -146,19 +152,22 @@ public final class GunService {
         int kind=0;
         if(target!=null && (!(target instanceof Player victim)||p.canHarmPlayer(victim))) {
             boolean head=isHead(target,hit);
-            float damage=GunDefinitions.damage(gun,Math.sqrt(nearest),head);
+            float damage=GunDefinitions.damage(profile,Math.sqrt(nearest),head);
             var source=new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BULLET),p);
             if(target.hurtServer(level,source,damage)) kind=target.isAlive()?(head?2:1):7;
         }
-        level.playSound(sequence>=0?p:null,p.getX(),p.getY(),p.getZ(),GunDefinitions.distant(gun),SoundSource.PLAYERS,2f,.98f+rng.nextFloat()*.04f);
+        boolean mounted = profile == GunDefinitions.HEAVY_MACHINE_GUN;
+        var sound = mounted ? Firearms.SHOT : profile.boltAction() ? Firearms.RIFLE_DISTANT : Firearms.DISTANT;
+        float soundPitch = (mounted ? .84f : .98f) + p.getRandom().nextFloat()*.04f;
+        level.playSound(sequence>=0?p:null,p.getX(),p.getY(),p.getZ(),sound.get(),SoundSource.PLAYERS,2f,soundPitch);
         if(target==null&&block.getType()==HitResult.Type.BLOCK) {
             var state=level.getBlockState(block.getBlockPos());
             level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,state),hit.x,hit.y,hit.z,5,.025,.025,.025,.04);
         }
         boolean surface=target==null&&block.getType()==HitResult.Type.BLOCK;
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT,GunDefinitions.isRifle(gun),sequence));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT,profile.boltAction(),sequence));
         if(surface&&level.getBlockState(block.getBlockPos()).is(BulletBlocks.FRAGILE))p.gameMode.destroyBlock(block.getBlockPos());
-        PacketDistributor.sendToPlayer(p,new GunFeedback(kind,0,sequence,rounds-1));return true;
+        return kind;
     }
     public static float damage(double distance,boolean head) {return GunDefinitions.damage(new ItemStack(Firearms.CARBINE.get()),distance,head);}
     public static boolean isHead(LivingEntity entity,Vec3 hit) {

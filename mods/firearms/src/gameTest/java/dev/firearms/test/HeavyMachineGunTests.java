@@ -1,0 +1,110 @@
+package dev.firearms.test;
+
+import dev.firearms.*;
+import java.util.Map;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import static dev.firearms.test.CarbineTests.*;
+
+final class HeavyMachineGunTests {
+    private static final InteractionHand HAND=InteractionHand.MAIN_HAND;
+
+    static void install(Map<String,Consumer<GameTestHelper>> tests) {
+        tests.put("heavy_survival_recipes",h->{
+            var i=Items.IRON_INGOT; var a=Items.AIR;
+            var belt=AmmunitionTests.craft(h,a,i,a,i,a,i,a,i,a);
+            check(belt.is(Firearms.AMMO_BELT.get()) && Firearms.rounds(belt)==0,"four iron make an empty belt");
+            var b=Firearms.BARREL.get(); var base=Items.IRON_BLOCK; var o=Items.OBSIDIAN;
+            var kit=AmmunitionTests.craft(h,b,Firearms.RECEIVER.get(),b,base,Items.REDSTONE,base,o,base,o);
+            check(kit.is(Firearms.HEAVY_GUN_ITEM.get()) && !GunDefinitions.isGun(kit),"craft placement-only kit");
+            h.succeed();
+        });
+        tests.put("heavy_belt_supply",h->{
+            var p=player(h);
+            var loader=SurvivalTests.station(h,true);
+            loader.setItem(1,belt(0));
+            for(int amount:new int[]{64,64,25}) {
+                loader.setItem(0,new ItemStack(Firearms.AMMO.get(),amount));
+                for(int t=0;t<WorkshopEntity.CYCLE;t++)loader.tick();
+            }
+            check(Firearms.rounds(loader.getItem(4))==150 && loader.getItem(0).getCount()==3,"loader across stacks");
+            var nearly=belt(149);
+            check(!Ammunition.canLoad(nearly,new ItemStack(Firearms.RIFLE_AMMO.get())),"reject incorrect ammo");
+            p.getInventory().setItem(1,new ItemStack(Firearms.AMMO.get(),2));
+            check(MagazineItem.loadOne(p,nearly) && !MagazineItem.loadOne(p,nearly) && p.getInventory().getItem(1).getCount()==1,"manual limit");
+            check(!Ammunition.canReload(p.getMainHandItem(),nearly),"carbine excludes belt");
+            h.succeed();
+        });
+        tests.put("heavy_belt_storage",h->{
+            var p=player(h);var station=station(h);
+            p.setItemInHand(HAND,new ItemStack(Firearms.AMMO.get(),12));
+            check(!station.swapBelt(p,HAND) && p.getMainHandItem().getCount()==12,"no loose rounds");
+            p.setItemInHand(HAND,belt(139));check(station.swapBelt(p,HAND) && p.getMainHandItem().isEmpty(),"insert");
+            p.setItemInHand(HAND,belt(53));check(station.swapBelt(p,HAND) && Firearms.rounds(p.getMainHandItem())==139,"retain replaced belt");
+            var saved=station.saveWithFullMetadata(h.getLevel().registryAccess());
+            var copy=new HeavyMachineGunStation(station.getBlockPos(),station.getBlockState());
+            copy.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,h.getLevel().registryAccess(),saved));
+            check(copy.rounds()==53,"saved partial belt");
+            var pos=station.getBlockPos();
+            h.getLevel().destroyBlock(pos,true);
+            var drops=h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(1));
+            check(drops.stream().filter(e->e.getItem().is(Firearms.AMMO_BELT.get()) && Firearms.rounds(e.getItem())==53).count()==1,"single partial belt drop");
+            check(drops.stream().filter(e->e.getItem().is(Firearms.HEAVY_GUN_ITEM.get())).count()==1,"single kit drop");
+            h.succeed();
+        });
+        tests.put("heavy_station_operator",h->{
+            var p=player(h);var second=player(h);var station=station(h);
+            p.setItemInHand(HAND,belt(5));station.swapBelt(p,HAND);
+            check(station.mount(p) && !station.mount(second),"exclusive operator");
+            var seat=(GunnerSeat)p.getVehicle();
+            check(!seat.shoot(second) && !station.swapBelt(second,HAND),"operator ownership");
+            check(seat.shoot(p) && !seat.shoot(p) && station.rounds()==4,"one round per interval");
+            h.runAfterDelay(2,()->{
+                check(seat.shoot(p) && station.rounds()==3,"next shot after two ticks");
+                h.getLevel().destroyBlock(station.getBlockPos(),false);
+                check(!p.isPassenger() && !seat.shoot(p),"removal ends control immediately");
+                h.succeed();
+            });
+        });
+        tests.put("heavy_rotation_damage_and_cover",h->{
+            var p=player(h);var pos=h.absolutePos(new BlockPos(2,2,2)).atY(285);
+            h.getLevel().setBlock(pos,Firearms.HEAVY_GUN.get().defaultBlockState(),3);
+            var station=(HeavyMachineGunStation)h.getLevel().getBlockEntity(pos);p.setItemInHand(HAND,belt(3));station.swapBelt(p,HAND);
+            check(station.mount(p),"mount");var seat=(GunnerSeat)p.getVehicle();var pivot=p.position();
+            for(int j=0;j<3;j++){
+                int index=j;
+                h.runAfterDelay(2*j+1,()->{
+                    p.setYRot(new float[]{0,90,-90}[index]);p.setXRot(0);
+                    seat.positionRider(p);
+                    Vec3 eye=p.getEyePosition(),dir=p.getLookAngle();
+                    var target=EntityTypes.COW.create(h.getLevel(),EntitySpawnReason.COMMAND);
+                    target.setPos(eye.add(dir.scale(3)).add(0,-.65,0));target.setNoAi(true);h.getLevel().addFreshEntity(target);
+                    if(index==2)h.getLevel().setBlock(BlockPos.containing(eye.add(dir.scale(1.5))),Blocks.STONE.defaultBlockState(),3);
+                    float before=target.getHealth();
+                    boolean fired=seat.shoot(p);
+                    check(fired && Math.abs(target.getHealth()-(before-(index==2?0:8)))<.001,"direction "+index+", fired="+fired+", health="+target.getHealth()+", eye="+eye+", target="+target.position());
+                    check(p.position().distanceToSqr(pivot)<.001,"fixed operator");
+                    target.discard();
+                    if(index==2){check(!seat.shoot(p)&&station.rounds()==0,"empty stops");h.succeed();}
+                });
+            }
+        });
+    }
+    private static HeavyMachineGunStation station(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));
+        h.getLevel().setBlock(pos,Firearms.HEAVY_GUN.get().defaultBlockState(),3);
+        return (HeavyMachineGunStation)h.getLevel().getBlockEntity(pos);
+    }
+    private static ItemStack belt(int rounds) {
+        var stack=new ItemStack(Firearms.AMMO_BELT.get());stack.set(Firearms.ROUNDS.get(),rounds);return stack;
+    }
+}

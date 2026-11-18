@@ -1,0 +1,84 @@
+{
+  "restart": {
+    "mounted": false,
+    "target": -1.0,
+    "held": "0 minecraft:air",
+    "yaw": -133.563,
+    "pos": [
+      0.5,
+      101.0,
+      1.5
+    ],
+    "rounds": 146
+  },
+  "entry": {
+    "view": "FIRST_PERSON",
+    "yaw": 0.0,
+    "rounds": 146
+  },
+  "fired": {
+    "mounted": true,
+    "target": -1.0,
+    "held": "0 minecraft:air",
+    "yaw": 0.0,
+    "pos": [
+      0.5,
+      101.12,
+      2.5
+    ],
+    "rounds": 122
+  },
+  "turned": {
+    "mounted": true,
+    "target": -1.0,
+    "held": "0 minecraft:air",
+    "yaw": 90.00003,
+    "pos": [
+      0.5,
+      101.12,
+      2.5
+    ],
+    "rounds": 122
+  },
+  "exit": {
+    "view": "THIRD_PERSON_BACK",
+    "yaw": 450.00003,
+    "rounds": -1
+  },
+  "removed_belt": {
+    "mounted": false,
+    "target": -1.0,
+    "held": "1 firearms:ammo_belt",
+    "yaw": 0.0,
+    "pos": [
+      0.5,
+      101.0,
+      1.5
+    ],
+    "rounds": 0
+  },
+  "reinserted": {
+    "mounted": false,
+    "target": -1.0,
+    "held": "0 minecraft:air",
+    "yaw": 0.0,
+    "pos": [
+      0.5,
+      101.0,
+      1.5
+    ],
+    "rounds": 122
+  },
+  "final_jar_restart": {
+    "mounted": false,
+    "target": -1.0,
+    "held": "0 minecraft:air",
+    "yaw": 0.0,
+    "pos": [
+      0.5,
+      101.0,
+      1.5
+    ],
+    "rounds": 122
+  }
+}

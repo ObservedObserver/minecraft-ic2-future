@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-11-18 枪械 local27 固定机枪台
+
+机枪台持有一条 150 发弹链。骑乘实体只同步余弹显示，每次射击由方块实体核对当前乘客、扣弹并控制射速。弹链共用装弹台和手装逻辑，独立的供弹类型防止卡宾枪装入弹链。协议 13。独立 JAR、113 项原生用例、十五模组输入与保存重启见 [验证记录](docs/verification/heavy-machine-gun-local27/README.md)。
+
 ## 2026-11-13 当前交付：枪械 local20 红点镜占屏比例
 
 枪械 local20 按参考图占屏比例将整套红点镜缩至 local19 的 60%。16∶9 实机外框从 23.4% 屏宽降至 13.8%，参考图人工估计约 13.7%。围绕原瞄线中心缩放，APERTURE_Y、抵肩距离、红点与原生手臂保持；四部件窄导轨支座连接缩小的镜体，79 部件同源生成。91 项最终 JAR、十五模组 30／60 FPS、三种画幅、左右手、射击换弹、旧世界库存与保存重进通过。仅 RedDotGeometry、两个模型 JSON 和版本元数据变化，其他 60 个生产类、137 个资源字节保持。协议 11，完整包 Minecraft26.3-Mods-Firearms-local20.zip 仅更新 firearms，其他十四个 JAR 与 local19 一致；旧锁 pack/history/mods-firearms-local19.lock.json。LAN 仍 http://192.168.1.6:8778/。Windows、远端多人与完整光影未新增验收。见 [参考与实机对照](docs/verification/carbine-local20/README.md)。

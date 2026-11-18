@@ -42,5 +42,13 @@
   "tooltip.firearms.red_dot": "制式卡宾枪配件 · 1 倍开放式红点 · 枪械工作台装卸",
   "item.firearms.extended_magazine": "45 发扩容弹匣",
   "item.firearms.drum_magazine": "100 发弹鼓",
-  "item.firearms.magazine_shell": "弹鼓壳片"
+  "item.firearms.magazine_shell": "弹鼓壳片",
+  "block.firearms.heavy_machine_gun": "重型机枪",
+  "entity.firearms.gunner_seat": "机枪台操作位",
+  "item.firearms.ammo_belt": "机枪弹链",
+  "hud.firearms.mounted": "弹链 %s / %s   ·   %s 离开机枪台",
+  "message.firearms.belt_only": "先把标准弹装入弹链，再装进机枪台",
+  "message.firearms.belt_rounds": "机枪台余弹 %s / %s",
+  "message.firearms.occupied": "机枪台已有人操作",
+  "tooltip.firearms.heavy_machine_gun": "放置后空手右键操作，持弹链右键装入"
 }

@@ -43,6 +43,7 @@ public final class CarbineClient {
     public CarbineClient(IEventBus bus) {
         CarbineThirdPerson.install(bus);
         ShoulderCamera.install();
+        MountedGunClient.install(bus);
         ShotEffects.install(bus);
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.WORKSHOP_MENU.get(),WorkshopScreen::new));
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
@@ -53,6 +54,7 @@ public final class CarbineClient {
         }));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerAboveAll(Firearms.id("carbine_hud"),(g,dt)-> {
             var mc=Minecraft.getInstance();if(mc.player==null||mc.gui.screen()!=null||mc.gui.hud.isHidden())return;
+            if(mc.player.getVehicle() instanceof GunnerSeat)return;
             var stack=mc.player.getMainHandItem();boolean gun=GunDefinitions.isGun(stack);
             if(!gun&&Ammunition.magazine(stack)==null)return;
             int x=g.guiWidth()/2,y=g.guiHeight()/2;
@@ -81,6 +83,7 @@ public final class CarbineClient {
             var stack=e.getItemStack();
             var caliber=Ammunition.caliber(stack);
             if(caliber!=null)e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.caliber",net.minecraft.network.chat.Component.translatable("caliber."+caliber.getNamespace()+"."+caliber.getPath())));
+            if(stack.is(Firearms.HEAVY_GUN_ITEM.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.heavy_machine_gun"));
             if(stack.is(Firearms.POWDER.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.powder_portion"));
             if(GunDefinitions.isGun(stack))e.getToolTip().add(net.minecraft.network.chat.Component.literal("耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE+(CarbineItem.worn(stack)?" · 需要维修":"")));
             if(GunDefinitions.isRifle(stack))e.getToolTip().add(net.minecraft.network.chat.Component.literal("5 发内置弹仓 · R 逐发补弹 · 单击开火"));
@@ -96,7 +99,7 @@ public final class CarbineClient {
         });
         NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e)-> {
             var p=Minecraft.getInstance().player;
-            if(p!=null&&GunDefinitions.isGun(p.getMainHandItem())&&e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR))e.setCanceled(true);
+            if(p!=null&&!(p.getVehicle() instanceof GunnerSeat)&&GunDefinitions.isGun(p.getMainHandItem())&&e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR))e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e)->{if(equipped)e.setNewFovModifier(e.getNewFovModifier()*(1-(Attachments.magnified(e.getPlayer().getMainHandItem())&&Minecraft.getInstance().options.getCameraType().isFirstPerson()?1-1/ScopeZoom.magnification():.20f)*aim));});
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles e)-> {
@@ -140,6 +143,8 @@ public final class CarbineClient {
     }
     private static void render(RenderHandEvent e) {
         var mc=Minecraft.getInstance();var p=mc.player;
+        if(p!=null&&p.getVehicle() instanceof GunnerSeat){e.setCanceled(true);return;}
+        if(p!=null&&p.getMainHandItem().is(Firearms.AMMO_BELT.get()))return;
         if(p!=null&&Ammunition.magazine(p.getMainHandItem())!=null) {renderMagazine(e);return;}
         if(p==null||!GunDefinitions.isGun(p.getMainHandItem()))return;
         e.setCanceled(true);if(e.getHand()==InteractionHand.OFF_HAND)return;

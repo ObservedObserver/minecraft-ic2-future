@@ -16,6 +16,9 @@ public final class Ammunition {
     public static final CartridgeSpec STANDARD_556=new CartridgeSpec(CALIBER_556X45,STANDARD_PROJECTILE);
     public static final MagazineSpec CARBINE_MAGAZINE=new MagazineSpec(CALIBER_556X45,CARBINE_FAMILY,30);
 
+    public static final int BELT_CAPACITY = 150;
+    private static final MagazineSpec BELT = new MagazineSpec(CALIBER_556X45, Firearms.id("belt"), BELT_CAPACITY);
+
     private Ammunition() {}
 
     /** Only complete, supported rounds can be loaded. Parts and unknown items fail closed. */
@@ -24,6 +27,7 @@ public final class Ammunition {
     }
 
     public static MagazineSpec magazine(ItemStack stack) {
+        if (stack.is(Firearms.AMMO_BELT.get())) return BELT;
         return stack.is(Firearms.MAGAZINE.get())?CARBINE_MAGAZINE:stack.is(Firearms.EXTENDED_MAGAZINE.get())?new MagazineSpec(CALIBER_556X45,CARBINE_FAMILY,45):stack.is(Firearms.DRUM_MAGAZINE.get())?new MagazineSpec(CALIBER_556X45,CARBINE_FAMILY,100):null;
     }
 

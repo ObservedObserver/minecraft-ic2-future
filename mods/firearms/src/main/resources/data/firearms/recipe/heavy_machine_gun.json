@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "IRI",
+    "OIO"
+  ],
+  "key": {
+    "B": "firearms:barrel_assembly",
+    "M": "firearms:receiver",
+    "I": "minecraft:iron_block",
+    "R": "minecraft:redstone",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "firearms:heavy_machine_gun"
+  }
+}

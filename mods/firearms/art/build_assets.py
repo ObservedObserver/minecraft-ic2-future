@@ -54,3 +54,5 @@ generate_expanded_magazines(ROOT,save)
 
 from inventory_icons import generate as generate_inventory_icons
 generate_inventory_icons(ROOT,save)
+from heavy_machine_gun import generate as generate_heavy_machine_gun
+generate_heavy_machine_gun(ROOT,save)
