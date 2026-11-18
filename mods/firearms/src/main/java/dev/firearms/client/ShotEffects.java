@@ -47,7 +47,13 @@ public final class ShotEffects {
         if(level==null||markSprites==null||caseSprites==null||traceSprites==null)return;
         if(world!=level){clear();world=level;}
         if(mc.player==null||mc.player.position().distanceToSqr(shot.start())>128*128)return;
-        CarbineThirdPerson.shot(shot.shooter());
+        var shooter=level.getEntity(shot.shooter());
+        if (shot.sequence()==-1 && !shot.boltAction() && shooter!=null
+                && shooter.getVehicle() instanceof GunnerSeat seat && seat.getFirstPassenger()==shooter) {
+            MountedGunMotion.confirm(seat,mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
+        } else {
+            CarbineThirdPerson.shot(shot.shooter());
+        }
         Vec3 forward=shot.end().subtract(shot.start()).normalize();
         Vec3 side=new Vec3(-forward.z,0,forward.x).normalize().scale(shot.leftHand()?-1:1);
         boolean first=shot.shooter()==mc.player.getId()&&mc.options.getCameraType().isFirstPerson();

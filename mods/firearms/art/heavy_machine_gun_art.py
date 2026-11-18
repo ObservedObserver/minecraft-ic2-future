@@ -165,13 +165,15 @@ def upper_body():
     add("tin lid", [-.88, 8.5, 3.88], [3.68, 9.05, 11.57], "rim")
     for z in (4.95, 9.85):
         add("tin clasp", [-1.0, 7.65, z], [-.75, 8.84, z+.6], "blue")
-    # A short exposed belt bridges the tin and body; the metal links interrupt the brass rhythm.
     for i, y in enumerate((8.95, 9.22, 9.45, 9.55, 9.5, 9.4)):
-        x = 1.15 + i*.86
-        add("visible belt", [x, y, 5.4], [x+.67, y+.60, 8.65], "brass")
-        add("copper end", [x+.10, y+.08, 8.65], [x+.57, y+.51, 9.20], "tip")
-        add("belt binding", [x-.05, y-.04, 6.2], [x+.75, y+.65, 6.94], "link")
+        parts.extend(fed_link(1.15 + i*.86, y))
     return parts
+
+
+def fed_link(x, y):
+    return [part("visible belt", [x, y, 5.4], [x+.67, y+.60, 8.65], "brass"),
+            part("copper end", [x+.10, y+.08, 8.65], [x+.57, y+.51, 9.20], "tip"),
+            part("belt binding", [x-.05, y-.04, 6.2], [x+.75, y+.65, 6.94], "link")]
 
 
 def loose_belt():
@@ -198,6 +200,16 @@ def generate(root, save):
     base, upper = pedestal(), upper_body()
     model("block/heavy_machine_gun", base)
     model("item/heavy_machine_gun_upper", upper)
+    fixed = {"saddle ear", "pivot cap", "box bracket", "ammo tin", "tin lower hem", "tin lid", "tin clasp"}
+    link_names = {piece["name"] for piece in fed_link(8, 8)}
+    groups = {"receiver": [p for p in upper if p["name"] not in fixed | link_names],
+              "saddle": [p for p in upper if p["name"] in fixed],
+              "link": fed_link(8, 8)}
+    for group, parts in groups.items():
+        path = "item/heavy_machine_gun_" + group
+        model(path, parts)
+        save("assets/firearms/items/heavy_machine_gun_"+group+".json",
+             {"model": {"type": "minecraft:model", "model": "firearms:"+path}})
     raised = []
     for element in upper:
         def lift(point):

@@ -1,4 +1,8 @@
-# 制式枪械 local28 生存内测版
+# 制式枪械 local29 生存内测版
+
+## local29 重型机枪连射动画
+
+每发确认后，箱盖上的弹链向枪身推进一节，枪身轻微后退并抬起，再平滑回位。弹箱和支架保持稳定。第一人称和旁观视角共用这套动画。[第一人称实机动图](../../docs/verification/heavy-machine-gun-local29/first-person.webp)
 
 ## local28 重型机枪
 

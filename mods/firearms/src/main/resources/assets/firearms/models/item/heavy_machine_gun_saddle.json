@@ -1,0 +1,698 @@
+{
+  "textures": {
+    "sheet": "firearms:block/heavy_machine_gun",
+    "particle": "firearms:block/heavy_machine_gun"
+  },
+  "elements": [
+    {
+      "name": "saddle ear",
+      "from": [
+        5.1,
+        4.8,
+        6.4
+      ],
+      "to": [
+        5.699999999999999,
+        7.5,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot cap",
+      "from": [
+        4.949999999999999,
+        6.6,
+        7.2
+      ],
+      "to": [
+        5.85,
+        7.5,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        }
+      }
+    },
+    {
+      "name": "saddle ear",
+      "from": [
+        10.3,
+        4.8,
+        6.4
+      ],
+      "to": [
+        10.9,
+        7.5,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot cap",
+      "from": [
+        10.15,
+        6.6,
+        7.2
+      ],
+      "to": [
+        11.05,
+        7.5,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        }
+      }
+    },
+    {
+      "name": "box bracket",
+      "from": [
+        2.65,
+        5.25,
+        4.6
+      ],
+      "to": [
+        5.9,
+        6.15,
+        9.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.105,
+            4.306
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.105,
+            4.306
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.785,
+            4.306
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.785,
+            4.306
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.105,
+            5.785
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.105,
+            5.785
+          ]
+        }
+      }
+    },
+    {
+      "name": "ammo tin",
+      "from": [
+        -0.65,
+        3.35,
+        4.1
+      ],
+      "to": [
+        3.45,
+        8.55,
+        11.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.394,
+            1.768
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.465,
+            1.768
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.394,
+            2.465
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.394,
+            2.465
+          ]
+        }
+      }
+    },
+    {
+      "name": "tin lower hem",
+      "from": [
+        -0.8,
+        3.22,
+        3.94
+      ],
+      "to": [
+        3.6,
+        3.68,
+        11.51
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            5.496,
+            0.156
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            5.496,
+            0.156
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.574,
+            0.156
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.574,
+            0.156
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            5.496,
+            2.574
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            5.496,
+            2.574
+          ]
+        }
+      }
+    },
+    {
+      "name": "tin lid",
+      "from": [
+        -0.88,
+        8.5,
+        3.88
+      ],
+      "to": [
+        3.68,
+        9.05,
+        11.57
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            9.55,
+            0.187
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            9.55,
+            0.187
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            10.615,
+            0.187
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            10.615,
+            0.187
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            9.55,
+            2.615
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            9.55,
+            2.615
+          ]
+        }
+      }
+    },
+    {
+      "name": "tin clasp",
+      "from": [
+        -1.0,
+        7.65,
+        4.95
+      ],
+      "to": [
+        -0.75,
+        8.84,
+        5.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.405
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.405
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.204,
+            4.405
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.204,
+            4.405
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.204
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.204
+          ]
+        }
+      }
+    },
+    {
+      "name": "tin clasp",
+      "from": [
+        -1.0,
+        7.65,
+        9.85
+      ],
+      "to": [
+        -0.75,
+        8.84,
+        10.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.405
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.405
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.204,
+            4.405
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.204,
+            4.405
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.204
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.085,
+            4.204
+          ]
+        }
+      }
+    }
+  ]
+}

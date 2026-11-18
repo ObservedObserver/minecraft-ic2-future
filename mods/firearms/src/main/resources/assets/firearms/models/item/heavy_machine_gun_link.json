@@ -1,0 +1,215 @@
+{
+  "textures": {
+    "sheet": "firearms:block/heavy_machine_gun",
+    "particle": "firearms:block/heavy_machine_gun"
+  },
+  "elements": [
+    {
+      "name": "visible belt",
+      "from": [
+        8,
+        8,
+        5.4
+      ],
+      "to": [
+        8.67,
+        8.6,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            8,
+            0.228,
+            8.204
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            8,
+            0.228,
+            8.204
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            8,
+            1.105,
+            8.204
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            8,
+            1.105,
+            8.204
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            8,
+            0.228,
+            9.105
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            8,
+            0.228,
+            9.105
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper end",
+      "from": [
+        8.1,
+        8.08,
+        8.65
+      ],
+      "to": [
+        8.57,
+        8.51,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            8,
+            4.16,
+            8.146
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            8,
+            4.16,
+            8.146
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            8,
+            4.187,
+            8.146
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            8,
+            4.187,
+            8.146
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            8,
+            4.16,
+            8.187
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            8,
+            4.16,
+            8.187
+          ]
+        }
+      }
+    },
+    {
+      "name": "belt binding",
+      "from": [
+        7.95,
+        7.96,
+        6.2
+      ],
+      "to": [
+        8.75,
+        8.65,
+        6.94
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            8,
+            8.272,
+            8.235
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            8,
+            8.272,
+            8.235
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            8,
+            8.252,
+            8.235
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            8,
+            8.252,
+            8.235
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            8,
+            8.272,
+            8.252
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            8,
+            8.272,
+            8.252
+          ]
+        }
+      }
+    }
+  ]
+}
