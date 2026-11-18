@@ -1,0 +1,42 @@
+{
+  "observer": {
+    "samples": 193,
+    "seat": 400,
+    "shots": 12,
+    "peak_live_cases": 12,
+    "initial_rounds": 12,
+    "final_rounds": 0,
+    "final_kick": 0
+  },
+  "operator": {
+    "samples": 190,
+    "seat": 400,
+    "shots": 12,
+    "peak_live_cases": 12,
+    "initial_rounds": 12,
+    "final_rounds": 0,
+    "final_kick": 0
+  },
+  "side": {
+    "samples": 64,
+    "seat": 464,
+    "shots": 5,
+    "peak_live_cases": 5,
+    "initial_rounds": 5,
+    "final_rounds": 0,
+    "final_kick": 0
+  },
+  "server_after_first_run": {
+    "players": 2,
+    "station": 400,
+    "rounds": 0,
+    "hp": 4.0
+  },
+  "server_after_second_run": {
+    "players": 2,
+    "station": 464,
+    "rounds": 0,
+    "hp": 100.0
+  },
+  "second_observer_spectator": false
+}

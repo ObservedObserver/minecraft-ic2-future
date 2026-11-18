@@ -1,6 +1,8 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整内测包为 **Minecraft26.3-Mods-Firearms-local29.zip**。重型机枪每发推进一节弹链，第一人称可见枪身后坐与回位。[实机动图与安装](docs/verification/heavy-machine-gun-local29/README.md)
+最新完整内测包为 **Minecraft26.3-Mods-Firearms-local30.zip**。重型机枪的铜色弹链、枪身后坐与抛壳可从旁边看到。联机双方需更新枪械模组。[旁观实录与安装](docs/verification/heavy-machine-gun-local30/README.md)
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local29.zip**。重型机枪每发推进一节弹链，第一人称可见枪身后坐与回位。[实机动图与安装](docs/verification/heavy-machine-gun-local29/README.md)
 
 此前完整内测包为 **Minecraft26.3-Mods-Firearms-local28.zip**。固定重型机枪配有四脚支架、侧挂弹箱和 150 发弹链，可原地旋转射击。[局域网下载](http://192.168.1.6:8778/) · [实机新旧对照与安装](docs/verification/heavy-machine-gun-local28/README.md)。
 
