@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-18 最新：重型机枪 local28
+## 2026-11-18 最新交付 · 重型机枪 local29
+
+完整包 `Minecraft26.3-Mods-Firearms-local29.zip` 更新重型机枪连射动画。已装 local28 整包可单独替换枪械 JAR。旧锁为 `pack/history/mods-firearms-local28.lock.json`。[验证与安装](verification/heavy-machine-gun-local29/README.md)
+
+## 2026-11-18 此前：重型机枪 local28
 
 完整包 `Minecraft26.3-Mods-Firearms-local28.zip` 包含重型机枪和新版机枪台模型，其他十四个 JAR 沿用 Utilities-local3。旧锁为 `pack/history/mods-utilities-local3.lock.json`。[实机与安装](verification/heavy-machine-gun-local28/README.md) · [局域网首页](http://192.168.1.6:8778/)
 

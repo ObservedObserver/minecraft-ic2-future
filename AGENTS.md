@@ -1,6 +1,10 @@
 # Agent 开发与维护约定
 
-## 2026-11-18 当前交付：重型机枪 local28 美术
+## 2026-11-18 当前交付 · 重型机枪 local29 连射表现
+
+客户端按服务端射击确认推进弹链和枪身后坐，通过独立模型保持弹箱稳定。静止时使用完整模型，协议沿用 13。30／60 FPS 第一人称实录、113 项原生测试及整包下载核对见 [交付记录](docs/verification/heavy-machine-gun-local29/README.md)。
+
+## 2026-11-18 历史交付：重型机枪 local28 美术
 
 完整包 `Minecraft26.3-Mods-Firearms-local28.zip` 更新枪械模组。固定底座、可转动上半部和物品栏套件共用美术源 `mods/firearms/art/heavy_machine_gun_art.py`。修改部件时，物品栏套件须同时平移几何和旋转原点。与 local27 比对的 75 个生产类字节一致，协议 13。实机对照、113 项原生测试及完整包校验见 [交付记录](docs/verification/heavy-machine-gun-local28/README.md)。
 

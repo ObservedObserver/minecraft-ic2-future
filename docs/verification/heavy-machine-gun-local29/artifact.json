@@ -1,0 +1,24 @@
+{
+  "jar": "firearms-neoforge-26.3.0-local.29.jar",
+  "sha256": "b404d3efaf05b08a5e8f4324f749ae3ec932b780a065be7bee074c5c8f2669d8",
+  "compared_with": "firearms-neoforge-26.3.0-local.28.jar",
+  "changed": [
+    "META-INF/neoforge.mods.toml",
+    "dev/firearms/client/HeavyMachineGunRenderer$State.class",
+    "dev/firearms/client/HeavyMachineGunRenderer.class",
+    "dev/firearms/client/ShotEffects$Casing.class",
+    "dev/firearms/client/ShotEffects$Mark.class",
+    "dev/firearms/client/ShotEffects$SmokeTrail.class",
+    "dev/firearms/client/ShotEffects$Trace.class",
+    "dev/firearms/client/ShotEffects.class"
+  ],
+  "added": [
+    "assets/firearms/items/heavy_machine_gun_link.json",
+    "assets/firearms/items/heavy_machine_gun_receiver.json",
+    "assets/firearms/items/heavy_machine_gun_saddle.json",
+    "assets/firearms/models/item/heavy_machine_gun_link.json",
+    "assets/firearms/models/item/heavy_machine_gun_receiver.json",
+    "assets/firearms/models/item/heavy_machine_gun_saddle.json",
+    "dev/firearms/client/MountedGunMotion.class"
+  ]
+}
