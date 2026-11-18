@@ -1,828 +1,2840 @@
 {
   "textures": {
-    "rubber": "firearms:block/workshop/rubber",
-    "armor": "firearms:block/workshop/armor",
-    "steel": "firearms:block/workshop/steel",
-    "edge": "firearms:block/workshop/edge",
-    "dark": "firearms:block/workshop/dark",
-    "brass": "firearms:block/workshop/brass",
-    "copper": "firearms:block/workshop/copper",
-    "vent": "firearms:block/workshop/vent",
-    "particle": "firearms:block/workshop/steel"
+    "sheet": "firearms:block/heavy_machine_gun",
+    "particle": "firearms:block/heavy_machine_gun"
   },
   "elements": [
     {
+      "name": "centre boss",
       "from": [
-        4,
-        1,
-        4
-      ],
-      "to": [
-        12,
-        3,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#armor",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "south": {
-          "texture": "#armor",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "east": {
-          "texture": "#armor",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "west": {
-          "texture": "#armor",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "up": {
-          "texture": "#armor",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "down": {
-          "texture": "#armor",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        3,
-        6
-      ],
-      "to": [
-        10,
-        16,
-        10
-      ],
-      "faces": {
-        "north": {
-          "texture": "#steel",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "south": {
-          "texture": "#steel",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "east": {
-          "texture": "#steel",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "west": {
-          "texture": "#steel",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "up": {
-          "texture": "#steel",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "down": {
-          "texture": "#steel",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        5,
+        5.9,
         7,
-        5
+        5.9
       ],
       "to": [
-        11,
-        9,
-        11
+        10.1,
+        16.2,
+        10.1
       ],
       "faces": {
         "north": {
-          "texture": "#edge",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.428,
+            3.128
           ]
         },
         "south": {
-          "texture": "#edge",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.428,
+            3.128
           ]
         },
         "east": {
-          "texture": "#edge",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.428,
+            3.128
           ]
         },
         "west": {
-          "texture": "#edge",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.428,
+            3.128
           ]
         },
         "up": {
-          "texture": "#edge",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.428,
+            1.428
           ]
         },
         "down": {
-          "texture": "#edge",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.428,
+            1.428
           ]
         }
       }
     },
     {
+      "name": "lower collar",
       "from": [
         5,
-        15,
+        8.9,
         5
       ],
       "to": [
         11,
-        19,
+        10.4,
         11
       ],
       "faces": {
         "north": {
-          "texture": "#dark",
+          "texture": "#sheet",
           "uv": [
+            4,
             0,
-            0,
-            12,
-            12
+            6.04,
+            0.51
           ]
         },
         "south": {
-          "texture": "#dark",
+          "texture": "#sheet",
           "uv": [
+            4,
             0,
-            0,
-            12,
-            12
+            6.04,
+            0.51
           ]
         },
         "east": {
-          "texture": "#dark",
+          "texture": "#sheet",
           "uv": [
+            4,
             0,
-            0,
-            12,
-            12
+            6.04,
+            0.51
           ]
         },
         "west": {
-          "texture": "#dark",
+          "texture": "#sheet",
           "uv": [
+            4,
             0,
-            0,
-            12,
-            12
+            6.04,
+            0.51
           ]
         },
         "up": {
-          "texture": "#dark",
+          "texture": "#sheet",
           "uv": [
+            4,
             0,
-            0,
-            12,
-            12
+            6.04,
+            2.04
           ]
         },
         "down": {
-          "texture": "#dark",
+          "texture": "#sheet",
           "uv": [
+            4,
             0,
-            0,
-            12,
-            12
+            6.04,
+            2.04
           ]
         }
       }
     },
     {
+      "name": "rubber shoe",
       "from": [
-        1,
+        5.9,
         0,
-        1
+        0.24999999999999956
       ],
       "to": [
-        5,
-        2,
-        5
+        10.1,
+        1.0,
+        3.9499999999999997
       ],
       "faces": {
         "north": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            8.34
           ]
         },
         "south": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            8.34
           ]
         },
         "east": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            8.34
           ]
         },
         "west": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            8.34
           ]
         },
         "up": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            9.258
           ]
         },
         "down": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            9.258
           ]
         }
       }
     },
     {
+      "name": "shoe cap",
       "from": [
-        2,
+        6.1,
         1,
-        2
+        0.3999999999999997
       ],
       "to": [
-        9,
-        3,
-        9
+        9.9,
+        1.6,
+        3.8
       ],
       "faces": {
         "north": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            0.204
           ]
         },
         "south": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            0.204
           ]
         },
         "east": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            0.204
           ]
         },
         "west": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            0.204
           ]
         },
         "up": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            1.156
           ]
         },
         "down": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            1.156
           ]
         }
       }
     },
     {
+      "name": "splayed leg",
       "from": [
-        11,
+        6.85,
+        1,
+        1.0499999999999996
+      ],
+      "to": [
+        9.15,
+        12.1,
+        3.1499999999999995
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            0.714
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            0.714
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          2.0999999999999996
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "wear band",
+      "from": [
+        6.7,
+        3.3,
+        0.9499999999999997
+      ],
+      "to": [
+        9.3,
+        4.15,
+        3.2499999999999996
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.782
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.782
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          2.0999999999999996
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "pressed leg rib",
+      "from": [
+        7.48,
+        4.5,
+        0.9099999999999996
+      ],
+      "to": [
+        8.52,
+        9.9,
+        1.0499999999999996
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            0.048
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            0.048
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          2.0999999999999996
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "shoe pin",
+      "from": [
+        7.59,
+        2,
+        0.9099999999999996
+      ],
+      "to": [
+        8.41,
+        2.7,
+        1.0499999999999996
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.238
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.238
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.238
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.238
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.048
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.048
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          2.0999999999999996
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "rubber shoe",
+      "from": [
+        5.9,
         0,
-        1
+        12.05
       ],
       "to": [
-        15,
+        10.1,
+        1.0,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            8,
+            13.428,
+            8.34
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            8,
+            13.428,
+            8.34
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            8,
+            13.258,
+            8.34
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            8,
+            13.258,
+            8.34
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            8,
+            13.428,
+            9.258
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            8,
+            13.428,
+            9.258
+          ]
+        }
+      }
+    },
+    {
+      "name": "shoe cap",
+      "from": [
+        6.1,
+        1,
+        12.200000000000001
+      ],
+      "to": [
+        9.9,
+        1.6,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.292,
+            0.204
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.292,
+            0.204
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.156,
+            0.204
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.156,
+            0.204
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.292,
+            1.156
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.292,
+            1.156
+          ]
+        }
+      }
+    },
+    {
+      "name": "splayed leg",
+      "from": [
+        6.85,
+        1,
+        12.85
+      ],
+      "to": [
+        9.15,
+        12.1,
+        14.950000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            0.714
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            0.714
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          13.9
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "wear band",
+      "from": [
+        6.7,
+        3.3,
+        12.75
+      ],
+      "to": [
+        9.3,
+        4.15,
+        15.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.782
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.782
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          13.9
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "pressed leg rib",
+      "from": [
+        7.48,
+        4.5,
+        14.950000000000001
+      ],
+      "to": [
+        8.52,
+        9.9,
+        15.090000000000002
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            0.048
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            0.048
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          13.9
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "shoe pin",
+      "from": [
+        7.59,
         2,
-        5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#rubber",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "south": {
-          "texture": "#rubber",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "east": {
-          "texture": "#rubber",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "west": {
-          "texture": "#rubber",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "up": {
-          "texture": "#rubber",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        },
-        "down": {
-          "texture": "#rubber",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        7,
-        1,
-        2
+        14.950000000000001
       ],
       "to": [
-        14,
-        3,
-        9
+        8.41,
+        2.7,
+        15.090000000000002
       ],
       "faces": {
         "north": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            4,
+            4,
+            4.279,
+            4.238
           ]
         },
         "south": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            4,
+            4,
+            4.279,
+            4.238
           ]
         },
         "east": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            4,
+            4,
+            4.048,
+            4.238
           ]
         },
         "west": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            4,
+            4,
+            4.048,
+            4.238
           ]
         },
         "up": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            4,
+            4,
+            4.279,
+            4.048
           ]
         },
         "down": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
-            12,
-            12
+            4,
+            4,
+            4.279,
+            4.048
           ]
         }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          1,
+          13.9
+        ],
+        "axis": "x",
+        "angle": -22.5
       }
     },
     {
+      "name": "rubber shoe",
       "from": [
-        1,
+        0.24999999999999956,
         0,
-        11
+        5.9
       ],
       "to": [
-        5,
-        2,
-        15
+        3.9499999999999997,
+        1.0,
+        10.1
       ],
       "faces": {
         "north": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            8.34
           ]
         },
         "south": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            8.34
           ]
         },
         "east": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            8.34
           ]
         },
         "west": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            8.34
           ]
         },
         "up": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            9.428
           ]
         },
         "down": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            9.428
           ]
         }
       }
     },
     {
+      "name": "shoe cap",
       "from": [
-        2,
+        0.3999999999999997,
         1,
-        7
+        6.1
       ],
       "to": [
-        9,
-        3,
-        14
+        3.8,
+        1.6,
+        9.9
       ],
       "faces": {
         "north": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            0.204
           ]
         },
         "south": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            0.204
           ]
         },
         "east": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            0.204
           ]
         },
         "west": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            0.204
           ]
         },
         "up": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            1.292
           ]
         },
         "down": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            1.292
           ]
         }
       }
     },
     {
+      "name": "splayed leg",
       "from": [
-        11,
+        1.0499999999999996,
+        1,
+        6.85
+      ],
+      "to": [
+        3.1499999999999995,
+        12.1,
+        9.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            0.782
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            0.782
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.0999999999999996,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "wear band",
+      "from": [
+        0.9499999999999997,
+        3.3,
+        6.7
+      ],
+      "to": [
+        3.2499999999999996,
+        4.15,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.884
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.884
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.0999999999999996,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "pressed leg rib",
+      "from": [
+        0.9099999999999996,
+        4.5,
+        7.48
+      ],
+      "to": [
+        1.0499999999999996,
+        9.9,
+        8.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            0.354
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            0.354
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.0999999999999996,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "shoe pin",
+      "from": [
+        0.9099999999999996,
+        2,
+        7.59
+      ],
+      "to": [
+        1.0499999999999996,
+        2.7,
+        8.41
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.238
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.238
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.238
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.238
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.279
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.279
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.0999999999999996,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "rubber shoe",
+      "from": [
+        12.05,
         0,
-        11
+        5.9
       ],
       "to": [
-        15,
-        2,
-        15
+        15.75,
+        1.0,
+        10.1
       ],
       "faces": {
         "north": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            8.34
           ]
         },
         "south": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            8.34
           ]
         },
         "east": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            8.34
           ]
         },
         "west": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.428,
+            8.34
           ]
         },
         "up": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            9.428
           ]
         },
         "down": {
-          "texture": "#rubber",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            8,
+            13.258,
+            9.428
           ]
         }
       }
     },
     {
+      "name": "shoe cap",
       "from": [
-        7,
+        12.200000000000001,
         1,
-        7
+        6.1
       ],
       "to": [
-        14,
-        3,
-        14
+        15.6,
+        1.6,
+        9.9
       ],
       "faces": {
         "north": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            0.204
           ]
         },
         "south": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            0.204
           ]
         },
         "east": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            0.204
           ]
         },
         "west": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.292,
+            0.204
           ]
         },
         "up": {
-          "texture": "#armor",
+          "texture": "#sheet",
           "uv": [
-            0,
-            0,
             12,
-            12
+            0,
+            13.156,
+            1.292
           ]
         },
         "down": {
-          "texture": "#armor",
+          "texture": "#sheet",
+          "uv": [
+            12,
+            0,
+            13.156,
+            1.292
+          ]
+        }
+      }
+    },
+    {
+      "name": "splayed leg",
+      "from": [
+        12.85,
+        1,
+        6.85
+      ],
+      "to": [
+        14.950000000000001,
+        12.1,
+        9.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
           "uv": [
             0,
             0,
-            12,
-            12
+            0.714,
+            3.774
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            3.774
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.782,
+            3.774
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            0.782
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.714,
+            0.782
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.9,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "wear band",
+      "from": [
+        12.75,
+        3.3,
+        6.7
+      ],
+      "to": [
+        15.05,
+        4.15,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.289
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.884,
+            0.289
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.884
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            0,
+            8.782,
+            0.884
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.9,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "pressed leg rib",
+      "from": [
+        14.950000000000001,
+        4.5,
+        7.48
+      ],
+      "to": [
+        15.090000000000002,
+        9.9,
+        8.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            1.836
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.354,
+            1.836
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            0.354
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.048,
+            0.354
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.9,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "shoe pin",
+      "from": [
+        14.950000000000001,
+        2,
+        7.59
+      ],
+      "to": [
+        15.090000000000002,
+        2.7,
+        8.41
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.238
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.238
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.238
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.279,
+            4.238
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.279
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.048,
+            4.279
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.9,
+          1,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        3.5999999999999996,
+        10.75,
+        4.55
+      ],
+      "to": [
+        12.4,
+        12.4,
+        11.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.992,
+            0.561
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.992,
+            0.561
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.346,
+            0.561
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.346,
+            0.561
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.992,
+            2.346
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.992,
+            2.346
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        4.699999999999999,
+        10.75,
+        3.5999999999999996
+      ],
+      "to": [
+        11.3,
+        12.4,
+        4.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.561
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.561
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.323,
+            0.561
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.323,
+            0.561
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        4.699999999999999,
+        10.75,
+        11.45
+      ],
+      "to": [
+        11.3,
+        12.4,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.561
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.561
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.323,
+            0.561
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            4.323,
+            0.561
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.244,
+            0.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        3.8499999999999996,
+        12.4,
+        4.8
+      ],
+      "to": [
+        12.15,
+        13.1,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.822,
+            4.238
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.822,
+            4.238
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.176,
+            4.238
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.176,
+            4.238
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.822,
+            6.176
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.822,
+            6.176
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        4.949999999999999,
+        12.4,
+        3.8499999999999996
+      ],
+      "to": [
+        11.05,
+        13.1,
+        4.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.238
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.238
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.323,
+            4.238
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.323,
+            4.238
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        4.949999999999999,
+        12.4,
+        11.2
+      ],
+      "to": [
+        11.05,
+        13.1,
+        12.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.238
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.238
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.323,
+            4.238
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.323,
+            4.238
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            6.074,
+            4.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        4.1,
+        13.1,
+        5.05
+      ],
+      "to": [
+        11.9,
+        14.7,
+        10.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.652,
+            0.544
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.652,
+            0.544
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.006,
+            0.544
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.006,
+            0.544
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.652,
+            2.006
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            2.652,
+            2.006
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        5.2,
+        13.1,
+        4.1
+      ],
+      "to": [
+        10.8,
+        14.7,
+        5.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.544
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.544
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.323,
+            0.544
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.323,
+            0.544
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        5.2,
+        13.1,
+        10.95
+      ],
+      "to": [
+        10.8,
+        14.7,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.544
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.544
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.323,
+            0.544
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.323,
+            0.544
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.904,
+            0.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        4.9,
+        14.7,
+        5.85
+      ],
+      "to": [
+        11.1,
+        15.5,
+        10.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            10.108,
+            4.272
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            10.108,
+            4.272
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.462,
+            4.272
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.462,
+            4.272
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            10.108,
+            5.462
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            10.108,
+            5.462
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        6.0,
+        14.7,
+        4.9
+      ],
+      "to": [
+        10.0,
+        15.5,
+        5.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.272
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.272
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            8.323,
+            4.272
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            8.323,
+            4.272
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        6.0,
+        14.7,
+        10.15
+      ],
+      "to": [
+        10.0,
+        15.5,
+        11.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.272
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.272
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            8.323,
+            4.272
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            8.323,
+            4.272
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.323
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            4,
+            9.36,
+            4.323
+          ]
+        }
+      }
+    },
+    {
+      "name": "saddle",
+      "from": [
+        5.55,
+        15.5,
+        5.9
+      ],
+      "to": [
+        10.45,
+        18.5,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.02
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.02
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.428,
+            5.02
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.428,
+            5.02
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.428
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.428
           ]
         }
       }
