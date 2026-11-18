@@ -165,7 +165,8 @@ public final class GunService {
             level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,state),hit.x,hit.y,hit.z,5,.025,.025,.025,.04);
         }
         boolean surface=target==null&&block.getType()==HitResult.Type.BLOCK;
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT,profile.boltAction(),sequence));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new ShotVisual(p.getId(),eye,hit,block.getBlockPos(),surface?block.getDirection().get3DDataValue():-1,surface?net.minecraft.world.level.block.Block.getId(level.getBlockState(block.getBlockPos())):0,p.getMainArm()==HumanoidArm.LEFT,profile.boltAction(),sequence,
+                mounted && p.getVehicle() instanceof GunnerSeat seat ? seat.getId() : -1));
         if(surface&&level.getBlockState(block.getBlockPos()).is(BulletBlocks.FRAGILE))p.gameMode.destroyBlock(block.getBlockPos());
         return kind;
     }

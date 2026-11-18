@@ -48,9 +48,13 @@ public final class ShotEffects {
         if(world!=level){clear();world=level;}
         if(mc.player==null||mc.player.position().distanceToSqr(shot.start())>128*128)return;
         var shooter=level.getEntity(shot.shooter());
-        if (shot.sequence()==-1 && !shot.boltAction() && shooter!=null
-                && shooter.getVehicle() instanceof GunnerSeat seat && seat.getFirstPassenger()==shooter) {
-            MountedGunMotion.confirm(seat,mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
+        boolean mounted=shot.seatId()>=0;
+        if (mounted) {
+            if (level.getEntity(shot.seatId()) instanceof GunnerSeat seat) {
+                float partial=mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+                MountedGunMotion.confirm(seat,partial);
+                if (shooter!=null) ejectMounted(mc,seat,shooter,partial);
+            }
         } else {
             CarbineThirdPerson.shot(shot.shooter());
         }
@@ -72,10 +76,27 @@ public final class ShotEffects {
         }
         Vec3 eject=shot.start().add(forward.scale(.20)).add(side.scale(.23)).add(0,-.17,0);
         if(shot.boltAction())RifleActions.confirm(shot);
-        else add(casings,new Casing(level,eject,side.scale(.13).add(forward.scale(.025)).add(0,.10,0)),96);
+        else if (!mounted) add(casings,new Casing(level,eject,side.scale(.13).add(forward.scale(.025)).add(0,.10,0)),96);
         if(shot.face()>=0&&shot.face()<6&&level.hasChunkAt(shot.block())&&Block.getId(level.getBlockState(shot.block()))==shot.blockState())
             add(marks,new Mark(level,shot),128);
     }
+    private static void ejectMounted(Minecraft mc,GunnerSeat seat,net.minecraft.world.entity.Entity shooter,float partial) {
+        float yaw=(float)Math.toRadians(-shooter.getViewYRot(partial));
+        float pitch=(float)Math.toRadians(-shooter.getViewXRot(partial));
+        boolean operator=shooter==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
+        Vec3 pivot=Vec3.atBottomCenterOf(seat.blockPosition()).add(0,HeavyMachineGunRenderer.WORLD_PIVOT,0);
+        // Centre of the opening on the receiver's +X face, in sixteenths relative to model centre.
+        Vec3 port=new Vec3(2.95/16,.85/16,.73/16);
+        if (operator) {
+            pivot=mc.gameRenderer.mainCamera().position();
+            port=port.add(HeavyMachineGunRenderer.EYE_OFFSET);
+        }
+        Vec3 at=pivot.add(port.xRot(pitch).yRot(yaw));
+        var random=seat.level().getRandom();
+        var velocity=new Vec3(.17+random.nextDouble()*.045,.14+random.nextDouble()*.035,-.035).xRot(pitch).yRot(yaw);
+        add(casings,new Casing(mc.level,at,velocity).scale(1.25f),96);
+    }
+
     static void ejectRifle(ShotVisual shot,net.minecraft.world.entity.LivingEntity shooter) {
         var mc=Minecraft.getInstance();if(mc.level==null||caseSprites==null||shooter.level()!=mc.level)return;
         // Use the current extraction port, not the location where the player fired half a second ago.

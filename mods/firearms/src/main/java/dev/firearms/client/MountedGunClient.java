@@ -2,6 +2,13 @@ package dev.firearms.client;
 
 import dev.firearms.*;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.entity.ClientAvatarEntity;
+import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.network.chat.Component;
@@ -18,6 +25,11 @@ final class MountedGunClient {
     private static int nextShot;
 
     static void install(IEventBus bus) {
+        bus.addListener((RegisterRenderStateModifiersEvent e)->e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
+            @Override public <T extends Avatar & ClientAvatarEntity> void accept(T rider, AvatarRenderState state) {
+                poseOperator(rider,state);
+            }
+        }));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e)->{
             e.registerEntityRenderer(Firearms.GUNNER_SEAT.get(),NoopRenderer::new);
             e.registerBlockEntityRenderer(Firearms.HEAVY_STATION.get(),HeavyMachineGunRenderer::new);
@@ -39,6 +51,18 @@ final class MountedGunClient {
                 e.setCanceled(true);
             }
         });
+    }
+
+    private static void poseOperator(Avatar rider, AvatarRenderState state) {
+        if (!(rider.getVehicle() instanceof GunnerSeat)) return;
+        float yaw=rider.getViewYRot(state.partialTick);
+        Vec3 behind=Vec3.directionFromRotation(0,yaw).scale(-.77);
+        state.passengerOffset=state.passengerOffset==null?behind:state.passengerOffset.add(behind);
+        state.bodyRot=yaw;
+        state.yRot=0;
+        state.isPassenger=false;
+        state.rightArmPose=HumanoidModel.ArmPose.BLOCK;
+        state.leftArmPose=HumanoidModel.ArmPose.BLOCK;
     }
 
     private static void leave() {

@@ -2,14 +2,15 @@
 import math
 import random
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageColor
+from ammunition_assets import COLORS as COPPER
 
 
 # Sixteen 32 px tiles share the block atlas so the deployed and item models sample identical pixels.
 COLORS = {
     "paint": (86, 102, 84), "shadow_paint": (59, 74, 65), "rim": (125, 139, 115), "steel": (78, 91, 101),
     "blue": (51, 64, 76), "edge": (119, 134, 139), "black": (32, 40, 46), "grip": (75, 55, 44),
-    "brass": (202, 159, 79), "tip": (143, 91, 57), "link": (82, 91, 97), "rubber": (45, 47, 44),
+    "copper": ImageColor.getrgb(COPPER[2]), "tip": ImageColor.getrgb(COPPER[1]), "link": (82, 91, 97), "rubber": (45, 47, 44),
     "tin": (83, 100, 77), "cover": (79, 92, 94), "panel": (60, 72, 83), "bore": (43, 49, 54),
 }
 TILE = {name: i for i, name in enumerate(COLORS)}
@@ -28,6 +29,10 @@ def atlas(root):
         for _ in range(70):
             x, y = rng.randrange(32), rng.randrange(32)
             pen.line((x, y, x + rng.randrange(1, 4), y), fill=shade(rng.choice((-6, -4, 4, 6))))
+        if name in ("copper", "tip"):
+            # The voxel faces sample the top-left corner of the tile at close range.
+            pen.line((0, 0, 0, 31), fill=COPPER[3] if name == "copper" else COPPER[2])
+            pen.line((3, 0, 3, 31), fill=COPPER[1] if name == "copper" else COPPER[0])
         if name in ("grip", "rubber"):
             for y in range(2, 32, 4):
                 pen.line((0, y, 31, y), fill=shade(-14))
@@ -125,6 +130,8 @@ def upper_body():
 
     add("lower receiver", [5.85, 5.5, 1.8], [10.15, 7.1, 13.2], "blue")
     add("receiver", [5.35, 6.9, 1.7], [10.65, 10.1, 13.5], "steel", panels={"east": "panel", "west": "panel"})
+    add("case opening", [10.64, 8.05, 7.1], [10.76, 9.65, 10.35], "black")
+    add("case opening lip", [10.66, 9.65, 6.95], [10.93, 9.94, 10.51], "edge")
     add("cover lip", [5.15, 10.1, 2.2], [10.85, 10.55, 12.7], "shadow_paint")
     add("top cover", [5.65, 10.55, 2.5], [10.35, 11.1, 12.2], "paint")
     add("cover crown", [6.13, 11.1, 4.15], [9.87, 11.38, 10.92], "paint", panels={"up": "cover"})
@@ -171,7 +178,7 @@ def upper_body():
 
 
 def fed_link(x, y):
-    return [part("visible belt", [x, y, 5.4], [x+.67, y+.60, 8.65], "brass"),
+    return [part("visible belt", [x, y, 5.4], [x+.67, y+.60, 8.65], "copper"),
             part("copper end", [x+.10, y+.08, 8.65], [x+.57, y+.51, 9.20], "tip"),
             part("belt binding", [x-.05, y-.04, 6.2], [x+.75, y+.65, 6.94], "link")]
 

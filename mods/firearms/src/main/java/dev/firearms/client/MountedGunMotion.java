@@ -38,6 +38,12 @@ final class MountedGunMotion {
         return 1 - ease((age-.35)/(RETURN_TICKS-.35));
     }
 
+    float observerKick(double now) {
+        // Keep the turn-around visible when a distant viewer samples only 2–3 frames per shot.
+        float remaining = 1 - kick(now);
+        return 1 - remaining * remaining;
+    }
+
     double link(double now) {
         return Mth.lerp(ease((now-start)/1.55), initialLink, nextLink);
     }
