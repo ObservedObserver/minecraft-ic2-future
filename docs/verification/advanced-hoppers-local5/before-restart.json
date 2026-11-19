@@ -1,0 +1,10 @@
+{
+  "inletEmpty": true,
+  "sample": "1 minecraft:iron_ingot",
+  "ironAtTail": 0,
+  "copperAtTail": 64,
+  "inSorter": 0,
+  "retained": 64,
+  "held": "31 minecraft:iron_ingot",
+  "ironSorted": 0
+}

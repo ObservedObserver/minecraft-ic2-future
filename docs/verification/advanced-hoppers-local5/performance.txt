@@ -1,0 +1,8 @@
+HOPPER_TIMING vanilla=false phase=idle samples=300 median_ms=0.010 p95_ms=0.057 max_ms=5.451
+HOPPER_TIMING vanilla=false phase=blocked samples=300 median_ms=0.056 p95_ms=0.090 max_ms=0.380
+HOPPER_TIMING vanilla=false phase=flow samples=300 median_ms=0.361 p95_ms=0.518 max_ms=1.352
+HOPPER_DELIVERY vanilla=false lanes=256 ticks=300 items=153600
+HOPPER_TIMING vanilla=true phase=idle samples=300 median_ms=0.161 p95_ms=0.246 max_ms=1.807
+HOPPER_TIMING vanilla=true phase=blocked samples=300 median_ms=0.168 p95_ms=0.224 max_ms=0.557
+HOPPER_DELIVERY vanilla=true lanes=256 ticks=300 items=9472
+HOPPER_TIMING vanilla=true phase=flow samples=300 median_ms=0.038 p95_ms=0.833 max_ms=12.722

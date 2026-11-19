@@ -1,0 +1,11 @@
+{
+  "package": "Minecraft26.3-Mods-Infrastructure-local5.zip",
+  "size": 103473468,
+  "sha256": "f9dc68ee41a3763946eccffef0bc08d080f057e7c370a874b31e5a53530e9466",
+  "jar": "ic2-infrastructure-26.3.0-local.5.jar",
+  "jar_sha256": "00421ea0d07a991ccbb279a4d3b727314df0676bff1ced4b423c7551364a0ee3",
+  "source_commit": "ac4ead995c4209fedabbfcd0411745a2149162e1",
+  "production_jars": 15,
+  "unchanged_from_firearms_local30": 14,
+  "matches_client_jars": true
+}
