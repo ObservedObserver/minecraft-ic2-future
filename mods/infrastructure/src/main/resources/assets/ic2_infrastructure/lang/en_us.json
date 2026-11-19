@@ -130,5 +130,8 @@
   "quarry.direction.north": "North",
   "quarry.direction.south": "South",
   "quarry.direction.west": "West",
-  "quarry.direction.east": "East"
+  "quarry.direction.east": "East",
+  "block.ic2_infrastructure.advanced_hopper": "Advanced Hopper",
+  "block.ic2_infrastructure.smart_advanced_hopper": "Smart Advanced Hopper",
+  "hopper.ic2_infrastructure.sample": "Filter sample"
 }

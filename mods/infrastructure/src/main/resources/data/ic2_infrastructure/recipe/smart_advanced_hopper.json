@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "ic2_infrastructure:advanced_hopper",
+    "ic2:circuit",
+    "minecraft:comparator"
+  ],
+  "result": {
+    "id": "ic2_infrastructure:smart_advanced_hopper",
+    "count": 1
+  }
+}

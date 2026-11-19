@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "ic2_infrastructure:block/advanced_hopper"
+    },
+    "facing=north": {
+      "model": "ic2_infrastructure:block/advanced_hopper_side"
+    },
+    "facing=east": {
+      "model": "ic2_infrastructure:block/advanced_hopper_side",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ic2_infrastructure:block/advanced_hopper_side",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ic2_infrastructure:block/advanced_hopper_side",
+      "y": 270
+    }
+  }
+}

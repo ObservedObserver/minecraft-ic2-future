@@ -130,5 +130,8 @@
   "quarry.direction.north": "北侧",
   "quarry.direction.south": "南侧",
   "quarry.direction.west": "西侧",
-  "quarry.direction.east": "东侧"
+  "quarry.direction.east": "东侧",
+  "block.ic2_infrastructure.advanced_hopper": "高级漏斗",
+  "block.ic2_infrastructure.smart_advanced_hopper": "高级智能漏斗",
+  "hopper.ic2_infrastructure.sample": "只收此物品"
 }

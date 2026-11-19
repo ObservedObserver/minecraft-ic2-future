@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:hopper",
+    "ic2:electric_motor"
+  ],
+  "result": {
+    "id": "ic2_infrastructure:advanced_hopper",
+    "count": 1
+  }
+}
