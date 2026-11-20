@@ -95,7 +95,7 @@
   "quarry.status.water": "需要吸水插盒",
   "quarry.status.cooling": "需要冷凝插盒",
   "quarry.status.fluid": "不支持此流体",
-  "quarry.status.protected": "容器、保护或不可采掘目标",
+  "quarry.status.protected": "破坏权限被拒绝",
   "quarry.status.occupied": "施工空间有生物",
   "quarry.status.unloaded": "等待区块加载",
   "quarry.status.changed": "现场改变，等待重试",
@@ -133,5 +133,18 @@
   "quarry.direction.east": "东侧",
   "block.ic2_infrastructure.advanced_hopper": "高级漏斗",
   "block.ic2_infrastructure.smart_advanced_hopper": "高级智能漏斗",
-  "hopper.ic2_infrastructure.sample": "只收此物品"
+  "hopper.ic2_infrastructure.sample": "只收此物品",
+  "quarry.size": "尺寸已锁定 %s×%s",
+  "quarry.unassembled": "待组装轨道",
+  "quarry.failure_position": "X %s，Y %s，Z %s",
+  "quarry.resize_help": "已组装的尺寸固定。要改尺寸，拆下控制端，回收矿机和横梁，再按新尺寸重新组装。",
+  "quarry.status.main_axis": "主轨方向错误",
+  "quarry.status.beam_axis": "横梁方向错误",
+  "quarry.status.main_gap": "主轨缺失或断开",
+  "quarry.status.beam_gap": "横梁缺失或断开",
+  "quarry.status.track_limit": "轨道超过长度上限",
+  "quarry.status.block_entity": "开挖面有容器或其他带数据的方块",
+  "quarry.status.unbreakable": "目标方块无法破坏",
+  "quarry.status.wrong_tool": "矿机工具无法开采此方块",
+  "quarry.status.moving": "滑座移动中"
 }

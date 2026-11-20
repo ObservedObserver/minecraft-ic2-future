@@ -11,10 +11,12 @@ import net.minecraft.world.entity.player.Inventory;
 
 public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
   private Button start, assemble, lower, higher, output, discard, workTab, outputTab;
+  private final Tooltip assemblyHelp = Tooltip.create(Component.translatable("quarry.assembly_help"));
+  private final Tooltip resizeHelp = Tooltip.create(Component.translatable("quarry.resize_help"));
 
   public QuarryScreen(QuarryMenu m, Inventory i, Component t) {
-    super(m, i, t, 256, 322);
-    inventoryLabelY = 226;
+    super(m, i, t, 256, 334);
+    inventoryLabelY = 238;
   }
 
   private Button button(String key, int id, int x, int y, int width, String help) {
@@ -28,8 +30,8 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
     super.init();
     workTab = button("quarry.tab.work", 10, 8, 24, 118, null);
     outputTab = button("quarry.tab.output", 11, 130, 24, 118, null);
-    start = button("quarry.start", 0, 47, 206, 78, null);
-    assemble = button("quarry.assemble", 1, 131, 206, 78, "quarry.assembly_help");
+    start = button("quarry.start", 0, 47, 218, 78, null);
+    assemble = button("quarry.assemble", 1, 131, 218, 78, null);
     lower = button("−16", 2, 180, 101, 30, "quarry.depth_help");
     higher = button("+16", 3, 214, 101, 30, "quarry.depth_help");
     output = button("quarry.output.off", 4, 12, 65, 232, "quarry.output_help");
@@ -50,7 +52,9 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
     lower.active = higher.active = menu.data.get(3) == 0;
     start.setMessage(Component.translatable(menu.data.get(3) == 1 ? "quarry.stop" : "quarry.start"));
     assemble.visible = work && controller;
-    assemble.active = menu.data.get(9) == 0 && menu.data.get(3) == 0;
+    boolean assembled = menu.data.get(9) == 1;
+    assemble.active = !assembled && menu.data.get(3) == 0;
+    assemble.setTooltip(assembled ? resizeHelp : assemblyHelp);
     output.visible = discard.visible = !work;
     int side = menu.data.get(12);
     output.setMessage(side == 0 ? Component.translatable("quarry.output.off")
@@ -85,10 +89,24 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
       String[] names = {"TNT", "quarry.battery", "quarry.water", "quarry.cooling", "quarry.core"};
       for (int i = 0; i < (menu.data.get(8) == 1 ? 5 : 4); i++) text(g, names[i], 12 + i * 46, 48);
       text(g, "quarry.power", 12, 82, (menu.data.get(0) & 65535) | ((menu.data.get(11) & 65535) << 16));
+      if (menu.data.get(8) == 1) {
+        if (menu.data.get(9) == 1) text(g, "quarry.size", 147, 82, menu.data.get(4), menu.data.get(5));
+        else text(g, "quarry.unassembled", 147, 82);
+      }
       text(g, "quarry.credits", 12, 94, menu.data.get(1));
       text(g, "quarry.depth", 12, 108, menu.data.get(6), menu.data.get(7));
-      text(g, "quarry.status." + QuarryEntity.STATUSES.get(Math.clamp(menu.data.get(2), 0, QuarryEntity.STATUSES.size() - 1)), 12, 122);
-      text(g, "quarry.buffer", 47, 134);
+      var status = QuarryEntity.STATUSES.get(Math.clamp(menu.data.get(2), 0, QuarryEntity.STATUSES.size() - 1));
+      text(g, "quarry.status." + status, 12, 122);
+      if (minecraft.level != null
+          && minecraft.level.getBlockEntity(menu.controllerPosition()) instanceof QuarryEntity quarry
+          && status.equals(quarry.status) && quarry.failure() != null) {
+        var failure = quarry.failure();
+        var pos = failure.position();
+        var location = Component.translatable("quarry.failure_position", pos.getX(), pos.getY(), pos.getZ());
+        if (failure.block() != null) location.append(" · ").append(failure.block().getName());
+        g.text(font, font.plainSubstrByWidth(location.getString(), imageWidth - 24), 12, 134, 0xff374739, false);
+      }
+      text(g, "quarry.buffer", 47, 146);
     } else {
       text(g, "quarry.output.title", 12, 49);
       text(g, "quarry.samples", 12, 128);
@@ -97,6 +115,6 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
       text(g, "quarry.samples.scope", 12, 198);
       text(g, "quarry.manual_output", 12, 211);
     }
-    g.text(font, playerInventoryTitle, 47, 226, 0xff374739, false);
+    g.text(font, playerInventoryTitle, 47, inventoryLabelY, 0xff374739, false);
   }
 }

@@ -9,6 +9,7 @@ import ic2.api.energy.tile.*;
 import ic2.api.item.ElectricItem;
 import java.util.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -45,7 +46,19 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           "core",
           "complete",
           "inflow",
-          "blocked");
+          "blocked",
+          "main_axis",
+          "beam_axis",
+          "main_gap",
+          "beam_gap",
+          "track_limit",
+          "block_entity",
+          "unbreakable",
+          "wrong_tool",
+          "moving");
+
+  public record Failure(BlockPos position, Block block) {}
+
   public final QuarryStorage storage = new QuarryStorage(this);
   public final boolean controller;
   public UUID owner;
@@ -98,6 +111,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   private long renderTick;
   public double headX, headZ;
   public String status = "idle";
+  private Failure failure;
   private boolean energyRegistered;
   public final Map<BlockPos, QuarryWork.Loot> lootCache = new HashMap<>();
 
@@ -155,11 +169,26 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   }
 
   public boolean fail(String s) {
-    if (!status.equals(s)) {
+    return fail(s, null, null);
+  }
+
+  public boolean fail(String s, BlockPos pos, BlockState state) {
+    var next = pos == null ? null : new Failure(pos.immutable(), state == null ? null : state.getBlock());
+    if (!status.equals(s) || !Objects.equals(failure, next)) {
       status = s;
+      failure = next;
       changed();
     }
     return false;
+  }
+
+  public Failure failure() {
+    return failure;
+  }
+
+  private void setStatus(String s) {
+    status = s;
+    failure = null;
   }
 
   public boolean structure() {
@@ -167,10 +196,10 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     if (!assembled || storage.stack(CORE).isEmpty()) return fail("core");
     for (int i = 1; i <= width; i++) {
       BlockPos p = relative(i, 0, worldPosition.getY());
-      if (!level.hasChunkAt(p)) return fail("unloaded");
+      if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
       BlockState s = level.getBlockState(p);
-      if (!s.is(QuarryRegistry.RAIL.get()) || s.getValue(QuarryTrack.AXIS) != right().getAxis())
-        return fail("track");
+      if (!s.is(QuarryRegistry.RAIL.get())) return fail("main_gap", p, s);
+      if (s.getValue(QuarryTrack.AXIS) != right().getAxis()) return fail("main_axis", p, s);
     }
     return true;
   }
@@ -178,27 +207,12 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   public boolean assemble(Player player) {
     if (!controller || assembled || running || busy || !validMenu(player)) return false;
     if (storage.stack(CORE).isEmpty()) return fail("core");
-    int max = InfrastructureConfig.quarry.maxSpan.get(), w = 0, d = 0;
+    int max = InfrastructureConfig.quarry.maxSpan.get();
     Map<BlockPos, BlockState> observed = new LinkedHashMap<>();
-    for (int i = 1; i <= max + 1; i++) {
-      var p = relative(i, 0, worldPosition.getY());
-      if (!level.hasChunkAt(p)) return fail("unloaded");
-      var s = level.getBlockState(p);
-      observed.put(p, s);
-      if (!s.is(QuarryRegistry.RAIL.get()) || s.getValue(QuarryTrack.AXIS) != right().getAxis())
-        break;
-      w++;
-    }
-    for (int i = 1; i <= max + 1; i++) {
-      var p = relative(1, i, worldPosition.getY());
-      if (!level.hasChunkAt(p)) return fail("unloaded");
-      var s = level.getBlockState(p);
-      observed.put(p, s);
-      if (!s.is(QuarryRegistry.BEAM.get()) || s.getValue(QuarryTrack.AXIS) != forward().getAxis())
-        break;
-      d++;
-    }
-    if (w < 3 || d < 3 || w > max || d > max) return fail("track");
+    int w = scanTrack(worldPosition.relative(right()), right(), QuarryRegistry.RAIL.get(), max, observed);
+    if (w < 0) return false;
+    int d = scanTrack(relative(1, 1, worldPosition.getY()), forward(), QuarryRegistry.BEAM.get(), max, observed);
+    if (d < 0) return false;
     var before = storage.snapshot();
     var ownerBefore = owner;
     busy = true;
@@ -209,7 +223,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
             || !player.mayUseItemAt(p, Direction.UP, ItemStack.EMPTY)
             || NeoForge.EVENT_BUS
                 .post(new BreakBlockEvent(level, p, observed.get(p), player))
-                .isCanceled()) return fail("protected");
+                .isCanceled()) return fail("protected", p, observed.get(p));
       }
       if (isRemoved()
           || level.getBlockEntity(worldPosition) != this
@@ -236,7 +250,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       workY = worldPosition.getY() - 2;
       lootCache.clear();
       owner = player.getUUID();
-      status = "idle";
+      setStatus("idle");
       changed();
       for (var p : removed) level.updateNeighborsAt(p, Blocks.AIR);
       return true;
@@ -245,11 +259,49 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     }
   }
 
+  private int scanTrack(
+      BlockPos start, Direction direction, Block track, int max, Map<BlockPos, BlockState> observed) {
+    String part = track == QuarryRegistry.RAIL.get() ? "main" : "beam";
+    for (int length = 0; ; length++) {
+      var pos = start.relative(direction, length);
+      if (!level.hasChunkAt(pos)) {
+        fail("unloaded", pos, null);
+        return -1;
+      }
+      var state = level.getBlockState(pos);
+      observed.put(pos, state);
+      if (state.is(track)) {
+        if (state.getValue(QuarryTrack.AXIS) != direction.getAxis()) {
+          fail(part + "_axis", pos, state);
+          return -1;
+        }
+        if (length == max) {
+          fail("track_limit", pos, state);
+          return -1;
+        }
+        continue;
+      }
+      if (length < 3 || state.getBlock() instanceof QuarryTrack
+          || length < max && state.canBeReplaced() && trackAfterGap(pos.relative(direction), track, observed)) {
+        fail(part + "_gap", pos, state);
+        return -1;
+      }
+      return length;
+    }
+  }
+
+  private boolean trackAfterGap(BlockPos next, Block track, Map<BlockPos, BlockState> observed) {
+    if (!level.hasChunkAt(next)) return false;
+    var state = level.getBlockState(next);
+    observed.put(next, state);
+    return state.is(track);
+  }
+
   public boolean start(Player p) {
     if (!validMenu(p) || busy) return false;
     if (running) {
       running = false;
-      status = "idle";
+      setStatus("idle");
       changed();
       return true;
     }
@@ -258,7 +310,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     if (workY < stopY) return fail("complete");
     running = true;
     fluidPass = 0;
-    status = "running";
+    setStatus("running");
     changed();
     return true;
   }
@@ -311,14 +363,18 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       energy -= 2;
       headX = nx;
       headZ = nz;
-      status = "running";
+      setStatus("moving");
       changed();
       return;
+    }
+    if (status.equals("moving")) {
+      setStatus("running");
+      changed();
     }
     if (++timer < InfrastructureConfig.quarry.interval.get()) return;
     timer = 0;
     if (new QuarryWork(this).run()) {
-      status = "running";
+      setStatus("running");
       advance();
       changed();
     }
@@ -335,8 +391,9 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     for (int ix = lo; ix <= hi; ix++)
       for (int iz = 1; iz <= depth; iz++) {
         BlockPos p = relative(ix, iz, worldPosition.getY());
-        if (!level.hasChunkAt(p)) return fail("unloaded");
-        if (obstructsMotion(level.getBlockState(p))) return fail("blocked");
+        if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
+        var state = level.getBlockState(p);
+        if (obstructsMotion(state)) return fail("blocked", p, state);
       }
     int side = storage.stack(WATER).isEmpty() && storage.stack(COOLING).isEmpty() ? 0 : 1;
     for (int ix = lo - side; ix <= hi + side; ix++)
@@ -344,11 +401,12 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           iz <= Math.ceil(Math.max(headZ, z));
           iz++) {
         BlockPos p = relative(ix, iz, worldPosition.getY() - 1);
-        if (!level.hasChunkAt(p)) return fail("unloaded");
-        if (obstructsMotion(level.getBlockState(p))) return fail("blocked");
+        if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
+        var state = level.getBlockState(p);
+        if (obstructsMotion(state)) return fail("blocked", p, state);
         if (!level
             .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p))
-            .isEmpty()) return fail("occupied");
+            .isEmpty()) return fail("occupied", p, null);
       }
     return true;
   }
@@ -464,6 +522,11 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     out.putDouble("HeadZ", headZ);
     out.putInt("Timer", timer);
     out.putString("Status", status);
+    if (failure != null) {
+      out.store("FailurePosition", BlockPos.CODEC, failure.position());
+      if (failure.block() != null)
+        out.store("FailureBlock", BuiltInRegistries.BLOCK.byNameCodec(), failure.block());
+    }
     out.putBoolean("Running", running);
     out.putBoolean("LayerPending", layerPending);
     out.putInt("FluidPass", fluidPass);
@@ -506,6 +569,9 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       renderTick = level == null ? 0 : level.getGameTime();
     }
     status = in.getStringOr("Status", "idle");
+    failure = in.read("FailurePosition", BlockPos.CODEC)
+        .map(p -> new Failure(p, in.read("FailureBlock", BuiltInRegistries.BLOCK.byNameCodec()).orElse(null)))
+        .orElse(null);
     QuarryWork.loadCache(lootCache, in);
   }
 

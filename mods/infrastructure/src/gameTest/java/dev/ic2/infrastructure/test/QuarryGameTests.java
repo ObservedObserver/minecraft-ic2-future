@@ -67,7 +67,7 @@ public final class QuarryGameTests {
     return n;
   }
 
-  static Rig rail(GameTestHelper h, int w, int d) {
+  static Rig layRails(GameTestHelper h, int w, int d) {
     var r = rig(h, true);
     for (int x = 1; x <= w; x++)
       h.getLevel()
@@ -85,6 +85,11 @@ public final class QuarryGameTests {
                   .get()
                   .defaultBlockState()
                   .setValue(QuarryTrack.AXIS, r.q.forward().getAxis()));
+    return r;
+  }
+
+  static Rig rail(GameTestHelper h, int w, int d) {
+    var r = layRails(h, w, d);
     h.assertTrue(r.q.assemble(r.p), "assemble " + r.q.status);
     return r;
   }
@@ -223,8 +228,16 @@ public final class QuarryGameTests {
     var p = q.workPos(1, 1);
     h.getLevel().setBlockAndUpdate(p, Blocks.CHEST.defaultBlockState());
     h.assertTrue(!work(q), "container protected");
+    h.assertTrue(q.status.equals("block_entity") && q.failure().position().equals(p)
+        && q.failure().block() == Blocks.CHEST, "container reason and location");
     h.getLevel().setBlockAndUpdate(p, Blocks.BARRIER.defaultBlockState());
     h.assertTrue(!work(q), "other unbreakable blocks protected");
+    h.assertTrue(q.status.equals("unbreakable") && q.failure().position().equals(p)
+        && q.failure().block() == Blocks.BARRIER, "updated reason and block at the same location");
+    var tag = q.saveWithFullMetadata(h.getLevel().registryAccess());
+    var copy = new QuarryEntity(q.getBlockPos(), q.getBlockState());
+    copy.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), tag));
+    h.assertTrue(copy.status.equals(q.status) && q.failure().equals(copy.failure()), "saved diagnostic");
     h.assertTrue(q.energy == 65536 && count(q, Items.COBBLESTONE) == 0, "batch atomic");
     h.succeed();
   }
@@ -241,6 +254,8 @@ public final class QuarryGameTests {
     NeoForge.EVENT_BUS.addListener(listener);
     try {
       h.assertTrue(!work(q) && q.status.equals("protected"), "cancelled");
+      h.assertTrue(q.failure().position().equals(p) && q.failure().block() == Blocks.STONE,
+          "cancelled event identifies its actual block");
       h.assertTrue(
           q.energy == 65536
               && q.storage.stack(TNT).getCount() == 16
@@ -338,6 +353,44 @@ public final class QuarryGameTests {
             .getBlockState(r.q.relative(5, 0, r.q.getBlockPos().getY()))
             .is(QuarryRegistry.RAIL.get()),
         "fixed rail kept");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void misorientedFourthRailOrBeamCannotSilentlyShortenAssembly(GameTestHelper h) {
+    var r = layRails(h, 5, 4);
+    int y = r.q.getBlockPos().getY();
+    var main = r.q.relative(4, 0, y);
+    var beam = r.q.relative(1, 4, y);
+    var mainState = h.getLevel().getBlockState(main);
+    var beamState = h.getLevel().getBlockState(beam);
+    h.getLevel().setBlockAndUpdate(main, mainState.setValue(QuarryTrack.AXIS, r.q.forward().getAxis()));
+    h.getLevel().setBlockAndUpdate(beam, beamState.setValue(QuarryTrack.AXIS, r.q.right().getAxis()));
+    h.assertTrue(!r.q.assemble(r.p) && !r.q.assembled, "wrong fourth main rail must fail");
+    h.assertTrue(r.q.status.equals("main_axis") && r.q.failure().position().equals(main), "main rail diagnostic");
+    h.getLevel().setBlockAndUpdate(main, mainState);
+    h.assertTrue(!r.q.assemble(r.p) && !r.q.assembled, "wrong fourth beam must fail");
+    h.assertTrue(r.q.status.equals("beam_axis") && r.q.failure().position().equals(beam), "beam diagnostic");
+    for (int z = 1; z <= 3; z++)
+      h.assertTrue(h.getLevel().getBlockState(r.q.relative(1, z, y)).is(QuarryRegistry.BEAM.get()),
+          "failed assembly keeps each beam");
+    h.getLevel().setBlockAndUpdate(beam, beamState);
+    h.assertTrue(r.q.assemble(r.p) && r.q.width == 5 && r.q.depth == 4, "corrected rectangle");
+    h.assertTrue(r.q.failure() == null, "successful assembly clears the diagnostic");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void aMissingRailBeforeTheNextRailCannotSilentlyShortenAssembly(GameTestHelper h) {
+    var r = layRails(h, 5, 4);
+    int y = r.q.getBlockPos().getY();
+    var gap = r.q.relative(4, 0, y);
+    var restored = h.getLevel().getBlockState(gap);
+    h.getLevel().setBlockAndUpdate(gap, Blocks.AIR.defaultBlockState());
+    h.assertTrue(!r.q.assemble(r.p) && !r.q.assembled, "gap before the fifth rail must fail");
+    h.assertTrue(r.q.status.equals("main_gap") && r.q.failure().position().equals(gap), "gap diagnostic");
+    h.getLevel().setBlockAndUpdate(gap, restored);
+    h.assertTrue(r.q.assemble(r.p) && r.q.width == 5 && r.q.depth == 4, "filled gap");
     h.succeed();
   }
 

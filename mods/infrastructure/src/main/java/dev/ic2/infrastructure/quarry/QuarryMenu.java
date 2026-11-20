@@ -20,6 +20,7 @@ public final class QuarryMenu extends AbstractContainerMenu {
   private final SimpleContainer samples = new SimpleContainer(FILTERS);
 
   public boolean workPage() { return data.get(14) == 0; }
+  public BlockPos controllerPosition() { return pos; }
   private boolean visible(int slot) { return workPage() && (slot != CORE || data.get(8) == 1); }
 
   public QuarryMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
@@ -34,7 +35,7 @@ public final class QuarryMenu extends AbstractContainerMenu {
     for (int i = 0; i < SIZE; i++) {
       final int index = i;
       int x = i < OUTPUT ? 12 + i * 46 : 47 + (i - OUTPUT) % 9 * 18,
-          y = i < OUTPUT ? 60 : 146 + (i - OUTPUT) / 9 * 18;
+          y = i < OUTPUT ? 60 : 158 + (i - OUTPUT) / 9 * 18;
       if (q == null)
         addSlot(
             new Slot(client, i, x, y) {
@@ -62,7 +63,7 @@ public final class QuarryMenu extends AbstractContainerMenu {
         public boolean mayPlace(ItemStack s) { return false; }
         public boolean mayPickup(Player p) { return false; }
       });
-    addStandardInventorySlots(inv, 47, 238);
+    addStandardInventorySlots(inv, 47, 250);
     addDataSlots(data);
     broadcastChanges();
   }

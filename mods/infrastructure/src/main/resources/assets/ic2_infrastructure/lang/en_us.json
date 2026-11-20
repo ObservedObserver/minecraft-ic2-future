@@ -95,7 +95,7 @@
   "quarry.status.water": "Install water cartridge",
   "quarry.status.cooling": "Install cooling cartridge",
   "quarry.status.fluid": "Unsupported fluid",
-  "quarry.status.protected": "Protected / unmineable block",
+  "quarry.status.protected": "Breaking this block was denied",
   "quarry.status.occupied": "Living entity in work area",
   "quarry.status.unloaded": "Waiting for chunks",
   "quarry.status.changed": "World changed; retrying",
@@ -133,5 +133,18 @@
   "quarry.direction.east": "East",
   "block.ic2_infrastructure.advanced_hopper": "Advanced Hopper",
   "block.ic2_infrastructure.smart_advanced_hopper": "Smart Advanced Hopper",
-  "hopper.ic2_infrastructure.sample": "Filter sample"
+  "hopper.ic2_infrastructure.sample": "Filter sample",
+  "quarry.size": "Locked size %s×%s",
+  "quarry.unassembled": "Unassembled",
+  "quarry.failure_position": "X %s, Y %s, Z %s",
+  "quarry.resize_help": "The assembled size is fixed. Break the controller to recover the miner and beams, then reassemble the new layout.",
+  "quarry.status.main_axis": "Main rail points the wrong way",
+  "quarry.status.beam_axis": "Crossbeam points the wrong way",
+  "quarry.status.main_gap": "Main rail missing or interrupted",
+  "quarry.status.beam_gap": "Crossbeam missing or interrupted",
+  "quarry.status.track_limit": "Track exceeds the length limit",
+  "quarry.status.block_entity": "A container or a block with data is in the way",
+  "quarry.status.unbreakable": "This block cannot be broken",
+  "quarry.status.wrong_tool": "Quarry tool cannot mine this block",
+  "quarry.status.moving": "Moving the mining head"
 }

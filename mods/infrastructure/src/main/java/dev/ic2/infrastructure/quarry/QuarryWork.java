@@ -44,34 +44,34 @@ public final class QuarryWork {
     for (int x = cx; x < Math.min(cx + 3, q.width); x++)
       for (int z = cz; z < Math.min(cz + 3, q.depth); z++) {
         var p = q.workPos(x, z);
-        if (!level.hasChunkAt(p)) return q.fail("unloaded");
+        if (!level.hasChunkAt(p)) return q.fail("unloaded", p, null);
         var s = level.getBlockState(p);
         states.put(p, s);
         if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
         var tool = isSnow(s) ? shovel : pickaxe;
-        if (s.hasBlockEntity()
-            || s.getDestroySpeed(level, p) < 0
-            || !level.mayInteract(player, p)
-            || !player.mayUseItemAt(p, Direction.UP, tool)) return q.fail("protected");
+        if (s.hasBlockEntity()) return q.fail("block_entity", p, s);
+        if (s.getDestroySpeed(level, p) < 0) return q.fail("unbreakable", p, s);
+        if (!level.mayInteract(player, p) || !player.mayUseItemAt(p, Direction.UP, tool))
+          return q.fail("protected", p, s);
         if (!level
             .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p))
-            .isEmpty()) return q.fail("occupied");
+            .isEmpty()) return q.fail("occupied", p, null);
         var lootState = s;
         var f = s.getFluidState();
         if (!f.isEmpty()) {
           fluid = true;
           if (f.is(FluidTags.WATER)) {
-            if (initial[WATER].isEmpty()) return q.fail("water");
+            if (initial[WATER].isEmpty()) return q.fail("water", p, s);
             if (s.getBlock() instanceof LiquidBlock) lootState = Blocks.AIR.defaultBlockState();
           } else if (f.is(FluidTags.LAVA)) {
-            if (initial[COOLING].isEmpty()) return q.fail("cooling");
+            if (initial[COOLING].isEmpty()) return q.fail("cooling", p, s);
             lootState = (f.isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState();
-          } else return q.fail("fluid");
+          } else return q.fail("fluid", p, s);
           cost += InfrastructureConfig.quarry.fluidEnergy.get();
         }
         if (!lootState.isAir()) {
           if (lootState.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(lootState))
-            return q.fail("protected");
+            return q.fail("wrong_tool", p, s);
           cost += InfrastructureConfig.quarry.blockEnergy.get();
         }
         if (!(s.getBlock() instanceof LiquidBlock)) solids++;
@@ -82,10 +82,10 @@ public final class QuarryWork {
         for (int z = -1; z <= q.depth; z++)
           if (x == -1 || z == -1 || x == q.width || z == q.depth) {
             var p = q.workPos(x, z);
-            if (!level.hasChunkAt(p)) return q.fail("unloaded");
+            if (!level.hasChunkAt(p)) return q.fail("unloaded", p, null);
             var s = level.getBlockState(p);
             states.put(p, s);
-            if (!s.getFluidState().isEmpty()) return q.fail("inflow");
+            if (!s.getFluidState().isEmpty()) return q.fail("inflow", p, s);
           }
     }
     int needed = Math.max(0, solids - credits),
@@ -100,7 +100,7 @@ public final class QuarryWork {
       for (var p : mined.keySet())
         if (NeoForge.EVENT_BUS
             .post(new BreakBlockEvent(level, p, states.get(p), player))
-            .isCanceled()) return q.fail("protected");
+            .isCanceled()) return q.fail("protected", p, states.get(p));
       if (!unchanged(level, states, initial, eu, credits, cx, cz, y, owner))
         return q.fail("changed");
       for (var e : mined.entrySet())
