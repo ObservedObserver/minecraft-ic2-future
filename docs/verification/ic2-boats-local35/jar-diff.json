@@ -1,0 +1,29 @@
+{
+  "unchanged": 8334,
+  "changed": [
+    "META-INF/neoforge.mods.toml",
+    "assets/ic2/lang/en_us.json",
+    "assets/ic2/lang/zh_cn.json",
+    "ic2/api/entity/boat/AbstractBoatEntity$1.class",
+    "ic2/api/entity/boat/AbstractBoatEntity.class",
+    "ic2/core/block/machine/container/ContainerSortingMachine.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine$2.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine.class",
+    "ic2/core/block/machine/tileentity/TileEntitySortingMachine.class",
+    "ic2/core/entity/boat/CarbonBoatEntity.class",
+    "ic2/core/entity/boat/ElectricBoatEntity.class",
+    "ic2/core/entity/boat/RubberBoatEntity.class",
+    "ic2/core/gametest/ArmorGameTests.class",
+    "ic2/core/gametest/Ic2GameTests.class",
+    "ic2/core/gametest/ItemRoutingGameTests.class",
+    "ic2/forge/EventHandlerForge.class"
+  ],
+  "added": [
+    "ic2.boat.mixins.json",
+    "ic2/core/block/machine/container/ContainerSortingMachine$1.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine$3.class",
+    "ic2/core/gametest/BoatGameTests.class",
+    "ic2/mixin/BoatPaddleThrustMixin.class"
+  ],
+  "removed": []
+}

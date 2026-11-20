@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-18 最新交付 · 重型机枪 local30
+## 2026-11-20 最新交付 · IC2 船只 local35
+
+`Minecraft26.3-Mods-IC2-Boats-local35.zip` 包含 15 个生产 JAR。基于已验收的 Firearms-local31 整包，只替换 IC2，加入三种船的操控修复及已验证的护甲叠加和分拣机顶部取货。联机双方更新 IC2。此前发布锁归档为 `pack/history/mods-firearms-local30.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](verification/ic2-boats-local35/README.md)
+
+## 2026-11-18 此前交付 · 重型机枪 local30
 
 完整包 `Minecraft26.3-Mods-Firearms-local30.zip` 更新机枪联机射击表现。已有 local29 完整包可单独替换枪械 JAR，联机双方需一起更新到协议 14。旧锁为 `pack/history/mods-firearms-local29.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [联机实录与安装](verification/heavy-machine-gun-local30/README.md)
 

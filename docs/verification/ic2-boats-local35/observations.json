@@ -1,0 +1,518 @@
+{
+  "pack": "Minecraft26.3-Mods-IC2-Boats-local35.zip",
+  "pack_sha256": "f176c2389c8f9dacc1271f43ad3bdd645aa4bdc856358ae2f20968ab667790b0",
+  "mods": [
+    {
+      "file": "InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+      "bytes": 1444212,
+      "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
+    },
+    {
+      "file": "client-utilities-neoforge-26.3.0-local.4.jar",
+      "bytes": 57950,
+      "sha256": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5"
+    },
+    {
+      "file": "firearms-neoforge-26.3.0-local.31.jar",
+      "bytes": 801144,
+      "sha256": "0e2f649dfd48dc03d62acd6918b798c500148ce1608a4ed156e896d01e9b55aa"
+    },
+    {
+      "file": "ic2-infrastructure-26.3.0-local.5.jar",
+      "bytes": 363991,
+      "sha256": "00421ea0d07a991ccbb279a4d3b727314df0676bff1ced4b423c7551364a0ee3"
+    },
+    {
+      "file": "ic2-neoforge-26.3.0-local.35.jar",
+      "bytes": 9009430,
+      "sha256": "32e355d3ee305ef12789d4ee362026184ded9f784d736d7ca5f7bfa9e04cc8ab"
+    },
+    {
+      "file": "iris-neoforge-1.11.7+mc26.3.jar",
+      "bytes": 2804761,
+      "sha256": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93"
+    },
+    {
+      "file": "jei-26.3-neoforge-31.16.0.90.jar",
+      "bytes": 4738735,
+      "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133"
+    },
+    {
+      "file": "libIPN-neoforge-26.3-6.9.0.jar",
+      "bytes": 7774399,
+      "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c"
+    },
+    {
+      "file": "music-neoforge-26.3.0-local.5.jar",
+      "bytes": 17169297,
+      "sha256": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6"
+    },
+    {
+      "file": "packaging-neoforge-26.3.0-local.3.jar",
+      "bytes": 89046,
+      "sha256": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b"
+    },
+    {
+      "file": "sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+      "bytes": 1209577,
+      "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
+    },
+    {
+      "file": "tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+      "bytes": 815361,
+      "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3"
+    },
+    {
+      "file": "twilightforest-26.3-4.9-local.10-universal.jar",
+      "bytes": 26381354,
+      "sha256": "33c719025104d1a5b6d4dc00b16eefdab014e7b5e45cdcb92725da422f3b3704"
+    },
+    {
+      "file": "xaerominimap-neoforge-26.3-26.6.1.jar",
+      "bytes": 2179362,
+      "sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112"
+    },
+    {
+      "file": "xaeroworldmap-neoforge-26.3-1.47.1.jar",
+      "bytes": 1453922,
+      "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    }
+  ],
+  "local33_electric_witness": {
+    "tick": 12,
+    "speed_blocks_per_second": 59.7574,
+    "heading_degrees": 0.0,
+    "course_degrees": -0.0,
+    "server_charge_eu": 3984.0
+  },
+  "local35": [
+    {
+      "trial": "oak",
+      "samples": [
+        {
+          "tick": 1,
+          "speed_blocks_per_second": 0.0,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 20,
+          "speed_blocks_per_second": 6.9193,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 32,
+          "speed_blocks_per_second": 7.6948,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 60,
+          "speed_blocks_per_second": 7.984,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 90,
+          "speed_blocks_per_second": 7.9993,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 101,
+          "speed_blocks_per_second": 7.9998,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 113,
+          "speed_blocks_per_second": 7.5156,
+          "heading_degrees": 55.4186,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 133,
+          "speed_blocks_per_second": 0.9137,
+          "heading_degrees": 112.1484,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 157,
+          "speed_blocks_per_second": 0.9319,
+          "heading_degrees": 119.3737,
+          "course_degrees": -57.1859,
+          "server_charge_eu": 0.0
+        }
+      ]
+    },
+    {
+      "trial": "rubber",
+      "samples": [
+        {
+          "tick": 1,
+          "speed_blocks_per_second": 0.0,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 20,
+          "speed_blocks_per_second": 7.2653,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 32,
+          "speed_blocks_per_second": 8.0795,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 60,
+          "speed_blocks_per_second": 8.3832,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 90,
+          "speed_blocks_per_second": 8.3993,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 101,
+          "speed_blocks_per_second": 8.3998,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 113,
+          "speed_blocks_per_second": 7.8914,
+          "heading_degrees": 55.4186,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 133,
+          "speed_blocks_per_second": 0.9594,
+          "heading_degrees": 112.1484,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 157,
+          "speed_blocks_per_second": 0.9785,
+          "heading_degrees": 119.3737,
+          "course_degrees": -57.1859,
+          "server_charge_eu": 0.0
+        }
+      ]
+    },
+    {
+      "trial": "carbon",
+      "samples": [
+        {
+          "tick": 1,
+          "speed_blocks_per_second": 0.0,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 20,
+          "speed_blocks_per_second": 7.9572,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 32,
+          "speed_blocks_per_second": 8.849,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 60,
+          "speed_blocks_per_second": 9.1816,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 90,
+          "speed_blocks_per_second": 9.1992,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 101,
+          "speed_blocks_per_second": 9.1998,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 113,
+          "speed_blocks_per_second": 8.6429,
+          "heading_degrees": 55.4186,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 133,
+          "speed_blocks_per_second": 1.0508,
+          "heading_degrees": 112.1484,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 157,
+          "speed_blocks_per_second": 1.0717,
+          "heading_degrees": 119.3737,
+          "course_degrees": -57.1859,
+          "server_charge_eu": 0.0
+        }
+      ]
+    },
+    {
+      "trial": "electric_powered",
+      "samples": [
+        {
+          "tick": 1,
+          "speed_blocks_per_second": 0.0,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 4032.0
+        },
+        {
+          "tick": 20,
+          "speed_blocks_per_second": 10.379,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3956.0
+        },
+        {
+          "tick": 32,
+          "speed_blocks_per_second": 11.5422,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3908.0
+        },
+        {
+          "tick": 60,
+          "speed_blocks_per_second": 11.976,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3796.0
+        },
+        {
+          "tick": 90,
+          "speed_blocks_per_second": 11.999,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3676.0
+        },
+        {
+          "tick": 101,
+          "speed_blocks_per_second": 11.9997,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3632.0
+        },
+        {
+          "tick": 113,
+          "speed_blocks_per_second": 11.2734,
+          "heading_degrees": 55.4186,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 3584.0
+        },
+        {
+          "tick": 133,
+          "speed_blocks_per_second": 1.3706,
+          "heading_degrees": 112.1484,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 3504.0
+        },
+        {
+          "tick": 157,
+          "speed_blocks_per_second": 1.3979,
+          "heading_degrees": 119.3737,
+          "course_degrees": -57.1859,
+          "server_charge_eu": 3408.0
+        }
+      ]
+    },
+    {
+      "trial": "electric_empty",
+      "samples": [
+        {
+          "tick": 1,
+          "speed_blocks_per_second": 0.0,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 20,
+          "speed_blocks_per_second": 1.7298,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 32,
+          "speed_blocks_per_second": 1.9237,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 60,
+          "speed_blocks_per_second": 1.996,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 90,
+          "speed_blocks_per_second": 1.9998,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 101,
+          "speed_blocks_per_second": 1.9999,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 113,
+          "speed_blocks_per_second": 1.8789,
+          "heading_degrees": 55.4186,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 133,
+          "speed_blocks_per_second": 0.2284,
+          "heading_degrees": 112.1484,
+          "course_degrees": 21.1752,
+          "server_charge_eu": 0.0
+        },
+        {
+          "tick": 157,
+          "speed_blocks_per_second": 0.233,
+          "heading_degrees": 119.3737,
+          "course_degrees": -57.1859,
+          "server_charge_eu": 0.0
+        }
+      ]
+    },
+    {
+      "trial": "electric_depletion",
+      "samples": [
+        {
+          "tick": 1,
+          "speed_blocks_per_second": 0.0,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 119.0
+        },
+        {
+          "tick": 20,
+          "speed_blocks_per_second": 10.379,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 43.0
+        },
+        {
+          "tick": 32,
+          "speed_blocks_per_second": 10.5422,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3.0
+        },
+        {
+          "tick": 60,
+          "speed_blocks_per_second": 2.4471,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3.0
+        },
+        {
+          "tick": 90,
+          "speed_blocks_per_second": 2.019,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3.0
+        },
+        {
+          "tick": 101,
+          "speed_blocks_per_second": 2.0059,
+          "heading_degrees": 0.0,
+          "course_degrees": -0.0,
+          "server_charge_eu": 3.0
+        },
+        {
+          "tick": 113,
+          "speed_blocks_per_second": 1.8805,
+          "heading_degrees": 55.4186,
+          "course_degrees": 21.1565,
+          "server_charge_eu": 3.0
+        },
+        {
+          "tick": 133,
+          "speed_blocks_per_second": 0.2286,
+          "heading_degrees": 112.1484,
+          "course_degrees": 21.1565,
+          "server_charge_eu": 3.0
+        },
+        {
+          "tick": 157,
+          "speed_blocks_per_second": 0.233,
+          "heading_degrees": 119.3737,
+          "course_degrees": -57.1825,
+          "server_charge_eu": 3.0
+        }
+      ]
+    }
+  ],
+  "restored": [
+    {
+      "type": "rubber",
+      "uuid": "cfe734bc-597a-4db1-82a5-f8ab7a84fb26"
+    },
+    {
+      "type": "carbon",
+      "uuid": "85a5cc36-4043-4788-b812-2c8f1045da2c"
+    },
+    {
+      "type": "electric",
+      "uuid": "103d45da-733b-4339-b9e1-01032e0670a1"
+    }
+  ],
+  "boat_gametests": [
+    "ic2:boatgametests.carbonboatcoastswithvanillawaterdrag",
+    "ic2:boatgametests.rubberboatcoastswithvanillawaterdrag",
+    "ic2:boatgametests.rubberboatdoesnotgainspeedonblueice",
+    "ic2:boatgametests.electricboatcoaststhroughpowerloss"
+  ]
+}

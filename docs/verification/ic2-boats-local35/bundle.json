@@ -1,0 +1,17 @@
+{
+  "package": "Minecraft26.3-Mods-IC2-Boats-local35.zip",
+  "package_bytes": 103255089,
+  "package_sha256": "f176c2389c8f9dacc1271f43ad3bdd645aa4bdc856358ae2f20968ab667790b0",
+  "ic2": {
+    "file": "mods/ic2-neoforge-26.3.0-local.35.jar",
+    "sha256": "32e355d3ee305ef12789d4ee362026184ded9f784d736d7ca5f7bfa9e04cc8ab",
+    "bytes": 9009430
+  },
+  "source_archive_sha256": "db043e8ff68552efec371a38562671a2c87a315fa56656b19666fe252461a941",
+  "base_package": "Minecraft26.3-Mods-Firearms-local31.zip",
+  "other_jar_byte_matches": 14,
+  "copied_jar_count": 15,
+  "lan_url": "http://192.168.1.6:8778/",
+  "lan_full_download_bytes": 103255089,
+  "lan_full_download_sha256": "f176c2389c8f9dacc1271f43ad3bdd645aa4bdc856358ae2f20968ab667790b0"
+}

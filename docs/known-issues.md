@@ -1,8 +1,8 @@
 # 已知问题与验证边界
 
-## IC2 碳纤维轻艇在水上持续加速
+## IC2 船只持续加速，local35 已修复
 
-2026-11-20 在十五模组整合包的 IC2 local33 确认。轻艇的速度倍率每刻乘到已有水平速度上，超过原版水阻能抵消的幅度。直行约 3 秒已达约 151 格/秒，原版橡木船在同一水道约 8 格/秒。高速时船头会随转向输入旋转，移动轨迹仍大幅偏离船头方向。问题仍存在于已交付包中。[根因与水道对照](verification/ic2-carbon-boat-audit/README.md)
+IC2 local33 的碳纤维轻艇和带电电力船会在水面持续加速，橡皮艇在蓝冰上也存在同类问题。IC2 local35 将三种船的速度倍率改为划桨推力倍率。整包已测水上转向、松键、断电和旧存档升级，蓝冰由原生 GameTest 覆盖。[旧版复现](verification/ic2-carbon-boat-audit/README.md) · [local35 验证](verification/ic2-boats-local35/README.md)
 
 ## 枪械 local20 验证边界
 
