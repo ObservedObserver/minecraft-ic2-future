@@ -1,0 +1,587 @@
+{
+  "textures": {
+    "body": "firearms:item/palette",
+    "particle": "firearms:item/palette"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        32,
+        0
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "heel",
+      "from": [
+        6.3,
+        5.3,
+        6.3
+      ],
+      "to": [
+        9.7,
+        5.8999999999999995,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            6,
+            1,
+            7.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            6,
+            1,
+            7.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            6,
+            1,
+            7.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            6,
+            1,
+            7.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            6,
+            1,
+            7.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            6,
+            1,
+            7.9,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "vessel",
+      "from": [
+        6.2,
+        5.8999999999999995,
+        6.15
+      ],
+      "to": [
+        9.8,
+        9.7,
+        9.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "side plates",
+      "from": [
+        6.0,
+        6.1,
+        6.55
+      ],
+      "to": [
+        10.0,
+        9.399999999999999,
+        9.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            8,
+            1,
+            9.9,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "bottom hoop",
+      "from": [
+        6.0,
+        5.8999999999999995,
+        6.05
+      ],
+      "to": [
+        10.0,
+        6.3,
+        9.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "top hoop",
+      "from": [
+        6.0,
+        9.0,
+        6.05
+      ],
+      "to": [
+        10.0,
+        9.399999999999999,
+        9.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            2,
+            1,
+            3.9,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "shoulder",
+      "from": [
+        6.5,
+        9.7,
+        6.5
+      ],
+      "to": [
+        9.5,
+        10.2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            4,
+            1,
+            5.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            4,
+            1,
+            5.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            4,
+            1,
+            5.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            4,
+            1,
+            5.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            4,
+            1,
+            5.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            4,
+            1,
+            5.9,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "stopper",
+      "from": [
+        7.1,
+        10.2,
+        7.1
+      ],
+      "to": [
+        8.9,
+        10.8,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            10,
+            1,
+            11.9,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            10,
+            1,
+            11.9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            10,
+            1,
+            11.9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            10,
+            1,
+            11.9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            10,
+            1,
+            11.9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            10,
+            1,
+            11.9,
+            7
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -44,6 +44,7 @@ public final class CarbineClient {
         CarbineThirdPerson.install(bus);
         ShoulderCamera.install();
         MountedGunClient.install(bus);
+        FlameClient.install(bus);
         ShotEffects.install(bus);
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.WORKSHOP_MENU.get(),WorkshopScreen::new));
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
@@ -95,7 +96,8 @@ public final class CarbineClient {
         });
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered e)-> {
             var p=Minecraft.getInstance().player;
-            if(p!=null&&GunDefinitions.isGun(p.getMainHandItem())&&(e.isAttack()||e.isUseItem())) {e.setCanceled(true);e.setSwingHand(false);}
+            if(p!=null && ((GunDefinitions.isGun(p.getMainHandItem()) && (e.isAttack()||e.isUseItem()))
+                    || (p.getMainHandItem().is(Firearms.FLAMETHROWER.get()) && e.isAttack()))) {e.setCanceled(true);e.setSwingHand(false);}
         });
         NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e)-> {
             var p=Minecraft.getInstance().player;
@@ -204,6 +206,7 @@ public final class CarbineClient {
     }
     public static void tick() {
         clock++;var mc=Minecraft.getInstance();var p=mc.player;
+        FlameClient.tick(mc);
         boolean valid=p!=null&&mc.level!=null&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&mc.gui.screen()==null&&mc.isWindowActive()&&GunDefinitions.isGun(p.getMainHandItem());
         if(!valid){if(p!=null)AimMovement.apply(p,false);if(equipped&&p!=null){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}reset();while(RELOAD.consumeClick()){}return;}
         if(!equipped||slot!=p.getInventory().getSelectedSlot()||heldType!=p.getMainHandItem().getItem()) {

@@ -50,5 +50,14 @@
   "message.firearms.belt_only": "Load standard rounds into a belt first",
   "message.firearms.belt_rounds": "Emplacement ammunition %s / %s",
   "message.firearms.occupied": "Emplacement occupied",
-  "tooltip.firearms.heavy_machine_gun": "Place, then use with an empty hand to operate or a belt to load"
+  "tooltip.firearms.heavy_machine_gun": "Place, then use with an empty hand to operate or a belt to load",
+  "item.firearms.flamethrower": "Flamethrower",
+  "item.firearms.fuel_canister": "Fuel Canister",
+  "hud.firearms.flame_gun": "Fuel %1$s / 9 s   %2$s swap · sneak + %2$s unload",
+  "hud.firearms.flame_fuel": "Fuel %s / 9 s   Hold use to load fire charges",
+  "hud.firearms.no_canister": "No canister   %s to load",
+  "hud.firearms.need_canister": "A canister with more fuel is required",
+  "hud.firearms.canister_no_space": "Free an inventory slot to unload the canister",
+  "death.attack.firearms.flame_stream": "%1$s was scorched by %2$s",
+  "death.attack.firearms.flame_stream.item": "%1$s was scorched by %2$s using %3$s"
 }

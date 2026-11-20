@@ -1,0 +1,66 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "L": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:blaze_rod"
+            ]
+          }
+        ]
+      }
+    },
+    "B": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "firearms:barrel_assembly"
+            ]
+          }
+        ]
+      }
+    },
+    "R": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "firearms:receiver"
+            ]
+          }
+        ]
+      }
+    },
+    "G": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "firearms:furniture"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "L",
+      "B",
+      "R",
+      "G"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "firearms:flamethrower"
+    ]
+  }
+}

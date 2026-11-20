@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LBR",
+    "  G"
+  ],
+  "key": {
+    "L": "minecraft:blaze_rod",
+    "B": "firearms:barrel_assembly",
+    "R": "firearms:receiver",
+    "G": "firearms:furniture"
+  },
+  "result": {
+    "id": "firearms:flamethrower"
+  }
+}
