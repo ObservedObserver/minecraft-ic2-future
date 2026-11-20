@@ -18,9 +18,13 @@ final class FlameClient {
     private static net.minecraft.client.multiplayer.ClientLevel world;
 
     static void install(IEventBus bus) {
+        bus.addListener((RegisterSpecialModelRendererEvent event) ->
+                event.register(Firearms.id("flame_equipment"),FlameItemRenderer.Unbaked.CODEC));
+        NeoForge.EVENT_BUS.addListener(FlameItemRenderer::firstPerson);
         bus.addListener((RegisterParticleProvidersEvent event) -> event.registerSpecial(Firearms.FLAME_STREAM.get(),
                 (type, level, x, y, z, dx, dy, dz, random) -> {
             Vec3 start = new Vec3(x, y, z), forward = new Vec3(dx, dy, dz).normalize();
+            Vec3 visualStart = plumeOrigin(start,forward);
             Vec3 side = forward.cross(Math.abs(forward.y) < .9 ? new Vec3(0,1,0) : new Vec3(1,0,0)).normalize();
             Vec3 up = forward.cross(side);
             var engine = Minecraft.getInstance().particleEngine;
@@ -29,10 +33,12 @@ final class FlameClient {
                 double radius = FlameStream.RADIUS * Math.sqrt(random.nextDouble());
                 Vec3 end = start.add(forward.scale(FlameStream.RANGE)).add(side.scale(radius * Math.cos(angle)))
                         .add(up.scale(radius * Math.sin(angle)));
-                Vec3 span = end.subtract(start);
-                double limit = FlameStream.clipped(level, start, end).distanceTo(start) / span.length();
+                Vec3 endInWorld = FlameStream.clipped(level,start,end);
+                Vec3 origin = endInWorld.subtract(visualStart).dot(forward)>0 ? visualStart : start;
+                Vec3 span = end.subtract(origin);
+                double limit = FlameStream.clipped(level,origin,endInWorld).distanceTo(origin) / span.length();
                 for (double t = .025 + random.nextDouble() * .08; t < limit; t += .135) {
-                    Vec3 point = start.add(span.scale(t));
+                    Vec3 point = origin.add(span.scale(t));
                     var ember = engine.createParticle(ParticleTypes.FLAME, point.x, point.y, point.z, 0,0,0);
                     if (ember != null) {
                         double drift = Math.min(.022, (limit - t) / 4);
@@ -57,6 +63,19 @@ final class FlameClient {
             if (stack.is(Firearms.FLAMETHROWER.get()) || stack.is(Firearms.FUEL_CANISTER.get()))
                 event.getToolTip().add(hint(stack));
         });
+    }
+
+    private static Vec3 plumeOrigin(Vec3 start,Vec3 forward) {
+        var mc=Minecraft.getInstance();
+        var player=mc.player;
+        if (!held || player==null || mc.getCameraEntity()!=player || !mc.options.getCameraType().isFirstPerson()
+                || !player.getMainHandItem().is(Firearms.FLAMETHROWER.get()) || player.getLookAngle().dot(forward)<.95) return start;
+        float side=player.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
+        // Only remap a nearby pulse from the held gun. All endpoints still stop at server-side cover.
+        var expected=player.getEyePosition().add(Vec3.directionFromRotation(0,player.getYRot()+90).scale(.23*side))
+                .add(0,-.15,0).add(forward.scale(.58));
+        if(start.distanceToSqr(expected)>.12)return start;
+        return FlameStream.clipped(player.level(),start,FlameItemRenderer.visibleMuzzle(side));
     }
 
     private static Component hint(ItemStack stack) {

@@ -1,15 +1,10 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:has_component",
-    "component": "minecraft:container",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "firearms:item/flamethrower_loaded"
-    },
-    "on_false": {
-      "type": "minecraft:model",
-      "model": "firearms:item/flamethrower"
+    "type": "minecraft:special",
+    "base": "firearms:item/flamethrower",
+    "model": {
+      "type": "firearms:flame_equipment",
+      "tank_only": false
     }
   }
 }

@@ -1,55 +1,62 @@
-"""Block-built blaze nozzle and removable iron reservoir, using the firearms palette."""
+"""Paint the flame equipment atlas and generate the item displays and survival data."""
 import json
+import math
+import random
+from PIL import Image
 
 
-def box(name, lo, hi, color):
-    face = {"texture": "#body", "uv": [color * 2, 1, color * 2 + 1.9, 7]}
-    return {"name": name, "from": lo, "to": hi,
-            "faces": {side: face for side in ("north", "south", "east", "west", "up", "down")}}
-
-
-def reservoir(x, y, z):
-    parts = []
-    for name, width, depth, bottom, top, color in (
-        ("heel", 3.4, 3.4, 0, .6, 3), ("vessel", 3.6, 3.7, .6, 4.4, 4),
-        ("side plates", 4, 2.9, .8, 4.1, 4), ("bottom hoop", 4, 3.9, .6, 1, 1),
-        ("top hoop", 4, 3.9, 3.7, 4.1, 1), ("shoulder", 3, 3, 4.4, 4.9, 2),
-        ("stopper", 1.8, 1.8, 4.9, 5.5, 5)):
-        parts.append(box(name, [x-width/2,y+bottom,z-depth/2], [x+width/2,y+top,z+depth/2], color))
-    return parts
+def paint_sheet(root):
+    colors = [
+        (69, 79, 85), (40, 46, 49), (148, 162, 160), (39, 112, 111),
+        (78, 148, 137), (189, 101, 63), (224, 170, 86), (85, 52, 41),
+        (229, 213, 165), (172, 59, 43), (245, 109, 23), (255, 175, 61),
+        (255, 231, 146), (153, 217, 225), (44, 50, 48), (252, 133, 42)]
+    rng = random.Random(32)
+    sheet = Image.new("RGBA", (256, 128))
+    for index, base in enumerate(colors):
+        tile = Image.new("RGBA", (32, 64))
+        for y in range(64):
+            for x in range(32):
+                grain = rng.choice((-4,-2,0,0,2,4))
+                if index in (3,4):  # chips on a painted edge
+                    grain += 13 if y % 11 == 1 and x % 8 < 4 else 0
+                elif index in (5,6):
+                    grain += (10,5,-4,-7,1,2)[y % 6]
+                elif index == 7:
+                    grain += -13 if (x+y//2) % 4 == 0 else 3
+                elif index == 10:
+                    vein = math.sin(x*.62 + y*.77) + math.cos(y*1.13-x*.4)
+                    grain += round(vein*12)
+                elif index == 13:
+                    # Clear panes with broken pale streaks, leaving the meniscus visible.
+                    alpha = 112 if (x+y//3)%7==0 and y%9<5 else 30
+                    tile.putpixel((x,y), (*base,alpha))
+                    continue
+                rgb = tuple(max(0,min(255,c+grain)) for c in base)
+                tile.putpixel((x,y), (*rgb,255))
+        sheet.paste(tile, (index%8*32,index//8*64))
+    sheet.save(root/"assets/firearms/textures/item/flame_enamel.png")
 
 
 def generate(root, save):
     assets = "assets/firearms/"
-    body = [
-        box("rear grip", [7.1,3.8,12.1], [8.9,8.2,14.2], 3),
-        box("grip cap", [6.9,3.5,12], [9.1,4.2,14.4], 1),
-        box("upper housing", [6.5,8,5], [9.5,10.8,14.5], 1),
-        box("copper spine", [6.8,10.8,5.3], [9.2,11.3,13.9], 4),
-        box("canister socket", [6,7.3,6.4], [10,8.2,10.9], 3),
-        box("barrel shroud", [7,8.3,1.1], [9,10.5,5.2], 2),
-        box("blaze tip", [7.1,8.5,-1.6], [8.9,10.3,1.5], 5),
-        box("nozzle mouth", [7.6,9,-1.65], [8.4,9.8,-1.6], 3),
-        box("sight tab", [7.7,10.6,2.3], [8.3,11.4,3.1], 5),
-        box("rear cap", [6.3,7.9,14.3], [9.7,10.7,15.2], 3)]
-    for z in (1.5,3.3,5.1):
-        body.append(box("heat ring", [6.65,8.1,z], [9.35,10.8,z+.55], 3))
-    hand = {"rotation":[0,0,0], "translation":[0,2,1], "scale":[.85]*3}
-    first = {"rotation":[0,0,0], "translation":[0,2,0], "scale":[.88]*3}
-    display = {"gui":{"rotation":[18,133,-10],"scale":[.87]*3}, "thirdperson_righthand":hand,
-               "thirdperson_lefthand":hand, "firstperson_righthand":first, "firstperson_lefthand":first,
-               "ground":{"scale":[.5]*3}, "fixed":{"rotation":[0,90,0]}}
-    def model(name, parts, transforms):
-        save(assets+"models/item/"+name+".json", {"textures":{"body":"firearms:item/palette",
-             "particle":"firearms:item/palette"}, "display":transforms, "elements":parts})
-    def reference(name):
-        return {"type":"minecraft:model", "model":"firearms:item/"+name}
-    model("flamethrower", body, display)
-    model("flamethrower_loaded", body + reservoir(8,2,8.6), display)
-    model("fuel_canister", reservoir(8,5.3,8), {**display,"gui":{"rotation":[18,32,0],"scale":[2]*3}})
-    save(assets+"items/flamethrower.json", {"model":{"type":"minecraft:condition","property":"minecraft:has_component",
-         "component":"minecraft:container","on_true":reference("flamethrower_loaded"),"on_false":reference("flamethrower")}})
-    save(assets+"items/fuel_canister.json", {"model":reference("fuel_canister")})
+    paint_sheet(root)
+    hand = {"translation":[0,1.0,-2.5],"scale":[.83]*3}
+    display = {"gui":{"rotation":[15,120,-9],"translation":[0,0,0],"scale":[.70]*3},
+               "thirdperson_righthand":hand,"thirdperson_lefthand":hand,
+               "ground":{"translation":[0,2,0],"scale":[.47]*3},
+               "fixed":{"rotation":[0,90,0],"scale":[.67]*3}}
+    can_hand = {"translation":[0,1,0],"scale":[1.25]*3}
+    tank_display = {**display,"gui":{"rotation":[13,32,-6],"scale":[1.82]*3},
+                    "thirdperson_righthand":can_hand,"thirdperson_lefthand":can_hand,
+                    "firstperson_righthand":{"translation":[-1.6,2,-1],"scale":[1.32]*3},
+                    "firstperson_lefthand":{"translation":[-1.6,2,-1],"scale":[1.32]*3}}
+    for name,tank_only,transforms in (("flamethrower",False,display),("fuel_canister",True,tank_display)):
+        base = "firearms:item/"+name
+        save(assets+"models/item/"+name+".json", {"textures":{"particle":"firearms:item/palette"},
+             "display":transforms})
+        save(assets+"items/"+name+".json", {"model":{"type":"minecraft:special","base":base,
+             "model":{"type":"firearms:flame_equipment","tank_only":tank_only}}})
     recipes = {"fuel_canister": ([" I ","III"," I "], {"I":"minecraft:iron_ingot"}),
                "flamethrower": (["LBR","  G"], {"L":"minecraft:blaze_rod", "B":"firearms:barrel_assembly",
                                                  "R":"firearms:receiver", "G":"firearms:furniture"})}

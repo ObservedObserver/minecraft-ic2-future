@@ -25,10 +25,10 @@ public final class CarbineThirdPerson {
     public static void install(IEventBus bus) {
         bus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new IClientItemExtensions() {
             @Override public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
-                return hand == InteractionHand.MAIN_HAND && raised(entity)
+                return hand == InteractionHand.MAIN_HAND && (stack.is(Firearms.FLAMETHROWER.get()) || raised(entity))
                     ? HumanoidModel.ArmPose.valueOf("FIREARMS_CARBINE_AIM") : null;
             }
-        }, Firearms.CARBINE.get(),Firearms.KAR98K.get()));
+        }, Firearms.CARBINE.get(),Firearms.KAR98K.get(),Firearms.FLAMETHROWER.get()));
         RifleThirdPerson.install(bus);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> clear());
         AimPose.receiver=packet->{
@@ -65,6 +65,12 @@ public final class CarbineThirdPerson {
         // Move the supporting elbow forward so its unscaled native hand meets the fore-end.
         // AvatarRenderer.renderHand resets ModelPart pose before first-person submission.
         support.z = -5;
+        if(state.getMainHandItemStack().is(Firearms.FLAMETHROWER.get())) {
+            trigger.xRot+=.16f;
+            support.xRot=-1.36f+model.head.xRot;
+            support.yRot=model.head.yRot+(right?.82f:-.82f);
+            support.z=-4.3f;
+        }
         if (state instanceof net.minecraft.client.renderer.entity.state.AvatarRenderState avatar
                 && GunDefinitions.isRifle(state.getMainHandItemStack())) {
             RifleThirdPerson.pose(model, avatar, arm);

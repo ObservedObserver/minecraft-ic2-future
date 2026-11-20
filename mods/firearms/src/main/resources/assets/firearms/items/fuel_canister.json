@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "firearms:item/fuel_canister"
+    "type": "minecraft:special",
+    "base": "firearms:item/fuel_canister",
+    "model": {
+      "type": "firearms:flame_equipment",
+      "tank_only": true
+    }
   }
 }
