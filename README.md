@@ -1,6 +1,6 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-20-r2.zip**，共 15 个模组。IC2 local36 补回海晶砂粒提取荧石粉和海晶碎片制冷却液，基建扩展 local6 修复隔墙水体误触发盾构机入水停机。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/playtest-2026-11-20-r2/README.md)
+最新完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-20-r3.zip**，共 15 个模组。基建扩展 local8 汇入雪地爆破、轨道校验、停机定位和盾构机入水误报修复。IC2 含两条海晶配方。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/playtest-2026-11-20-r3/README.md)
 
 此前完整内测包为 **Minecraft26.3-Mods-IC2-Boats-local35.zip**。IC2 修复三种船的持续加速和转向漂移，旧船可继续使用。整包包含已验收的基建 local5、助手 local4 和枪械 local31，联机两端用同一套包。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](docs/verification/ic2-boats-local35/README.md)
 

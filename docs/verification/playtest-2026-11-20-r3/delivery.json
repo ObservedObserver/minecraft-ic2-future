@@ -1,0 +1,116 @@
+{
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-20-r3.zip",
+  "bytes": 103053987,
+  "sha256": "375366a92f8e6c10088427ed11cf9fe18fd0053373d9dce85b3ac8e9ab2494b9",
+  "base": "Minecraft26.3-Mods-Playtest-2026-11-20-r2.zip",
+  "base_sha256": "fa918012ba7dc274eb7a6226f810aa3bc80926fa8be586fc5c5796110bf26b42",
+  "source_commit": "15e2c45320df36cb94b0717943b0931f59e855a6",
+  "mod_count": 15,
+  "unchanged_jars": 14,
+  "clean_copy_jars": 15,
+  "old_track_failures": {
+    "ic2_infrastructure:quarrygametests.amissingrailbeforethenextrailcannotsilentlyshortenassembly": "(845021, 4, -7124690) gap before the fifth rail must fail on tick 0",
+    "ic2_infrastructure:quarrygametests.misorientedfourthrailorbeamcannotsilentlyshortenassembly": "(845063, 4, -7124690) wrong fourth main rail must fail on tick 0"
+  },
+  "tests": {
+    "ic2_packaged": 680,
+    "infrastructure_packaged": 142
+  },
+  "macos_client": {
+    "main_axis": {
+      "menuStatus": "main_axis",
+      "translated": "主轨方向错误",
+      "entityStatus": "main_axis",
+      "size": [
+        3,
+        3
+      ],
+      "position": "4, 64, 0",
+      "block": "爆破主轨"
+    },
+    "main_gap": {
+      "menuStatus": "main_gap",
+      "translated": "主轨缺失或断开",
+      "entityStatus": "main_gap",
+      "size": [
+        3,
+        3
+      ],
+      "position": "4, 64, 0",
+      "block": "空气"
+    },
+    "blocked": {
+      "menuStatus": "block_entity",
+      "translated": "开挖面有容器或其他带数据的方块",
+      "entityStatus": "block_entity",
+      "size": [
+        5,
+        4
+      ],
+      "position": "1, 62, -1",
+      "block": "箱子"
+    },
+    "reopened": {
+      "menuStatus": "block_entity",
+      "translated": "开挖面有容器或其他带数据的方块",
+      "entityStatus": "block_entity",
+      "size": [
+        5,
+        4
+      ],
+      "position": "1, 62, -1",
+      "block": "箱子"
+    },
+    "finished": {
+      "assembled": true,
+      "running": false,
+      "status": "complete",
+      "width": 5,
+      "depth": 4,
+      "headX": 4.5,
+      "headZ": 4.0,
+      "workY": 61,
+      "stopY": 62,
+      "energy": 9832.0,
+      "credits": 44,
+      "tnt": 0,
+      "battery": true,
+      "cutCells": 20,
+      "thinSnow": 0,
+      "maximumSpan": 32,
+      "main": [
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "-"
+      ],
+      "cross": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "cargo": {
+        "minecraft:snowball": 32,
+        "minecraft:cobblestone": 12
+      }
+    }
+  },
+  "lan": {
+    "home": "http://192.168.1.6:8778/",
+    "verified_downloads": {
+      "Minecraft26.3-Mods-Playtest-2026-11-20-r3.zip": {
+        "bytes": 103053987,
+        "sha256": "375366a92f8e6c10088427ed11cf9fe18fd0053373d9dce85b3ac8e9ab2494b9"
+      },
+      "ic2-infrastructure-26.3.0-local.8.jar": {
+        "bytes": 368837,
+        "sha256": "e82d64c88f1cf32281d0b52a7377abdfa35a07f09b05a0c16fa517e3bb2b9b80"
+      }
+    }
+  }
+}
