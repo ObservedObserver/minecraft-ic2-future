@@ -1,0 +1,10 @@
+{
+  "package": "Minecraft26.3-Mods-Utilities-local4.zip",
+  "bytes": 103340059,
+  "sha256": "d07753709cf00067a7dd8b5e3ca6b6bd77a2ff1969c7ae6d6cff60c64628d86c",
+  "jar": "client-utilities-neoforge-26.3.0-local.4.jar",
+  "jar_sha256": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+  "production_jars": 15,
+  "identical_to_infrastructure_local5": 14,
+  "source_commit": "cd74941af255c41132d713beae34aaa7b7b88951"
+}

@@ -1,0 +1,129 @@
+{
+  "complementary": "Reimagined r5.9.3",
+  "scene": "Zombie at (3.5,241,12.5), cow at (-3.5,241,22.5), player at (0.5,241,0.5), full stone wall at z=5",
+  "counts": "Left and right half of cropped world view. Count pixels gaining >28 green-minus-red and >23 blue-minus-red versus the same scene with highlight off.",
+  "without_shader": {
+    "small": [
+      0,
+      0
+    ],
+    "near": [
+      12985,
+      0
+    ],
+    "both": [
+      12943,
+      5223
+    ],
+    "large": [
+      12975,
+      5223
+    ],
+    "stop": [
+      0,
+      0
+    ]
+  },
+  "with_shader": {
+    "small": [
+      0,
+      0
+    ],
+    "near": [
+      12995,
+      0
+    ],
+    "both": [
+      12912,
+      5223
+    ],
+    "large": [
+      12932,
+      5223
+    ],
+    "stop": [
+      0,
+      0
+    ]
+  },
+  "config_ui": {
+    "rejected": [
+      "0",
+      "129",
+      "oops",
+      "1000"
+    ],
+    "accepted": [
+      1,
+      128
+    ],
+    "dimension_change_disabled": true
+  },
+  "dense_frame_milliseconds_median_and_p95": {
+    "off1": [
+      16.7,
+      17.9
+    ],
+    "on": [
+      16.6,
+      17.9
+    ],
+    "off2": [
+      16.7,
+      18.5
+    ]
+  },
+  "dense_samples_per_stage": 200,
+  "dense_mob_count": 48,
+  "regression_cases": {
+    "attack_view": [
+      "old-rotate-true-defaults-to-free-view",
+      "attack-behind-player-damaged-with-free-view",
+      "feet-behind-player-damaged-with-free-view",
+      "trapgap-behind-player-damaged-with-free-view",
+      "sidegap-behind-player-damaged-with-free-view",
+      "feetbaby-behind-player-damaged-with-free-view",
+      "view-changes-during-automatic-combat",
+      "wall-excluded-in-free-view",
+      "range-excluded-in-free-view",
+      "named-excluded-in-free-view",
+      "pet-excluded-in-free-view",
+      "explicit-wall-mode-still-works-with-free-view",
+      "follow-mode-still-turns-to-visible-feet"
+    ],
+    "automation": [
+      "food-native-consumption-and-restore",
+      "food-offhand",
+      "foodfull",
+      "foodblacklist",
+      "manual-selection-cancels-without-restoration",
+      "menu-interrupts-food",
+      "protected-named",
+      "protected-wall",
+      "protected-range",
+      "protected-animal",
+      "protected-pet",
+      "attack-native-damage",
+      "attack-natural-cooldown-kill",
+      "ic2-saber-native-damage-and-energy",
+      "food-priority",
+      "combat-resumes-after-food",
+      "low-durability-rod-stops",
+      "native-cast-water",
+      "natural-bite-catch-loot",
+      "automatic-recast"
+    ],
+    "menu_and_input": [
+      "menu-through-keyboard-handler",
+      "settings-through-native-button-dispatch",
+      "attack-view-switches-through-menu",
+      "wall-toggle-and-range-saved-through-buttons",
+      "all-settings-fit-large-gui-scale",
+      "invalid-id-does-not-save-or-close",
+      "lists-saved-through-menu",
+      "real-keyboard-dispatch-cancels-food",
+      "remapped-use-key-remains-held-by-player",
+      "enabled-before-save-exit"
+    ]
+  }
+}
