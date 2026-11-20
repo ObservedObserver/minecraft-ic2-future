@@ -63,6 +63,11 @@ public abstract class AbstractBoatEntity extends Boat {
 
   public abstract BoatType getOverrideBoatType();
 
+  /** Scales the paddle input for this tick while leaving the boat's existing momentum alone. */
+  public float getPaddleThrustMultiplier() {
+    return 1.0F;
+  }
+
   public boolean brokenByFalling() {
     return true;
   }

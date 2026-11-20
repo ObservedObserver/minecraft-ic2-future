@@ -28,6 +28,7 @@ public final class Ic2GameTests {
     AdvMinerGameTests.class,
     AirCellGameTests.class,
     ArmorGameTests.class,
+    BoatGameTests.class,
     CableGameTests.class,
     ChainsawGameTests.class,
     ChargePadGameTests.class,

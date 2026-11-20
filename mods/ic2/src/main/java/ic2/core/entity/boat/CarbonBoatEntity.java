@@ -34,8 +34,8 @@ public class CarbonBoatEntity extends AbstractBoatEntity {
   }
 
   @Override
-  protected float getBlockSpeedFactor() {
-    return super.getBlockSpeedFactor() * 1.15f;
+  public float getPaddleThrustMultiplier() {
+    return 1.15F;
   }
 
   public void tick() {

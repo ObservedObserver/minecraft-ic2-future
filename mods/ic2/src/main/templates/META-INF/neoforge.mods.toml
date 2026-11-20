@@ -17,6 +17,9 @@ ${mod_description}
 config="ic2.fluid-movement.mixins.json"
 
 [[mixins]]
+config="ic2.boat.mixins.json"
+
+[[mixins]]
 config="ic2.mixins.json"
 requiredMods=["twilightforest"]
 
