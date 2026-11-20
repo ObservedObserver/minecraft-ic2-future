@@ -1,0 +1,13 @@
+{
+  "package": "Minecraft26.3-Mods-Firearms-local32.zip",
+  "base": "Minecraft26.3-Mods-Firearms-local31.zip",
+  "bytes": 103446511,
+  "sha256": "f823f4112327b0d547970d0504f28737010f8d2e068d781b23de554a4bcd4448",
+  "jar": "firearms-neoforge-26.3.0-local.32.jar",
+  "jar_sha256": "71ee2c4f97d9d3ee59a84c7387de660e5486195be7258826840f68d2632949fa",
+  "production_jars": 15,
+  "unchanged_from_base": 14,
+  "source_commit": "c0cc6dbab92dadf31d95fa46998ebc30c0bf0896",
+  "identical_non_client_classes": 37,
+  "identical_data_resources": 59
+}
