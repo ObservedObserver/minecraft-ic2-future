@@ -1,0 +1,210 @@
+{
+  "pack": "Minecraft26.3-Mods-Firearms-local30.zip",
+  "pack_sha256": "a063d943107f36dd3d139de6dc94f06ba53489a283e8b266223110992f6891a5",
+  "ic2_sha256": "6d05f227482f6112aebc193f9da90fe96583da0d88221ecc28912bdb70b3df40",
+  "straight": {
+    "minecraft:oak_boat": [
+      {
+        "tick": 1,
+        "displacement_from_start": 0.0,
+        "speed_blocks_per_second_at_20_tps": 0.0,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 20,
+        "displacement_from_start": 4.4863,
+        "speed_blocks_per_second_at_20_tps": 6.9193,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 40,
+        "displacement_from_start": 12.0591,
+        "speed_blocks_per_second_at_20_tps": 7.8686,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 60,
+        "displacement_from_start": 20.0072,
+        "speed_blocks_per_second_at_20_tps": 7.984,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      }
+    ],
+    "ic2:rubber_boat": [
+      {
+        "tick": 1,
+        "displacement_from_start": 0.0,
+        "speed_blocks_per_second_at_20_tps": 0.0,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 20,
+        "displacement_from_start": 5.5878,
+        "speed_blocks_per_second_at_20_tps": 9.5803,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 40,
+        "displacement_from_start": 17.2437,
+        "speed_blocks_per_second_at_20_tps": 12.9438,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 60,
+        "displacement_from_start": 30.8571,
+        "speed_blocks_per_second_at_20_tps": 14.0288,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      }
+    ],
+    "ic2:carbon_boat": [
+      {
+        "tick": 1,
+        "displacement_from_start": 0.0,
+        "speed_blocks_per_second_at_20_tps": 0.0,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 20,
+        "displacement_from_start": 9.4625,
+        "speed_blocks_per_second_at_20_tps": 21.0857,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 40,
+        "displacement_from_start": 50.9146,
+        "speed_blocks_per_second_at_20_tps": 64.5799,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 60,
+        "displacement_from_start": 156.0191,
+        "speed_blocks_per_second_at_20_tps": 151.1239,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      }
+    ]
+  },
+  "turn_and_release": {
+    "minecraft:oak_boat": [
+      {
+        "tick": 1,
+        "displacement_from_start": 0.0,
+        "speed_blocks_per_second_at_20_tps": 0.0,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 46,
+        "displacement_from_start": 14.4314,
+        "speed_blocks_per_second_at_20_tps": 7.9302,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 58,
+        "displacement_from_start": 19.0678,
+        "speed_blocks_per_second_at_20_tps": 7.4973,
+        "yaw_degrees": 55.4186,
+        "course_degrees": 21.2295
+      },
+      {
+        "tick": 59,
+        "displacement_from_start": 19.3862,
+        "speed_blocks_per_second_at_20_tps": 6.7475,
+        "yaw_degrees": 61.8768,
+        "course_degrees": 21.2295
+      },
+      {
+        "tick": 70,
+        "displacement_from_start": 21.3657,
+        "speed_blocks_per_second_at_20_tps": 2.1175,
+        "yaw_degrees": 101.7603,
+        "course_degrees": 21.2295
+      }
+    ],
+    "ic2:rubber_boat": [
+      {
+        "tick": 1,
+        "displacement_from_start": 0.0,
+        "speed_blocks_per_second_at_20_tps": 0.0,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 46,
+        "displacement_from_start": 21.2113,
+        "speed_blocks_per_second_at_20_tps": 13.4048,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 58,
+        "displacement_from_start": 29.3021,
+        "speed_blocks_per_second_at_20_tps": 13.2538,
+        "yaw_degrees": 55.4186,
+        "course_degrees": 13.4277
+      },
+      {
+        "tick": 59,
+        "displacement_from_start": 29.9146,
+        "speed_blocks_per_second_at_20_tps": 12.5249,
+        "yaw_degrees": 61.8768,
+        "course_degrees": 13.4277
+      },
+      {
+        "tick": 70,
+        "displacement_from_start": 34.8075,
+        "speed_blocks_per_second_at_20_tps": 6.7224,
+        "yaw_degrees": 101.7603,
+        "course_degrees": 13.4277
+      }
+    ],
+    "ic2:carbon_boat": [
+      {
+        "tick": 1,
+        "displacement_from_start": 0.0,
+        "speed_blocks_per_second_at_20_tps": 0.0,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 46,
+        "displacement_from_start": 73.696,
+        "speed_blocks_per_second_at_20_tps": 84.6252,
+        "yaw_degrees": 0.0,
+        "course_degrees": -0.0
+      },
+      {
+        "tick": 58,
+        "displacement_from_start": 141.0175,
+        "speed_blocks_per_second_at_20_tps": 138.3369,
+        "yaw_degrees": 55.4186,
+        "course_degrees": 1.6756
+      },
+      {
+        "tick": 59,
+        "displacement_from_start": 148.1745,
+        "speed_blocks_per_second_at_20_tps": 143.1786,
+        "yaw_degrees": 61.8768,
+        "course_degrees": 1.6756
+      },
+      {
+        "tick": 70,
+        "displacement_from_start": 245.5353,
+        "speed_blocks_per_second_at_20_tps": 209.0364,
+        "yaw_degrees": 101.7603,
+        "course_degrees": 1.6756
+      }
+    ]
+  }
+}
