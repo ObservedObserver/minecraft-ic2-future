@@ -1,0 +1,88 @@
+{
+  "package": "Minecraft26.3-Mods-QuarrySnow-local7.zip",
+  "bytes": 103041628,
+  "sha256": "cd4bd89f5f49532d7727cfa47f804fb4120d101224224a22ff0bbd1f64385069",
+  "source_commit": "e01699f4b9badcc0889eaae77f2684c7751e4d19",
+  "unchanged_jars": 14,
+  "old_failures": {
+    "ic2_infrastructure:quarrygametests.railpassesthinsnowandminesthesnowfield": "(-3837979, 4, -7191779) snowfield finished: blocked on tick 0",
+    "ic2_infrastructure:quarrygametests.railblastssnowlayersandblocksaftermoving": "(-3837958, 4, -7191779) snow excavation finished: protected on tick 0"
+  },
+  "packaged_gametests": 140,
+  "clean_copy_jars": 15,
+  "macos_client": {
+    "before": {
+      "assembled": false,
+      "running": false,
+      "status": "idle",
+      "width": 3,
+      "depth": 3,
+      "headX": 1.0,
+      "headZ": 1.0,
+      "workY": 62,
+      "stopY": 62,
+      "energy": 0.0,
+      "credits": 0,
+      "tnt": 0,
+      "battery": false,
+      "cutCells": 0,
+      "thinSnow": 20,
+      "maximumSpan": 32,
+      "main": [
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "-"
+      ],
+      "cross": [
+        "z",
+        "z",
+        "z",
+        "z",
+        "-",
+        "-"
+      ],
+      "cargo": {}
+    },
+    "after": {
+      "assembled": true,
+      "running": false,
+      "status": "complete",
+      "width": 5,
+      "depth": 4,
+      "headX": 4.5,
+      "headZ": 4.0,
+      "workY": 61,
+      "stopY": 62,
+      "energy": 4872.0,
+      "credits": 44,
+      "tnt": 0,
+      "battery": true,
+      "cutCells": 20,
+      "thinSnow": 0,
+      "maximumSpan": 32,
+      "main": [
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "-"
+      ],
+      "cross": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "cargo": {
+        "minecraft:snowball": 32,
+        "minecraft:cobblestone": 12
+      }
+    }
+  }
+}
