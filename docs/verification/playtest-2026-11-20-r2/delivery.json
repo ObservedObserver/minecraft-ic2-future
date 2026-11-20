@@ -1,0 +1,51 @@
+{
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-20-r2.zip",
+  "bytes": 103036540,
+  "sha256": "fa918012ba7dc274eb7a6226f810aa3bc80926fa8be586fc5c5796110bf26b42",
+  "base": "Minecraft26.3-Mods-Playtest-2026-11-20.zip",
+  "base_sha256": "398ef9f0d5d756ff572c5c8fab8c51a5456f96c0dbda3938555f816cd7fffec7",
+  "source_commit": "bc4c574ec817e8885ea5fa0b100b8b6c9216f308",
+  "mod_count": 15,
+  "unchanged_jars": 13,
+  "chinese_path_copied_jars": 15,
+  "tests": {
+    "ic2_packaged": 680,
+    "infrastructure_packaged": 138,
+    "ic2_junit": 12
+  },
+  "macos_client": {
+    "before": {
+      "reopened": false,
+      "boringHeadRestored": true,
+      "crystals": 4,
+      "shards": 16,
+      "glowstoneDust": 0,
+      "coolantMb": 0
+    },
+    "after_new_jvm": {
+      "reopened": true,
+      "boringHeadRestored": true,
+      "crystals": 0,
+      "shards": 0,
+      "glowstoneDust": 1,
+      "coolantMb": 1000
+    }
+  },
+  "lan": {
+    "lan_home": "http://192.168.1.6:8778/",
+    "downloads": {
+      "Minecraft26.3-Mods-Playtest-2026-11-20-r2.zip": {
+        "bytes": 103036540,
+        "sha256": "fa918012ba7dc274eb7a6226f810aa3bc80926fa8be586fc5c5796110bf26b42"
+      },
+      "ic2-neoforge-26.3.0-local.36.jar": {
+        "bytes": 9010892,
+        "sha256": "dd1cbb9ea21092c31056a0e537f37d4ab06a362864c7d12b9af170f14cd3b1de"
+      },
+      "ic2-infrastructure-26.3.0-local.6.jar": {
+        "bytes": 364667,
+        "sha256": "6dcd810504bfc3a450bc0e74e1a9e0df53172f6454a25e047d33a5733d8b180f"
+      }
+    }
+  }
+}

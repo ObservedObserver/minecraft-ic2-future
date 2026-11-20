@@ -1,5 +1,9 @@
 # 整合包发布流程
 
+## 2026-11-20 综合试玩包修订 2
+
+`Minecraft26.3-Mods-Playtest-2026-11-20-r2.zip` 共 15 个生产 JAR。升级 IC2 local36 和基建扩展 local6，其余 13 个 JAR 与首版字节一致。首版清单归档为 `pack/history/mods-playtest-2026-11-20-r1.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [验收与安装](verification/playtest-2026-11-20-r2/README.md)
+
 ## 2026-11-20 综合试玩包
 
 11 月 20 日综合试玩包共 15 个模组，合入枪械 local32、IC2 local35、基建 local5 和助手 local4。已核对局域网主页下载、中文路径复制及整包存档重进。[完整包与验收](verification/combined-2026-11-20/README.md)
