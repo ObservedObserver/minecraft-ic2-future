@@ -1,6 +1,10 @@
 # 整合包发布流程
 
-## 2026-11-20 最新交付 · IC2 船只 local35
+## 2026-11-20 综合试玩包
+
+11 月 20 日综合试玩包共 15 个模组，合入枪械 local32、IC2 local35、基建 local5 和助手 local4。已核对局域网主页下载、中文路径复制及整包存档重进。[完整包与验收](verification/combined-2026-11-20/README.md)
+
+## 2026-11-20 此前交付 · IC2 船只 local35
 
 `Minecraft26.3-Mods-IC2-Boats-local35.zip` 包含 15 个生产 JAR。基于已验收的 Firearms-local31 整包，只替换 IC2，加入三种船的操控修复及已验证的护甲叠加和分拣机顶部取货。联机双方更新 IC2。此前发布锁归档为 `pack/history/mods-firearms-local30.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](verification/ic2-boats-local35/README.md)
 

@@ -1,0 +1,34 @@
+{
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-20.zip",
+  "bytes": 103324812,
+  "sha256": "398ef9f0d5d756ff572c5c8fab8c51a5456f96c0dbda3938555f816cd7fffec7",
+  "lan_home": "http://192.168.1.6:8778/",
+  "lan_verified_links": {
+    "Minecraft26.3-Mods-Playtest-2026-11-20.zip": "398ef9f0d5d756ff572c5c8fab8c51a5456f96c0dbda3938555f816cd7fffec7",
+    "ic2-neoforge-26.3.0-local.35.jar": "32e355d3ee305ef12789d4ee362026184ded9f784d736d7ca5f7bfa9e04cc8ab",
+    "firearms-neoforge-26.3.0-local.32.jar": "71ee2c4f97d9d3ee59a84c7387de660e5486195be7258826840f68d2632949fa",
+    "ic2-infrastructure-26.3.0-local.5.jar": "00421ea0d07a991ccbb279a4d3b727314df0676bff1ced4b423c7551364a0ee3",
+    "client-utilities-neoforge-26.3.0-local.4.jar": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+    "music-neoforge-26.3.0-local.5.jar": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6",
+    "logistics-neoforge-26.3.0-local.4.jar": "4b4e3b7357b52b0f0d53b58850c44be3a5cc5c75b9d4b6d0f05d87b2f4a735e9"
+  },
+  "base": "Minecraft26.3-Mods-IC2-Boats-local35.zip",
+  "gun_donor": "Minecraft26.3-Mods-Firearms-local32.zip",
+  "versions": {
+    "ic2": "26.3.0-local.35",
+    "twilightforest": "4.9-local.10",
+    "teacraft": "1.4.19-local.3",
+    "packaging": "26.3.0-local.3",
+    "ic2_infrastructure": "26.3.0-local.5",
+    "music": "26.3.0-local.5",
+    "client_utilities": "26.3.0-local.4",
+    "firearms": "26.3.0-local.32"
+  },
+  "copied_jars": 15,
+  "saved_and_reloaded": [
+    "firearms:flamethrower",
+    "firearms:fuel_canister",
+    "ic2:carbon_boat",
+    "ic2_infrastructure:smart_advanced_hopper"
+  ]
+}
