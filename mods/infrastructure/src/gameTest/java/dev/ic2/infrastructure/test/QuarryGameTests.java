@@ -437,6 +437,51 @@ public final class QuarryGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void railPassesThinSnowAndMinesTheSnowfield(GameTestHelper h) {
+    var r = rail(h, 5, 4);
+    var q = r.q;
+    layer(q, Blocks.SNOW_BLOCK);
+    int workY = q.workY;
+    q.stopY = workY;
+    var thin = Blocks.SNOW.defaultBlockState();
+    for (int x = 0; x < q.width; x++)
+      for (int z = 0; z < q.depth; z++)
+        h.getLevel().setBlockAndUpdate(q.workPos(x, z).above(), thin);
+    var underHead = q.workPos(0, 0).above();
+    h.getLevel().setBlockAndUpdate(underHead, thin.setValue(SnowLayerBlock.LAYERS, 2));
+    h.assertTrue(q.start(r.p), "start");
+    q.tick();
+    h.assertTrue(q.headX == 1 && q.status.equals("blocked"), "two layers still obstruct the head");
+    h.getLevel().setBlockAndUpdate(underHead, thin);
+    for (int i = 0; i < 500 && q.running; i++) q.tick();
+    h.assertTrue(q.status.equals("complete") && q.workY == workY - 1, "snowfield finished: " + q.status);
+    h.assertValueEqual(count(q, Items.SNOWBALL), 80, "only the twenty mined snow blocks drop");
+    h.assertValueEqual(q.credits, 44, "only the mined blocks spend TNT allowance");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void railBlastsSnowLayersAndBlocksAfterMoving(GameTestHelper h) {
+    var r = rail(h, 3, 3);
+    var q = r.q;
+    layer(q, Blocks.STONE);
+    var layerPos = q.workPos(0, 0);
+    h.getLevel().setBlockAndUpdate(layerPos.below(), Blocks.STONE.defaultBlockState());
+    h.getLevel().setBlockAndUpdate(layerPos, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 3));
+    h.getLevel().setBlockAndUpdate(q.workPos(1, 0), Blocks.SNOW_BLOCK.defaultBlockState());
+    int workY = q.workY;
+    q.stopY = workY;
+    h.assertTrue(q.start(r.p), "start");
+    for (int i = 0; i < 300 && q.running; i++) q.tick();
+    h.assertTrue(q.headX == 2 && q.headZ == 2, "head reached the batch");
+    h.assertTrue(q.status.equals("complete") && q.workY == workY - 1, "snow excavation finished: " + q.status);
+    h.assertValueEqual(count(q, Items.SNOWBALL), 7, "snow-layer and snow-block drops");
+    h.assertValueEqual(count(q, Items.COBBLESTONE), 7, "stone still uses the pickaxe");
+    h.assertValueEqual(q.credits, 55, "nine mined cells");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
   public static void movingHeadAdvancesFractionallyAndStopsForObstacle(GameTestHelper h) {
     var r = rail(h, 5, 4);
     var q = r.q;

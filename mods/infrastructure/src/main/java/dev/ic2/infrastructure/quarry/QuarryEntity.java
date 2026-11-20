@@ -336,7 +336,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       for (int iz = 1; iz <= depth; iz++) {
         BlockPos p = relative(ix, iz, worldPosition.getY());
         if (!level.hasChunkAt(p)) return fail("unloaded");
-        if (!level.getBlockState(p).isAir()) return fail("blocked");
+        if (obstructsMotion(level.getBlockState(p))) return fail("blocked");
       }
     int side = storage.stack(WATER).isEmpty() && storage.stack(COOLING).isEmpty() ? 0 : 1;
     for (int ix = lo - side; ix <= hi + side; ix++)
@@ -345,12 +345,17 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           iz++) {
         BlockPos p = relative(ix, iz, worldPosition.getY() - 1);
         if (!level.hasChunkAt(p)) return fail("unloaded");
-        if (!level.getBlockState(p).isAir()) return fail("blocked");
+        if (obstructsMotion(level.getBlockState(p))) return fail("blocked");
         if (!level
             .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p))
             .isEmpty()) return fail("occupied");
       }
     return true;
+  }
+
+  private static boolean obstructsMotion(BlockState state) {
+    // A single vanilla snow layer has no collision. Ground removal handles its support normally.
+    return !state.isAir() && !(state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) == 1);
   }
 
   private void advance() {

@@ -35,7 +35,8 @@ public final class QuarryWork {
     UUID owner = q.owner;
     var states = new LinkedHashMap<BlockPos, BlockState>();
     var mined = new LinkedHashMap<BlockPos, BlockState>();
-    var tool = new ItemStack(Items.DIAMOND_PICKAXE);
+    var pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
+    var shovel = new ItemStack(Items.DIAMOND_SHOVEL);
     var player = q.operator();
     int solids = 0;
     double cost = 0;
@@ -47,6 +48,7 @@ public final class QuarryWork {
         var s = level.getBlockState(p);
         states.put(p, s);
         if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
+        var tool = isSnow(s) ? shovel : pickaxe;
         if (s.hasBlockEntity()
             || s.getDestroySpeed(level, p) < 0
             || !level.mayInteract(player, p)
@@ -105,6 +107,7 @@ public final class QuarryWork {
         if (!e.getValue().isAir()) {
           Loot loot = q.lootCache.get(e.getKey());
           if (loot == null || !loot.state.equals(e.getValue())) {
+            var tool = isSnow(e.getValue()) ? shovel : pickaxe;
             loot =
                 new Loot(
                     e.getValue(),
@@ -159,6 +162,10 @@ public final class QuarryWork {
     } finally {
       q.busy = false;
     }
+  }
+
+  private static boolean isSnow(BlockState state) {
+    return state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
   }
 
   private boolean unchanged(
