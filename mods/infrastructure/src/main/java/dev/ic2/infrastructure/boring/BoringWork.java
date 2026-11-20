@@ -137,12 +137,8 @@ public final class BoringWork {
                   net.minecraft.world.level.ChunkPos.pack(p.getX() >> 4, p.getZ() >> 4)))
             return fail("unloaded");
         }
-    boolean wet = false;
-    for (int x = lo - 1; x <= hi + 1; x++)
-      for (int y = -1; y <= n; y++)
-        for (int d = 2; d <= 4; d++)
-          if (!state(m.cell(x, y, d)).getFluidState().isEmpty()) wet = true;
-    boolean lining = m.has(LINING) && m.liningMode != 0;
+    boolean lining = m.has(LINING) && mode != 0;
+    boolean wet = hasFluidRisk(lo, hi, n, lining);
     if (wet && !lining) {
       // Natural rock can already form the complete enclosure around a local fluid pocket.
       for (int x = lo - 1; x <= hi + 1; x++)
@@ -230,6 +226,40 @@ public final class BoringWork {
             BlockPos.containing(floor.maxX - 1e-5, destination.getY() - 1, floor.maxZ - 1e-5)))
       if (!future(p).isFaceSturdy(level, p, Direction.UP)) return fail("floor");
     return true;
+  }
+
+  private boolean hasFluidRisk(int lo, int hi, int size, boolean lining) {
+    var nearbyFluids = new ArrayDeque<BlockPos>();
+    boolean wet = false;
+    for (int d = 2; d <= 4; d++)
+      for (int x = lo - 1; x <= hi + 1; x++)
+        for (int y = -1; y <= size; y++) {
+          if (state(m.cell(x, y, d)).getFluidState().isEmpty()) continue;
+          // The cut and its lining can directly replace fluid. Keep the existing checks when
+          // there is no lining to seal the next step.
+          if (d == 3 || !lining) wet = true;
+          else nearbyFluids.addLast(new BlockPos(x, y, d));
+        }
+    if (wet) return true;
+    if (nearbyFluids.isEmpty()) return false;
+
+    // Search in machine-relative coordinates. The cut opens the whole inner slice at depth 3,
+    // but intact blocks between a nearby fluid and that opening can already keep it dry.
+    var visited = new HashSet<>(nearbyFluids);
+    var directions = Direction.values();
+    while (!nearbyFluids.isEmpty()) {
+      var cell = nearbyFluids.removeFirst();
+      for (var direction : directions) {
+        var next = cell.relative(direction);
+        int x = next.getX(), y = next.getY(), d = next.getZ();
+        if (d < 2 || d > 4 || x < lo - 1 || x > hi + 1 || y < -1 || y > size
+            || !visited.add(next)) continue;
+        if (d == 3 && x >= lo && x <= hi && y >= 0 && y < size) return true;
+        var p = m.cell(x, y, d);
+        if (!sealed(state(p), p)) nearbyFluids.addLast(next);
+      }
+    }
+    return false;
   }
 
   private BlockState future(BlockPos p) {

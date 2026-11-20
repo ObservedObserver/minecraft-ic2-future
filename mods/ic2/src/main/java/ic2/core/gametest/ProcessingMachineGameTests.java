@@ -77,6 +77,24 @@ public class ProcessingMachineGameTests {
         });
   }
 
+  @GameTest(template = EMPTY, timeoutTicks = 400)
+  public static void extractorProcessesFourPrismarineCrystals(GameTestHelper helper) {
+    helper.setBlock(MACHINE_POS, Ic2Blocks.EXTRACTOR);
+    var machine = getMachine(helper, TileEntityExtractor.class);
+    machine.inputSlot.put(0, new ItemStack(Items.PRISMARINE_CRYSTALS, 3));
+    helper.assertTrue(machine.inputSlot.process() == null, "three crystals cannot start a batch");
+    machine.inputSlot.put(0, new ItemStack(Items.PRISMARINE_CRYSTALS, 4));
+    machine.dischargeSlot.put(
+        0, ElectricItemManager.getCharged(Ic2Items.RE_BATTERY, Double.POSITIVE_INFINITY));
+    helper.succeedWhen(
+        () -> {
+          ItemStack output = machine.outputSlot.get(0);
+          helper.assertTrue(
+              output.is(Items.GLOWSTONE_DUST) && output.getCount() == 1, "expected one glowstone dust");
+          helper.assertTrue(machine.inputSlot.isEmpty(), "all four crystals should be consumed");
+        });
+  }
+
   // recycler: 1 EU/t over 45 ticks, tier 1; scrap has a 1/8 (12.5%) chance per operation.
   // feed a full stack and assert at least one scrap drops within the timeout.
   @GameTest(template = EMPTY, timeoutTicks = 3200)
@@ -497,6 +515,33 @@ public class ProcessingMachineGameTests {
               helper, te.outputTank, Ic2Fluids.COOLANT.still(), 1000, "canner output tank");
           helper.assertTrue(te.inputSlot.get(0).isEmpty(), "canner lapis dust should be consumed");
           helper.assertTrue(te.inputTank.isEmpty(), "canner water should be consumed");
+        });
+  }
+
+  @GameTest(template = EMPTY, timeoutTicks = 300)
+  public static void cannerEnrichesDistilledWaterWithPrismarineShards(GameTestHelper helper) {
+    helper.setBlock(MACHINE_POS, Ic2Blocks.CANNER);
+    var machine = getMachine(helper, TileEntityCanner.class);
+    machine.setMode(TileEntityCanner.Mode.EnrichLiquid);
+    machine.inputSlot.put(0, new ItemStack(Items.PRISMARINE_SHARD, 16));
+    machine.inputTank.fillMb(
+        Ic2FluidStack.create(net.minecraft.world.level.material.Fluids.WATER, 1000), false);
+    helper.assertTrue(machine.getRecipeResult() == null, "shards require distilled water");
+    machine.inputTank.drainMbUnchecked(1000, false);
+    var distilled = Ic2Fluids.DISTILLED_WATER.still();
+    machine.inputTank.fillMb(Ic2FluidStack.create(distilled, 999), false);
+    helper.assertTrue(machine.getRecipeResult() == null, "999 mB cannot start a batch");
+    machine.inputTank.fillMb(Ic2FluidStack.create(distilled, 1), false);
+    machine.inputSlot.put(0, new ItemStack(Items.PRISMARINE_SHARD, 15));
+    helper.assertTrue(machine.getRecipeResult() == null, "15 shards cannot start a batch");
+    machine.inputSlot.put(0, new ItemStack(Items.PRISMARINE_SHARD, 16));
+    machine.dischargeSlot.put(
+        0, ElectricItemManager.getCharged(Ic2Items.RE_BATTERY, Double.POSITIVE_INFINITY));
+    helper.succeedWhen(
+        () -> {
+          assertTankContains(helper, machine.outputTank, Ic2Fluids.COOLANT.still(), 1000, "coolant");
+          helper.assertTrue(machine.inputSlot.isEmpty(), "all 16 shards should be consumed");
+          helper.assertTrue(machine.inputTank.isEmpty(), "all distilled water should be consumed");
         });
   }
 

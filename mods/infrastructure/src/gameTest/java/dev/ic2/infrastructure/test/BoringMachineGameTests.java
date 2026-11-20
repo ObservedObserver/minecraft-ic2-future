@@ -955,6 +955,30 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void sevenWideDryCutIgnoresWaterBehindRoof(GameTestHelper h) {
+    var r = rig(h, 7);
+    r.m.inventory.setItem(WATER, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_WATER.get()));
+    r.m.inventory.setItem(LINING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_LINING.get()));
+    material(r, new ItemStack(Items.STONE_BRICKS, 64));
+    r.m.inventory.setItem(SUPPLY, new ItemStack(Items.STONE_BRICKS, 64));
+    layer(r, Blocks.STONE, 3);
+    var water = r.m.cell(3, 7, 4);
+    for (var side : Direction.values())
+      h.getLevel().setBlock(water.relative(side), Blocks.STONE.defaultBlockState(), 2 | 16);
+    h.getLevel().setBlock(water, Blocks.WATER.defaultBlockState(), 2 | 16);
+    var start = r.m.anchor();
+    h.getLevel().setBlock(water.below(), Blocks.AIR.defaultBlockState(), 2 | 16);
+    h.assertTrue(!advance(r) && r.m.status().equals("rear_seal"), "connected water checks entry");
+    h.assertValueEqual(r.m.anchor(), start, "no movement toward connected water");
+    h.getLevel().setBlock(water.below(), Blocks.STONE.defaultBlockState(), 2 | 16);
+    h.assertTrue(advance(r), "dry cut with isolated water: " + r.m.status());
+    h.assertValueEqual(r.m.anchor(), start.north(), "completed cut");
+    h.assertTrue(h.getLevel().getBlockState(water).is(Blocks.WATER), "isolated water untouched");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
   public static void continuousSeaStepsRefillSupplySelection(GameTestHelper h) {
     var r = rig(h, 3);
     environmental(r);
