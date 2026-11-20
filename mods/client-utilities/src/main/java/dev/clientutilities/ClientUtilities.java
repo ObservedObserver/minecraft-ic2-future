@@ -18,6 +18,7 @@ public final class ClientUtilities {
     public static final KeyMapping FISH = new KeyMapping("key.client_utilities.fish", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC);
     public static final KeyMapping ATTACK = new KeyMapping("key.client_utilities.attack", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC);
     public static final KeyMapping EAT = new KeyMapping("key.client_utilities.eat", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC);
+    public static final KeyMapping HIGHLIGHT = new KeyMapping("key.client_utilities.highlight", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC);
     public static final KeyMapping STOP = new KeyMapping("key.client_utilities.stop", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC);
     public static final java.nio.file.Path CONFIG = FMLPaths.CONFIGDIR.get().resolve("client-utilities.json");
     public static final Controller CONTROL = new Controller();
@@ -27,14 +28,16 @@ public final class ClientUtilities {
     public ClientUtilities(IEventBus bus) {
         try { config = ClientConfig.load(CONFIG); }
         catch (Exception e) { configError = "配置读取失败，原文件已保留"; com.mojang.logging.LogUtils.getLogger().error(configError, e); }
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(MENU); e.register(FISH); e.register(ATTACK); e.register(EAT); e.register(STOP); });
+        MobHighlight.register(bus);
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(MENU); e.register(FISH); e.register(ATTACK); e.register(EAT); e.register(HIGHLIGHT); e.register(STOP); });
         bus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(Identifier.fromNamespaceAndPath(ID, "status"), (g, delta) -> {
             var mc = Minecraft.getInstance();
             if (!config.hud || mc.player == null || mc.gui.screen() != null || mc.gui.hud.isHidden() || !CONTROL.anyEnabled()) return;
             g.fill(5, 5, 245, 35, 0xb0182028);
             String flags = "钓鱼 " + (CONTROL.enabled(Controller.Feature.FISH) ? "开" : "关")
                 + "  攻击 " + (CONTROL.enabled(Controller.Feature.ATTACK) ? "开" : "关")
-                + "  吃饭 " + (CONTROL.enabled(Controller.Feature.EAT) ? "开" : "关");
+                + "  吃饭 " + (CONTROL.enabled(Controller.Feature.EAT) ? "开" : "关")
+                + "  高亮 " + (CONTROL.enabled(Controller.Feature.HIGHLIGHT) ? "开" : "关");
             g.text(mc.font, flags, 10, 10, 0xffb9c9d1);
             g.text(mc.font, CONTROL.status(), 10, 23, 0xffa9efd4);
         }));
@@ -45,8 +48,9 @@ public final class ClientUtilities {
                 if (FISH.consumeClick()) CONTROL.toggle(Controller.Feature.FISH);
                 if (ATTACK.consumeClick()) CONTROL.toggle(Controller.Feature.ATTACK);
                 if (EAT.consumeClick()) CONTROL.toggle(Controller.Feature.EAT);
+                if (HIGHLIGHT.consumeClick()) CONTROL.toggle(Controller.Feature.HIGHLIGHT);
                 if (MENU.consumeClick()) mc.gui.setScreen(new UtilitiesScreen());
-            } else { FISH.consumeClick(); ATTACK.consumeClick(); EAT.consumeClick(); STOP.consumeClick(); MENU.consumeClick(); }
+            } else { FISH.consumeClick(); ATTACK.consumeClick(); EAT.consumeClick(); HIGHLIGHT.consumeClick(); STOP.consumeClick(); MENU.consumeClick(); }
             CONTROL.tick();
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> CONTROL.disableAll());

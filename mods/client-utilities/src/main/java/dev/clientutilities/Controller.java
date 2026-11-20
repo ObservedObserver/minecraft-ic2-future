@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Client-thread controller. Only one automatic action owner may use the player in a tick. */
 public final class Controller {
-    public enum Feature { FISH, ATTACK, EAT }
+    public enum Feature { FISH, ATTACK, EAT, HIGHLIGHT }
     private final EnumSet<Feature> enabled = EnumSet.noneOf(Feature.class);
     private final FishingCycle fishing = new FishingCycle();
     private final SlotLease foodSlot = new SlotLease();
@@ -54,6 +54,10 @@ public final class Controller {
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
         if (!mc.player.isAlive() || mc.player.isSpectator()) { disableAll(); status = "已停止"; return; }
         if (!anyEnabled()) { status = "全部关闭"; return; }
+        if (enabled.size() == 1 && enabled(Feature.HIGHLIGHT)) {
+            status = "生物高亮 · " + ClientUtilities.config.highlightRange + " 格";
+            return;
+        }
         if (mc.gui.screen() != null || !mc.isWindowActive() || mc.isPaused() || mc.player.isPassenger()) {
             stopEating(true); fishing.reset(clock, ClientUtilities.config.castDelay);
             status = "暂停 · 界面 / 失焦 / 乘坐"; return;

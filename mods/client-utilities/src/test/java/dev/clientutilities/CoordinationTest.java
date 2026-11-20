@@ -105,6 +105,22 @@ class CoordinationTest {
         config.save(path);
         assertTrue(ClientConfig.load(path).faceTarget);
     }
+    @Test void highlightRadiusUpgradesBoundsAndPersistsIndependently() throws Exception {
+        Path path = temporary.resolve("settings.json");
+        Files.writeString(path, "{\"range\":2.5}");
+        var config = ClientConfig.load(path);
+        assertEquals(32, config.highlightRange);
+        config.highlightRange = 71;
+        config.save(path);
+        assertEquals(71, ClientConfig.load(path).highlightRange);
+        assertEquals(2.5, ClientConfig.load(path).range);
+        config.highlightRange = 0;
+        config.normalize();
+        assertEquals(1, config.highlightRange);
+        config.highlightRange = Integer.MAX_VALUE;
+        config.normalize();
+        assertEquals(ClientConfig.MAX_HIGHLIGHT_RANGE, config.highlightRange);
+    }
     private FishingCycle.Action tick(FishingCycle cycle, int tick, int hook, boolean bite) {
         return cycle.tick(tick, hook, bite, hook >= 0, false, true, 6, 14);
     }

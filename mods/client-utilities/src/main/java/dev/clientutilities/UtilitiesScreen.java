@@ -11,7 +11,7 @@ import java.util.function.*;
 /** Compact native screen, usable with mouse, keyboard navigation and GUI scaling. */
 public final class UtilitiesScreen extends Screen {
     private int page, left, top, panelWidth;
-    private EditBox food, weapons, friends;
+    private EditBox food, weapons, friends, highlightRadius;
     private String error = "";
     public UtilitiesScreen() { super(Component.literal("生活与战斗助手")); }
     private Button button(String label, int x, int y, int w, Runnable action) {
@@ -25,9 +25,10 @@ public final class UtilitiesScreen extends Screen {
         button("物品与好友", left + (third + 8) * 2, top + 24, third, () -> show(2));
         var c = ClientUtilities.config;
         if (page == 0) {
-            feature("自动钓鱼", Controller.Feature.FISH, top + 62);
-            feature("自动攻击", Controller.Feature.ATTACK, top + 94);
-            feature("自动吃饭", Controller.Feature.EAT, top + 126);
+            feature("自动钓鱼", Controller.Feature.FISH, top + 50);
+            feature("自动攻击", Controller.Feature.ATTACK, top + 75);
+            feature("自动吃饭", Controller.Feature.EAT, top + 100);
+            feature("生物高亮", Controller.Feature.HIGHLIGHT, top + 125);
             button("全部关闭", left, top + 168, panelWidth, () -> { ClientUtilities.CONTROL.disableAll(); rebuildWidgets(); });
         } else if (page == 1) {
             int col = (panelWidth - 8) / 2, right = left + col + 8;
@@ -37,7 +38,13 @@ public final class UtilitiesScreen extends Screen {
             button("自动选竿：" + yes(c.switchRod), right, top + 83, col, () -> { c.switchRod = !c.switchRod; changed(); });
             button("进食饥饿值 ≤ " + c.hunger + "/20", left, top + 108, col, () -> { c.hunger = c.hunger == 19 ? 1 : c.hunger + 1; changed(); });
             button("显示状态：" + yes(c.hud), right, top + 108, col, () -> { c.hud = !c.hud; changed(); });
-            button("攻击设置…", left, top + 143, panelWidth, () -> show(3));
+            button("攻击设置…", left, top + 143, col, () -> show(3));
+            button("高亮距离 · " + c.highlightRange + " 格…", right, top + 143, col, () -> show(4));
+        } else if (page == 4) {
+            highlightRadius = new EditBox(font, left, top + 85, panelWidth, 20, Component.literal("高亮半径（格）"));
+            highlightRadius.setMaxLength(8);
+            highlightRadius.setValue(Integer.toString(c.highlightRange));
+            addRenderableWidget(highlightRadius);
         } else if (page == 3) {
             int col = (panelWidth - 8) / 2, right = left + col + 8;
             button("攻击距离：" + String.format(Locale.ROOT, "%.1f 格", c.range), left, top + 58, col, () -> { c.range = c.range >= 4.5 ? 1 : Math.round((c.range + .5) * 2) / 2.0; changed(); });
@@ -66,6 +73,16 @@ public final class UtilitiesScreen extends Screen {
     private String yes(boolean value) { return value ? "开启" : "关闭"; }
     private List<String> parse(EditBox box) { return Arrays.stream(box.getValue().split("[,，]")).map(String::trim).filter(s -> !s.isEmpty()).toList(); }
     private boolean collect() {
+        if (page == 4) {
+            String value = highlightRadius.getValue();
+            int radius = value.matches("[0-9]{1,3}") ? Integer.parseInt(value) : 0;
+            if (radius < 1 || radius > ClientConfig.MAX_HIGHLIGHT_RANGE) {
+                error = "请输入 1 到 " + ClientConfig.MAX_HIGHLIGHT_RANGE + " 之间的整数";
+                return false;
+            }
+            ClientUtilities.config.highlightRange = radius;
+            error = "";
+        }
         if (page != 2 || food == null) return true;
         var excluded = parse(food); var extra = parse(weapons);
         if (java.util.stream.Stream.concat(excluded.stream(), extra.stream()).anyMatch(s -> !s.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))) {
@@ -89,6 +106,9 @@ public final class UtilitiesScreen extends Screen {
         } else if (page == 3) {
             g.text(font, "露出脚或身体即可识别，无需开启隔墙", left, top + 165, 0xffb9c9d1);
             g.text(font, "隔墙距离同时受总距离限制；命中由服务器决定", left, top + 185, 0xffb9c9d1);
+        } else if (page == 4) {
+            g.text(font, "高亮半径（1–" + ClientConfig.MAX_HIGHLIGHT_RANGE + " 格）", left, top + 65, 0xffb9c9d1);
+            g.text(font, "显示已加载的生物，距离从玩家位置计算", left, top + 118, 0xffb9c9d1);
         } else if (page == 2) {
             g.text(font, "不自动食用的物品 ID（逗号分隔）", left, top + 60, 0xffb9c9d1);
             g.text(font, "额外武器 ID（原版剑斧与三叉戟已支持）", left, top + 104, 0xffb9c9d1);

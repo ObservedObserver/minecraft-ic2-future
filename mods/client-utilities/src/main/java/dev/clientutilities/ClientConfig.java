@@ -9,6 +9,8 @@ public final class ClientConfig {
     public int schema = 1;
     public int catchDelay = 6;
     public int castDelay = 14;
+    public static final int MAX_HIGHLIGHT_RANGE = 128;
+    public int highlightRange = 32;
     public int hunger = 14;
     public double range = 3;
     public boolean throughWalls = false;
@@ -31,6 +33,7 @@ public final class ClientConfig {
         schema = 1;
         catchDelay = Math.clamp(catchDelay, 1, 15);
         castDelay = Math.clamp(castDelay, 5, 100);
+        highlightRange = Math.clamp(highlightRange, 1, MAX_HIGHLIGHT_RANGE);
         hunger = Math.clamp(hunger, 1, 19);
         range = Double.isFinite(range) ? Math.clamp(range, 1, 4.5) : 3;
         wallsRange = Double.isFinite(wallsRange) ? Math.clamp(wallsRange, 0, 4.5) : 3.5;
