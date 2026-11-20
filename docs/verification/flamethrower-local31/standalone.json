@@ -1,0 +1,154 @@
+{
+  "reopened": {
+    "installed": 159,
+    "targets": [
+      {
+        "burn": 0,
+        "health": 15.16
+      },
+      {
+        "burn": 0,
+        "health": 15.16
+      },
+      {
+        "burn": 0,
+        "health": 15.16
+      }
+    ],
+    "spare": 0,
+    "charges": 1
+  },
+  "filled": {
+    "installed": 0,
+    "targets": [
+      {
+        "burn": 0,
+        "health": 20.0
+      },
+      {
+        "burn": 0,
+        "health": 20.0
+      },
+      {
+        "burn": 0,
+        "health": 20.0
+      }
+    ],
+    "spare": 180,
+    "charges": 1
+  },
+  "installed": {
+    "installed": 180,
+    "targets": [
+      {
+        "burn": 0,
+        "health": 20.0
+      },
+      {
+        "burn": 0,
+        "health": 20.0
+      },
+      {
+        "burn": 0,
+        "health": 20.0
+      }
+    ],
+    "spare": 0,
+    "charges": 1
+  },
+  "spraying": {
+    "installed": 162,
+    "targets": [
+      {
+        "burn": 33,
+        "health": 16.16
+      },
+      {
+        "burn": 33,
+        "health": 16.16
+      },
+      {
+        "burn": 33,
+        "health": 16.16
+      }
+    ],
+    "spare": 0,
+    "charges": 1
+  },
+  "released": {
+    "installed": 159,
+    "targets": [
+      {
+        "burn": 34,
+        "health": 14.24
+      },
+      {
+        "burn": 34,
+        "health": 14.24
+      },
+      {
+        "burn": 34,
+        "health": 14.24
+      }
+    ],
+    "spare": 0,
+    "charges": 1
+  },
+  "after_burn": {
+    "installed": 159,
+    "targets": [
+      {
+        "burn": 0,
+        "health": 13.24
+      },
+      {
+        "burn": 0,
+        "health": 13.24
+      },
+      {
+        "burn": 0,
+        "health": 13.24
+      }
+    ],
+    "spare": 0,
+    "charges": 1
+  },
+  "unloaded": {
+    "installed": 0,
+    "targets": [
+      {
+        "burn": 0,
+        "health": 13.24
+      },
+      {
+        "burn": 0,
+        "health": 13.24
+      },
+      {
+        "burn": 0,
+        "health": 13.24
+      }
+    ],
+    "spare": 159,
+    "charges": 1
+  },
+  "reinserted": {
+    "installed": 159,
+    "targets": [
+      {
+        "burn": 0,
+        "health": 13.24
+      },
+      {
+        "burn": 0,
+        "health": 13.24
+      },
+      {
+        "burn": 0,
+        "health": 13.24
+      }
+    ],
+    "spare": 0,
+    "charges": 1
+  }
+}
