@@ -1,5 +1,9 @@
 # 整合包发布流程
 
+## 2026-11-21 综合试玩包修订 5
+
+`Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip` 共 15 个生产 JAR，更新 IC2 local37。随包提供 8 份源码，旧锁归档为 `pack/history/mods-playtest-2026-11-20-r4.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [验收与安装](verification/sorting-local37/README.md)
+
 ## 2026-11-20 综合试玩包修订 3
 
 `Minecraft26.3-Mods-Playtest-2026-11-20-r3.zip` 共 15 个生产 JAR。基建扩展更新至 local8，其他 14 个 JAR 与修订 2 逐字节一致。旧锁为 `pack/history/mods-playtest-2026-11-20-r2.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [验收与安装](verification/playtest-2026-11-20-r3/README.md)

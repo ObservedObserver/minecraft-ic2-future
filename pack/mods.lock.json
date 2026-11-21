@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Playtest-2026-11-20-r4.zip",
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -25,9 +25,9 @@
       "bytes": 376555
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.36.jar",
-      "sha256": "dd1cbb9ea21092c31056a0e537f37d4ab06a362864c7d12b9af170f14cd3b1de",
-      "bytes": 9010892
+      "file": "mods/ic2-neoforge-26.3.0-local.37.jar",
+      "sha256": "55a26740650a818d51923e70b54f36ce2369c0a8467fef0c1281e78708df13d7",
+      "bytes": 9011317
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -314,7 +314,7 @@
     "source_archive_sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
   },
   "source_versions": {
-    "ic2": "26.3.0-local.36",
+    "ic2": "26.3.0-local.37",
     "twilightforest": "4.9-local.10",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
@@ -324,8 +324,8 @@
     "firearms": "26.3.0-local.32"
   },
   "scope": "Private integrated 15-mod Windows/LAN playtest with eight maintained-source archives.",
-  "source_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
-  "release_date": "2026-11-20",
+  "source_commit": "1c4dbb2a9839faa04cf053ebf8dab98a7e643c92",
+  "release_date": "2026-11-21",
   "shader": {
     "bundled": false,
     "version": "r5.9.3",
@@ -335,7 +335,7 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 4,
+  "packaging_revision": 5,
   "installation": {
     "method": "copy_jars_to_mods",
     "required_files": "mods/*.jar",
@@ -350,8 +350,8 @@
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements",
     "source_archive_sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
   },
-  "base_source_commit": "15e2c45320df36cb94b0717943b0931f59e855a6",
-  "source_state": "Includes Infrastructure roof lighting and quarry water lining together. The other fourteen JARs match revision 3. IC2, music, packaging, and TeaCraft were rebuilt from recorded snapshots and compared with the existing production JARs.",
+  "base_source_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
+  "source_state": "Rebuilt IC2 from the verified local36 source snapshot and the local37 sorter merge. The remaining fourteen distribution JARs and seven source archives match revision 4 byte for byte.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -402,12 +402,13 @@
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
   },
   "ic2": {
-    "version": "26.3.0-local.36",
+    "version": "26.3.0-local.37",
     "source": "mods/ic2",
-    "source_archive_sha256": "590cf644ee16fb51f00ffaa7df80bcb4c1f51983523911a1ed131860b24b2f17",
+    "source_archive_sha256": "fb46c0746d1f630858d3fbe352707f284b757716d6828fcba25f7eefb01ebc51",
     "license": "AGPL-3.0",
-    "base_commit": "83a246738cac9949952f138920bd3a3296abc84a",
-    "commit": "bc4c574ec817e8885ea5fa0b100b8b6c9216f308"
+    "base_commit": "bc4c574ec817e8885ea5fa0b100b8b6c9216f308",
+    "commit": "1c4dbb2a9839faa04cf053ebf8dab98a7e643c92",
+    "provenance": "IC2 local36 release source archive plus the local37 sorter delta, including the previously released biome and Nano Saber sources."
   },
   "twilightforest": {
     "source": "mods/twilightforest",
@@ -417,9 +418,9 @@
   },
   "source_archives": {
     "ic2": {
-      "file": "sources/ic2-local36-source.zip",
-      "bytes": 10186585,
-      "sha256": "590cf644ee16fb51f00ffaa7df80bcb4c1f51983523911a1ed131860b24b2f17"
+      "file": "sources/ic2-local37-source.zip",
+      "bytes": 10288917,
+      "sha256": "fb46c0746d1f630858d3fbe352707f284b757716d6828fcba25f7eefb01ebc51"
     },
     "ic2_infrastructure": {
       "file": "sources/ic2-infrastructure-local11-source.zip",
@@ -457,6 +458,6 @@
       "sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
     }
   },
-  "package_bytes": 141103502,
-  "package_sha256": "5d5c4e98f067608e639f4b76eaa598e7fb7fd5c9b1a730c50159a891212ef7ea"
+  "package_bytes": 141332407,
+  "package_sha256": "bf0fe9b8a187f30ed1b4ecb2c610625876f600a5d51fdcf2f0304f0bc00627af"
 }

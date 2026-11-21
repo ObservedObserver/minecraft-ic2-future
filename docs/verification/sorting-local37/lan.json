@@ -1,0 +1,13 @@
+{
+  "home": "http://192.168.1.6:8778/",
+  "verified_downloads": {
+    "Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip": {
+      "bytes": 141332407,
+      "sha256": "bf0fe9b8a187f30ed1b4ecb2c610625876f600a5d51fdcf2f0304f0bc00627af"
+    },
+    "ic2-neoforge-26.3.0-local.37.jar": {
+      "bytes": 9011317,
+      "sha256": "55a26740650a818d51923e70b54f36ce2369c0a8467fef0c1281e78708df13d7"
+    }
+  }
+}

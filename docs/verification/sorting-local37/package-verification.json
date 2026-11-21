@@ -1,0 +1,28 @@
+{
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip",
+  "bytes": 141332407,
+  "sha256": "bf0fe9b8a187f30ed1b4ecb2c610625876f600a5d51fdcf2f0304f0bc00627af",
+  "mods": 15,
+  "source_archives": 8,
+  "ic2_sha256": "55a26740650a818d51923e70b54f36ce2369c0a8467fef0c1281e78708df13d7",
+  "other_mods_identical": 14,
+  "other_source_archives_identical": 7,
+  "ic2_unchanged_entries": 8345,
+  "ic2_changed_entries": [
+    "META-INF/neoforge.mods.toml",
+    "assets/ic2/lang/en_us.json",
+    "assets/ic2/lang/zh_cn.json",
+    "ic2/core/block/machine/container/ContainerSortingMachine$1.class",
+    "ic2/core/block/machine/container/ContainerSortingMachine.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine$1.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine$2.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine$3.class",
+    "ic2/core/block/machine/gui/GuiSortingMachine.class",
+    "ic2/core/block/machine/tileentity/TileEntitySortingMachine.class",
+    "ic2/core/gametest/DirectionalSortingGameTests.class",
+    "ic2/core/gametest/Ic2GameTests.class",
+    "ic2/core/gametest/ItemRoutingGameTests.class"
+  ],
+  "verified_chinese_path_copy": true,
+  "ic2_source_files": 8194
+}
