@@ -1,0 +1,26 @@
+{
+  "git_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
+  "ic2_source_sha256": "590cf644ee16fb51f00ffaa7df80bcb4c1f51983523911a1ed131860b24b2f17",
+  "modules": {
+    "ic2": {
+      "files": 8193,
+      "snapshot": "b37eb16bf4815cf5af7771e4824d680c4c60dd8735d5290ec708a6b8f5dac40f"
+    },
+    "infrastructure": {
+      "files": 180,
+      "snapshot": "b37df6bbd1cf9e242e3551de2cf62a1b7c28313107a3b573d69210c7bd33d24d"
+    },
+    "music": {
+      "files": 102,
+      "snapshot": "3e3ddc7c8d27381fc0d7c515027948c9936e2aa19840d28c127cedd7cce4bae6"
+    },
+    "teacraft": {
+      "files": 389,
+      "snapshot": "483e3e090a229c4866e98dd49cb0137792dbce140bbbf5979bbed117942fb60f"
+    },
+    "packaging": {
+      "files": 86,
+      "snapshot": "2950bd063a46b6a1badb162a2a5a4f7c32cd6e1889f0a6e5fe69d38cc7eb1acd"
+    }
+  }
+}

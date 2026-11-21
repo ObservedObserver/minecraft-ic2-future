@@ -1,0 +1,29 @@
+{
+  "ic2": {
+    "same_jar": true,
+    "entry_count": 8357,
+    "differing_entries": []
+  },
+  "music": {
+    "same_jar": true,
+    "entry_count": 70,
+    "differing_entries": []
+  },
+  "packaging": {
+    "same_jar": true,
+    "entry_count": 82,
+    "differing_entries": []
+  },
+  "teacraft": {
+    "same_jar": true,
+    "entry_count": 417,
+    "differing_entries": []
+  },
+  "infrastructure_vs_local10": {
+    "differing_entries": [
+      "META-INF/neoforge.mods.toml",
+      "dev/ic2/infrastructure/Infrastructure.class"
+    ],
+    "commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181"
+  }
+}

@@ -71,28 +71,40 @@ def check():
 
 def verify_release(location):
     lock = json.loads((ROOT / "pack/mods.lock.json").read_text())
+
     def verify(data, name, expected):
         if hashlib.sha256(data).hexdigest() != expected:
             raise SystemExit(f"Release hash mismatch: {name}")
-        with zipfile.ZipFile(io.BytesIO(data)) as jar:
-            if jar.testzip() is not None:
-                raise SystemExit(f"Corrupt JAR: {name}")
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            if archive.testzip() is not None:
+                raise SystemExit(f"Corrupt archive: {name}")
+
+    sources = list(lock.get("source_archives", {}).values())
     if location.is_file():
         if hashlib.sha256(location.read_bytes()).hexdigest() != lock["package_sha256"]:
             raise SystemExit(f"Release ZIP hash mismatch: {location}")
         with zipfile.ZipFile(location) as bundle:
-            for mod in lock["mods"]:
-                entries = [n for n in bundle.namelist() if n.endswith("/" + mod["file"])]
+            names = bundle.namelist()
+            prefix = Path(lock["package"]).stem + "/"
+            actual_mods = sorted(name for name in names if name.startswith(prefix + "mods/") and name.endswith(".jar"))
+            locked_mods = sorted(prefix + mod["file"] for mod in lock["mods"])
+            if actual_mods != locked_mods:
+                raise SystemExit("ZIP mods directory differs from the release lock.")
+            for artifact in [*lock["mods"], *sources]:
+                entries = [name for name in names if name.endswith("/" + artifact["file"])]
                 if len(entries) != 1:
-                    raise SystemExit(f"Expected exactly one {mod['file']} in ZIP")
-                verify(bundle.read(entries[0]), entries[0], mod["sha256"])
+                    raise SystemExit(f"Expected exactly one {artifact['file']} in ZIP")
+                verify(bundle.read(entries[0]), entries[0], artifact["sha256"])
     else:
         for mod in lock["mods"]:
             file = location / Path(mod["file"]).name
             if not file.is_file():
                 raise SystemExit(f"Missing release artifact: {file}")
             verify(file.read_bytes(), str(file), mod["sha256"])
-    print(f"All {len(lock['mods'])} JARs match the recorded delivery. Rebuilt JARs may have different hashes.")
+    summary = f"All {len(lock['mods'])} JARs"
+    if location.is_file() and sources:
+        summary += f" and {len(sources)} source archives"
+    print(summary + " match the recorded delivery.")
 
 
 def main():

@@ -1,0 +1,357 @@
+{
+  "mod_sha256": {
+    "xaerominimap-neoforge-26.3-26.6.1.jar": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112",
+    "sodium-neoforge-0.9.3-beta.1+mc26.3.jar": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f",
+    "libIPN-neoforge-26.3-6.9.0.jar": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c",
+    "iris-neoforge-1.11.7+mc26.3.jar": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93",
+    "firearms-neoforge-26.3.0-local.32.jar": "71ee2c4f97d9d3ee59a84c7387de660e5486195be7258826840f68d2632949fa",
+    "xaeroworldmap-neoforge-26.3-1.47.1.jar": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d",
+    "tea-craft-neoforge-26.3-1.4.19-local.3.jar": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3",
+    "twilightforest-26.3-4.9-local.10-universal.jar": "33c719025104d1a5b6d4dc00b16eefdab014e7b5e45cdcb92725da422f3b3704",
+    "ic2-infrastructure-26.3.0-local.11.jar": "b82fc7cb1b760002f152c9c98aee132add8ed70ae03dfe45d8e60014862b2d2c",
+    "InventoryProfilesNext-neoforge-26.3-2.3.8.jar": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de",
+    "packaging-neoforge-26.3.0-local.3.jar": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b",
+    "client-utilities-neoforge-26.3.0-local.4.jar": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+    "ic2-neoforge-26.3.0-local.36.jar": "dd1cbb9ea21092c31056a0e537f37d4ab06a362864c7d12b9af170f14cd3b1de",
+    "jei-26.3-neoforge-31.16.0.90.jar": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133",
+    "music-neoforge-26.3.0-local.5.jar": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6"
+  },
+  "roof": {
+    "lamps": [
+      "52, 88, 3"
+    ],
+    "spacing": 8,
+    "anchor": "52, 85, 2",
+    "stock": 6
+  },
+  "middle": {
+    "tick": 2246,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "moving",
+      "running": true,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 62,
+      "cell": [
+        6,
+        3
+      ],
+      "head": [
+        5.25,
+        5.0
+      ],
+      "supply": 16,
+      "credits": 20,
+      "seal": "minecraft:water",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          0,
+          0,
+          0
+        ],
+        "61": [
+          0,
+          0,
+          0
+        ],
+        "62": [
+          45,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 44
+      }
+    }
+  },
+  "edge": {
+    "tick": 3197,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "moving",
+      "running": true,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 60,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        6.875,
+        8.0
+      ],
+      "supply": 15,
+      "credits": 31,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          0,
+          0,
+          0
+        ],
+        "61": [
+          81,
+          0,
+          0
+        ],
+        "62": [
+          81,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 161
+      }
+    }
+  },
+  "complete": {
+    "tick": 3876,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 59,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        8.0,
+        8.0
+      ],
+      "supply": 15,
+      "credits": 14,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          81,
+          0,
+          0
+        ],
+        "61": [
+          81,
+          0,
+          0
+        ],
+        "62": [
+          81,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 161,
+        "minecraft:raw_gold": 81
+      }
+    }
+  },
+  "reloaded": {
+    "tick": 3915,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 59,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        8.0,
+        8.0
+      ],
+      "supply": 15,
+      "credits": 14,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          81,
+          0,
+          0
+        ],
+        "61": [
+          81,
+          0,
+          0
+        ],
+        "62": [
+          81,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 161,
+        "minecraft:raw_gold": 81
+      }
+    }
+  }
+}

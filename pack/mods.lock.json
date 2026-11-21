@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Playtest-2026-11-20-r3.zip",
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-20-r4.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -20,9 +20,9 @@
       "sha256": "71ee2c4f97d9d3ee59a84c7387de660e5486195be7258826840f68d2632949fa"
     },
     {
-      "file": "mods/ic2-infrastructure-26.3.0-local.8.jar",
-      "sha256": "e82d64c88f1cf32281d0b52a7377abdfa35a07f09b05a0c16fa517e3bb2b9b80",
-      "bytes": 368837
+      "file": "mods/ic2-infrastructure-26.3.0-local.11.jar",
+      "sha256": "b82fc7cb1b760002f152c9c98aee132add8ed70ae03dfe45d8e60014862b2d2c",
+      "bytes": 376555
     },
     {
       "file": "mods/ic2-neoforge-26.3.0-local.36.jar",
@@ -310,20 +310,21 @@
     "origin": "https://github.com/heiheids/tea-craft",
     "commit": "cc4bc481463ebf3a497dfdec388a810e3e473605",
     "build": "locally maintained mature-bush harvest and server-authoritative kiln ignition/countdown fixes; original non-commercial license retained; material-based recipe-book unlock advancements",
-    "additional_mod_dependencies": []
+    "additional_mod_dependencies": [],
+    "source_archive_sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
   },
   "source_versions": {
     "ic2": "26.3.0-local.36",
     "twilightforest": "4.9-local.10",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
-    "ic2_infrastructure": "26.3.0-local.8",
+    "ic2_infrastructure": "26.3.0-local.11",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.4",
     "firearms": "26.3.0-local.32"
   },
-  "scope": "Private 15-mod Windows/LAN playtest.",
-  "source_commit": "15e2c45320df36cb94b0717943b0931f59e855a6",
+  "scope": "Private integrated 15-mod Windows/LAN playtest with eight maintained-source archives.",
+  "source_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
   "release_date": "2026-11-20",
   "shader": {
     "bundled": false,
@@ -334,7 +335,7 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 3,
+  "packaging_revision": 4,
   "installation": {
     "method": "copy_jars_to_mods",
     "required_files": "mods/*.jar",
@@ -346,10 +347,11 @@
   "packaging": {
     "version": "26.3.0-local.3",
     "source": "mods/packaging",
-    "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements"
+    "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements",
+    "source_archive_sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
   },
-  "base_source_commit": "83a246738cac9949952f138920bd3a3296abc84a",
-  "source_state": "November 20 revision 3 includes Infrastructure local8 and IC2 local36. The other 14 mod JARs match revision 2.",
+  "base_source_commit": "15e2c45320df36cb94b0717943b0931f59e855a6",
+  "source_state": "Includes Infrastructure roof lighting and quarry water lining together. The other fourteen JARs match revision 3. IC2, music, packaging, and TeaCraft were rebuilt from recorded snapshots and compared with the existing production JARs.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -361,7 +363,8 @@
     },
     "unlock_villager_level": 2,
     "audio": "mono OGG Vorbis, included in JAR",
-    "license": "All Rights Reserved; music attribution retained"
+    "license": "All Rights Reserved; music attribution retained",
+    "source_archive_sha256": "d213a959d6967cd65bdf504fe44b0a08e3bb59b0e2d85c3407e291ce6fe51b1d"
   },
   "client_utilities": {
     "source": "mods/client-utilities",
@@ -381,13 +384,14 @@
   },
   "ic2_infrastructure": {
     "source": "mods/infrastructure",
-    "commit": "15e2c45320df36cb94b0717943b0931f59e855a6",
-    "version": "26.3.0-local.8",
+    "commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
+    "version": "26.3.0-local.11",
     "license": "AGPL-3.0-only",
     "optional": true,
     "requires": "locally maintained IC2 26.3.0-local.29 or newer",
-    "source_archive_sha256": "3e4973e8545ac64df1ad0a40f460a50ba9335de1a7f5f34294dce8eca27924ce",
-    "base_commit": "ac4ead995c4209fedabbfcd0411745a2149162e1"
+    "source_archive_sha256": "e533794aabd0092aecbc9da0cfede2d3daa676f5ed93c1ece7a22680ab7e63c0",
+    "base_commit": "2327d232",
+    "protocol": 3
   },
   "firearms": {
     "version": "26.3.0-local.32",
@@ -411,6 +415,48 @@
     "commit": "7aeff6b90e1500fa09c41c7cb98fc8de41323018",
     "source_archive_sha256": "fcdaef1c72ab43c6556046f3d31dc247f9641d15f8f986c2d47375573bbf7ca9"
   },
-  "package_bytes": 103053987,
-  "package_sha256": "375366a92f8e6c10088427ed11cf9fe18fd0053373d9dce85b3ac8e9ab2494b9"
+  "source_archives": {
+    "ic2": {
+      "file": "sources/ic2-local36-source.zip",
+      "bytes": 10186585,
+      "sha256": "590cf644ee16fb51f00ffaa7df80bcb4c1f51983523911a1ed131860b24b2f17"
+    },
+    "ic2_infrastructure": {
+      "file": "sources/ic2-infrastructure-local11-source.zip",
+      "bytes": 1199869,
+      "sha256": "e533794aabd0092aecbc9da0cfede2d3daa676f5ed93c1ece7a22680ab7e63c0"
+    },
+    "twilightforest": {
+      "file": "sources/twilightforest-local10-source.zip",
+      "bytes": 25233343,
+      "sha256": "fcdaef1c72ab43c6556046f3d31dc247f9641d15f8f986c2d47375573bbf7ca9"
+    },
+    "client_utilities": {
+      "file": "sources/client-utilities-local4-source.zip",
+      "bytes": 88036,
+      "sha256": "f85f56b68f6451893c6f80e57d6ea190e1f2e4bdf9504c5f1cc98c96d474e586"
+    },
+    "firearms": {
+      "file": "sources/firearms-local32-source.zip",
+      "bytes": 984670,
+      "sha256": "2d241f4b754640a38e3b886dfed544cf8ebc2bf4d84bbce13a8cfe89190d33d7"
+    },
+    "music": {
+      "file": "sources/music-local5-source.zip",
+      "bytes": 37096515,
+      "sha256": "d213a959d6967cd65bdf504fe44b0a08e3bb59b0e2d85c3407e291ce6fe51b1d"
+    },
+    "packaging": {
+      "file": "sources/packaging-local3-source.zip",
+      "bytes": 114849,
+      "sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
+    },
+    "teacraft": {
+      "file": "sources/teacraft-local3-source.zip",
+      "bytes": 829969,
+      "sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
+    }
+  },
+  "package_bytes": 141103502,
+  "package_sha256": "5d5c4e98f067608e639f4b76eaa598e7fb7fd5c9b1a730c50159a891212ef7ea"
 }

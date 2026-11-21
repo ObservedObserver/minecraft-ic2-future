@@ -1,0 +1,13 @@
+{
+  "home": "http://192.168.1.6:8778/",
+  "verified_downloads": {
+    "Minecraft26.3-Mods-Playtest-2026-11-20-r4.zip": {
+      "bytes": 141103502,
+      "sha256": "5d5c4e98f067608e639f4b76eaa598e7fb7fd5c9b1a730c50159a891212ef7ea"
+    },
+    "ic2-infrastructure-26.3.0-local.11.jar": {
+      "bytes": 376555,
+      "sha256": "b82fc7cb1b760002f152c9c98aee132add8ed70ae03dfe45d8e60014862b2d2c"
+    }
+  }
+}
