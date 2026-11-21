@@ -1,0 +1,11 @@
+{
+  "package": "Minecraft26.3-Mods-BoringLights-local9.zip",
+  "bytes": 103058529,
+  "sha256": "9696ed1a288a1354785df53436dcca6fbef45781e83a00cad0241a23176070b5",
+  "base": "Minecraft26.3-Mods-Playtest-2026-11-20-r3.zip",
+  "base_sha256": "375366a92f8e6c10088427ed11cf9fe18fd0053373d9dce85b3ac8e9ab2494b9",
+  "source_commit": "2327d232a291473cfe20d525dde2b341360fabe6",
+  "infrastructure_sha256": "702556f2b9eb49f5848a625773c67d7cdbf01356e449d028592005d99ce1d293",
+  "unchanged_jars": 14,
+  "verified_copies": 15
+}
