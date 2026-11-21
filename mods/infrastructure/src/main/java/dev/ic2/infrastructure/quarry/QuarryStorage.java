@@ -18,7 +18,12 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
       COOLING = 3,
       CORE = 4,
       OUTPUT = 5,
-      SIZE = 32;
+      LINING = 32,
+      SIZE = 33;
+
+  static boolean isInput(int slot) {
+    return slot < OUTPUT || slot == LINING;
+  }
   private ItemStack[] stacks = empty();
   private final QuarryEntity owner;
 
@@ -61,6 +66,7 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
       case WATER -> r.is(Infrastructure.BORING_WATER.get());
       case COOLING -> r.is(Infrastructure.BORING_COOLING.get());
       case CORE -> owner.controller && r.is(QuarryRegistry.MINER_ITEM.get());
+      case LINING -> r.toStack().getItem() instanceof BlockItem;
       default -> true;
     };
   }
@@ -136,7 +142,7 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
       if (owner.discards(drop)) continue;
       var remaining = drop.copy();
       for (int pass = 0; pass < 2; pass++)
-        for (int i = OUTPUT; i < SIZE && !remaining.isEmpty(); i++) {
+        for (int i = OUTPUT; i < LINING && !remaining.isEmpty(); i++) {
           var s = plan[i];
           if (pass == 0
               ? s.isEmpty() || !ItemStack.isSameItemSameComponents(s, remaining)
@@ -156,7 +162,7 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
 
   ResourceHandler<ItemResource> outputPort() {
     return new ResourceHandler<>() {
-      public int size() { return SIZE - OUTPUT; }
+      public int size() { return LINING - OUTPUT; }
       private int slot(int i) { return OUTPUT + Objects.checkIndex(i, size()); }
       public ItemResource getResource(int i) { return QuarryStorage.this.getResource(slot(i)); }
       public long getAmountAsLong(int i) { return QuarryStorage.this.getAmountAsLong(slot(i)); }
@@ -180,11 +186,11 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
   public ResourceHandler<ItemResource> port(Direction side) {
     int[] slots =
         side == Direction.DOWN
-            ? java.util.stream.IntStream.range(OUTPUT, SIZE).toArray()
+            ? java.util.stream.IntStream.range(OUTPUT, LINING).toArray()
             : side == null
                 ? java.util.stream.IntStream.concat(
                         java.util.stream.IntStream.of(TNT),
-                        java.util.stream.IntStream.range(OUTPUT, SIZE))
+                        java.util.stream.IntStream.range(OUTPUT, LINING))
                     .toArray()
                 : new int[] {TNT};
     return new ResourceHandler<>() {

@@ -34,6 +34,10 @@ def outputs():
   'unassembled': ('待组装轨道', 'Unassembled'),
   'failure_position': ('X %s，Y %s，Z %s', 'X %s, Y %s, Z %s'),
   'resize_help': ('已组装的尺寸固定。要改尺寸，拆下控制端，回收矿机和横梁，再按新尺寸重新组装。', 'The assembled size is fixed. Break the controller to recover the miner and beams, then reassemble the new layout.'),
+  'lining.slot': ('建材', 'Blocks'),
+  'lining.off': ('遇水补壁：关', 'Lining: off'),
+  'lining.on': ('遇水补壁：开', 'Lining: on'),
+  'lining_help': ('暂停时切换。消耗建材，在整个开挖区外缘一格补上侧水缺口。放入石砖、玻璃等完整方块。矿区内的水交给吸水插盒。', 'Toggle while paused. Uses building blocks to seal water breaches one block outside the full excavation. Supply full blocks such as stone bricks or glass. The water cartridge drains the inside.'),
  })
  statuses.update({
   'main_axis': ('主轨方向错误', 'Main rail points the wrong way'),
@@ -45,6 +49,11 @@ def outputs():
   'unbreakable': ('目标方块无法破坏', 'This block cannot be broken'),
   'wrong_tool': ('矿机工具无法开采此方块', 'Quarry tool cannot mine this block'),
   'moving': ('滑座移动中', 'Moving the mining head'),
+  'lining_material': ('管壁建材不足', 'More lining blocks required'),
+  'lining_invalid': ('管壁需要石砖等完整密封方块', 'Use full, waterproof lining blocks'),
+  'lining_blocked': ('侧水缺口有方块，请手动隔水', 'Seal the obstructed water breach by hand'),
+  'lining_denied': ('此处无法铺设管壁', 'Lining placement was denied'),
+  'water_above': ('上方有水倒灌，请封住漏口', 'Water entering from above; seal the leak'),
  })
  for lang,idx in [('zh_cn',0),('en_us',1)]:
   path=RES/f'assets/{NS}/lang/{lang}.json';data=json.loads(path.read_text());data.update({f'block.{NS}.{k}':v[idx+1] for k,v in names.items()});data.update({'quarry.'+k:v[idx] for k,v in text.items()});data.update({'quarry.status.'+k:v[idx] for k,v in statuses.items()});out[path]=jb(data)

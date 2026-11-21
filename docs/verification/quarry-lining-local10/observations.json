@@ -1,0 +1,414 @@
+{
+  "approaching": {
+    "tick": 2169,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "moving",
+      "running": true,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 62,
+      "cell": [
+        3,
+        3
+      ],
+      "head": [
+        2.625,
+        5.0
+      ],
+      "supply": 16,
+      "credits": 28,
+      "seal": "minecraft:water",
+      "outside": "minecraft:water",
+      "middle": "minecraft:water",
+      "layers": {
+        "60": [
+          0,
+          0,
+          0
+        ],
+        "61": [
+          0,
+          0,
+          0
+        ],
+        "62": [
+          36,
+          0,
+          1
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 36
+      }
+    }
+  },
+  "center": {
+    "tick": 2227,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "moving",
+      "running": true,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 62,
+      "cell": [
+        6,
+        3
+      ],
+      "head": [
+        5.875,
+        5.0
+      ],
+      "supply": 16,
+      "credits": 20,
+      "seal": "minecraft:water",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          0,
+          0,
+          0
+        ],
+        "61": [
+          0,
+          0,
+          0
+        ],
+        "62": [
+          45,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 44
+      }
+    }
+  },
+  "edge": {
+    "tick": 3168,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "moving",
+      "running": true,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 60,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        7.5,
+        8.0
+      ],
+      "supply": 15,
+      "credits": 31,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          0,
+          0,
+          0
+        ],
+        "61": [
+          81,
+          0,
+          0
+        ],
+        "62": [
+          81,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 161
+      }
+    }
+  },
+  "complete": {
+    "tick": 3855,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 59,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        8.0,
+        8.0
+      ],
+      "supply": 15,
+      "credits": 14,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          81,
+          0,
+          0
+        ],
+        "61": [
+          81,
+          0,
+          0
+        ],
+        "62": [
+          81,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 161,
+        "minecraft:raw_gold": 81
+      }
+    }
+  },
+  "after": {
+    "tick": 3889,
+    "solo": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": false,
+      "width": 3,
+      "depth": 3,
+      "y": 61,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ],
+      "supply": 15,
+      "credits": 46,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "layers": {
+        "62": [
+          9,
+          0,
+          0
+        ],
+        "63": [
+          9,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 9,
+        "minecraft:raw_iron": 9
+      }
+    },
+    "rail": {
+      "status": "complete",
+      "running": false,
+      "enabled": true,
+      "assembled": true,
+      "width": 9,
+      "depth": 9,
+      "y": 59,
+      "cell": [
+        0,
+        0
+      ],
+      "head": [
+        8.0,
+        8.0
+      ],
+      "supply": 15,
+      "credits": 14,
+      "seal": "minecraft:stone_bricks",
+      "outside": "minecraft:water",
+      "middle": "minecraft:air",
+      "layers": {
+        "60": [
+          81,
+          0,
+          0
+        ],
+        "61": [
+          81,
+          0,
+          0
+        ],
+        "62": [
+          81,
+          0,
+          0
+        ]
+      },
+      "cargo": {
+        "minecraft:cobblestone": 161,
+        "minecraft:raw_gold": 81
+      }
+    }
+  }
+}

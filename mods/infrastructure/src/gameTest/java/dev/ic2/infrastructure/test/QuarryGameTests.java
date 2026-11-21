@@ -60,7 +60,7 @@ public final class QuarryGameTests {
 
   static int count(QuarryEntity q, Item i) {
     int n = 0;
-    for (int s = OUTPUT; s < SIZE; s++) {
+    for (int s = OUTPUT; s < LINING; s++) {
       var stack = q.storage.stack(s);
       if (stack.is(i)) n += stack.getCount();
     }
@@ -159,7 +159,7 @@ public final class QuarryGameTests {
   public static void fullCargoCachesDropsWithoutPayment(GameTestHelper h) {
     var q = rig(h, false).q;
     layer(q, Blocks.DIAMOND_ORE);
-    for (int i = OUTPUT; i < SIZE; i++) put(q, i, new ItemStack(Items.DIRT, 64));
+    for (int i = OUTPUT; i < LINING; i++) put(q, i, new ItemStack(Items.DIRT, 64));
     h.assertTrue(!work(q) && q.status.equals("cargo"), "wait cargo");
     h.assertTrue(q.energy == 65536 && q.credits == 0 && q.lootCache.size() > 0, "cache no debit");
     put(q, OUTPUT, ItemStack.EMPTY);
@@ -218,6 +218,106 @@ public final class QuarryGameTests {
     h.assertTrue(
         q.energy == 65536 && !h.getLevel().getBlockState(p).getFluidState().isEmpty(),
         "outside untouched");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void soloSealsBeforeOpeningDryCutAndKeepsOutsideWater(GameTestHelper h) {
+    var r = rig(h, false);
+    var q = r.q;
+    var level = h.getLevel();
+    layer(q, Blocks.STONE);
+    var gap = q.workPos(-1, 1);
+    level.setBlockAndUpdate(gap.west(), Blocks.WATER.defaultBlockState());
+    level.setBlockAndUpdate(gap.north(), Blocks.STONE.defaultBlockState());
+    level.setBlockAndUpdate(gap.south(), Blocks.STONE.defaultBlockState());
+    h.assertTrue(!work(q) && q.status.equals("inflow"), "warn before removing dry boundary");
+    var menu = new QuarryMenu(1, r.p.getInventory(), q.getBlockPos(), q);
+    h.assertTrue(menu.clickMenuButton(r.p, 6) && q.liningEnabled, "owner enables lining in menu");
+    h.assertTrue(!work(q) && q.status.equals("lining_material") && q.failure().position().equals(gap),
+        "identify first missing wall block");
+    put(q, LINING, new ItemStack(Items.SAND, 3));
+    h.assertTrue(!work(q) && q.status.equals("lining_invalid"), "falling block rejected");
+    put(q, LINING, new ItemStack(Items.GLASS, 3));
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(gap).is(Blocks.GLASS), "glass seals the outside gap");
+    h.assertTrue(level.getBlockState(gap.west()).is(Blocks.WATER), "external source stays");
+    h.assertValueEqual(q.storage.stack(LINING).getCount(), 2, "one installed block paid");
+    h.assertValueEqual(q.credits, 55, "wall consumes no blast credit");
+    h.assertValueEqual(count(q, Items.COBBLESTONE), 9, "full 3x3 remains usable");
+    h.assertTrue(q.energy == 65536 - 10 * 128, "power counted once for cut and placement");
+    var saved = q.saveWithoutMetadata(level.registryAccess());
+    var restored = new QuarryEntity(q.getBlockPos(), q.getBlockState());
+    restored.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), saved));
+    h.assertTrue(restored.liningEnabled && restored.storage.stack(LINING).getCount() == 2,
+        "choice and stock survive save/load");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void interiorRailBatchPumpsWithoutLookingAtDistantOutsideWater(GameTestHelper h) {
+    var q = rail(h, 7, 7).q;
+    var level = h.getLevel();
+    q.cellX = q.cellZ = 3;
+    q.liningEnabled = true;
+    put(q, LINING, new ItemStack(Items.STONE_BRICKS, 8));
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    var inner = q.workPos(4, 4);
+    var distant = q.workPos(-1, 0);
+    level.setBlockAndUpdate(inner, Blocks.WATER.defaultBlockState());
+    level.setBlockAndUpdate(distant, Blocks.WATER.defaultBlockState());
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(inner).isAir() && level.getBlockState(distant).is(Blocks.WATER),
+        "pump only the wet interior cell");
+    h.assertValueEqual(q.storage.stack(LINING).getCount(), 8, "no wall inside the rail rectangle");
+    h.assertTrue(q.energy == 65536 - 256 && q.credits == 0, "pump electricity only");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void placementsRespectProtectionAndNeverOverwriteBoundaryBlocks(GameTestHelper h) {
+    var q = rail(h, 5, 4).q;
+    q.liningEnabled = true;
+    put(q, LINING, new ItemStack(Items.STONE_BRICKS, 8));
+    var level = h.getLevel();
+    layer(q, Blocks.STONE);
+    var gap = q.workPos(0, -1);
+    var source = gap.relative(q.forward().getOpposite());
+    level.setBlockAndUpdate(source, Blocks.WATER.defaultBlockState());
+    level.setBlockAndUpdate(gap, Blocks.OAK_FENCE.defaultBlockState());
+    h.assertTrue(!work(q) && q.status.equals("lining_blocked"), "existing block remains");
+    level.setBlockAndUpdate(gap, Blocks.AIR.defaultBlockState());
+    Consumer<net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent> listener = event -> {
+      if (event.getPos().equals(gap) && event.getPlacedBlock().is(Blocks.STONE_BRICKS))
+        event.setCanceled(true);
+    };
+    NeoForge.EVENT_BUS.addListener(listener);
+    try {
+      h.assertTrue(!work(q) && q.status.equals("lining_denied"), "honor placement protection");
+      h.assertTrue(level.getBlockState(gap).isAir() && level.getBlockState(q.workPos(0, 0)).is(Blocks.STONE)
+          && q.energy == 65536 && q.credits == 0 && q.storage.stack(LINING).getCount() == 8,
+          "denied cut changes neither terrain nor supplies");
+    } finally {
+      NeoForge.EVENT_BUS.unregister(listener);
+    }
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(gap).is(Blocks.STONE_BRICKS), "retry can seal at the selected edge");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void waterFromAboveReportsLeakWithoutOpeningCut(GameTestHelper h) {
+    var q = rig(h, false).q;
+    layer(q, Blocks.STONE);
+    q.liningEnabled = true;
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    put(q, LINING, new ItemStack(Items.STONE_BRICKS, 8));
+    var inside = q.workPos(0, 0);
+    h.getLevel().setBlockAndUpdate(inside.above(), Blocks.WATER.defaultBlockState());
+    h.assertTrue(!work(q) && q.status.equals("water_above") && q.failure().position().equals(inside.above()),
+        "top leak is located");
+    h.assertTrue(h.getLevel().getBlockState(inside).is(Blocks.STONE) && q.energy == 65536,
+        "no cut or charge with an open top leak");
     h.succeed();
   }
 
@@ -456,7 +556,7 @@ public final class QuarryGameTests {
     q.energy = 12345;
     q.running = true;
     layer(q, Blocks.DIAMOND_ORE);
-    for (int i = OUTPUT; i < SIZE; i++) put(q, i, new ItemStack(Items.DIRT, 64));
+    for (int i = OUTPUT; i < LINING; i++) put(q, i, new ItemStack(Items.DIRT, 64));
     h.assertTrue(!work(q), "cache pending loot");
     var tag = q.saveWithFullMetadata(h.getLevel().registryAccess());
     var copy = new QuarryEntity(q.getBlockPos(), q.getBlockState());
@@ -808,7 +908,7 @@ public final class QuarryGameTests {
   @GameTest(template = ROOM)
   public static void discardedWasteCanMineWithFullBufferButOreStillWaits(GameTestHelper h) {
     var q = rig(h, false).q;
-    for (int i = OUTPUT; i < SIZE; i++) put(q, i, new ItemStack(Items.DIRT, 64));
+    for (int i = OUTPUT; i < LINING; i++) put(q, i, new ItemStack(Items.DIRT, 64));
     q.setDiscardSample(0, new ItemStack(Items.COBBLESTONE)); q.discardEnabled = true;
     layer(q, Blocks.STONE); h.assertTrue(work(q), "all unwanted drops need no buffer");
     layer(q, Blocks.STONE); var ore = q.workPos(1,1);

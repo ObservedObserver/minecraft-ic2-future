@@ -150,5 +150,14 @@
   "quarry.status.block_entity": "A container or a block with data is in the way",
   "quarry.status.unbreakable": "This block cannot be broken",
   "quarry.status.wrong_tool": "Quarry tool cannot mine this block",
-  "quarry.status.moving": "Moving the mining head"
+  "quarry.status.moving": "Moving the mining head",
+  "quarry.lining.slot": "Blocks",
+  "quarry.lining.off": "Lining: off",
+  "quarry.lining.on": "Lining: on",
+  "quarry.lining_help": "Toggle while paused. Uses building blocks to seal water breaches one block outside the full excavation. Supply full blocks such as stone bricks or glass. The water cartridge drains the inside.",
+  "quarry.status.lining_material": "More lining blocks required",
+  "quarry.status.lining_invalid": "Use full, waterproof lining blocks",
+  "quarry.status.lining_blocked": "Seal the obstructed water breach by hand",
+  "quarry.status.lining_denied": "Lining placement was denied",
+  "quarry.status.water_above": "Water entering from above; seal the leak"
 }

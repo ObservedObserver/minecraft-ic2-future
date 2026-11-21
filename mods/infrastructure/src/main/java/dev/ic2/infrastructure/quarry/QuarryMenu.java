@@ -13,7 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public final class QuarryMenu extends AbstractContainerMenu {
-  public final ContainerData data = new SimpleContainerData(15);
+  public static final int LINING_MODE = 15;
+  public final ContainerData data = new SimpleContainerData(LINING_MODE + 1);
   private final QuarryEntity q;
   private final BlockPos pos;
   public static final int FILTERS = 9, PLAYER_START = SIZE + FILTERS;
@@ -34,14 +35,15 @@ public final class QuarryMenu extends AbstractContainerMenu {
     var client = new SimpleContainer(SIZE);
     for (int i = 0; i < SIZE; i++) {
       final int index = i;
-      int x = i < OUTPUT ? 12 + i * 46 : 47 + (i - OUTPUT) % 9 * 18,
-          y = i < OUTPUT ? 60 : 158 + (i - OUTPUT) / 9 * 18;
+      boolean input = isInput(i);
+      int x = input ? 12 + (i == LINING ? OUTPUT : i) * 40 : 47 + (i - OUTPUT) % 9 * 18,
+          y = input ? 60 : 158 + (i - OUTPUT) / 9 * 18;
       if (q == null)
         addSlot(
             new Slot(client, i, x, y) {
               public boolean isActive() { return visible(index); }
               public boolean mayPlace(ItemStack s) {
-                return isActive() && index < OUTPUT;
+                return isActive() && input;
               }
             });
       else
@@ -49,7 +51,7 @@ public final class QuarryMenu extends AbstractContainerMenu {
             new ResourceHandlerSlot(q.storage, q.storage::setStack, i, x, y) {
               public boolean isActive() { return visible(index); }
               public boolean mayPlace(ItemStack s) {
-                return isActive() && index < OUTPUT && !(index == CORE && q.assembled) && super.mayPlace(s);
+                return isActive() && input && !(index == CORE && q.assembled) && super.mayPlace(s);
               }
 
               public boolean mayPickup(Player p) {
@@ -88,6 +90,7 @@ public final class QuarryMenu extends AbstractContainerMenu {
     if (q != null) {
       data.set(12, q.outputSide);
       data.set(13, q.discardEnabled ? 1 : 0);
+      data.set(LINING_MODE, q.liningEnabled ? 1 : 0);
       for (int i = 0; i < FILTERS; i++) samples.setItem(i, q.discardSample(i));
       data.set(0, ((int) q.energy) & 65535);
       data.set(11, ((int) q.energy) >>> 16);
@@ -122,6 +125,12 @@ public final class QuarryMenu extends AbstractContainerMenu {
     }
     if (id == 0) return q.start(p);
     if (id == 1) return q.assemble(p);
+    if (id == 6 && !q.running) {
+      q.liningEnabled = !q.liningEnabled;
+      q.changed();
+      broadcastChanges();
+      return true;
+    }
     if ((id == 2 || id == 3) && !q.running) {
       q.stopY =
           Math.clamp(
@@ -161,6 +170,8 @@ public final class QuarryMenu extends AbstractContainerMenu {
           moved = true;
           break;
         }
+      if (!moved && slots.get(LINING).mayPlace(stack))
+        moved = moveItemStackTo(stack, LINING, LINING + 1, false);
       if (!moved) return ItemStack.EMPTY;
     }
     if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);

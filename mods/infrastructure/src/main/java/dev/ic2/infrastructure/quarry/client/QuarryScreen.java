@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
-  private Button start, assemble, lower, higher, output, discard, workTab, outputTab;
+  private Button start, assemble, lower, higher, output, discard, workTab, outputTab, lining;
   private final Tooltip assemblyHelp = Tooltip.create(Component.translatable("quarry.assembly_help"));
   private final Tooltip resizeHelp = Tooltip.create(Component.translatable("quarry.resize_help"));
 
@@ -36,6 +36,7 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
     higher = button("+16", 3, 214, 101, 30, "quarry.depth_help");
     output = button("quarry.output.off", 4, 12, 65, 232, "quarry.output_help");
     discard = button("quarry.discard.off", 5, 12, 94, 232, "quarry.discard_help");
+    lining = button("quarry.lining.off", 6, 87, 101, 89, "quarry.lining_help");
     updateButtons();
   }
 
@@ -49,7 +50,10 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
     workTab.active = !work;
     outputTab.active = work;
     start.visible = lower.visible = higher.visible = work;
-    lower.active = higher.active = menu.data.get(3) == 0;
+    lining.visible = work;
+    lower.active = higher.active = lining.active = menu.data.get(3) == 0;
+    lining.setMessage(Component.translatable(menu.data.get(QuarryMenu.LINING_MODE) == 1
+        ? "quarry.lining.on" : "quarry.lining.off"));
     start.setMessage(Component.translatable(menu.data.get(3) == 1 ? "quarry.stop" : "quarry.start"));
     assemble.visible = work && controller;
     boolean assembled = menu.data.get(9) == 1;
@@ -86,8 +90,9 @@ public final class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
   protected void extractLabels(GuiGraphicsExtractor g, int x, int y) {
     g.text(font, title, 8, 8, 0xff29332b, false);
     if (menu.workPage()) {
-      String[] names = {"TNT", "quarry.battery", "quarry.water", "quarry.cooling", "quarry.core"};
-      for (int i = 0; i < (menu.data.get(8) == 1 ? 5 : 4); i++) text(g, names[i], 12 + i * 46, 48);
+      String[] names = {"TNT", "quarry.battery", "quarry.water", "quarry.cooling", "quarry.core", "quarry.lining.slot"};
+      for (int i = 0; i < names.length; i++)
+        if (i != QuarryStorage.CORE || menu.data.get(8) == 1) text(g, names[i], 12 + i * 40, 48);
       text(g, "quarry.power", 12, 82, (menu.data.get(0) & 65535) | ((menu.data.get(11) & 65535) << 16));
       if (menu.data.get(8) == 1) {
         if (menu.data.get(9) == 1) text(g, "quarry.size", 147, 82, menu.data.get(4), menu.data.get(5));

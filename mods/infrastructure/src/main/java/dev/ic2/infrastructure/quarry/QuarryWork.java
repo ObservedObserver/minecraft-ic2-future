@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
 /**
@@ -33,6 +35,7 @@ public final class QuarryWork {
     double eu = q.energy;
     int credits = q.credits, cx = q.cellX, cz = q.cellZ, y = q.workY;
     UUID owner = q.owner;
+    boolean liningEnabled = q.liningEnabled;
     var states = new LinkedHashMap<BlockPos, BlockState>();
     var mined = new LinkedHashMap<BlockPos, BlockState>();
     var pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
@@ -40,7 +43,6 @@ public final class QuarryWork {
     var player = q.operator();
     int solids = 0;
     double cost = 0;
-    boolean fluid = false;
     for (int x = cx; x < Math.min(cx + 3, q.width); x++)
       for (int z = cz; z < Math.min(cz + 3, q.depth); z++) {
         var p = q.workPos(x, z);
@@ -59,7 +61,6 @@ public final class QuarryWork {
         var lootState = s;
         var f = s.getFluidState();
         if (!f.isEmpty()) {
-          fluid = true;
           if (f.is(FluidTags.WATER)) {
             if (initial[WATER].isEmpty()) return q.fail("water", p, s);
             if (s.getBlock() instanceof LiquidBlock) lootState = Blocks.AIR.defaultBlockState();
@@ -77,17 +78,9 @@ public final class QuarryWork {
         if (!(s.getBlock() instanceof LiquidBlock)) solids++;
         mined.put(p, lootState);
       }
-    if (fluid) { // External fluid sources are not silently erased beyond the player's rectangle.
-      for (int x = -1; x <= q.width; x++)
-        for (int z = -1; z <= q.depth; z++)
-          if (x == -1 || z == -1 || x == q.width || z == q.depth) {
-            var p = q.workPos(x, z);
-            if (!level.hasChunkAt(p)) return q.fail("unloaded", p, null);
-            var s = level.getBlockState(p);
-            states.put(p, s);
-            if (!s.getFluidState().isEmpty()) return q.fail("inflow", p, s);
-          }
-    }
+    var lining = new QuarryLining(q, level, states, initial[LINING]);
+    if (!lining.plan(cx, cz)) return false;
+    cost += lining.walls.size() * InfrastructureConfig.quarry.blockEnergy.get();
     int needed = Math.max(0, solids - credits),
         per = InfrastructureConfig.quarry.tntBlocks.get(),
         tnt = (needed + per - 1) / per;
@@ -95,13 +88,32 @@ public final class QuarryWork {
     if (eu < cost) return q.fail("energy");
     var plan = q.storage.snapshot();
     plan[TNT].shrink(tnt);
+    plan[LINING].shrink(lining.walls.size());
     q.busy = true;
     try {
+      for (var wall : lining.walls.entrySet()) {
+        var p = wall.getKey();
+        var before = states.get(p);
+        if (!level.mayInteract(player, p) || !player.mayUseItemAt(p, Direction.UP, initial[LINING]))
+          return q.fail("lining_denied", p, before);
+        if (!level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p)).isEmpty())
+          return q.fail("occupied", p, null);
+        if (!before.isAir() && NeoForge.EVENT_BUS.post(new BreakBlockEvent(level, p, before, player)).isCanceled())
+          return q.fail("lining_denied", p, before);
+        var snapshot = BlockSnapshot.create(level.dimension(), level, p);
+        var placed = wall.getValue();
+        var event = new BlockEvent.EntityPlaceEvent(snapshot, states.get(p.below()), player) {
+          @Override public BlockState getPlacedBlock() { return placed; }
+          @Override public BlockState getState() { return placed; }
+        };
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) return q.fail("lining_denied", p, before);
+      }
       for (var p : mined.keySet())
         if (NeoForge.EVENT_BUS
             .post(new BreakBlockEvent(level, p, states.get(p), player))
             .isCanceled()) return q.fail("protected", p, states.get(p));
-      if (!unchanged(level, states, initial, eu, credits, cx, cz, y, owner))
+      if (!unchanged(level, states, initial, eu, credits, cx, cz, y, owner, liningEnabled,
+          lining.walls.keySet()))
         return q.fail("changed");
       for (var e : mined.entrySet())
         if (!e.getValue().isAir()) {
@@ -119,13 +131,23 @@ public final class QuarryWork {
           }
           if (!q.storage.insertDrops(plan, loot.drops)) return q.fail("cargo");
         }
-      if (!unchanged(level, states, initial, eu, credits, cx, cz, y, owner))
+      if (!unchanged(level, states, initial, eu, credits, cx, cz, y, owner, liningEnabled,
+          lining.walls.keySet()))
         return q.fail("changed");
-      List<BlockPos> applied = new ArrayList<>();
+      // Write the perimeter seals first. No neighbor propagation until the cut and costs commit.
+      var changes = new LinkedHashMap<>(lining.walls);
       for (var p : mined.keySet()) {
-        if (!level.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16)) {
-          for (var old : applied) level.setBlock(old, states.get(old), 2 | 16);
-          return q.fail("changed");
+        changes.put(p, Blocks.AIR.defaultBlockState());
+      }
+      List<BlockPos> applied = new ArrayList<>();
+      for (var change : changes.entrySet()) {
+        var p = change.getKey();
+        if (!level.setBlock(p, change.getValue(), 2 | 16)) {
+          for (int i = applied.size() - 1; i >= 0; i--) {
+            var restored = applied.get(i);
+            level.setBlock(restored, states.get(restored), 2 | 16);
+          }
+          return q.fail("changed", p, states.get(p));
         }
         applied.add(p);
       }
@@ -134,12 +156,13 @@ public final class QuarryWork {
       q.storage.replace(plan);
       q.lootCache.clear();
       for (var p : applied) {
-        level.updateNeighborsAt(p, Blocks.AIR);
+        var after = changes.get(p);
+        level.updateNeighborsAt(p, after.getBlock());
         states.get(p).updateIndirectNeighbourShapes(level, p, 3, 511);
-        Blocks.AIR.defaultBlockState().updateNeighbourShapes(level, p, 3, 511);
+        after.updateNeighbourShapes(level, p, 3, 511);
       }
-      if (!applied.isEmpty()) {
-        var p = applied.getFirst();
+      if (!mined.isEmpty()) {
+        var p = mined.firstEntry().getKey();
         level.sendParticles(
             net.minecraft.core.particles.ParticleTypes.EXPLOSION,
             p.getX() + .5,
@@ -177,7 +200,9 @@ public final class QuarryWork {
       int x,
       int z,
       int y,
-      UUID owner) {
+      UUID owner,
+      boolean liningEnabled,
+      Set<BlockPos> walls) {
     if (q.isRemoved()
         || level.getBlockEntity(q.getBlockPos()) != q
         || !Objects.equals(q.owner, owner)
@@ -186,10 +211,14 @@ public final class QuarryWork {
         || q.cellX != x
         || q.cellZ != z
         || q.workY != y
+        || q.liningEnabled != liningEnabled
         || !q.storage.matches(inventory)
         || !q.structure()) return false;
     for (var e : states.entrySet())
       if (!level.hasChunkAt(e.getKey()) || !level.getBlockState(e.getKey()).equals(e.getValue()))
+        return false;
+    for (var pos : walls)
+      if (!level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(pos)).isEmpty())
         return false;
     for (int ix = x; ix < Math.min(x + 3, q.width); ix++)
       for (int iz = z; iz < Math.min(z + 3, q.depth); iz++)

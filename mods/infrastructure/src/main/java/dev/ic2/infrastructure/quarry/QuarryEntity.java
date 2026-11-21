@@ -55,7 +55,12 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           "block_entity",
           "unbreakable",
           "wrong_tool",
-          "moving");
+          "moving",
+          "lining_material",
+          "lining_invalid",
+          "lining_blocked",
+          "lining_denied",
+          "water_above");
 
   public record Failure(BlockPos position, Block block) {}
 
@@ -65,6 +70,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   public double energy;
   public int credits, width = 3, depth = 3, workY, stopY, cellX, cellZ, timer, fluidPass;
   public boolean running, assembled, busy, layerPending;
+  public boolean liningEnabled;
   // 0 disables automatic output; 1..6 select Direction.values() in world coordinates.
   public int outputSide;
   public boolean discardEnabled;
@@ -528,6 +534,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
         out.store("FailureBlock", BuiltInRegistries.BLOCK.byNameCodec(), failure.block());
     }
     out.putBoolean("Running", running);
+    out.putBoolean("LiningEnabled", liningEnabled);
     out.putBoolean("LayerPending", layerPending);
     out.putInt("FluidPass", fluidPass);
     QuarryWork.saveCache(lootCache, out);
@@ -561,6 +568,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     headZ = in.getDoubleOr("HeadZ", 1);
     timer = Math.max(0, in.getIntOr("Timer", 0));
     running = in.getBooleanOr("Running", false);
+    liningEnabled = in.getBooleanOr("LiningEnabled", false);
     layerPending = in.getBooleanOr("LayerPending", false);
     fluidPass = in.getIntOr("FluidPass", 0);
     if (oldHeadX != headX || oldHeadZ != headZ) {

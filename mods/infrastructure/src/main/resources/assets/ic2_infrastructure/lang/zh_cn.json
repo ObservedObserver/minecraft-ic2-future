@@ -150,5 +150,14 @@
   "quarry.status.block_entity": "开挖面有容器或其他带数据的方块",
   "quarry.status.unbreakable": "目标方块无法破坏",
   "quarry.status.wrong_tool": "矿机工具无法开采此方块",
-  "quarry.status.moving": "滑座移动中"
+  "quarry.status.moving": "滑座移动中",
+  "quarry.lining.slot": "建材",
+  "quarry.lining.off": "遇水补壁：关",
+  "quarry.lining.on": "遇水补壁：开",
+  "quarry.lining_help": "暂停时切换。消耗建材，在整个开挖区外缘一格补上侧水缺口。放入石砖、玻璃等完整方块。矿区内的水交给吸水插盒。",
+  "quarry.status.lining_material": "管壁建材不足",
+  "quarry.status.lining_invalid": "管壁需要石砖等完整密封方块",
+  "quarry.status.lining_blocked": "侧水缺口有方块，请手动隔水",
+  "quarry.status.lining_denied": "此处无法铺设管壁",
+  "quarry.status.water_above": "上方有水倒灌，请封住漏口"
 }
