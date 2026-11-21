@@ -1,6 +1,8 @@
 # Minecraft 26.3 模组维护仓库
 
-最新完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip**，含 15 个模组和 8 份本地维护源码。IC2 local37 更新电动分拣机，D 可选择取料面，六面分别设置白名单。联机双方使用同一套包。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/sorting-local37/README.md)
+玩家安装包为 **Minecraft26.3-Mods-Playtest-2026-11-21-r6-Install.zip**，共 15 个模组。基建扩展 local12 支持已进水的盾构机从敞口起步。安装包和含源码的维护包可从[局域网首页](http://192.168.1.6:8778/)下载。[7×7 实测与安装](docs/verification/boring-water-local12/README.md)
+
+此前完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip**，含 15 个模组和 8 份本地维护源码。IC2 local37 更新电动分拣机，D 可选择取料面，六面分别设置白名单。联机双方使用同一套包。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/sorting-local37/README.md)
 
 此前完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-20-r4.zip**，含 15 个模组和 8 份本地维护源码。基建扩展 local11 合入盾构机顶灯、爆破矿机遇水补壁和此前的雪地与轨道修复。联机双方使用同一整包。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/playtest-2026-11-20-r4/README.md)
 

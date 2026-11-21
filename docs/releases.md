@@ -1,5 +1,9 @@
 # 整合包发布流程
 
+## 2026-11-21 综合试玩包修订 6
+
+玩家下载 Minecraft26.3-Mods-Playtest-2026-11-21-r6-Install.zip。基建扩展更新至 local12，其余 14 个模组沿用修订 5。维护包另附八份对应源码。[下载与验收](verification/boring-water-local12/README.md)
+
 ## 2026-11-21 综合试玩包修订 5
 
 `Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip` 共 15 个生产 JAR，更新 IC2 local37。随包提供 8 份源码，旧锁归档为 `pack/history/mods-playtest-2026-11-20-r4.lock.json`。[局域网下载](http://192.168.1.6:8778/) · [验收与安装](verification/sorting-local37/README.md)

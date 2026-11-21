@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip",
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-21-r6.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -20,9 +20,9 @@
       "sha256": "71ee2c4f97d9d3ee59a84c7387de660e5486195be7258826840f68d2632949fa"
     },
     {
-      "file": "mods/ic2-infrastructure-26.3.0-local.11.jar",
-      "sha256": "b82fc7cb1b760002f152c9c98aee132add8ed70ae03dfe45d8e60014862b2d2c",
-      "bytes": 376555
+      "file": "mods/ic2-infrastructure-26.3.0-local.12.jar",
+      "sha256": "822ec09a1408ebec001073904779a85233e6d7af17c02c9a51d6cf1704896181",
+      "bytes": 375827
     },
     {
       "file": "mods/ic2-neoforge-26.3.0-local.37.jar",
@@ -318,13 +318,13 @@
     "twilightforest": "4.9-local.10",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
-    "ic2_infrastructure": "26.3.0-local.11",
+    "ic2_infrastructure": "26.3.0-local.12",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.4",
     "firearms": "26.3.0-local.32"
   },
   "scope": "Private integrated 15-mod Windows/LAN playtest with eight maintained-source archives.",
-  "source_commit": "1c4dbb2a9839faa04cf053ebf8dab98a7e643c92",
+  "source_commit": "a2fad779d159d7ef29a82d9086ad801318f5dc48",
   "release_date": "2026-11-21",
   "shader": {
     "bundled": false,
@@ -335,7 +335,7 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 5,
+  "packaging_revision": 6,
   "installation": {
     "method": "copy_jars_to_mods",
     "required_files": "mods/*.jar",
@@ -350,8 +350,8 @@
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements",
     "source_archive_sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
   },
-  "base_source_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
-  "source_state": "Rebuilt IC2 from the verified local36 source snapshot and the local37 sorter merge. The remaining fourteen distribution JARs and seven source archives match revision 4 byte for byte.",
+  "base_source_commit": "1c4dbb2a9839faa04cf053ebf8dab98a7e643c92",
+  "source_state": "Infrastructure local12 open-water boring fix. Fourteen production JARs and seven source archives match revision 5.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -384,13 +384,13 @@
   },
   "ic2_infrastructure": {
     "source": "mods/infrastructure",
-    "commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
-    "version": "26.3.0-local.11",
+    "commit": "a2fad779d159d7ef29a82d9086ad801318f5dc48",
+    "version": "26.3.0-local.12",
     "license": "AGPL-3.0-only",
     "optional": true,
     "requires": "locally maintained IC2 26.3.0-local.29 or newer",
-    "source_archive_sha256": "e533794aabd0092aecbc9da0cfede2d3daa676f5ed93c1ece7a22680ab7e63c0",
-    "base_commit": "2327d232",
+    "source_archive_sha256": "04c5761f62511826095517ef369a3d8ec65abeaad70fb25289e47b330b302b5b",
+    "base_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
     "protocol": 3
   },
   "firearms": {
@@ -423,9 +423,9 @@
       "sha256": "fb46c0746d1f630858d3fbe352707f284b757716d6828fcba25f7eefb01ebc51"
     },
     "ic2_infrastructure": {
-      "file": "sources/ic2-infrastructure-local11-source.zip",
-      "bytes": 1199869,
-      "sha256": "e533794aabd0092aecbc9da0cfede2d3daa676f5ed93c1ece7a22680ab7e63c0"
+      "file": "sources/ic2-infrastructure-local12-source.zip",
+      "bytes": 1176301,
+      "sha256": "04c5761f62511826095517ef369a3d8ec65abeaad70fb25289e47b330b302b5b"
     },
     "twilightforest": {
       "file": "sources/twilightforest-local10-source.zip",
@@ -458,6 +458,11 @@
       "sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
     }
   },
-  "package_bytes": 141332407,
-  "package_sha256": "bf0fe9b8a187f30ed1b4ecb2c610625876f600a5d51fdcf2f0304f0bc00627af"
+  "package_sha256": "31e0318a62ca6e65f6860d8e4c7a5f9bb1b363d995116c641acd89f5ba573477",
+  "package_bytes": 141259477,
+  "player_install": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-21-r6-Install.zip",
+    "bytes": 71035482,
+    "sha256": "307dee13c3de0971a370862ba0e58a98cb39ad0cce93e3917d186dc88dd602db"
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "home": "http://192.168.1.6:8778/",
+  "downloads": {
+    "Minecraft26.3-Mods-Playtest-2026-11-21-r6.zip": {
+      "bytes": 141259477,
+      "sha256": "31e0318a62ca6e65f6860d8e4c7a5f9bb1b363d995116c641acd89f5ba573477"
+    },
+    "Minecraft26.3-Mods-Playtest-2026-11-21-r6-Install.zip": {
+      "bytes": 71035482,
+      "sha256": "307dee13c3de0971a370862ba0e58a98cb39ad0cce93e3917d186dc88dd602db"
+    },
+    "ic2-infrastructure-26.3.0-local.12.jar": {
+      "bytes": 375827,
+      "sha256": "822ec09a1408ebec001073904779a85233e6d7af17c02c9a51d6cf1704896181"
+    }
+  }
+}
