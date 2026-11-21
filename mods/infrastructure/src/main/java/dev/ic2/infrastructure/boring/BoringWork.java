@@ -140,8 +140,7 @@ public final class BoringWork {
             return fail("unloaded");
         }
     boolean lining = m.has(LINING) && mode != 0;
-    boolean wet = hasFluidRisk(lo, hi, n, lining);
-    if (wet && !lining) {
+    if (!lining && hasNearbyFluid(lo, hi, n)) {
       // Natural rock can already form the complete enclosure around a local fluid pocket.
       for (int x = lo - 1; x <= hi + 1; x++)
         for (int y = -1; y <= n; y++)
@@ -150,20 +149,6 @@ public final class BoringWork {
       for (int x = lo; x <= hi; x++)
         for (int y = 0; y < n; y++)
           if (!sealed(state(m.cell(x, y, 4)), m.cell(x, y, 4))) return fail("seal");
-    }
-    if (wet) {
-      // Entry must connect to an already enclosed dry tunnel, not an open shoreline.
-      // Validate every existing body cross-section so water cannot bypass the new ring behind us.
-      for (int d = -1; d <= 2; d++)
-        for (int x = lo - 1; x <= hi + 1; x++)
-          for (int y = -1; y <= n; y++) {
-            var p = m.cell(x, y, d);
-            if (!level.hasChunkAt(p)) return fail("unloaded");
-            var current = state(p);
-            if (x == lo - 1 || x == hi + 1 || y == -1 || y == n) {
-              if (!sealed(current, p)) return fail("rear_seal");
-            } else if (!current.getFluidState().isEmpty()) return fail("rear_seal");
-          }
     }
     BlockState material = null;
     if (lining) {
@@ -230,7 +215,8 @@ public final class BoringWork {
               BlockPos.containing(box.minX, box.minY, box.minZ),
               BlockPos.containing(box.maxX - 1e-5, box.maxY - 1e-5, box.maxZ - 1e-5))) {
         var s = future(p);
-        if (!s.getFluidState().isEmpty()) return fail("seal");
+        if (m.blocksTravel(s.getFluidState(), true))
+          return fail(s.getFluidState().is(FluidTags.WATER) ? "water" : "seal");
         for (var collision : s.getCollisionShape(level, p).toAabbs())
           if (collision.move(p).intersects(box.deflate(.001))) return fail("space");
       }
@@ -244,37 +230,11 @@ public final class BoringWork {
     return true;
   }
 
-  private boolean hasFluidRisk(int lo, int hi, int size, boolean lining) {
-    var nearbyFluids = new ArrayDeque<BlockPos>();
-    boolean wet = false;
+  private boolean hasNearbyFluid(int lo, int hi, int size) {
     for (int d = 2; d <= 4; d++)
       for (int x = lo - 1; x <= hi + 1; x++)
-        for (int y = -1; y <= size; y++) {
-          if (state(m.cell(x, y, d)).getFluidState().isEmpty()) continue;
-          // The cut and its lining can directly replace fluid. Keep the existing checks when
-          // there is no lining to seal the next step.
-          if (d == 3 || !lining) wet = true;
-          else nearbyFluids.addLast(new BlockPos(x, y, d));
-        }
-    if (wet) return true;
-    if (nearbyFluids.isEmpty()) return false;
-
-    // Search in machine-relative coordinates. The cut opens the whole inner slice at depth 3,
-    // but intact blocks between a nearby fluid and that opening can already keep it dry.
-    var visited = new HashSet<>(nearbyFluids);
-    var directions = Direction.values();
-    while (!nearbyFluids.isEmpty()) {
-      var cell = nearbyFluids.removeFirst();
-      for (var direction : directions) {
-        var next = cell.relative(direction);
-        int x = next.getX(), y = next.getY(), d = next.getZ();
-        if (d < 2 || d > 4 || x < lo - 1 || x > hi + 1 || y < -1 || y > size
-            || !visited.add(next)) continue;
-        if (d == 3 && x >= lo && x <= hi && y >= 0 && y < size) return true;
-        var p = m.cell(x, y, d);
-        if (!sealed(state(p), p)) nearbyFluids.addLast(next);
-      }
-    }
+        for (int y = -1; y <= size; y++)
+          if (!state(m.cell(x, y, d)).getFluidState().isEmpty()) return true;
     return false;
   }
 

@@ -47,7 +47,6 @@
   "boring.ic2_infrastructure.slot.material_slot": "Wall",
   "boring.ic2_infrastructure.slot.fuel": "Fuel",
   "boring.ic2_infrastructure.cache": "Too many pending blocks; return and empty cargo",
-  "boring.ic2_infrastructure.rear_seal": "Enclose the existing body tunnel before entering water",
   "boring.ic2_infrastructure.material_invalid": "Use a full block without fluids, gravity or a block entity",
   "item.ic2_infrastructure.boring_head_7": "7×7 carbon-fibre boring shield",
   "boring.ic2_infrastructure.gear.0": "Normal 1x",

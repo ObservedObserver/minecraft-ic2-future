@@ -13,7 +13,7 @@ import net.minecraft.world.item.*;
 public final class BoringMenu extends AbstractContainerMenu {
   public static final int SAMPLE = SIZE, PLAYER = SIZE + 1, PAGE_SIZE = 27;
   public static final List<String> STATUSES = List.of("idle", "running", "space", "equipment", "energy",
-      "rear_seal", "seal", "material", "material_invalid", "unloaded", "occupied", "protected",
+      /* Retired status slot 5, keep network indices stable. */ "idle", "seal", "material", "material_invalid", "unloaded", "occupied", "protected",
       "water", "cooling", "fluid", "drill", "cache", "cargo", "floor", "changed", "blocked",
       "head_broken", "finish_step");
   public final ContainerData data;

@@ -835,7 +835,6 @@ public final class BoringMachineGameTests {
   @GameTest(template = ROOM)
   public static void enclosedWaterPocketNeedsOnlyWaterModule(GameTestHelper h) {
     var r = rig(h, 3);
-    starterTunnel(r);
     r.m.inventory.setItem(WATER, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_WATER.get()));
     for (int x = -2; x <= 2; x++)
       for (int y = -1; y <= 3; y++)
@@ -1057,21 +1056,43 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
-  public static void firstSeaEntryRejectsOpenRearJoint(GameTestHelper h) {
-    var r = rig(h, 3);
-    environmental(r);
-    layer(r, Blocks.WATER, 3);
-    var gap = r.m.cell(2, 1, 2);
-    h.getLevel().setBlock(gap, Blocks.AIR.defaultBlockState(), 2 | 16);
-    h.assertTrue(!advance(r), "open rear must stop");
-    h.assertTrue(r.m.status().equals("rear_seal"), "specific rear seal reason");
-    h.assertTrue(h.getLevel().getBlockState(r.m.cell(0, 0, 3)).is(Blocks.WATER), "front retained");
+  public static void sevenWideDrivesFromFloodedOpenEntrance(GameTestHelper h) {
+    var r = rig(h, 7);
+    r.m.inventory.setItem(LINING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_LINING.get()));
+    material(r, new ItemStack(Items.STONE_BRICKS, 64));
+    r.m.inventory.setItem(SUPPLY, new ItemStack(Items.STONE_BRICKS, 64));
+    for (int d = -1; d <= 5; d++) layer(r, Blocks.WATER, d);
+    var start = r.m.anchor();
+    var opening = r.m.cell(0, 1, 3);
+    var cap = r.m.cell(0, 1, 4);
+    var rim = r.m.cell(4, 1, 3);
+    h.assertTrue(!BoringWork.advance(r.m, r.p) && r.m.status().equals("water"), "missing pump");
+    h.assertTrue(r.m.energy == 65536 && r.m.materialCount() == 128, "failed step costs nothing");
+    h.assertTrue(h.getLevel().getBlockState(opening).is(Blocks.WATER), "water retained");
+    r.m.inventory.setItem(WATER, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_WATER.get()));
+    h.assertTrue(advance(r), "drive through flooded start: " + r.m.status());
+    h.assertTrue(h.getLevel().getBlockState(opening).isAir(), "pump cleared work face");
+    h.assertTrue(h.getLevel().getBlockState(cap).is(Blocks.STONE_BRICKS), "front sealed");
+    h.assertTrue(h.getLevel().getBlockState(rim).is(Blocks.STONE_BRICKS), "sides sealed");
+    h.assertValueEqual(r.m.materialCount(), 128 - 49 - 23, "only new cap and missing rim paid");
+    r.m.inventory.setItem(SUPPLY + 1, new ItemStack(Items.STONE_BRICKS, 64));
+    h.assertTrue(advance(r), "next flooded face: " + r.m.status());
+    h.assertValueEqual(r.m.anchor(), start.north(2), "paid travel finished twice");
     r.m.discard();
     h.succeed();
   }
 
   @GameTest(template = ROOM)
   public static void sevenWideDryCutIgnoresWaterBehindRoof(GameTestHelper h) {
+    driveUnderRoofWater(h, false);
+  }
+
+  @GameTest(template = ROOM)
+  public static void sevenWideSealsConnectedRoofWater(GameTestHelper h) {
+    driveUnderRoofWater(h, true);
+  }
+
+  private static void driveUnderRoofWater(GameTestHelper h, boolean gap) {
     var r = rig(h, 7);
     r.m.inventory.setItem(WATER, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_WATER.get()));
     r.m.inventory.setItem(LINING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_LINING.get()));
@@ -1083,13 +1104,12 @@ public final class BoringMachineGameTests {
       h.getLevel().setBlock(water.relative(side), Blocks.STONE.defaultBlockState(), 2 | 16);
     h.getLevel().setBlock(water, Blocks.WATER.defaultBlockState(), 2 | 16);
     var start = r.m.anchor();
-    h.getLevel().setBlock(water.below(), Blocks.AIR.defaultBlockState(), 2 | 16);
-    h.assertTrue(!advance(r) && r.m.status().equals("rear_seal"), "connected water checks entry");
-    h.assertValueEqual(r.m.anchor(), start, "no movement toward connected water");
-    h.getLevel().setBlock(water.below(), Blocks.STONE.defaultBlockState(), 2 | 16);
-    h.assertTrue(advance(r), "dry cut with isolated water: " + r.m.status());
+    if (gap) h.getLevel().setBlock(water.below(), Blocks.AIR.defaultBlockState(), 2 | 16);
+    h.assertTrue(advance(r), "advance below roof source: " + r.m.status());
+    h.assertTrue(h.getLevel().getBlockState(water.below()).is(gap ? Blocks.STONE_BRICKS : Blocks.STONE),
+        "seal the gap or retain intact rock");
     h.assertValueEqual(r.m.anchor(), start.north(), "completed cut");
-    h.assertTrue(h.getLevel().getBlockState(water).is(Blocks.WATER), "isolated water untouched");
+    h.assertTrue(h.getLevel().getBlockState(water).is(Blocks.WATER), "outside water untouched");
     r.m.discard();
     h.succeed();
   }

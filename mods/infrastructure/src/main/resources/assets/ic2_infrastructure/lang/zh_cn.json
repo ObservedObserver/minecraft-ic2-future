@@ -47,7 +47,6 @@
   "boring.ic2_infrastructure.slot.material_slot": "建材",
   "boring.ic2_infrastructure.slot.fuel": "燃料",
   "boring.ic2_infrastructure.cache": "待处理矿物过多，请先返回并清空货仓",
-  "boring.ic2_infrastructure.rear_seal": "入水前请封好车身四周，并接通干燥矿道",
   "boring.ic2_infrastructure.material_invalid": "建材不适用，需完整、不下落的非容器方块",
   "item.ic2_infrastructure.boring_head_7": "7×7 碳纤维盾头",
   "boring.ic2_infrastructure.gear.0": "常速 1×",

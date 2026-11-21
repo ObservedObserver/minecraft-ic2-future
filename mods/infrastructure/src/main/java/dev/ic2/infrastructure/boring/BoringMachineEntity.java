@@ -13,6 +13,7 @@ import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
 
@@ -285,7 +287,7 @@ public final class BoringMachineEntity extends Entity {
   }
 
   public boolean fits(BlockPos at, int size, Direction facing, boolean ground) {
-    return fitsPosition(positionFor(at, size, facing), size, facing, ground);
+    return fitsPosition(positionFor(at, size, facing), size, facing, ground, true);
   }
 
   private List<AABB> shapesAt(Vec3 pos, int size, Direction facing) {
@@ -293,8 +295,10 @@ public final class BoringMachineEntity extends Entity {
     return shapes(anchor, size, facing).stream().map(box -> box.move(offset)).toList();
   }
 
-  private boolean fitsPosition(Vec3 at, int size, Direction facing, boolean ground) {
-    return fitsPosition(at, size, facing, ground, true);
+  // Water can flow in from an open entrance during a paid step. The pump handles the
+  // advancing face in BoringWork, so touching water behind it need not stop the drive.
+  boolean blocksTravel(FluidState fluid, boolean excavating) {
+    return !fluid.isEmpty() && !(excavating && has(WATER) && fluid.is(FluidTags.WATER));
   }
 
   private boolean fitsPosition(Vec3 at, int size, Direction facing, boolean ground, boolean entities) {
@@ -305,8 +309,9 @@ public final class BoringMachineEntity extends Entity {
       for (var pos :
           BlockPos.betweenClosed(
               BlockPos.containing(box.minX, box.minY, box.minZ),
-              BlockPos.containing(box.maxX - 1e-5, box.maxY - 1e-5, box.maxZ - 1e-5)))
-        if (!level().getFluidState(pos).isEmpty()) return false;
+              BlockPos.containing(box.maxX - 1e-5, box.maxY - 1e-5, box.maxZ - 1e-5))) {
+        if (blocksTravel(level().getFluidState(pos), inTransit() && travelForward)) return false;
+      }
       if (entities && !level()
           .getEntities(this, box, e -> BoringContact.blocks(this, e))
           .isEmpty()) return false;
