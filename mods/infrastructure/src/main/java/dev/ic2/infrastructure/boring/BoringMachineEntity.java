@@ -59,6 +59,8 @@ public final class BoringMachineEntity extends Entity {
   private int travelTicks, travelProgress, travelGear, travelSign = 1;
   private boolean travelForward;
   public int speedGear;
+  private BlockPos lightOrigin = BlockPos.ZERO;
+  private int lightSpacing = 8;
   public int liningMode = 1;
   public double energy;
   public static final double BUFFER = 65536;
@@ -127,6 +129,17 @@ public final class BoringMachineEntity extends Entity {
     return inventory.getItem(LINING).is(Infrastructure.BORING_LINING_ADVANCED.get()) ? 54 : has(LINING) ? 27 : 0;
   }
 
+  public int lightSpacing() { return lightSpacing; }
+
+  void cycleLightSpacing() { lightSpacing = (lightSpacing + 4) % 16; }
+
+  boolean atLightStation() {
+    // Anchor-relative coordinates keep the first lamp and every later station in place on a retry.
+    int distance = getDirection().getAxis() == Direction.Axis.X
+        ? anchor.getX() - lightOrigin.getX() : anchor.getZ() - lightOrigin.getZ();
+    return lightSpacing > 0 && distance % lightSpacing == 0;
+  }
+
   public ItemStack liningMaterial() { return liningMaterial.copy(); }
 
   public void selectMaterial(ItemStack stack) {
@@ -190,6 +203,7 @@ public final class BoringMachineEntity extends Entity {
   public void place(BlockPos pos, Direction facing, UUID owner) {
     this.owner = owner;
     anchor = pos.immutable();
+    lightOrigin = anchor;
     setYRot(facing.toYRot());
     syncParts();
   }
@@ -331,6 +345,8 @@ public final class BoringMachineEntity extends Entity {
       for (int i = CARGO + 54; i < CARGO_LIMIT; i++) if (!inventory.getItem(i).isEmpty()) return false;
     if (slot == LINING) {
       int capacity = stack.is(Infrastructure.BORING_LINING_ADVANCED.get()) ? 54 : stack.is(Infrastructure.BORING_LINING.get()) ? 27 : 0;
+      if (capacity == 0)
+        for (int i = LIGHTS; i < SIZE; i++) if (!inventory.getItem(i).isEmpty()) return false;
       for (int i = capacity; i < 54; i++) if (!inventory.getItem(supplySlot(i)).isEmpty()) return false;
     }
     return true;
@@ -641,6 +657,8 @@ public final class BoringMachineEntity extends Entity {
     out.putInt("StorageVersion", 2);
     if (!liningMaterial.isEmpty()) out.store("LiningMaterial", ItemStack.CODEC, liningMaterial);
     out.putInt("Lining", liningMode);
+    out.putInt("LightSpacing", lightSpacing);
+    out.store("LightOrigin", BlockPos.CODEC, lightOrigin);
     out.putInt("Gear", speedGear);
     out.putInt("MountSize", headSize());
     if (inTransit()) {
@@ -676,6 +694,13 @@ public final class BoringMachineEntity extends Entity {
     energy = Double.isFinite(savedEnergy) ? Math.clamp(savedEnergy, 0, BUFFER) : 0;
     fuelTicks = Math.clamp(in.getIntOr("Fuel", 0), 0, 1000000);
     contactCooldown = Math.clamp(in.getIntOr("ContactCooldown", 0), 0, InfrastructureConfig.boring.contactInterval.get());
+    lightOrigin = in.read("LightOrigin", BlockPos.CODEC).orElse(anchor);
+    lightSpacing = switch (in.getIntOr("LightSpacing", 8)) {
+      case 0 -> 0;
+      case 4 -> 4;
+      case 12 -> 12;
+      default -> 8;
+    };
     liningMode = Math.clamp(in.getIntOr("Lining", 1), 0, 2);
     speedGear = Math.clamp(in.getIntOr("Gear", 0), 0, 2);
     int mount = in.getIntOr("MountSize", 3);

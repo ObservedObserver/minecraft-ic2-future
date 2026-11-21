@@ -3,6 +3,7 @@ package dev.ic2.infrastructure.boring;
 import dev.ic2.infrastructure.Infrastructure;
 
 import ic2.core.ref.Ic2Items;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 
 /** Slot IDs are persisted. Do not reorder them. */
@@ -19,7 +20,8 @@ public final class BoringParts {
       CARGO = 9,
       CARGO_LIMIT = CARGO + 108,
       SUPPLY = CARGO_LIMIT,
-      SIZE = SUPPLY + 53;
+      LIGHTS = SUPPLY + 53,
+      SIZE = LIGHTS + 9;
 
   /** Slot 7 stays a real supply slot for existing worlds. The other 53 follow cargo. */
   public static int supplySlot(int index) { return index == 0 ? MATERIAL : SUPPLY + index - 1; }
@@ -33,7 +35,14 @@ public final class BoringParts {
     return 3;
   }
 
+  public static boolean isLamp(ItemStack stack) {
+    return stack.is(Items.SEA_LANTERN) || stack.is(Items.GLOWSTONE)
+        || stack.is(Items.OCHRE_FROGLIGHT) || stack.is(Items.VERDANT_FROGLIGHT)
+        || stack.is(Items.PEARLESCENT_FROGLIGHT);
+  }
+
   public static boolean accepts(int slot, ItemStack s) {
+    if (slot >= LIGHTS) return slot < SIZE && isLamp(s);
     return switch (slot) {
       case HEAD ->
           s.is(Infrastructure.BORING_HEAD_3.get())

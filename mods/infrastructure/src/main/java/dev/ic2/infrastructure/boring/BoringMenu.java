@@ -28,7 +28,7 @@ public final class BoringMenu extends AbstractContainerMenu {
     super(Infrastructure.BORING_MENU.get(), id);
     this.machine = machine;
     Container inventory = machine == null ? new SimpleContainer(SIZE) : machine.inventory;
-    data = machine == null ? new SimpleContainerData(12) : new ContainerData() {
+    data = machine == null ? new SimpleContainerData(13) : new ContainerData() {
       public int get(int i) {
         return switch (i) {
           case 0 -> (int) (machine.energy / 16);
@@ -43,22 +43,24 @@ public final class BoringMenu extends AbstractContainerMenu {
           case 9 -> machine.materialCount();
           case 10 -> machine.cargoUsed();
           case 11 -> automaticOnBoard ? 1 : 0;
+          case 12 -> machine.lightSpacing();
           default -> 0;
         };
       }
       public void set(int i, int value) {}
-      public int getCount() { return 12; }
+      public int getCount() { return 13; }
     };
     addDataSlots(data);
     for (int i = 0; i < SIZE; i++) {
       final int index = i;
-      boolean supply = i == MATERIAL || i >= SUPPLY;
-      int local = supply ? supplyIndex(i) : i - CARGO;
+      boolean supply = i == MATERIAL || i >= SUPPLY && i < LIGHTS;
+      int local = i >= LIGHTS ? i - LIGHTS : supply ? supplyIndex(i) : i - CARGO;
       int equipment = i == FUEL ? 7 : i;
       int x = i < CARGO && !supply ? 60 + equipment % 4 * 50 : 69 + local % 9 * 18;
-      int y = i < CARGO && !supply ? 74 + equipment / 4 * 36 : 80 + local % PAGE_SIZE / 9 * 18;
+      int y = i >= LIGHTS ? 134 : i < CARGO && !supply ? 74 + equipment / 4 * 36 : 80 + local % PAGE_SIZE / 9 * 18;
       addSlot(new Slot(inventory, i, x, y) {
         public boolean isActive() {
+          if (index >= LIGHTS) return tab() == 2 && data.get(5) > 0;
           if (index < CARGO && index != MATERIAL) return tab() == 0;
           if (index >= CARGO && index < CARGO_LIMIT)
             return tab() == 1 && index < CARGO + data.get(2) && (index - CARGO) / PAGE_SIZE == page();
@@ -111,6 +113,7 @@ public final class BoringMenu extends AbstractContainerMenu {
       selectedPage = 0; resetQuickCraft(); return true;
     }
     if (id == 0 && tab() == 2 && machine.has(LINING)) { machine.liningMode = (machine.liningMode + 1) % 3; return true; }
+    if (id == 7 && tab() == 2 && machine.has(LINING)) { machine.cycleLightSpacing(); return true; }
     if (id == 6 && tab() == 2) {
       if (getCarried().getItem() instanceof BlockItem) machine.selectMaterial(getCarried());
       return true;
@@ -151,6 +154,8 @@ public final class BoringMenu extends AbstractContainerMenu {
     if (!slot.isActive() || !slot.hasItem() || !slot.mayPickup(p)) return ItemStack.EMPTY;
     var stack = slot.getItem(); var before = stack.copy(); boolean moved = false;
     if (index < SIZE) moved = moveItemStackTo(stack, PLAYER, slots.size(), true);
+    else if (tab() == 2 && isLamp(stack) && data.get(5) > 0)
+      moved = moveItemStackTo(stack, LIGHTS, SIZE, false);
     else for (int i = 0; i < SIZE && !stack.isEmpty(); i++)
       if (slots.get(i).mayPlace(stack)) moved |= moveItemStackTo(stack, i, i + 1, false);
     if (!moved) return ItemStack.EMPTY;

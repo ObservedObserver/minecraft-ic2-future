@@ -443,6 +443,122 @@ public final class BoringMachineGameTests {
     material(r, new ItemStack(Items.STONE_BRICKS, 64));
   }
 
+  private static void naturalRoof(Rig r) {
+    int size = r.m.headSize(), lo = -(size - 1) / 2;
+    for (int x = lo - 1; x <= lo + size; x++)
+      for (int y = -1; y <= size; y++)
+        if (x == lo - 1 || x == lo + size || y == -1 || y == size)
+          r.m.level().setBlock(r.m.cell(x, y, 3), Blocks.STONE.defaultBlockState(), 18);
+    layer(r, Blocks.STONE, 4);
+  }
+
+  @GameTest(template = ROOM)
+  public static void roofLightsFollowEveryHeadWithoutWallStock(GameTestHelper h) {
+    for (int size : new int[]{3, 4, 5, 7}) {
+      var r = rig(h, size);
+      r.m.inventory.setItem(LINING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_LINING.get()));
+      r.m.inventory.setItem(LIGHTS + 8, new ItemStack(Items.PEARLESCENT_FROGLIGHT, 2));
+      naturalRoof(r);
+      var roof = r.m.cell(0, size, 3);
+      h.assertTrue(advance(r), "gap-only mode on solid rock: " + r.m.status());
+      h.assertTrue(h.getLevel().getBlockState(roof).is(Blocks.PEARLESCENT_FROGLIGHT), "flush center lamp");
+      h.assertTrue(h.getLevel().getBlockState(roof.east()).is(Blocks.STONE), "single straight column");
+      h.assertValueEqual(r.m.inventory.getItem(LIGHTS + 8).getCount(), 1, "only one light paid");
+      r.p.stopRiding(); r.p.discard(); r.m.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void emptyLampStationsAndRefillsKeepTheirSpacing(GameTestHelper h) {
+    var r = rig(h, 3);
+    r.m.place(h.absolutePos(new BlockPos(8, 2, 13)), Direction.NORTH, r.p.getUUID());
+    r.m.inventory.setItem(LINING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_LINING.get()));
+    for (int step = 0; step <= 8; step++) {
+      naturalRoof(r);
+      var roof = r.m.cell(0, 3, 3);
+      if (step == 1) r.m.inventory.setItem(LIGHTS, new ItemStack(Items.SEA_LANTERN));
+      h.assertTrue(advance(r), "advance on empty or refilled light rack: " + r.m.status());
+      h.assertTrue(h.getLevel().getBlockState(roof).is(step == 8 ? Blocks.SEA_LANTERN : Blocks.STONE),
+          "fixed lamp grid at step " + step);
+    }
+    h.assertTrue(r.m.inventory.getItem(LIGHTS).isEmpty(), "paid only at next station");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void fullLiningChargesOneLampAndRollsBackTogether(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r); naturalRoof(r);
+    r.m.liningMode = 2;
+    material(r, new ItemStack(Items.BRICKS, 14));
+    r.m.inventory.setItem(LIGHTS, new ItemStack(Items.GLOWSTONE));
+    var roof = r.m.cell(0, 3, 3);
+    h.assertTrue(!BoringWork.advance(r.m, r.p) && r.m.status().equals("material"), "one wall block short");
+    h.assertTrue(r.m.energy == 65536 && r.m.materialCount() == 14 && r.m.has(LIGHTS)
+        && h.getLevel().getBlockState(roof).is(Blocks.STONE), "failed ring consumes nothing");
+    material(r, new ItemStack(Items.BRICKS, 15));
+    h.assertTrue(advance(r), "15 bricks plus one glowstone complete a 16-block ring");
+    h.assertTrue(h.getLevel().getBlockState(roof).is(Blocks.GLOWSTONE)
+        && h.getLevel().getBlockState(roof.east()).is(Blocks.BRICKS), "light replaces exactly one wall");
+    h.assertTrue(!r.m.has(LIGHTS) && r.m.materialCount() == 0, "separate stacks exhausted");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void disablingTheLightsOrLiningKeepsTheLoadedLamp(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r);
+    r.m.inventory.setItem(LIGHTS, new ItemStack(Items.VERDANT_FROGLIGHT));
+    var menu = menu(r);
+    menu.clickMenuButton(r.p, 12);
+    menu.clickMenuButton(r.p, 7); menu.clickMenuButton(r.p, 7);
+    h.assertValueEqual(r.m.lightSpacing(), 0, "lighting switched off");
+    r.p.closeContainer(); r.p.startRiding(r.m);
+    naturalRoof(r);
+    var roof = r.m.cell(0, 3, 3);
+    h.assertTrue(advance(r) && r.m.has(LIGHTS) && h.getLevel().getBlockState(roof).is(Blocks.STONE),
+        "spacing off keeps natural rock and light stock");
+    r.m.place(r.m.anchor(), Direction.NORTH, r.p.getUUID());
+    menu = menu(r); menu.clickMenuButton(r.p, 12);
+    menu.clickMenuButton(r.p, 7);
+    menu.clickMenuButton(r.p, 0); menu.clickMenuButton(r.p, 0);
+    h.assertTrue(r.m.lightSpacing() == 4 && r.m.liningMode == 0, "positive spacing with lining off");
+    r.p.closeContainer(); r.p.startRiding(r.m);
+    naturalRoof(r);
+    roof = r.m.cell(0, 3, 3);
+    h.assertTrue(advance(r) && r.m.has(LIGHTS) && h.getLevel().getBlockState(roof).is(Blocks.STONE),
+        "disabling construction also disables lights");
+    r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void lightRowSharesPagesAndRemembersSpacing(GameTestHelper h) {
+    var r = rig(h, 3);
+    r.m.inventory.setItem(LINING, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_LINING_ADVANCED.get()));
+    var menu = menu(r);
+    h.assertTrue(!menu.getSlot(LIGHTS).isActive() && !menu.clickMenuButton(r.p, 7), "hidden controls");
+    menu.clickMenuButton(r.p, 12); menu.clickMenuButton(r.p, 21);
+    h.assertTrue(menu.getSlot(LIGHTS + 8).isActive() && !menu.getSlot(LIGHTS).mayPlace(new ItemStack(Items.TORCH)),
+        "second material page shares the filtered light row");
+    r.p.getInventory().setItem(9, new ItemStack(Items.OCHRE_FROGLIGHT, 19));
+    menu.quickMoveStack(r.p, BoringMenu.PLAYER);
+    menu.clickMenuButton(r.p, 20);
+    h.assertValueEqual(menu.getSlot(LIGHTS).getItem().getCount(), 19, "same physical stack on both pages");
+    h.assertTrue(!r.m.canChange(LINING, ItemStack.EMPTY), "cannot hide stocked lamp rack");
+    for (int expected : new int[]{12, 0, 4}) {
+      menu.clickMenuButton(r.p, 7);
+      h.assertValueEqual(menu.data.get(12), expected, "spacing setting");
+    }
+    var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess());
+    r.m.save(out);
+    var restored = new BoringMachineEntity(dev.ic2.infrastructure.Infrastructure.BORING_ENTITY.get(), h.getLevel());
+    restored.load(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), out.buildResult()));
+    h.assertValueEqual(restored.lightSpacing(), 4, "spacing saved");
+    h.assertValueEqual(restored.inventory.getItem(LIGHTS).getCount(), 19, "lights saved");
+    r.m.discard(); h.succeed();
+  }
+
   @GameTest(template = ROOM)
   public static void liningUsesBricksInDeepslate(GameTestHelper h) {
     var r = rig(h, 3);

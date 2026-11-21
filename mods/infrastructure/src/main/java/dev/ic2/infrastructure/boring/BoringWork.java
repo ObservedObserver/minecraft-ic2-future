@@ -57,10 +57,11 @@ public final class BoringWork {
   private final Map<BlockPos, BlockState> observed = new HashMap<>();
   private final BlockPos start;
   private final Direction facing;
-  private final int mode;
+  private final int mode, lightSpacing;
+  private int usedLightSlot = -1;
   private final int gear;
   private final List<AABB> destinationBoxes;
-  private int materials, cost, cutBlocks;
+  private int wallMaterials, cost, cutBlocks;
   private String failure;
 
   private BoringWork(BoringMachineEntity m, Player player) {
@@ -73,6 +74,7 @@ public final class BoringWork {
     start = m.anchor();
     facing = m.getDirection();
     mode = m.liningMode;
+    lightSpacing = m.lightSpacing();
     gear = m.speedGear;
     destinationBoxes = m.shapes(start.relative(facing), m.headSize(), facing);
     // Loot uses the installed mode. An unenchanted newly crafted iridium drill starts in Fortune
@@ -169,13 +171,27 @@ public final class BoringWork {
       if (stack.getItem() instanceof BlockItem item) {
         material = item.getBlock().defaultBlockState();
       }
-      // Surrounding ring is outside the head's net opening: 16 / 20 / 24 blocks.
+      int lightSlot = -1;
+      boolean lightStation = m.atLightStation();
+      if (lightStation)
+        for (int i = LIGHTS; i < SIZE; i++)
+          if (isLamp(installed[i])) { lightSlot = i; break; }
+      // Lateral zero is the center, or the left of the two central cells on the 4-wide head.
       for (int x = lo - 1; x <= hi + 1; x++)
         for (int y = -1; y <= n; y++)
           if (x == lo - 1 || x == hi + 1 || y == -1 || y == n) {
             var p = m.cell(x, y, 3);
             var current = state(p);
-            if (!sealed(current, p) || m.liningMode == 2) {
+            if (x == 0 && y == n && lightSlot >= 0) {
+              var lamp = ((BlockItem) installed[lightSlot].getItem()).getBlock().defaultBlockState();
+              if (!current.is(lamp.getBlock())) {
+                if (!change(p, lamp, true)) return false;
+                usedLightSlot = lightSlot;
+              }
+            } else if (x == 0 && y == n && lightStation
+                && isLamp(current.getBlock().asItem().getDefaultInstance())) {
+              continue; // Revisiting the last installed lamp with an empty rack.
+            } else if (!sealed(current, p) || mode == 2) {
               if (!line(p, material)) return false;
             }
           }
@@ -201,7 +217,7 @@ public final class BoringWork {
       for (int y = 0; y < n; y++)
         if (!change(m.cell(x, y, 3), Blocks.AIR.defaultBlockState(), false)) return false;
     int available = m.materialCount();
-    if (materials > available) return fail("material");
+    if (wallMaterials > available) return fail("material");
     cost = m.workEnergy(cost + InfrastructureConfig.boring.moveEnergy.get());
     if (m.energy < cost) return fail("energy");
     var destination = m.anchor().relative(m.getDirection());
@@ -273,6 +289,7 @@ public final class BoringWork {
     // Full collision includes glass; fluids, falling blocks and block entities remain forbidden.
     if (!sealed(material, pos) || !material.canSurvive(level, pos))
       return fail("material_invalid");
+    if (!state(pos).equals(material)) wallMaterials++;
     return change(pos, material, true);
   }
 
@@ -302,7 +319,6 @@ public final class BoringWork {
       if (!placing) cutBlocks++;
     }
     if (placing) {
-      materials++;
       cost += InfrastructureConfig.boring.placeEnergy.get();
     }
     changes.put(pos.immutable(), new Change(pos.immutable(), before, after, mined, placing));
@@ -334,7 +350,8 @@ public final class BoringWork {
     if (!unchanged()) return false;
     var contents = new ItemStack[SIZE];
     for (int i = 0; i < SIZE; i++) contents[i] = m.inventory.getItem(i).copy();
-    int needed = materials;
+    if (usedLightSlot >= 0) contents[usedLightSlot].shrink(1);
+    int needed = wallMaterials;
     for (int index = 0; index < m.supplyCapacity() && needed > 0; index++) {
       int i = supplySlot(index);
       if (ItemStack.isSameItemSameComponents(contents[i], materialSelection)) {
@@ -415,6 +432,7 @@ public final class BoringWork {
     if (!start.equals(m.anchor())
         || facing != m.getDirection()
         || mode != m.liningMode
+        || lightSpacing != m.lightSpacing()
         || gear != m.speedGear
         || !ItemStack.matches(materialSelection, m.liningMaterial())
         || m.getControllingPassenger() != player

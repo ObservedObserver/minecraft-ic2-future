@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
-  private Button mode, gear, turn, ride, automatic, previous, next, status, selection;
+  private Button mode, spacing, gear, turn, ride, automatic, previous, next, status, selection;
   private final Button[] tabs = new Button[3];
 
   public BoringScreen(BoringMenu menu, Inventory inventory, Component title) {
@@ -27,13 +27,15 @@ public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
     mode = button("mode.1", 0, 8, 61, 160, 16);
     selection = button("selection", 6, 172, 61, 98, 16);
     selection.setTooltip(Tooltip.create(Component.translatable("boring.ic2_infrastructure.selection.help")));
+    spacing = button("lights.off", 7, 232, 134, 50, 16);
+    spacing.setTooltip(Tooltip.create(Component.translatable("boring.ic2_infrastructure.lights.help")));
     gear = button("gear.0", 3, 8, 132, 78, 16);
     turn = button("turn", 1, 90, 132, 48, 16);
     automatic = button("auto.off", 4, 142, 132, 98, 16);
     automatic.setTooltip(Tooltip.create(Component.translatable("boring.ic2_infrastructure.auto.help")));
     ride = button("ride", 2, 244, 132, 48, 16);
-    previous = button("previous", 20, 69, 134, 40, 14);
-    next = button("next", 21, 190, 134, 40, 14);
+    previous = button("previous", 20, 8, 81, 52, 16);
+    next = button("next", 21, 8, 114, 52, 16);
     updateControls();
   }
   private void send(int action) {
@@ -43,6 +45,10 @@ public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
     if (mode == null) return;
     int tab = menu.tab();
     for (int i = 0; i < 3; i++) tabs[i].active = i != tab;
+    spacing.visible = tab == 2 && menu.data.get(5) > 0;
+    int distance = menu.data.get(12);
+    spacing.setMessage(distance == 0 ? Component.translatable("boring.ic2_infrastructure.lights.off")
+        : Component.translatable("boring.ic2_infrastructure.lights.spacing", distance));
     selection.visible = tab == 2;
     mode.visible = tab == 2; mode.active = menu.data.get(5) > 0;
     mode.setMessage(Component.translatable("boring.ic2_infrastructure.mode." + menu.data.get(1)));
@@ -76,10 +82,11 @@ public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
       if (menu.tab() == 1) g.text(font, Component.translatable("boring.ic2_infrastructure.cargo.capacity", menu.data.get(10), menu.data.get(2)), 69, 64, 0xff333b37, false);
       else {
 
+        if (menu.data.get(5) > 0) g.text(font, Component.translatable("boring.ic2_infrastructure.lights.row"), 8, 138, 0xff333b37, false);
         if (menu.data.get(5) == 0) g.text(font, Component.translatable("boring.ic2_infrastructure.lining.missing"), 69, 101, 0xff333b37, false);
         g.text(font, Component.translatable("boring.ic2_infrastructure.material.remaining", menu.data.get(9)), 8, 152, 0xff333b37, false);
       }
-      if (menu.pages() > 1) g.text(font, Component.literal((menu.page() + 1) + " / " + menu.pages()), 136, 137, 0xff333b37, false);
+      if (menu.pages() > 1) g.text(font, Component.literal((menu.page() + 1) + " / " + menu.pages()), 17, 101, 0xff333b37, false);
     }
     g.text(font, playerInventoryTitle, 69, 151, 0xff333b37, false);
   }
