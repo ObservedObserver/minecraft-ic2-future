@@ -1070,6 +1070,17 @@ public final class BoringMachineGameTests {
     h.assertTrue(r.m.energy == 65536 && r.m.materialCount() == 128, "failed step costs nothing");
     h.assertTrue(h.getLevel().getBlockState(opening).is(Blocks.WATER), "water retained");
     r.m.inventory.setItem(WATER, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_WATER.get()));
+    r.m.inventory.setItem(MATERIAL, new ItemStack(Items.STONE_BRICKS, 1));
+    r.m.inventory.setItem(SUPPLY, ItemStack.EMPTY);
+    h.assertTrue(!BoringWork.advance(r.m, r.p) && r.m.status().equals("material"), "missing bricks");
+    h.assertTrue(r.m.anchor().equals(start) && !r.m.inTransit()
+        && r.m.energy == 65536 && r.m.materialCount() == 1
+        && r.m.inventory.getItem(HEAD).getDamageValue() == 0, "failed step preserves travel, supplies, EU, and wear");
+    h.assertTrue(h.getLevel().getBlockState(opening).is(Blocks.WATER)
+        && h.getLevel().getBlockState(cap).is(Blocks.WATER)
+        && h.getLevel().getBlockState(rim).isAir(), "failed step leaves the face, cap, and rim untouched");
+    material(r, new ItemStack(Items.STONE_BRICKS, 64));
+    r.m.inventory.setItem(SUPPLY, new ItemStack(Items.STONE_BRICKS, 64));
     h.assertTrue(advance(r), "drive through flooded start: " + r.m.status());
     h.assertTrue(h.getLevel().getBlockState(opening).isAir(), "pump cleared work face");
     h.assertTrue(h.getLevel().getBlockState(cap).is(Blocks.STONE_BRICKS), "front sealed");

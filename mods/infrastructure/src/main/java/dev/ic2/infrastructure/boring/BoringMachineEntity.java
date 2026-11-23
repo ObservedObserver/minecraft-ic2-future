@@ -24,6 +24,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Server-owned cardinal construction, followed by continuous travel. Never requests tickets. */
 public final class BoringMachineEntity extends Entity {
@@ -239,11 +242,15 @@ public final class BoringMachineEntity extends Entity {
   }
 
   public List<AABB> shapes(BlockPos at, int size, Direction dir) {
-    Vec3 p = positionFor(at, size, dir);
-    // Actual accepted model bounds, expressed in forward/right axes.
-    return List.of(
-        rect(p, dir, -1.5, 1.5, 0, 37 / 16.0, -21 / 16.0, 20 / 16.0),
-        rect(p, dir, -size / 2.0, size / 2.0, 0, size, 20 / 16.0, 28 / 16.0));
+    return shapesAt(positionFor(at, size, dir), size, dir);
+  }
+
+  private static AABB chassisBox(Vec3 pos, Direction dir) {
+    return rect(pos, dir, -1.5, 1.5, 0, 37 / 16.0, -21 / 16.0, 20 / 16.0);
+  }
+
+  private static AABB shieldBox(Vec3 pos, int size, Direction dir) {
+    return rect(pos, dir, -size / 2.0, size / 2.0, 0, size, 20 / 16.0, 28 / 16.0);
   }
 
   private static AABB rect(
@@ -290,9 +297,8 @@ public final class BoringMachineEntity extends Entity {
     return fitsPosition(positionFor(at, size, facing), size, facing, ground, true);
   }
 
-  private List<AABB> shapesAt(Vec3 pos, int size, Direction facing) {
-    Vec3 offset = pos.subtract(positionFor(anchor, size, facing));
-    return shapes(anchor, size, facing).stream().map(box -> box.move(offset)).toList();
+  private static List<AABB> shapesAt(Vec3 pos, int size, Direction facing) {
+    return List.of(chassisBox(pos, facing), shieldBox(pos, size, facing));
   }
 
   // Water can flow in from an open entrance during a paid step. The pump handles the
@@ -589,10 +595,36 @@ public final class BoringMachineEntity extends Entity {
 
   @Override
   protected AABB makeBoundingBox(Vec3 pos) {
-    int size = entityData == null ? 3 : headSize();
-    var f = getDirection();
-    return rect(pos, f, -1.5, 1.5, 0, 37 / 16.0, -21 / 16.0, 20 / 16.0)
-        .minmax(rect(pos, f, -size / 2.0, size / 2.0, 0, size, 20 / 16.0, 28 / 16.0));
+    var dir = getDirection();
+    var chassis = chassisBox(pos, dir);
+    return hasInstalledShield() ? chassis.minmax(shieldBox(pos, headSize(), dir)) : chassis;
+  }
+
+  private boolean hasInstalledShield() {
+    return entityData != null && (parts() & (1 << HEAD)) != 0;
+  }
+
+  public boolean intersectsCollision(AABB area) {
+    var pos = position();
+    var dir = getDirection();
+    return chassisBox(pos, dir).intersects(area)
+        || (hasInstalledShield() && shieldBox(pos, headSize(), dir).intersects(area));
+  }
+
+  public VoxelShape collisionShape() {
+    var pos = position();
+    var dir = getDirection();
+    var chassis = Shapes.create(chassisBox(pos, dir));
+    return hasInstalledShield()
+        ? Shapes.joinUnoptimized(chassis, Shapes.create(shieldBox(pos, headSize(), dir)), BooleanOp.OR)
+        : chassis;
+  }
+
+  @Override
+  public void setYRot(float yaw) {
+    var previous = getDirection();
+    super.setYRot(yaw);
+    if (entityData != null && getDirection() != previous) setBoundingBox(makeBoundingBox());
   }
 
   @Override
@@ -603,7 +635,7 @@ public final class BoringMachineEntity extends Entity {
   @Override
   public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
     super.onSyncedDataUpdated(key);
-    if (key == HEAD_DATA) setBoundingBox(makeBoundingBox(position()));
+    if (key == HEAD_DATA || key == PARTS_DATA) setBoundingBox(makeBoundingBox());
   }
 
   @Override

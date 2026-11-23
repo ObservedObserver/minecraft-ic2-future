@@ -7,6 +7,8 @@ version="${version}"
 displayName="IC2 Infrastructure"
 authors="minecraft26-modpack contributors; IC2 Dev Team, HalfCooler"
 description="Modular construction vehicles for IndustrialCraft 2: Refactored. Requires the extracted IC2 local29 series."
+[[mixins]]
+config="ic2_infrastructure.mixins.json"
 [[dependencies.ic2_infrastructure]]
 modId="neoforge"
 type="required"
