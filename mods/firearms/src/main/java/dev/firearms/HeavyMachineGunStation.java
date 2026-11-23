@@ -73,6 +73,8 @@ public final class HeavyMachineGunStation extends BlockEntity {
         belt.set(Firearms.ROUNDS.get(),count-1);
         mounted.setRounds(count-1);
         setChanged();
+        // The shot packet can arrive with a new rotation before the next ride tick.
+        mounted.positionRider(player);
         GunService.resolveShot(player,GunDefinitions.HEAVY_MACHINE_GUN,player.getLookAngle(),-1,false);
         return true;
     }

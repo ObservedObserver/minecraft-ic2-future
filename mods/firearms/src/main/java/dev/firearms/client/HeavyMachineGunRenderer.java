@@ -27,6 +27,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
 
     static final double WORLD_PIVOT = 1.25;
     static final Vec3 EYE_OFFSET = new Vec3(0, -.30, .98);
+    private static final Vec3 BLOCK_PIVOT = new Vec3(.5, WORLD_PIVOT, .5);
 
     static final class State extends BlockEntityRenderState {
         final ItemStackRenderState gun = new ItemStackRenderState();
@@ -36,7 +37,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         float kick, feed;
         float yaw,pitch;
         boolean operatorView;
-        double pivotY;
+        Vec3 pivot;
     }
 
     private final ItemModelResolver resolver;
@@ -53,7 +54,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         state.pitch=rider==null?0:rider.getViewXRot(partial);
         var mc=Minecraft.getInstance();
         state.operatorView=rider!=null && rider==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
-        state.pivotY=state.operatorView?camera.y-station.getBlockPos().getY():WORLD_PIVOT;
+        state.pivot=state.operatorView?camera.subtract(Vec3.atLowerCornerOf(station.getBlockPos())):BLOCK_PIVOT;
         double now=seat==null?0:(double)seat.tickCount+partial;
         var cycle=seat==null?null:MountedGunMotion.active(seat,now);
         state.cycling=cycle!=null;
@@ -74,7 +75,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
 
     @Override public void submit(State state,PoseStack pose,SubmitNodeCollector collector,CameraRenderState camera) {
         pose.pushPose();
-        pose.translate(.5,state.pivotY,.5);
+        pose.translate(state.pivot.x,state.pivot.y,state.pivot.z);
         pose.rotateDegrees(Axis.YP,-state.yaw);
         pose.rotateDegrees(Axis.XP,state.pitch);
         if (state.operatorView) pose.translate(EYE_OFFSET.x,EYE_OFFSET.y,EYE_OFFSET.z);

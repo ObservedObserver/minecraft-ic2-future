@@ -1,0 +1,131 @@
+{
+  "gunner": {
+    "position": [
+      1.27,
+      101.12,
+      0.5
+    ],
+    "eye": [
+      1.27,
+      102.74000000476838,
+      0.5
+    ],
+    "camera": [
+      1.27,
+      102.7399997663498,
+      0.5
+    ],
+    "view": "FIRST_PERSON",
+    "health": 20.0,
+    "yaw": 90.0,
+    "holding": "minecraft:air",
+    "heldRounds": 0,
+    "mounted": true,
+    "seat": [
+      0.5,
+      101.12,
+      0.5
+    ],
+    "rounds": 6
+  },
+  "observer": {
+    "renderOffset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "boxCenter": [
+      1.27,
+      102.01999997615815,
+      0.5
+    ],
+    "rounds": 6,
+    "seat": [
+      0.5,
+      101.12,
+      0.5
+    ],
+    "position": [
+      1.27,
+      101.12,
+      0.5
+    ],
+    "yaw": 90.0
+  },
+  "hit": {
+    "position": [
+      1.27,
+      101.12,
+      0.5
+    ],
+    "eye": [
+      1.27,
+      102.74000000476838,
+      0.5
+    ],
+    "camera": [
+      1.27,
+      102.73999988555909,
+      0.5
+    ],
+    "view": "FIRST_PERSON",
+    "health": 13.0,
+    "yaw": 90.0,
+    "holding": "minecraft:air",
+    "heldRounds": 0,
+    "mounted": true,
+    "seat": [
+      0.5,
+      101.12,
+      0.5
+    ],
+    "rounds": 5
+  },
+  "remote_turn": {
+    "renderOffset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "boxCenter": [
+      -0.27,
+      102.01999997615815,
+      0.5
+    ],
+    "rounds": 5,
+    "seat": [
+      0.5,
+      101.12,
+      0.5
+    ],
+    "position": [
+      -0.27,
+      101.12,
+      0.5
+    ],
+    "yaw": -90.0
+  },
+  "dismount": {
+    "position": [
+      0.5,
+      101.0,
+      -0.5
+    ],
+    "eye": [
+      0.5,
+      102.62000000476837,
+      -0.5
+    ],
+    "camera": [
+      -3.5,
+      102.4974981546402,
+      -0.5
+    ],
+    "view": "THIRD_PERSON_BACK",
+    "health": 13.0,
+    "yaw": -90.0,
+    "holding": "minecraft:air",
+    "heldRounds": 0,
+    "mounted": false
+  }
+}

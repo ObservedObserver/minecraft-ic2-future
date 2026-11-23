@@ -1,5 +1,6 @@
 package dev.firearms;
 
+import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.Vec3;
 
 public final class GunnerSeat extends Entity {
+    private static final double OPERATOR_DISTANCE = .77;
     private static final EntityDataAccessor<Integer> ROUNDS = SynchedEntityData.defineId(GunnerSeat.class,EntityDataSerializers.INT);
 
     public GunnerSeat(EntityType<? extends GunnerSeat> type, Level level) {
@@ -32,8 +34,13 @@ public final class GunnerSeat extends Entity {
         } else if (!level().isClientSide()) discard();
     }
     @Override protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-        // Fixed pivot lets the player turn a full circle without sweeping through adjacent blocks.
-        move.accept(passenger,getX(),getY(),getZ());
+        Vec3 pivot = position();
+        Vec3 behind = Vec3.directionFromRotation(0, passenger.getYRot()).scale(-OPERATOR_DISTANCE);
+        var boundsAtPivot = passenger.getBoundingBox().move(pivot.subtract(passenger.position()));
+        // Keep the seat on the gun and clip the operator's movement against nearby blocks.
+        Vec3 offset = Entity.collideBoundingBox(passenger, behind, boundsAtPivot, level(), List.of());
+        Vec3 operator = pivot.add(offset);
+        move.accept(passenger, operator.x, operator.y, operator.z);
     }
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity rider) {
         for (Direction dir : Direction.Plane.HORIZONTAL) {

@@ -7,7 +7,6 @@ import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -55,10 +54,7 @@ final class MountedGunClient {
 
     private static void poseOperator(Avatar rider, AvatarRenderState state) {
         if (!(rider.getVehicle() instanceof GunnerSeat)) return;
-        float yaw=rider.getViewYRot(state.partialTick);
-        Vec3 behind=Vec3.directionFromRotation(0,yaw).scale(-.77);
-        state.passengerOffset=state.passengerOffset==null?behind:state.passengerOffset.add(behind);
-        state.bodyRot=yaw;
+        state.bodyRot=rider.getViewYRot(state.partialTick);
         state.yRot=0;
         state.isPassenger=false;
         state.rightArmPose=HumanoidModel.ArmPose.BLOCK;

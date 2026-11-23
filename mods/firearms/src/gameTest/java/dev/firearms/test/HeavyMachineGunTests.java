@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -79,7 +79,7 @@ final class HeavyMachineGunTests {
             var p=player(h);var pos=h.absolutePos(new BlockPos(2,2,2)).atY(285);
             h.getLevel().setBlock(pos,Firearms.HEAVY_GUN.get().defaultBlockState(),3);
             var station=(HeavyMachineGunStation)h.getLevel().getBlockEntity(pos);p.setItemInHand(HAND,belt(3));station.swapBelt(p,HAND);
-            check(station.mount(p),"mount");var seat=(GunnerSeat)p.getVehicle();var pivot=p.position();
+            check(station.mount(p),"mount");var seat=(GunnerSeat)p.getVehicle();var pivot=seat.position();
             for(int j=0;j<3;j++){
                 int index=j;
                 h.runAfterDelay(2*j+1,()->{
@@ -92,11 +92,64 @@ final class HeavyMachineGunTests {
                     float before=target.getHealth();
                     boolean fired=seat.shoot(p);
                     check(fired && Math.abs(target.getHealth()-(before-(index==2?0:8)))<.001,"direction "+index+", fired="+fired+", health="+target.getHealth()+", eye="+eye+", target="+target.position());
-                    check(p.position().distanceToSqr(pivot)<.001,"fixed operator");
+                    check(seat.position().equals(pivot),"station pivot stays fixed through rotation");
+                    check(p.position().distanceToSqr(pivot.subtract(dir.scale(.77)))<.001,"operator follows heading behind the pivot");
                     target.discard();
                     if(index==2){check(!seat.shoot(p)&&station.rounds()==0,"empty stops");h.succeed();}
                 });
             }
+        });
+        tests.put("heavy_operator_hit_at_visible_position", h -> {
+            var operator = player(h);
+            operator.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
+            var shooter = player(h);
+            shooter.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
+            check(shooter.canHarmPlayer(operator), "fixture allows PvP");
+
+            var pos = h.absolutePos(new BlockPos(2, 2, 2)).atY(285);
+            h.getLevel().setBlockAndUpdate(pos, Firearms.HEAVY_GUN.get().defaultBlockState());
+            var station = (HeavyMachineGunStation) h.getLevel().getBlockEntity(pos);
+            operator.setItemInHand(HAND, belt(2));
+            check(station.swapBelt(operator, HAND) && station.mount(operator), "load and mount");
+            var seat = station.seat();
+            operator.setYRot(90);
+            check(seat.shoot(operator) && station.rounds() == 1, "fire immediately after turning");
+
+            // Aim from the side at the gunner's visible position, clear of the old central hitbox.
+            var visiblePosition = seat.position().add(.77, 0, 0);
+            shooter.setPos(visiblePosition.add(0, operator.getEyeHeight() - shooter.getEyeHeight(), -3));
+            loaded(shooter, 1);
+            float before = operator.getHealth();
+            check(GunService.fire(shooter, true), "side shot fired");
+            check(operator.getHealth() == before - 7 && operator.getVehicle() == seat,
+                    "side shot hits the visible gunner while mounted, health=" + operator.getHealth());
+            check(operator.position().distanceToSqr(visiblePosition) < .001, "operator is behind the gun");
+            operator.stopRiding();
+            h.succeed();
+        });
+        tests.put("heavy_operator_turns_beside_wall", h -> {
+            var operator = player(h);
+            var station = station(h);
+            var wall = station.getBlockPos().east();
+            h.getLevel().setBlockAndUpdate(wall, Blocks.STONE.defaultBlockState());
+            h.getLevel().setBlockAndUpdate(wall.above(), Blocks.STONE.defaultBlockState());
+            operator.setYRot(90);
+            check(station.mount(operator), "can mount beside a wall");
+            var seat = station.seat();
+            var pivot = seat.position();
+            check(operator.getX() > pivot.x && operator.getBoundingBox().maxX <= wall.getX() + 1e-6,
+                    "seat offset is clipped before the operator enters the wall");
+
+            operator.setYRot(-90);
+            h.runAfterDelay(2, () -> {
+                check(operator.position().distanceToSqr(pivot.add(-.77, 0, 0)) < .001,
+                        "normal ride ticks restore the full offset when facing away from the wall");
+                check(seat.position().equals(pivot), "turning beside a wall keeps the machine stationary");
+                operator.stopRiding();
+                check(!operator.isPassenger() && !operator.getBoundingBox().intersects(new AABB(wall)),
+                        "dismount does not put the player in the wall");
+                h.succeed();
+            });
         });
     }
     private static HeavyMachineGunStation station(GameTestHelper h) {
