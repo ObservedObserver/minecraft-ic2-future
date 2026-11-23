@@ -1,0 +1,14 @@
+Minecraft 26.3 / NeoForge 26.3.0.83
+
+ic2_infrastructure:boringcollisionprobe.sevenwideheadblocksemptyspacebesidechassis
+1 test passed
+
+3x3, along chassis side | requested 2.000 | moved 2.000 | horizontalCollision false
+3x3, into solid chassis | requested 2.500 | moved 0.700 | horizontalCollision true
+7x7, along chassis side | requested 2.000 | moved 0.700 | horizontalCollision true
+7x7, into solid shield | requested 1.100 | moved 0.450 | horizontalCollision true
+7x7 removed, along chassis side | requested 2.000 | moved 0.700 | horizontalCollision true
+
+Production JAR SHA-256 (matches pack/mods.lock.json)
+822ec09a1408ebec001073904779a85233e6d7af17c02c9a51d6cf1704896181  ic2-infrastructure-26.3.0-local.12.jar
+55a26740650a818d51923e70b54f36ce2369c0a8467fef0c1281e78708df13d7  ic2-neoforge-26.3.0-local.37.jar

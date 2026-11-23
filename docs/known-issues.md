@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## 盾构机 7×7 盾头造成车身侧面空气墙
+
+基建扩展 local12 会把车身和盾头的外接长方体当作玩家移动的实心碰撞体。换装 7×7 后，原来可通行的车身两侧会各多挡 2 格，拆下盾头后仍保留原尺寸的碰撞。已在修订 6 的原始 JAR 上复现，尚未修复。[复现与读数](verification/boring-collision-local12/README.md)
+
 ## IC2 船只持续加速，local35 已修复
 
 IC2 local33 的碳纤维轻艇和带电电力船会在水面持续加速，橡皮艇在蓝冰上也存在同类问题。IC2 local35 将三种船的速度倍率改为划桨推力倍率。整包已测水上转向、松键、断电和旧存档升级，蓝冰由原生 GameTest 覆盖。[旧版复现](verification/ic2-carbon-boat-audit/README.md) · [local35 验证](verification/ic2-boats-local35/README.md)
