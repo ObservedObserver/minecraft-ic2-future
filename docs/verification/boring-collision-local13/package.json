@@ -1,0 +1,35 @@
+{
+  "installation_zip": {
+    "file": "Minecraft26.3-Mods-BoringCollision-local13-Install.zip",
+    "bytes": 71037563,
+    "sha256": "60812208d49bdbd8823d54e6edcbe0cd4fb0f00dd575e688878c1248f52d2b03"
+  },
+  "maintenance_zip": {
+    "file": "Minecraft26.3-Mods-BoringCollision-local13.zip",
+    "bytes": 141265347,
+    "sha256": "55aed6284ce58b1c810b235369d3a284b699cfe3f77de3f5ff9bb3f3da10fe47"
+  },
+  "infrastructure": {
+    "file": "mods/ic2-infrastructure-26.3.0-local.13.jar",
+    "sha256": "ecc0a69dc525f7ca9f484da3ff3a6332da457db9243bd0d09f1295f041aabd27",
+    "bytes": 378379
+  },
+  "infrastructure_source_archive": {
+    "file": "sources/ic2-infrastructure-local13-source.zip",
+    "bytes": 1195589,
+    "sha256": "9d9cb430849e5bd8e483af62de1436262829133c9c3d3cb501b3e605d14d6fde"
+  },
+  "source_commit": "2be0eb74929df0b08a7443b74eb5254359eb0843",
+  "production_jars": 15,
+  "other_jars_matching_r6": 14,
+  "source_archives": 8,
+  "changed_jar_entries": [
+    "META-INF/neoforge.mods.toml",
+    "dev/ic2/infrastructure/Infrastructure.class",
+    "dev/ic2/infrastructure/boring/BoringMachineEntity$1.class",
+    "dev/ic2/infrastructure/boring/BoringMachineEntity.class",
+    "dev/ic2/infrastructure/mixin/BoringCollisionMixin.class",
+    "ic2_infrastructure.mixins.json"
+  ],
+  "clean_unicode_path_install": "passed"
+}

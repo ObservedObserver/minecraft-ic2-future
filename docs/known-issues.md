@@ -1,8 +1,8 @@
 # 已知问题与验证边界
 
-## 盾构机 7×7 盾头造成车身侧面空气墙
+## 盾构机 7×7 盾头造成车身侧面空气墙，local13 已修复
 
-基建扩展 local12 会把车身和盾头的外接长方体当作玩家移动的实心碰撞体。换装 7×7 后，原来可通行的车身两侧会各多挡 2 格，拆下盾头后仍保留原尺寸的碰撞。已在修订 6 的原始 JAR 上复现，尚未修复。[复现与读数](verification/boring-collision-local12/README.md)
+基建扩展 local12 把车身和盾头的外接长方体当成实心碰撞体，装 7×7 后会挡住车身两侧的空地。local13 按车身和已安装盾头分别碰撞。[旧版复现](verification/boring-collision-local12/README.md) · [修复与验证](verification/boring-collision-local13/README.md)
 
 ## IC2 船只持续加速，local35 已修复
 
