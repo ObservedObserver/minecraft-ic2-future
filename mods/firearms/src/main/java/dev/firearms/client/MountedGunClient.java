@@ -37,8 +37,15 @@ final class MountedGunClient {
             var mc=Minecraft.getInstance();
             if (mc.player==null || !(mc.player.getVehicle() instanceof GunnerSeat seat)
                     || mc.gui.screen()!=null || mc.gui.hud.isHidden()) return;
-            var hint=Component.translatable("hud.firearms.mounted",seat.rounds(),Ammunition.BELT_CAPACITY,
-                    mc.options.keyShift.getTranslatedKeyMessage());
+            long ticksLeft = Math.max(0, seat.reloadEnd() - mc.level.getGameTime());
+            int spares = 0;
+            for (int slot = 0; slot < net.minecraft.world.entity.player.Inventory.INVENTORY_SIZE; slot++) {
+                var stack = mc.player.getInventory().getItem(slot);
+                if (stack.is(Firearms.AMMO_BELT.get()) && Firearms.rounds(stack) > 0) spares++;
+            }
+            var hint = ticksLeft > 0 ? Component.translatable("hud.firearms.belt_reload", (ticksLeft + 19) / 20)
+                    : Component.translatable("hud.firearms.mounted",seat.rounds(),Ammunition.BELT_CAPACITY,
+                    spares, CarbineClient.RELOAD.getTranslatedKeyMessage(), mc.options.keyShift.getTranslatedKeyMessage());
             g.text(mc.font,hint,(g.guiWidth()-mc.font.width(hint))/2,g.guiHeight()-64,0xffe9dbba);
         }));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->tick());
@@ -81,7 +88,7 @@ final class MountedGunClient {
         if (!mc.options.getCameraType().isFirstPerson()) mc.options.setCameraType(CameraType.FIRST_PERSON);
         if (mc.gui.screen()!=null || !mc.isWindowActive()) { armed=false; return; }
         if (!mc.options.keyAttack.isDown()) { armed=true; return; }
-        if (!armed || p.tickCount<nextShot || seat.rounds()==0) return;
+        if (!armed || p.tickCount<nextShot || seat.rounds()==0 || seat.reloadEnd()!=0) return;
         nextShot=p.tickCount+GunDefinitions.HEAVY_MACHINE_GUN.interval();
         mc.getConnection().send(new ServerboundMovePlayerPacket.Rot(p.getYRot(),p.getXRot(),p.onGround(),p.horizontalCollision));
         ClientPacketDistributor.sendToServer(new MountedShot(seat.getId()));

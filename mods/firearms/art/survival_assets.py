@@ -36,7 +36,7 @@ def generate(root,save):
         criteria={f'ingredient_{i}':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':[v]}]}} for i,v in enumerate(ingredients)}
         criteria['has_recipe']={'trigger':'minecraft:recipe_unlocked','conditions':{'recipes':['firearms:'+n]}}
         save(f'data/firearms/advancement/recipes/{n}.json',{'parent':'minecraft:recipes/root','criteria':criteria,'requirements':[list(criteria)],'rewards':{'recipes':['firearms:'+n]}})
-    save('data/minecraft/tags/block/mineable/pickaxe.json',{'values':['firearms:gunsmith_bench','firearms:magazine_loader']})
+    save('data/minecraft/tags/block/mineable/pickaxe.json',{'values':['firearms:gunsmith_bench','firearms:magazine_loader','firearms:ammo_box']})
     zh={'firearms.load_available':'装入现有弹药','firearms.assemble_repair':'组装 / 维修','firearms.loader_hint':'顶部进弹药 · 四侧进弹匣 · 底部出货','firearms.bench_hint':'每种组件各 1 个，加 1 个燧石组装','firearms.loader_auto':'凑齐自动装满；弹药不够可手动补入','firearms.repair_hint':'维修：枪＋维修包，另两格留空','firearms.slot.ammo':'散弹药','firearms.slot.magazine':'弹匣','firearms.slot.output':'成品','firearms.slot.body_gun':'机匣/枪','firearms.slot.barrel_kit':'管/修包','firearms.slot.furniture':'握持件','firearms.slot.flint':'燧石'}
     en=dict(zip(zh,['Load available','Assemble / Repair','Ammo: top. Magazines: sides. Output: bottom.','One of each assembly plus one flint.','Auto fill when supplied; partial fill via button.','Repair: gun + kit. Leave other inputs empty.','Ammo','Magazine','Output','Body/Gun','Tube/Kit','Grip','Flint']))
     for lang,extra,idx in [('zh_cn',zh,0),('en_us',en,1)]:

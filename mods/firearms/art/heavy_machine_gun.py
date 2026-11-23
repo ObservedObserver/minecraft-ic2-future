@@ -2,6 +2,26 @@
 import json
 
 
+def ammo_box_model():
+    pieces = []
+
+    def panel(name, start, end, texture):
+        faces = {side: {"texture": "#" + texture} for side in ("down", "up", "north", "south", "west", "east")}
+        pieces.append({"name": name, "from": start, "to": end, "faces": faces})
+
+    panel("case", [0.5, 0, 0.5], [15.5, 10, 15.5], "armor")
+    panel("lid", [0, 10, 0], [16, 12, 16], "edge")
+    for x in (3, 11):
+        for z in (0, 15):
+            panel("latch", [x, 8, z], [x + 2, 11, z + 1], "brass")
+    for x in (5, 10):
+        panel("handle foot", [x, 12, 7], [x + 1, 12.5, 9], "steel")
+    panel("handle", [5, 12.5, 7], [11, 13, 9], "dark")
+    textures = {name: "firearms:block/workshop/" + name for name in ("armor", "edge", "brass", "steel", "dark")}
+    textures["particle"] = "#armor"
+    return {"parent": "minecraft:block/block", "textures": textures, "elements": pieces}
+
+
 def generate(root, save):
     assets = "assets/firearms/"
     from heavy_machine_gun_art import generate as generate_models
@@ -9,7 +29,12 @@ def generate(root, save):
     for name in ("heavy_machine_gun", "heavy_machine_gun_upper", "ammo_belt"):
         save(assets+"items/"+name+".json", {"model":{"type":"minecraft:model","model":"firearms:item/"+name}})
     save(assets+"blockstates/heavy_machine_gun.json",{"variants":{"":{"model":"firearms:block/heavy_machine_gun"}}})
+    save(assets+"models/block/ammo_box.json", ammo_box_model())
+    box_model = "firearms:block/ammo_box"
+    save(assets+"blockstates/ammo_box.json", {"variants": {"": {"model": box_model}}})
+    save(assets+"items/ammo_box.json", {"model": {"type": "minecraft:model", "model": box_model}})
     recipes = {
+        "ammo_box": ([" I ","ICI"," I "],{"I":"minecraft:iron_ingot","C":"minecraft:chest"}),
         "ammo_belt": ([" I ","I I"," I "],{"I":"minecraft:iron_ingot"}),
         "heavy_machine_gun": (["BMB","IRI","OIO"],{"B":"firearms:barrel_assembly","M":"firearms:receiver",
                                                      "I":"minecraft:iron_block","R":"minecraft:redstone","O":"minecraft:obsidian"})}
@@ -22,7 +47,10 @@ def generate(root, save):
         "block.firearms.heavy_machine_gun": ("重型机枪","Heavy Machine Gun"),
         "entity.firearms.gunner_seat": ("机枪台操作位","Gunner Seat"),
         "item.firearms.ammo_belt": ("机枪弹链","Machine Gun Belt"),
-        "hud.firearms.mounted": ("弹链 %s / %s   ·   %s 离开机枪台","Belt %s / %s   ·   %s to dismount"),
+        "block.firearms.ammo_box": ("机枪弹药箱", "Ammo Belt Box"),
+        "hud.firearms.mounted": ("余弹 %s / %s   ·   随身备用 %s 条   ·   %s 换链   ·   %s 离座", "Belt %s / %s   ·   Spares %s   ·   %s reload   ·   %s dismount"),
+        "hud.firearms.belt_reload": ("换链中 · 还需 %s 秒", "Changing belt · %s s"),
+        "message.firearms.no_spare_belt": ("背包里没有装着子弹的备用弹链", "No loaded spare belt in your inventory"),
         "message.firearms.belt_only": ("先把标准弹装入弹链，再装进机枪台","Load standard rounds into a belt first"),
         "message.firearms.belt_rounds": ("机枪台余弹 %s / %s","Emplacement ammunition %s / %s"),
         "tooltip.firearms.heavy_machine_gun": ("放置后空手右键操作，持弹链右键装入","Place, then use with an empty hand to operate or a belt to load"),

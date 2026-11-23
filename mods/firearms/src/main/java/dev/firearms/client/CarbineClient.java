@@ -47,6 +47,7 @@ public final class CarbineClient {
         FlameClient.install(bus);
         ShotEffects.install(bus);
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.WORKSHOP_MENU.get(),WorkshopScreen::new));
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.AMMO_BOX_MENU.get(),net.minecraft.client.gui.screens.inventory.DispenserScreen::new));
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerBelowAll(Firearms.id("scope_view"),(g,dt)->{
             var mc=Minecraft.getInstance();
@@ -208,7 +209,13 @@ public final class CarbineClient {
         clock++;var mc=Minecraft.getInstance();var p=mc.player;
         FlameClient.tick(mc);
         boolean valid=p!=null&&mc.level!=null&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&mc.gui.screen()==null&&mc.isWindowActive()&&GunDefinitions.isGun(p.getMainHandItem());
-        if(!valid){if(p!=null)AimMovement.apply(p,false);if(equipped&&p!=null){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}reset();while(RELOAD.consumeClick()){}return;}
+        if(!valid){if(p!=null)AimMovement.apply(p,false);if(equipped&&p!=null){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}reset();
+            boolean mounted = p != null && p.isAlive() && !p.isSpectator() && mc.gui.screen()==null && mc.isWindowActive()
+                    && p.getVehicle() instanceof GunnerSeat;
+            while (RELOAD.consumeClick()) {
+                if (mounted) ClientPacketDistributor.sendToServer(new GunInput(GunInput.SWAP_BELT, false, p.getVehicle().getId()));
+            }
+            return;}
         if(!equipped||slot!=p.getInventory().getSelectedSlot()||heldType!=p.getMainHandItem().getItem()) {
             if(equipped){pose(false);ClientPacketDistributor.sendToServer(new GunInput(2,false));}
             reset();heldType=p.getMainHandItem().getItem();slot=p.getInventory().getSelectedSlot();lastYaw=p.getYRot();lastPitch=p.getXRot();localRounds=observedRounds=Firearms.rounds(p.getMainHandItem());

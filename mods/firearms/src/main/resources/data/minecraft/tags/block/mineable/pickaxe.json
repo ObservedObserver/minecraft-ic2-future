@@ -1,6 +1,7 @@
 {
   "values": [
     "firearms:gunsmith_bench",
-    "firearms:magazine_loader"
+    "firearms:magazine_loader",
+    "firearms:ammo_box"
   ]
 }

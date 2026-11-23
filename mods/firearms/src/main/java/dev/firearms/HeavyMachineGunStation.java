@@ -1,6 +1,9 @@
 package dev.firearms;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -17,6 +20,10 @@ public final class HeavyMachineGunStation extends BlockEntity {
     private ItemStack belt = ItemStack.EMPTY;
     private GunnerSeat seat;
     private long nextShot;
+    public static final int RELOAD_TICKS = 60;
+    private PendingReload pending;
+    private long nextBoxCheck;
+    private record PendingReload(Container source, int slot, ItemStack expected, long end) {}
 
     public HeavyMachineGunStation(BlockPos pos, BlockState state) {
         super(Firearms.HEAVY_STATION.get(), pos, state);
@@ -27,8 +34,20 @@ public final class HeavyMachineGunStation extends BlockEntity {
 
     boolean attach(GunnerSeat incoming) {
         if (seat() != null && seat != incoming) return false;
+        if (seat != incoming) {
+            pending = null;
+            nextBoxCheck = 0;
+        }
         seat = incoming;
         return true;
+    }
+
+    void detach(GunnerSeat departing) {
+        if (seat == departing) {
+            pending = null;
+            seat = null;
+            departing.setReloadEnd(0);
+        }
     }
 
     public boolean mount(ServerPlayer player) {
@@ -43,7 +62,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
         mounted.setPos(Vec3.atBottomCenterOf(worldPosition).add(0,.12,0));
         if (!level.addFreshEntity(mounted)) return false;
         if (!player.startRiding(mounted,true,true)) { mounted.discard(); return false; }
-        seat = mounted;
+        attach(mounted);
         mounted.positionRider(player);
         mounted.setRounds(rounds());
         return true;
@@ -63,18 +82,82 @@ public final class HeavyMachineGunStation extends BlockEntity {
         return true;
     }
 
+    private boolean canOperate(ServerPlayer player, GunnerSeat mounted) {
+        return mounted == seat() && player.getVehicle() == mounted && mounted.getFirstPassenger() == player
+                && player.isAlive() && !player.isSpectator() && player.containerMenu == player.inventoryMenu
+                && player.level() == level && level.mayInteract(player, worldPosition);
+    }
+
+    private boolean startReload(Container source, int slots, GunnerSeat mounted) {
+        for (int slot = 0; slot < slots; slot++) {
+            ItemStack candidate = source.getItem(slot);
+            if (!candidate.is(Firearms.AMMO_BELT.get()) || candidate.getCount() != 1 || Firearms.rounds(candidate) == 0) continue;
+            long end = level.getGameTime() + RELOAD_TICKS;
+            pending = new PendingReload(source, slot, candidate.copy(), end);
+            mounted.setReloadEnd(end);
+            return true;
+        }
+        return false;
+    }
+
+    boolean manualReload(ServerPlayer player, GunnerSeat mounted) {
+        if (!canOperate(player, mounted) || pending != null) return false;
+        if (startReload(player.getInventory(), Inventory.INVENTORY_SIZE, mounted)) return true;
+        player.sendSystemMessage(Component.translatable("message.firearms.no_spare_belt"), true);
+        return false;
+    }
+
+    private void tryBoxReload(ServerPlayer player, GunnerSeat mounted) {
+        nextBoxCheck = level.getGameTime() + 10;
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockPos pos = worldPosition.relative(direction);
+            if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof AmmoBoxEntity box
+                    && level.mayInteract(player, pos) && box.canOpen(player)
+                    && startReload(box, box.getContainerSize(), mounted)) return;
+        }
+    }
+
+    void tickOperator(ServerPlayer player, GunnerSeat mounted) {
+        mounted.setRounds(rounds());
+        if (!canOperate(player, mounted)) {
+            pending = null;
+            mounted.setReloadEnd(0);
+            return;
+        }
+        if (pending == null) {
+            if (rounds() == 0 && level.getGameTime() >= nextBoxCheck) tryBoxReload(player, mounted);
+            return;
+        }
+        if (level.getGameTime() < pending.end()) return;
+        Container source = pending.source();
+        int slot = pending.slot();
+        // The belt stays in the source slot throughout the delay. Another player may remove it or the box.
+        boolean accessible = source == player.getInventory() || source instanceof AmmoBoxEntity box
+                && !box.isRemoved() && level.hasChunkAt(box.getBlockPos()) && level.getBlockEntity(box.getBlockPos()) == box
+                && level.mayInteract(player, box.getBlockPos()) && box.canOpen(player);
+        if (accessible && ItemStack.matches(source.getItem(slot), pending.expected())) {
+            ItemStack replacement = source.getItem(slot);
+            source.setItem(slot, belt);
+            source.setChanged();
+            belt = replacement;
+            mounted.setRounds(rounds());
+            setChanged();
+        }
+        pending = null;
+        mounted.setReloadEnd(0);
+    }
+
     boolean shoot(ServerPlayer player, GunnerSeat mounted) {
-        if (mounted!=seat() || player.getVehicle()!=mounted || mounted.getFirstPassenger()!=player
-                || !player.isAlive() || player.isSpectator() || player.containerMenu!=player.inventoryMenu
-                || player.level()!=level || !level.mayInteract(player,worldPosition)) return false;
+        if (!canOperate(player, mounted) || pending != null) return false;
         int count = rounds();
-        if (count==0 || level.getGameTime()<nextShot) return false;
+        if (count == 0 || level.getGameTime() < nextShot) return false;
         nextShot = level.getGameTime()+GunDefinitions.HEAVY_MACHINE_GUN.interval();
         belt.set(Firearms.ROUNDS.get(),count-1);
         mounted.setRounds(count-1);
         setChanged();
         // The shot packet can arrive with a new rotation before the next ride tick.
         mounted.positionRider(player);
+        if (count == 1) tryBoxReload(player, mounted);
         GunService.resolveShot(player,GunDefinitions.HEAVY_MACHINE_GUN,player.getLookAngle(),-1,false);
         return true;
     }

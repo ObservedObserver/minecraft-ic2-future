@@ -16,12 +16,19 @@ public final class GunnerSeat extends Entity {
     private static final double OPERATOR_DISTANCE = .77;
     private static final EntityDataAccessor<Integer> ROUNDS = SynchedEntityData.defineId(GunnerSeat.class,EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Long> RELOAD_END = SynchedEntityData.defineId(GunnerSeat.class, EntityDataSerializers.LONG);
+    public long reloadEnd() { return entityData.get(RELOAD_END); }
+    void setReloadEnd(long end) { entityData.set(RELOAD_END, end); }
+    public boolean reload(ServerPlayer player) {
+        return level().getBlockEntity(blockPosition()) instanceof HeavyMachineGunStation station && station.manualReload(player, this);
+    }
+
     public GunnerSeat(EntityType<? extends GunnerSeat> type, Level level) {
         super(type,level);
         noPhysics=true;
         setNoGravity(true);
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder data) { data.define(ROUNDS,0); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder data) { data.define(ROUNDS,0); data.define(RELOAD_END,0L); }
     public int rounds() { return entityData.get(ROUNDS); }
     void setRounds(int count) { entityData.set(ROUNDS,count); }
 
@@ -30,8 +37,13 @@ public final class GunnerSeat extends Entity {
         if (level().getBlockEntity(blockPosition()) instanceof HeavyMachineGunStation station
                 && getFirstPassenger() instanceof net.minecraft.world.entity.player.Player player && player.isAlive()
                 && !player.isSpectator() && station.attach(this)) {
-            if (!level().isClientSide()) setRounds(station.rounds());
+            if (player instanceof ServerPlayer operator) station.tickOperator(operator, this);
         } else if (!level().isClientSide()) discard();
+    }
+    @Override protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        if (!level().isClientSide() && level().hasChunkAt(blockPosition())
+                && level().getBlockEntity(blockPosition()) instanceof HeavyMachineGunStation station) station.detach(this);
     }
     @Override protected void positionRider(Entity passenger, Entity.MoveFunction move) {
         Vec3 pivot = position();
