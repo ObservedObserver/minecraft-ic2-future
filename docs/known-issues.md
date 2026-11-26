@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## 火神机枪整包的专用服务端验证
+
+2026-11-26，火神 local35 安装包内的暮色森林 local10 在独立专用服务端注册网络消息时仍尝试加载客户端类 `ClientLevel`，启动中止。整包验证使用客户端内的集成服务端，枪械模组单独运行时另测了专用服务器。[本次验证](verification/vulcan-local35/README.md)
+
 ## 盾构机 7×7 盾头造成车身侧面空气墙，local13 已修复
 
 基建扩展 local12 把车身和盾头的外接长方体当成实心碰撞体，装 7×7 后会挡住车身两侧的空地。local13 按车身和已安装盾头分别碰撞。[旧版复现](verification/boring-collision-local12/README.md) · [修复与验证](verification/boring-collision-local13/README.md)

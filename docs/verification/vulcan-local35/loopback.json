@@ -1,0 +1,103 @@
+{
+  "production_jar_sha256": "e2ac3176d9c1588de999b86215f6b9b1c0625ac867b01273c528fdeb2ae99e62",
+  "mounted": {
+    "capturedBurst": false,
+    "feed": 0.0,
+    "focus": true,
+    "gui": "null",
+    "loopStarts": {},
+    "loopsStopped": true,
+    "mounted": true,
+    "operatorView": true,
+    "position": [
+      1.27,
+      101.12,
+      0.5
+    ],
+    "reload": false,
+    "riderRendered": false,
+    "rotorAngle": 0.0,
+    "rounds": 150,
+    "view": "FIRST_PERSON",
+    "visibleLinks": 6,
+    "vulcan": true
+  },
+  "firing": {
+    "capturedBurst": true,
+    "feed": 0.7773308,
+    "focus": true,
+    "gui": "null",
+    "loopStarts": {
+      "firearms:vulcan_motor_loop": 1,
+      "firearms:vulcan_fire_loop": 1
+    },
+    "loopsStopped": false,
+    "mounted": true,
+    "operatorView": true,
+    "position": [
+      1.27,
+      101.12,
+      0.5
+    ],
+    "reload": false,
+    "riderRendered": false,
+    "rotorAngle": 264.87985,
+    "rounds": 114,
+    "view": "FIRST_PERSON",
+    "visibleLinks": 6,
+    "vulcan": true
+  },
+  "observer": {
+    "capturedBurst": true,
+    "feed": 0.9153881,
+    "focus": true,
+    "gui": "null",
+    "loopStarts": {
+      "firearms:vulcan_motor_loop": 1,
+      "firearms:vulcan_fire_loop": 1
+    },
+    "loopsStopped": false,
+    "mounted": false,
+    "operatorView": false,
+    "position": [
+      -1.6,
+      101.0,
+      -2.5
+    ],
+    "reload": false,
+    "riderRendered": true,
+    "rotorAngle": 270.03973,
+    "rounds": 114,
+    "view": "FIRST_PERSON",
+    "visibleLinks": 6,
+    "vulcan": true
+  },
+  "thirdPerson": {
+    "capturedBurst": true,
+    "feed": 0.0,
+    "focus": true,
+    "gui": "null",
+    "loopStarts": {
+      "firearms:vulcan_motor_loop": 1,
+      "firearms:vulcan_fire_loop": 1
+    },
+    "loopsStopped": true,
+    "mounted": true,
+    "operatorView": false,
+    "position": [
+      1.27,
+      101.12,
+      0.5
+    ],
+    "reload": false,
+    "riderRendered": false,
+    "rotorAngle": 344.5,
+    "rounds": 0,
+    "view": "THIRD_PERSON_BACK",
+    "visibleLinks": 0,
+    "vulcan": true
+  },
+  "exitView": "THIRD_PERSON_BACK",
+  "savedRounds": 0,
+  "reloaded": "[15:31:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: 0, 101, 0 has the following block data: {components: {\"firearms:rounds\": 0}, count: 1, id: \"firearms:ammo_belt\"}"
+}
