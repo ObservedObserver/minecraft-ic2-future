@@ -377,7 +377,8 @@ public final class BoringMachineGameTests {
     environmental(r);
     naturalRoof(r);
     var cap = r.m.cell(0, 1, 4);
-    h.getLevel().setBlockAndUpdate(cap, Blocks.COBWEB.defaultBlockState());
+    h.getLevel().setBlock(cap, Blocks.COBWEB.defaultBlockState(), 2 | 16);
+    h.getLevel().setBlock(cap.north(), Blocks.WATER.defaultBlockState(), 2 | 16);
 
     h.assertTrue(advance(r), "a cobweb must not block a bulkhead: " + r.m.status());
     h.assertTrue(h.getLevel().getBlockState(cap).is(Blocks.STONE_BRICKS), "bulkhead seals the opening");
@@ -764,7 +765,7 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM, timeoutTicks = 100)
-  public static void dryForwardCavityAlsoGetsFrontSeal(GameTestHelper h) {
+  public static void connectedSideWaterSealsDryForwardCavity(GameTestHelper h) {
     var r = rig(h, 3);
     environmental(r);
     layer(r, Blocks.STONE, 3);
@@ -783,6 +784,99 @@ public final class BoringMachineGameTests {
           r.m.discard();
           h.succeed();
         });
+  }
+
+  @GameTest(template = ROOM)
+  public static void openingWaterPathDuringPreflightCancelsStep(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r);
+    naturalRoof(r);
+    layer(r, Blocks.STONE, 3);
+    var opening = r.m.cell(0, 1, 3);
+    var gap = r.m.cell(0, 1, 4);
+    var barrier = gap.north();
+    h.getLevel().setBlock(gap, Blocks.AIR.defaultBlockState(), 2 | 16);
+    h.getLevel().setBlock(barrier, Blocks.STONE.defaultBlockState(), 2 | 16);
+    Consumer<BreakBlockEvent> listener =
+        event -> {
+          if (event.getPlayer() == r.p && event.getPos().equals(opening))
+            h.getLevel().setBlock(barrier, Blocks.WATER.defaultBlockState(), 2 | 16);
+        };
+    NeoForge.EVENT_BUS.addListener(listener);
+    try {
+      h.assertTrue(!advance(r) && r.m.status().equals("changed"), "changed flow path invalidates the dry plan");
+      h.assertTrue(h.getLevel().getBlockState(opening).is(Blocks.STONE), "cut stays closed");
+      h.assertValueEqual(r.m.materialCount(), 64, "no material spent");
+    } finally {
+      NeoForge.EVENT_BUS.unregister(listener);
+      r.m.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM, timeoutTicks = 100)
+  public static void glassLiningOnlySealsWhenReachingConnectedWater(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r);
+    material(r, new ItemStack(Items.GLASS, 64));
+    var level = h.getLevel();
+    var start = r.m.anchor();
+    for (int d = 3; d <= 7; d++)
+      for (int x = -2; x <= 2; x++)
+        for (int y = -1; y <= 3; y++) {
+          if (x == -2 || x == 2 || y == -1 || y == 3 || d == 7)
+            level.setBlock(r.m.cell(x, y, d), Blocks.STONE.defaultBlockState(), 2 | 16);
+        }
+    var firstSide = r.m.cell(-2, 1, 3);
+    var secondSide = r.m.cell(2, 1, 4);
+    var dryOpening = r.m.cell(0, 1, 4);
+    var barrier = r.m.cell(0, 1, 5);
+    var cap = r.m.cell(0, 1, 6);
+    var source = r.m.cell(0, 1, 7);
+    level.setBlock(firstSide, Blocks.AIR.defaultBlockState(), 2 | 16);
+    level.setBlock(secondSide, Blocks.AIR.defaultBlockState(), 2 | 16);
+    level.setBlock(secondSide.east(), Blocks.STONE.defaultBlockState(), 2 | 16);
+    layer(r, Blocks.STONE, 3);
+    layer(r, Blocks.STONE, 5);
+    level.setBlock(source, Blocks.WATER.defaultBlockState(), 2 | 16);
+
+    h.assertTrue(advance(r), "first dry step: " + r.m.status());
+    h.assertTrue(level.getBlockState(dryOpening).isAir(), "no glass across the dry passage");
+    h.assertTrue(level.getBlockState(firstSide).is(Blocks.GLASS), "dry side gap lined");
+    h.assertValueEqual(r.m.materialCount(), 63, "only one glass consumed on the first dry step");
+
+    h.assertTrue(advance(r), "second dry step: " + r.m.status());
+    h.assertTrue(level.getBlockState(secondSide).is(Blocks.GLASS), "next dry side gap lined");
+    h.assertTrue(level.getBlockState(barrier).is(Blocks.STONE), "intact rock still seals the wet section");
+    h.assertValueEqual(r.m.materialCount(), 62, "only two glass consumed across the dry steps");
+
+    material(r, new ItemStack(Items.GLASS, 8));
+    double energy = r.m.energy;
+    h.assertTrue(!advance(r) && r.m.status().equals("material"), "cannot open the water with a short cap");
+    h.assertTrue(r.m.anchor().equals(start.north(2)) && r.m.energy == energy,
+        "missing glass leaves movement and energy untouched");
+    h.assertTrue(level.getBlockState(barrier).is(Blocks.STONE) && level.getBlockState(cap).isAir(),
+        "no partial excavation or sealing");
+    h.assertValueEqual(r.m.materialCount(), 8, "no glass spent on the refused step");
+
+    material(r, new ItemStack(Items.GLASS, 62));
+    h.assertTrue(advance(r), "the same machine opens the wet section: " + r.m.status());
+    h.assertValueEqual(r.m.anchor(), start.north(3), "all three steps completed");
+    h.assertTrue(level.getBlockState(barrier).isAir(), "rock barrier excavated");
+    for (int x = -1; x <= 1; x++)
+      for (int y = -1; y <= 1; y++)
+        h.assertTrue(level.getBlockState(cap.offset(x, y, 0)).is(Blocks.GLASS), "whole front sealed");
+    h.assertValueEqual(r.m.materialCount(), 53, "nine additional blocks used on the wet step");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(), 18, "no dry glass was mined");
+    level.scheduleTick(source, net.minecraft.world.level.material.Fluids.WATER, 1);
+    r.p.stopRiding();
+    h.runAfterDelay(45, () -> {
+      h.assertTrue(level.getFluidState(barrier).isEmpty() && level.getFluidState(dryOpening).isEmpty(),
+          "new cut and dry approach stay dry after fluid ticks");
+      h.assertTrue(level.getFluidState(source).isSource(), "outside water remains");
+      r.m.discard();
+      h.succeed();
+    });
   }
 
   @GameTest(template = ROOM)
@@ -1148,6 +1242,12 @@ public final class BoringMachineGameTests {
     material(r, new ItemStack(Items.STONE_BRICKS, 64));
     r.m.inventory.setItem(SUPPLY, new ItemStack(Items.STONE_BRICKS, 64));
     layer(r, Blocks.STONE, 3);
+    for (int x = -4; x <= 4; x++)
+      for (int y = -1; y <= 7; y++) {
+        if (x == -4 || x == 4 || y == -1 || y == 7)
+          h.getLevel().setBlock(r.m.cell(x, y, 4), Blocks.STONE.defaultBlockState(), 2 | 16);
+        h.getLevel().setBlock(r.m.cell(x, y, 5), Blocks.STONE.defaultBlockState(), 2 | 16);
+      }
     var water = r.m.cell(3, 7, 4);
     for (var side : Direction.values())
       h.getLevel().setBlock(water.relative(side), Blocks.STONE.defaultBlockState(), 2 | 16);
@@ -1157,6 +1257,8 @@ public final class BoringMachineGameTests {
     h.assertTrue(advance(r), "advance below roof source: " + r.m.status());
     h.assertTrue(h.getLevel().getBlockState(water.below()).is(gap ? Blocks.STONE_BRICKS : Blocks.STONE),
         "seal the gap or retain intact rock");
+    h.assertTrue(h.getLevel().getBlockState(start.north(4).above()).is(gap ? Blocks.STONE_BRICKS : Blocks.AIR),
+        "an isolated source cannot require an otherwise unnecessary bulkhead");
     h.assertValueEqual(r.m.anchor(), start.north(), "completed cut");
     h.assertTrue(h.getLevel().getBlockState(water).is(Blocks.WATER), "outside water untouched");
     r.m.discard();
@@ -1221,6 +1323,7 @@ public final class BoringMachineGameTests {
     environmental(r);
     layer(r, Blocks.WATER, 3);
     var target = r.m.cell(0, 1, 4);
+    h.getLevel().setBlock(target.north(), Blocks.WATER.defaultBlockState(), 2 | 16);
     var pig =
         net.minecraft.world.entity.EntityTypes.PIG.create(
             h.getLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);

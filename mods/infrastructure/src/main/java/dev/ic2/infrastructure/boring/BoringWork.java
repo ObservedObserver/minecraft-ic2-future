@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -24,6 +26,8 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
 /** Preflight a complete step, then seal before excavating. No async work or chunk loads. */
 public final class BoringWork {
+  private static final int FLOW_SEARCH_LIMIT = 4096;
+
   public record Loot(BlockState state, ItemStack tool, List<ItemStack> drops) {
     void save(ValueOutput out, BlockPos pos) {
       out.store("Pos", BlockPos.CODEC, pos);
@@ -185,17 +189,6 @@ public final class BoringWork {
               if (!line(p, material)) return false;
             }
           }
-      {
-        // The front bulkhead consists of ordinary paid-for blocks. It survives
-        // dismount/restart/removal.
-        for (int x = lo; x <= hi; x++)
-          for (int y = 0; y < n; y++) {
-            var p = m.cell(x, y, 4);
-            if (!sealed(state(p), p)) {
-              if (!line(p, material)) return false;
-            }
-          }
-      }
     } else {
       // Dry caves are passable; liquids adjoining the newly opened slice are not.
       for (int x = lo - 1; x <= hi + 1; x++)
@@ -206,6 +199,14 @@ public final class BoringWork {
     for (int x = lo; x <= hi; x++)
       for (int y = 0; y < n; y++)
         if (!change(m.cell(x, y, 3), Blocks.AIR.defaultBlockState(), false)) return false;
+    if (lining && frontNeedsSeal(lo, hi, n)) {
+      // The bulkhead is paid for and placed before any excavation, even though we planned it last.
+      for (int x = lo; x <= hi; x++)
+        for (int y = 0; y < n; y++) {
+          var p = m.cell(x, y, 4);
+          if (!sealed(future(p), p) && !line(p, material)) return false;
+        }
+    }
     int available = m.materialCount();
     if (wallMaterials > available) return fail("material");
     cost = m.workEnergy(cost + InfrastructureConfig.boring.moveEnergy.get());
@@ -233,6 +234,56 @@ public final class BoringWork {
             BlockPos.containing(floor.maxX - 1e-5, destination.getY() - 1, floor.maxZ - 1e-5)))
       if (!future(p).isFaceSturdy(level, p, Direction.UP)) return fail("floor");
     return true;
+  }
+
+  private boolean frontNeedsSeal(int lo, int hi, int size) {
+    var openings = new ArrayDeque<BlockPos>();
+    var reached = new HashSet<BlockPos>();
+    for (int x = lo; x <= hi; x++)
+      for (int y = 0; y < size; y++) {
+        var cut = m.cell(x, y, 3);
+        openings.addLast(cut);
+        reached.add(cut);
+      }
+
+    // Walk upstream from the future cut through the planned ring. Fluids can arrive from above
+    // or the sides. Old ground behind the cut may already be wet and is outside this check.
+    var axis = facing.getAxis();
+    int cutPlane = m.cell(0, 0, 3).get(axis);
+    int forwardSign = facing.getAxisDirection().getStep();
+    var directions = Direction.values();
+    while (!openings.isEmpty()) {
+      var pos = openings.removeFirst();
+      var shape = flowShape(future(pos), pos);
+      for (var direction : directions) {
+        if (direction == Direction.DOWN || Shapes.mergedFaceOccludes(shape, Shapes.empty(), direction))
+          continue;
+        var next = pos.relative(direction);
+        if ((next.get(axis) - cutPlane) * forwardSign < 0
+            || reached.contains(next)
+            || !level.isInWorldBounds(next)) continue;
+        // A route into an unloaded chunk or beyond the work budget is not proven dry.
+        if (!level.hasChunkAt(next)) return true;
+
+        var state = future(next);
+        var fluid = state.getFluidState();
+        boolean falling = state.getBlock() instanceof FallingBlock;
+        if (fluid.isEmpty() && !falling && !state.is(BlockTags.WASHED_AWAY_BY_FLUIDS)
+            && !(state.getBlock() instanceof LiquidBlockContainer)) continue;
+        if (Shapes.mergedFaceOccludes(shape, flowShape(state, next), direction)) continue;
+
+        if (!fluid.isEmpty()) return true;
+        reached.add(next);
+        if (reached.size() >= FLOW_SEARCH_LIMIT) return true;
+        openings.addLast(next);
+      }
+    }
+    return false;
+  }
+
+  private VoxelShape flowShape(BlockState state, BlockPos pos) {
+    // Excavation can remove the support of a falling block. It cannot be counted as a seal.
+    return state.getBlock() instanceof FallingBlock ? Shapes.empty() : state.getCollisionShape(level, pos);
   }
 
   private boolean hasNearbyFluid(int lo, int hi, int size) {
