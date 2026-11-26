@@ -85,7 +85,8 @@ public final class CarbineClient {
             var stack=e.getItemStack();
             var caliber=Ammunition.caliber(stack);
             if(caliber!=null)e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.caliber",net.minecraft.network.chat.Component.translatable("caliber."+caliber.getNamespace()+"."+caliber.getPath())));
-            if(stack.is(Firearms.HEAVY_GUN_ITEM.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.heavy_machine_gun"));
+            if(stack.is(Firearms.HEAVY_GUN_ITEM.get()) || stack.is(Firearms.VULCAN_GUN_ITEM.get()))
+                e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.heavy_machine_gun"));
             if(stack.is(Firearms.POWDER.get()))e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.firearms.powder_portion"));
             if(GunDefinitions.isGun(stack))e.getToolTip().add(net.minecraft.network.chat.Component.literal("耐久 "+(CarbineItem.LIFE-CarbineItem.wear(stack))+" / "+CarbineItem.LIFE+(CarbineItem.worn(stack)?" · 需要维修":"")));
             if(GunDefinitions.isRifle(stack))e.getToolTip().add(net.minecraft.network.chat.Component.literal("5 发内置弹仓 · R 逐发补弹 · 单击开火"));

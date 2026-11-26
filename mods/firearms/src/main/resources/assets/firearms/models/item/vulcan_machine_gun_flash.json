@@ -1,0 +1,216 @@
+{
+  "textures": {
+    "sheet": "firearms:block/vulcan_machine_gun",
+    "particle": "firearms:block/vulcan_machine_gun"
+  },
+  "elements": [
+    {
+      "name": "amber flare",
+      "from": [
+        7.42,
+        7.42,
+        8
+      ],
+      "to": [
+        8.58,
+        8.58,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            4,
+            12.394,
+            4.394
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            4,
+            12.394,
+            4.394
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            4,
+            12.442,
+            4.394
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            4,
+            12.442,
+            4.394
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            4,
+            12.394,
+            4.442
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            4,
+            12.394,
+            4.442
+          ]
+        }
+      }
+    },
+    {
+      "name": "hot flare",
+      "from": [
+        7.64,
+        7.64,
+        9.3
+      ],
+      "to": [
+        8.36,
+        8.36,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            12,
+            12.245,
+            12.245
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            12,
+            12.245,
+            12.245
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            12,
+            12.51,
+            12.245
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            12,
+            12.51,
+            12.245
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            12,
+            12.245,
+            12.51
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            12,
+            12,
+            12.245,
+            12.51
+          ]
+        }
+      }
+    },
+    {
+      "name": "outer tongue",
+      "from": [
+        7.83,
+        7.83,
+        10.8
+      ],
+      "to": [
+        8.17,
+        8.17,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            12,
+            8.116,
+            12.116
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            12,
+            8.116,
+            12.116
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            12,
+            8.408,
+            12.116
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            12,
+            8.408,
+            12.116
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            12,
+            8.116,
+            12.408
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            8,
+            12,
+            8.116,
+            12.408
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

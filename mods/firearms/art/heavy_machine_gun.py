@@ -37,7 +37,9 @@ def generate(root, save):
         "ammo_box": ([" I ","ICI"," I "],{"I":"minecraft:iron_ingot","C":"minecraft:chest"}),
         "ammo_belt": ([" I ","I I"," I "],{"I":"minecraft:iron_ingot"}),
         "heavy_machine_gun": (["BMB","IRI","OIO"],{"B":"firearms:barrel_assembly","M":"firearms:receiver",
-                                                     "I":"minecraft:iron_block","R":"minecraft:redstone","O":"minecraft:obsidian"})}
+                                                     "I":"minecraft:iron_block","R":"minecraft:redstone","O":"minecraft:obsidian"}),
+        "vulcan_machine_gun": (["BBB","CHC"," R "],{"B":"firearms:barrel_assembly","C":"minecraft:copper_ingot",
+                                                      "H":"firearms:heavy_machine_gun","R":"minecraft:redstone_block"})}
     for name,(pattern,key) in recipes.items():
         save("data/firearms/recipe/"+name+".json",{"type":"minecraft:crafting_shaped","pattern":pattern,"key":key,"result":{"id":"firearms:"+name}})
         criteria={k:{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":[v]}]}} for k,v in key.items()}
@@ -45,6 +47,9 @@ def generate(root, save):
              "requirements":[list(criteria)],"rewards":{"recipes":["firearms:"+name]}})
     labels = {
         "block.firearms.heavy_machine_gun": ("重型机枪","Heavy Machine Gun"),
+        "block.firearms.vulcan_machine_gun": ("火神机枪","Vulcan Machine Gun"),
+        "subtitle.firearms.vulcan_motor_loop": ("枪管转动","Vulcan barrels spin"),
+        "subtitle.firearms.vulcan_fire_loop": ("火神机枪连射","Vulcan fires"),
         "entity.firearms.gunner_seat": ("机枪台操作位","Gunner Seat"),
         "item.firearms.ammo_belt": ("机枪弹链","Machine Gun Belt"),
         "block.firearms.ammo_box": ("机枪弹药箱", "Ammo Belt Box"),

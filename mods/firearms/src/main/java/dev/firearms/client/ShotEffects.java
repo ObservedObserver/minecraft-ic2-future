@@ -31,13 +31,14 @@ public final class ShotEffects {
             var level=Minecraft.getInstance().level;
             if(level!=world){clear();world=level;}
             RifleActions.tick();
+            VulcanMotion.tick();
             marks.removeIf(p->!p.isAlive());casings.removeIf(p->!p.isAlive());tracers.removeIf(p->!p.isAlive());
             smoke.removeIf(p->!p.isAlive());
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e)->clear());
         ShotVisual.receiver=ShotEffects::receive;
     }
-    private static void clear(){RifleActions.clear();for(var group:java.util.List.of(marks,casings,tracers,smoke)){group.forEach(Particle::remove);group.clear();}world=null;}
+    private static void clear(){VulcanMotion.clear();RifleActions.clear();for(var group:java.util.List.of(marks,casings,tracers,smoke)){group.forEach(Particle::remove);group.clear();}world=null;}
     private static void add(ArrayDeque<Particle> group,Particle particle,int limit){
         group.removeIf(p->!p.isAlive());while(group.size()>=limit)group.removeFirst().remove();
         group.addLast(particle);Minecraft.getInstance().particleEngine.add(particle);
@@ -49,11 +50,21 @@ public final class ShotEffects {
         if(mc.player==null||mc.player.position().distanceToSqr(shot.start())>128*128)return;
         var shooter=level.getEntity(shot.shooter());
         boolean mounted=shot.seatId()>=0;
+        Vec3 vulcanMuzzle=null;
         if (mounted) {
             if (level.getEntity(shot.seatId()) instanceof GunnerSeat seat) {
                 float partial=mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-                MountedGunMotion.confirm(seat,partial);
-                if (shooter!=null) ejectMounted(mc,seat,shooter,partial);
+                if (seat.isVulcan()) {
+                    var spin=VulcanMotion.confirm(seat,partial,shot.roundsFired());
+                    if (shooter!=null) {
+                        float angle=spin.angle((double)seat.tickCount+partial)+spin.barrelOffset();
+                        vulcanMuzzle=HeavyMachineGunRenderer.modelToWorld(mc,seat,shooter,partial,HeavyMachineGunRenderer.vulcanTip(angle));
+                        ejectMounted(mc,seat,shooter,partial,HeavyMachineGunRenderer.VULCAN_PORT,shot.roundsFired()>2?2:1);
+                    }
+                } else {
+                    MountedGunMotion.confirm(seat,partial);
+                    if (shooter!=null) ejectMounted(mc,seat,shooter,partial,new Vec3(2.95/16,.85/16,.73/16),1);
+                }
             }
         } else {
             CarbineThirdPerson.shot(shot.shooter());
@@ -63,6 +74,10 @@ public final class ShotEffects {
         boolean first=shot.shooter()==mc.player.getId()&&mc.options.getCameraType().isFirstPerson();
         double reach=first?(shot.boltAction()?.85:.65):(shot.boltAction()?1.65:1.45);
         Vec3 muzzle=shot.start().add(forward.scale(reach)).add(side.scale(first?.16:.30)).add(0,shot.boltAction()?-.30:-.22,0);
+        if (vulcanMuzzle!=null) {
+            muzzle=vulcanMuzzle;
+            reach=muzzle.distanceTo(shot.start());
+        }
         // Held models extend much farther than the eye ray's old 0.45-block offset.
         // If the barrel would enter nearby cover, keep the short visual on the hit side.
         if(shot.start().distanceTo(shot.end())<reach+.25)muzzle=shot.end().subtract(forward.scale(.18));
@@ -72,7 +87,7 @@ public final class ShotEffects {
         // Do not start a cosmetic streak beyond a very close authoritative impact.
         if(shot.start().distanceToSqr(shot.end())>.7*.7){
             add(tracers,new Trace(level,muzzle,shot.end()),32);
-            if(smokeSprites!=null)add(smoke,new SmokeTrail(level,muzzle,shot.end()),24);
+            if(smokeSprites!=null && vulcanMuzzle==null)add(smoke,new SmokeTrail(level,muzzle,shot.end()),24);
         }
         Vec3 eject=shot.start().add(forward.scale(.20)).add(side.scale(.23)).add(0,-.17,0);
         if(shot.boltAction())RifleActions.confirm(shot);
@@ -80,21 +95,16 @@ public final class ShotEffects {
         if(shot.face()>=0&&shot.face()<6&&level.hasChunkAt(shot.block())&&Block.getId(level.getBlockState(shot.block()))==shot.blockState())
             add(marks,new Mark(level,shot),128);
     }
-    private static void ejectMounted(Minecraft mc,GunnerSeat seat,net.minecraft.world.entity.Entity shooter,float partial) {
+    private static void ejectMounted(Minecraft mc,GunnerSeat seat,net.minecraft.world.entity.Entity shooter,float partial,
+                                    Vec3 port,int count) {
         float yaw=(float)Math.toRadians(-shooter.getViewYRot(partial));
         float pitch=(float)Math.toRadians(-shooter.getViewXRot(partial));
-        boolean operator=shooter==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
-        Vec3 pivot=Vec3.atBottomCenterOf(seat.blockPosition()).add(0,HeavyMachineGunRenderer.WORLD_PIVOT,0);
-        // Centre of the opening on the receiver's +X face, in sixteenths relative to model centre.
-        Vec3 port=new Vec3(2.95/16,.85/16,.73/16);
-        if (operator) {
-            pivot=mc.gameRenderer.mainCamera().position();
-            port=port.add(HeavyMachineGunRenderer.EYE_OFFSET);
-        }
-        Vec3 at=pivot.add(port.xRot(pitch).yRot(yaw));
+        Vec3 at=HeavyMachineGunRenderer.modelToWorld(mc,seat,shooter,partial,port);
         var random=seat.level().getRandom();
-        var velocity=new Vec3(.17+random.nextDouble()*.045,.14+random.nextDouble()*.035,-.035).xRot(pitch).yRot(yaw);
-        add(casings,new Casing(mc.level,at,velocity).scale(1.25f),96);
+        for (int i=0; i<count; i++) {
+            var velocity=new Vec3(.17+random.nextDouble()*.045,.14+random.nextDouble()*.035,-.035-.055*i).xRot(pitch).yRot(yaw);
+            add(casings,new Casing(mc.level,at,velocity).scale(seat.isVulcan() ? .74f : 1.25f),96);
+        }
     }
 
     static void ejectRifle(ShotVisual shot,net.minecraft.world.entity.LivingEntity shooter) {

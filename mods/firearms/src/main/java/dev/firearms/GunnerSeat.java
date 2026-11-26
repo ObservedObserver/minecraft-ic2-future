@@ -30,6 +30,7 @@ public final class GunnerSeat extends Entity {
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder data) { data.define(ROUNDS,0); data.define(RELOAD_END,0L); }
     public int rounds() { return entityData.get(ROUNDS); }
+    public boolean isVulcan() { return level().getBlockState(blockPosition()).is(Firearms.VULCAN_GUN.get()); }
     void setRounds(int count) { entityData.set(ROUNDS,count); }
 
     @Override public void tick() {

@@ -2,6 +2,10 @@ package dev.firearms;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.network.chat.Component;
@@ -18,6 +22,8 @@ import net.minecraft.world.phys.Vec3;
 
 public final class HeavyMachineGunStation extends BlockEntity {
     private ItemStack belt = ItemStack.EMPTY;
+    private int visibleRounds;
+    private static final int EXPOSED_LINKS = 6;
     private GunnerSeat seat;
     private long nextShot;
     public static final int RELOAD_TICKS = 60;
@@ -30,6 +36,8 @@ public final class HeavyMachineGunStation extends BlockEntity {
     }
 
     public int rounds() { return Firearms.rounds(belt); }
+    public int visibleRounds() { return visibleRounds; }
+    public boolean isVulcan() { return getBlockState().is(Firearms.VULCAN_GUN.get()); }
     public GunnerSeat seat() { return seat != null && seat.isAlive() && seat.isVehicle() ? seat : null; }
 
     boolean attach(GunnerSeat incoming) {
@@ -77,7 +85,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
         belt = held;
         player.setItemInHand(hand,previous);
         player.getInventory().setChanged();
-        setChanged();
+        beltChanged();
         player.sendSystemMessage(Component.translatable("message.firearms.belt_rounds",rounds(),Ammunition.BELT_CAPACITY),true);
         return true;
     }
@@ -141,7 +149,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
             source.setChanged();
             belt = replacement;
             mounted.setRounds(rounds());
-            setChanged();
+            beltChanged();
         }
         pending = null;
         mounted.setReloadEnd(0);
@@ -151,15 +159,46 @@ public final class HeavyMachineGunStation extends BlockEntity {
         if (!canOperate(player, mounted) || pending != null) return false;
         int count = rounds();
         if (count == 0 || level.getGameTime() < nextShot) return false;
-        nextShot = level.getGameTime()+GunDefinitions.HEAVY_MACHINE_GUN.interval();
-        belt.set(Firearms.ROUNDS.get(),count-1);
-        mounted.setRounds(count-1);
-        setChanged();
+        boolean vulcan = isVulcan();
+        var profile = vulcan ? GunDefinitions.VULCAN : GunDefinitions.HEAVY_MACHINE_GUN;
+        int fired = vulcan ? Math.min(count, GunDefinitions.VULCAN_ROUNDS_PER_TICK) : 1;
+        nextShot = level.getGameTime() + profile.interval();
+        belt.set(Firearms.ROUNDS.get(), count - fired);
+        mounted.setRounds(count - fired);
+        beltChanged();
         // The shot packet can arrive with a new rotation before the next ride tick.
         mounted.positionRider(player);
-        if (count == 1) tryBoxReload(player, mounted);
-        GunService.resolveShot(player,GunDefinitions.HEAVY_MACHINE_GUN,player.getLookAngle(),-1,false);
+        if (count == fired) tryBoxReload(player, mounted);
+        if (vulcan) GunService.fireVulcanBatch(player, fired);
+        else GunService.resolveShot(player,profile,player.getLookAngle(),-1,false);
         return true;
+    }
+
+    private void beltChanged() {
+        setChanged();
+        int exposed = isVulcan() ? Math.min(rounds(), EXPOSED_LINKS) : 0;
+        if (exposed == visibleRounds) return;
+        visibleRounds = exposed;
+        if (level != null && !level.isClientSide())
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        var tag = new CompoundTag();
+        if (isVulcan()) tag.putByte("VisibleRounds", (byte) visibleRounds);
+        return tag;
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return isVulcan() ? ClientboundBlockEntityDataPacket.create(this) : null;
+    }
+
+    @Override public void handleUpdateTag(ValueInput input) {
+        visibleRounds = Math.clamp(input.getByteOr("VisibleRounds", (byte) 0), 0, EXPOSED_LINKS);
+    }
+
+    @Override public void onDataPacket(Connection connection, ValueInput input) {
+        handleUpdateTag(input);
     }
 
     @Override protected void saveAdditional(ValueOutput output) {
@@ -169,6 +208,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
     @Override protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         belt = input.read("Belt",ItemStack.CODEC).filter(s->s.is(Firearms.AMMO_BELT.get()) && s.getCount()==1).orElse(ItemStack.EMPTY);
+        visibleRounds = isVulcan() ? Math.min(rounds(), EXPOSED_LINKS) : 0;
     }
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level!=null && !level.isClientSide()) {

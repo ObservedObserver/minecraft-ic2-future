@@ -65,4 +65,6 @@ def generate(root,save):
         for old in (root/'assets/firearms/sounds').glob(name+'_*.ogg'):
             if old.name not in expected:old.unlink()
     (root/'assets/firearms/sounds/carbine_shot.ogg').unlink(missing_ok=True)
+    from vulcan_audio import generate as generate_vulcan
+    generate_vulcan(root, sounds)
     save('assets/firearms/sounds.json',sounds)

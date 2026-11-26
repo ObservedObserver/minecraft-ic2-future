@@ -1,0 +1,215 @@
+{
+  "textures": {
+    "sheet": "firearms:block/vulcan_machine_gun",
+    "particle": "firearms:block/vulcan_machine_gun"
+  },
+  "elements": [
+    {
+      "name": "linked copper case",
+      "from": [
+        8,
+        8,
+        5.65
+      ],
+      "to": [
+        8.7,
+        8.65,
+        8.67
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            0.238,
+            12.221
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            0.238,
+            12.221
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            1.027,
+            12.221
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            1.027,
+            12.221
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            0.238,
+            13.027
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            12,
+            0.238,
+            13.027
+          ]
+        }
+      }
+    },
+    {
+      "name": "round nose",
+      "from": [
+        8.09,
+        8.09,
+        8.67
+      ],
+      "to": [
+        8.61,
+        8.56,
+        9.32
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            12,
+            4.177,
+            12.16
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            12,
+            4.177,
+            12.16
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            12,
+            4.221,
+            12.16
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            12,
+            4.221,
+            12.16
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            12,
+            4.177,
+            12.221
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            12,
+            4.177,
+            12.221
+          ]
+        }
+      }
+    },
+    {
+      "name": "belt clip",
+      "from": [
+        7.96,
+        7.975,
+        6.49
+      ],
+      "to": [
+        8.74,
+        8.69,
+        7.21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.265,
+            4.243
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.265,
+            4.243
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.245,
+            4.243
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.245,
+            4.243
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.265,
+            4.245
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.265,
+            4.245
+          ]
+        }
+      }
+    }
+  ]
+}

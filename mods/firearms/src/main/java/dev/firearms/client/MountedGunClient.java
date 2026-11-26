@@ -84,12 +84,14 @@ final class MountedGunClient {
             previousView=mc.options.getCameraType();
             active=seat;
             nextShot=p.tickCount;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
         }
-        if (!mc.options.getCameraType().isFirstPerson()) mc.options.setCameraType(CameraType.FIRST_PERSON);
+        boolean vulcan=seat.isVulcan();
+        if (!vulcan && !mc.options.getCameraType().isFirstPerson()) mc.options.setCameraType(CameraType.FIRST_PERSON);
         if (mc.gui.screen()!=null || !mc.isWindowActive()) { armed=false; return; }
         if (!mc.options.keyAttack.isDown()) { armed=true; return; }
         if (!armed || p.tickCount<nextShot || seat.rounds()==0 || seat.reloadEnd()!=0) return;
-        nextShot=p.tickCount+GunDefinitions.HEAVY_MACHINE_GUN.interval();
+        nextShot=p.tickCount+(vulcan?GunDefinitions.VULCAN:GunDefinitions.HEAVY_MACHINE_GUN).interval();
         mc.getConnection().send(new ServerboundMovePlayerPacket.Rot(p.getYRot(),p.getXRot(),p.onGround(),p.horizontalCollision));
         ClientPacketDistributor.sendToServer(new MountedShot(seat.getId()));
     }

@@ -44,6 +44,6 @@ public final class HeavyMachineGunBlock extends BaseEntityBlock {
     }
 
     @Override protected List<ItemStack> getDrops(BlockState state,LootParams.Builder params) {
-        return List.of(new ItemStack(Firearms.HEAVY_GUN_ITEM.get()));
+        return List.of(new ItemStack(this));
     }
 }

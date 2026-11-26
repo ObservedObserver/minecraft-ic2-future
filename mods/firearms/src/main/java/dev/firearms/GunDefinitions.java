@@ -6,6 +6,9 @@ public final class GunDefinitions {
  public record Profile(int capacity,int interval,float damage,double range,boolean boltAction) {}
  public static final Profile CARBINE=new Profile(30,3,7,64,false), KAR98K=new Profile(5,24,24,160,true);
  public static final Profile HEAVY_MACHINE_GUN = new Profile(Ammunition.BELT_CAPACITY, 2, 8, 64, false);
+ public static final Profile VULCAN = new Profile(Ammunition.BELT_CAPACITY, 1, 4, 64, false);
+ public static final int VULCAN_ROUNDS_PER_TICK = 4;
+ public static final float VULCAN_SPREAD = 1.4f;
  public static boolean isGun(ItemStack s){return s.is(Firearms.CARBINE.get())||isRifle(s);}
  public static boolean isRifle(ItemStack s){return s.is(Firearms.KAR98K.get());}
  public static Profile of(ItemStack s){return isRifle(s)?KAR98K:CARBINE;}

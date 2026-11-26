@@ -124,5 +124,23 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "vulcan_motor_loop": {
+    "subtitle": "subtitle.firearms.vulcan_motor_loop",
+    "sounds": [
+      {
+        "name": "firearms:vulcan_motor_loop",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "vulcan_fire_loop": {
+    "subtitle": "subtitle.firearms.vulcan_fire_loop",
+    "sounds": [
+      {
+        "name": "firearms:vulcan_fire_loop",
+        "attenuation_distance": 48
+      }
+    ]
   }
 }

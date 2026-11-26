@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "CHC",
+    " R "
+  ],
+  "key": {
+    "B": "firearms:barrel_assembly",
+    "C": "minecraft:copper_ingot",
+    "H": "firearms:heavy_machine_gun",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "firearms:vulcan_machine_gun"
+  }
+}

@@ -68,13 +68,13 @@ def atlas(root):
     image.save(path)
 
 
-def part(name, lo, hi, material, *, panels=None, rotation=None):
+def part(name, lo, hi, material, *, panels=None, rotation=None, tiles=TILE):
     dx, dy, dz = (b-a for a, b in zip(lo, hi))
     faces = {}
     for face, width, height in (("north", dx, dy), ("south", dx, dy), ("east", dz, dy),
                                 ("west", dz, dy), ("up", dx, dz), ("down", dx, dz)):
         graphic = (panels or {}).get(face)
-        slot = TILE[graphic or material]
+        slot = tiles[graphic or material]
         u, v = slot % 4 * 4, slot // 4 * 4
         w, h = (4, 4) if graphic else (min(4, width*.34), min(4, height*.34))
         faces[face] = {"texture": "#sheet", "uv": [u, v, round(u+w, 3), round(v+h, 3)]}

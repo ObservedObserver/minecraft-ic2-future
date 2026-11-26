@@ -24,6 +24,22 @@
       "stream_hash": 29250624,
       "source_duration_sec": 1.2,
       "sha256": "6db97c5ae851b441ac3e619665a7aab3986df0fff8f5a477068705e44590039e"
+    },
+    {
+      "local_file": "spl_minigun_player_1.mp3",
+      "source_url": "http://192.168.1.2:8765/01_WEAPONS_PLAYER/spl_minigun_player_1.mp3",
+      "awc": "spl_minigun_player.awc",
+      "stream_hash": 123138328,
+      "source_duration_sec": 1.2847,
+      "sha256": "e41c0159b5d8d8a646b28bc5f4c76fceac78cef1b8ee394fd4945003824a7917"
+    },
+    {
+      "local_file": "spl_minigun_player_3.mp3",
+      "source_url": "http://192.168.1.2:8765/01_WEAPONS_PLAYER/spl_minigun_player_3.mp3",
+      "awc": "spl_minigun_player.awc",
+      "stream_hash": 204866956,
+      "source_duration_sec": 2.8263,
+      "sha256": "df95dfc70240decec1126f92b7b5482842b2f6786c0002aa5c9c973bebf46b42"
     }
   ],
   "rights": "User-supplied GTA V audio. Personal study/private mod reference per supplied notes; no redistribution license granted by this project."

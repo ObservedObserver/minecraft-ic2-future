@@ -56,5 +56,7 @@ from inventory_icons import generate as generate_inventory_icons
 generate_inventory_icons(ROOT,save)
 from heavy_machine_gun import generate as generate_heavy_machine_gun
 generate_heavy_machine_gun(ROOT,save)
+from vulcan_machine_gun_art import generate as generate_vulcan_machine_gun
+generate_vulcan_machine_gun(ROOT,save)
 from flame_assets import generate as generate_flame
 generate_flame(ROOT,save)
