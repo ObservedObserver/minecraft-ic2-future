@@ -57,7 +57,7 @@ final class BoringContact {
         || !machine.has(BATTERY)) return "equipment";
     if (machine.contactCooldown > 0) return "contact";
     int cost = InfrastructureConfig.boring.contactEnergy.get();
-    if (machine.energy < cost) return "energy";
+    if (machine.energy < cost) return machine.energyShortage(cost);
     var target =
         (Mob)
             occupants.stream()
@@ -78,7 +78,7 @@ final class BoringContact {
           || boxes.stream().noneMatch(b -> b.intersects(target.getBoundingBox()))
           || protectedOccupant(machine, boxes)) return "occupied";
       if (!machine.has(HEAD) || !machine.has(DRILL) || !machine.has(BATTERY)) return "equipment";
-      if (machine.energy < cost) return "energy";
+      if (machine.energy < cost) return machine.energyShortage(cost);
       if (target.damageCooldownTime > 10) return "contact";
       machine.contactCooldown = InfrastructureConfig.boring.contactInterval.get();
       // Reserve energy before native damage callbacks; do not overwrite their inventory/EU changes.

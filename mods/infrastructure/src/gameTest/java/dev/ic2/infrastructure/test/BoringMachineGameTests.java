@@ -126,6 +126,22 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void normalTravelTimeScalesWithHeadWidth(GameTestHelper h) {
+    int[] sizes = {3, 4, 5, 7};
+    int[] ticks = {40, 54, 67, 94};
+    for (int i = 0; i < sizes.length; i++) {
+      var r = rig(h, sizes[i]);
+      layer(r, Blocks.STONE, 3);
+      h.assertTrue(BoringWork.advance(r.m, r.p), "prepare diamond drill step");
+      h.assertValueEqual(r.m.travelTicks(), ticks[i], "normal travel ticks for head " + sizes[i]);
+      r.p.stopRiding();
+      r.p.discard();
+      r.m.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
   public static void speedGearsIncreaseStepCostAndWear(GameTestHelper h) {
     int[] ticks={40,20,10},wear={9,14,18},cost={740,1480,2960};
     for(int gear=0;gear<3;gear++){
@@ -1030,9 +1046,11 @@ public final class BoringMachineGameTests {
     h.assertTrue(
         r.m.energy == 512 && ElectricItem.manager.getCharge(battery) == 4488,
         "tier three supplies 512 EU and waits for full step");
+    h.assertTrue(r.m.status().equals("charging"), "a held key reports that the buffer is charging");
+    assertPowerMessage(h, r, "charging", 740, 228);
     r.m.input(r.p, 0);
     r.m.tick();
-    h.assertTrue(r.m.energy == 512, "released key stops energy use");
+    h.assertTrue(r.m.energy == 512 && r.m.status().equals("idle"), "released key stops charging");
     r.m.discard();
     h.succeed();
   }
@@ -1510,6 +1528,126 @@ public final class BoringMachineGameTests {
     for (int i = 0; i < 10; i++) { r.m.input(r.p, 0); r.m.tick(); }
     h.assertTrue(!r.m.automatic() && position.equals(r.m.position()), "toggle off stops and stays stopped");
     r.m.discard(); h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void turboAutomaticWaitsForBatteryAndResumes(GameTestHelper h) {
+    var r = rig(h, 7);
+    layer(r, Blocks.STONE, 3);
+    layer(r, Blocks.STONE, 4);
+    r.m.speedGear = 2;
+    int stepCost = 15760;
+    int travelTicks = 24;
+    int waitTicks = 7;
+    r.m.energy = stepCost - 512;
+    ElectricItem.manager.charge(r.m.inventory.getItem(BATTERY), 40000, Integer.MAX_VALUE, true, false);
+    var start = r.m.anchor();
+    r.m.toggleAutomatic(r.p);
+    for (int tick = 0; tick < travelTicks; tick++) {
+      r.m.input(r.p, 0);
+      r.m.tick();
+    }
+    h.assertTrue(r.m.anchor().equals(start.north()), "first turbo step completed in 24 ticks");
+    var nextFace = r.m.cell(0, 1, 3);
+    for (int tick = 0; tick < waitTicks; tick++) {
+      r.m.input(r.p, 0);
+      r.m.tick();
+      h.assertTrue(r.m.status().equals("charging") && r.m.automatic(),
+          "the battery can cover the next step, so cruise waits for its output");
+      h.assertTrue(!r.m.inTransit() && r.m.level().getBlockState(nextFace).is(Blocks.STONE),
+          "the next face stays intact during charging");
+      h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(), 98, "no wear while waiting");
+      assertPowerMessage(h, r, "charging", stepCost, 3472 - 512 * tick);
+    }
+    for (int tick = 0; tick < travelTicks; tick++) {
+      r.m.input(r.p, 0);
+      r.m.tick();
+    }
+    h.assertTrue(r.m.automatic() && r.m.anchor().equals(start.north(2)), "second step resumes on its own");
+    double remaining = r.m.energy + ElectricItem.manager.getCharge(r.m.inventory.getItem(BATTERY));
+    h.assertTrue(remaining == stepCost - 512 + 40000 - 2 * stepCost, "only two completed steps cost EU");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(), 196, "each layer wears the head once");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void turboAutomaticStopsWhenBatteryCannotCoverStep(GameTestHelper h) {
+    var r = rig(h, 3);
+    layer(r, Blocks.STONE, 3);
+    r.m.speedGear = 2;
+    r.m.energy = 100;
+    var battery = r.m.inventory.getItem(BATTERY);
+    ElectricItem.manager.charge(battery, 2859, Integer.MAX_VALUE, true, false);
+    var face = r.m.cell(0, 1, 3);
+    r.m.toggleAutomatic(r.p);
+    r.m.tick();
+    h.assertTrue(!r.m.automatic() && r.m.status().equals("energy"), "combined energy is one EU short");
+    assertPowerMessage(h, r, "energy", 2960, 1);
+    h.assertTrue(!r.m.inTransit() && r.m.level().getBlockState(face).is(Blocks.STONE), "no excavation");
+    h.assertTrue(r.m.energy + ElectricItem.manager.getCharge(battery) == 2959, "no work EU deducted");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void stepBeyondBufferCapacityReportsHowMuchTooLarge(GameTestHelper h) {
+    var r = rig(h, 7);
+    environmental(r);
+    naturalRoof(r);
+    r.m.speedGear = 2;
+    material(r, new ItemStack(Items.STONE_BRICKS, 64));
+    layer(r, Blocks.WATER, 3);
+    layer(r, Blocks.WATER, 4);
+    var face = r.m.cell(0, 1, 3);
+    h.assertTrue(!advance(r), "full buffer cannot pay for this step");
+    h.assertTrue(r.m.status().equals("energy_capacity"), "a larger battery alone cannot pay");
+    assertPowerMessage(h, r, "energy_capacity", 70640, 5104);
+    h.assertTrue(r.m.energy == 65536 && h.getLevel().getFluidState(face).isSource(),
+        "no partial payment or excavation");
+    r.m.discard();
+    h.succeed();
+  }
+
+  private static void assertPowerMessage(
+      GameTestHelper h, Rig r, String status, int cost, int deficit) {
+    var server = new BoringMenu(1, r.p.getInventory(), r.m);
+    var client = new BoringMenu(1, r.p.getInventory());
+    for (int i = 0; i < server.data.getCount(); i++)
+      client.data.set(i, (short) server.data.get(i));
+    var details = (net.minecraft.network.chat.contents.TranslatableContents) client.statusMessage().getContents();
+    h.assertValueEqual(details.getKey(), "boring.ic2_infrastructure." + status, "correct power status");
+    h.assertValueEqual(details.getArgs()[0], cost, "full step cost survives signed-short sync");
+    h.assertValueEqual(details.getArgs()[1], deficit, "exact deficit survives signed-short sync");
+  }
+
+  @GameTest(template = ROOM)
+  public static void turboAutomaticCanWaitForBatteryAndGeneratorTogether(GameTestHelper h) {
+    var r = rig(h, 3);
+    layer(r, Blocks.STONE, 3);
+    r.m.speedGear = 2;
+    r.m.energy = 0;
+    r.m.inventory.setItem(REAR, new ItemStack(dev.ic2.infrastructure.Infrastructure.BORING_GENERATOR.get()));
+    r.m.inventory.setItem(FUEL, new ItemStack(Items.STICK, 2));
+    var battery = new ItemStack(Ic2Items.RE_BATTERY);
+    ElectricItem.manager.charge(battery, 1000, Integer.MAX_VALUE, true, false);
+    r.m.inventory.setItem(BATTERY, battery);
+    var start = r.m.anchor();
+    r.m.toggleAutomatic(r.p);
+    for (int tick = 0; tick < 195; tick++) {
+      r.m.input(r.p, 0);
+      r.m.tick();
+      h.assertTrue(r.m.automatic() && r.m.status().equals("charging") && !r.m.inTransit(),
+          "wait for both the burning fuel and the reserve fuel to feed the buffer");
+    }
+    h.assertTrue(r.m.energy == 2950 && r.m.inventory.getItem(FUEL).isEmpty(), "last stick is still burning");
+    for (int tick = 0; tick < 10; tick++) {
+      r.m.input(r.p, 0);
+      r.m.tick();
+    }
+    h.assertTrue(r.m.anchor().equals(start.north()) && r.m.energy == 40, "generator and battery pay for one step");
+    r.m.discard();
+    h.succeed();
   }
 
   @GameTest(template = ROOM)

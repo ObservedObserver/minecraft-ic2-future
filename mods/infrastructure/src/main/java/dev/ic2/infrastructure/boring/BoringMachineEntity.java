@@ -68,6 +68,8 @@ public final class BoringMachineEntity extends Entity {
   private int lightSpacing = 8;
   public int liningMode = 1;
   public double energy;
+  private int energyRequired, energyDeficit;
+  private String lastHudStatus = "";
   public static final double BUFFER = 65536;
   final Map<BlockPos, BoringWork.Loot> lootCache = new HashMap<>();
 
@@ -98,6 +100,17 @@ public final class BoringMachineEntity extends Entity {
 
   public void status(String reason) {
     entityData.set(STATUS, reason);
+    if (!reason.equals("charging") && !reason.equals("energy") && !reason.equals("energy_capacity")) {
+      energyRequired = energyDeficit = 0;
+    }
+  }
+
+  int energyRequired() { return energyRequired; }
+
+  int energyDeficit() { return energyDeficit; }
+
+  static Component statusMessage(String reason, int required, int deficit) {
+    return Component.translatable("boring.ic2_infrastructure." + reason, required, deficit);
   }
 
   public BlockPos anchor() {
@@ -172,7 +185,11 @@ public final class BoringMachineEntity extends Entity {
   public void stopDriving() {
     entityData.set(AUTOMATIC, false);
     command = lease = 0;
-    if (status().equals("running")) status("idle");
+    clearActiveStatus();
+  }
+
+  private void clearActiveStatus() {
+    if (status().equals("running") || status().equals("charging")) status("idle");
   }
 
   public void toggleAutomatic(Player p) {
@@ -366,7 +383,7 @@ public final class BoringMachineEntity extends Entity {
   public void input(Player p, int direction) {
     if (!validDriver(p)) return;
     if (direction < 0) entityData.set(AUTOMATIC, false);
-    if (direction == 0 && !automatic() && status().equals("running")) status("idle");
+    if (direction == 0 && !automatic()) clearActiveStatus();
     command = direction == 0 && automatic() ? 1 : Math.max(-1, Math.min(1, direction));
     lease = 8;
   }
@@ -391,23 +408,29 @@ public final class BoringMachineEntity extends Entity {
     if (!inTransit()) {
       boolean moved = command > 0 ? BoringWork.advance(this, p) : reverse(p);
       if (!moved) {
-        if (automatic() && !status().equals("contact")) stopDriving();
+        if (automatic() && !waitingToResume()) stopDriving();
         sendStatus(p); return;
       }
       if (!inTransit()) { stopDriving(); status("head_broken"); sendStatus(p); return; }
     }
     travel();
-    if (automatic() && !status().equals("running") && !status().equals("contact")) stopDriving();
+    if (automatic() && !status().equals("running") && !waitingToResume()) stopDriving();
     sendStatus(p);
   }
 
+  private boolean waitingToResume() {
+    return status().equals("contact") || status().equals("charging");
+  }
+
   private void sendStatus(Player p) {
-    if (tickCount % 10 == 0)
-      p.sendOverlayMessage(
-          Component.translatable(
-              "boring.ic2_infrastructure.hud", (int) energy, Component.translatable("boring.ic2_infrastructure." + status()),
-              materialCount(), cargoUsed(), cargoEnd() - CARGO,
-              Component.translatable(automatic() ? "boring.ic2_infrastructure.auto.running" : "boring.ic2_infrastructure.auto.manual")));
+    String reason = status();
+    if (tickCount % 10 != 0 && reason.equals(lastHudStatus)) return;
+    lastHudStatus = reason;
+    p.sendOverlayMessage(Component.translatable(
+        "boring.ic2_infrastructure.hud", (int) energy,
+        statusMessage(reason, energyRequired, energyDeficit), materialCount(), cargoUsed(),
+        cargoEnd() - CARGO, Component.translatable(automatic()
+            ? "boring.ic2_infrastructure.auto.running" : "boring.ic2_infrastructure.auto.manual")));
   }
 
   private void charge() {
@@ -431,11 +454,39 @@ public final class BoringMachineEntity extends Entity {
     }
   }
 
+  // Simulate usable reserve here; actual transfer still happens at the per-tick limit.
+  String energyShortage(int cost) {
+    energyRequired = cost;
+    if (cost > BUFFER) {
+      energyDeficit = cost - (int) BUFFER;
+      return "energy_capacity";
+    }
+    double missing = cost - energy;
+    var battery = inventory.getItem(BATTERY);
+    if (battery.getItem() instanceof IElectricItem) {
+      missing -= ElectricItem.manager.discharge(battery, missing, Integer.MAX_VALUE, true, true, true);
+    }
+    if (missing > 0 && inventory.getItem(REAR).is(Infrastructure.BORING_GENERATOR.get())) {
+      long burnTicks = fuelTicks;
+      var fuel = inventory.getItem(FUEL);
+      if (BoringParts.accepts(FUEL, fuel)) {
+        burnTicks += (long) fuel.getCount() * ic2.compat.FuelCompat.burnTime(fuel);
+      }
+      missing -= burnTicks * InfrastructureConfig.boring.generatorPower.get();
+    }
+    if (missing > 0) {
+      energyDeficit = (int) Math.ceil(missing);
+      return "energy";
+    }
+    energyDeficit = (int) Math.ceil(cost - energy);
+    return "charging";
+  }
+
   private boolean reverse(Player p) {
     var dest = anchor.relative(getDirection().getOpposite());
     int cost = workEnergy(InfrastructureConfig.boring.moveEnergy.get());
     if (energy < cost) {
-      status("energy");
+      status(energyShortage(cost));
       return false;
     }
     if (!fits(dest, headSize(), getDirection(), true)) {
@@ -457,7 +508,7 @@ public final class BoringMachineEntity extends Entity {
     int drillFactor = inventory.getItem(DRILL).is(Ic2Items.IRIDIUM_DRILL) ? 1
         : inventory.getItem(DRILL).is(Ic2Items.DIAMOND_DRILL) ? 2 : 3;
     travelTicks = Math.max(4, (int) Math.ceil((double) InfrastructureConfig.boring.stepTicks.get()
-        * headSize() * headSize() * drillFactor / 9 / InfrastructureConfig.boring.gearSpeed[speedGear].get()));
+        * headSize() * drillFactor / 3 / InfrastructureConfig.boring.gearSpeed[speedGear].get()));
   }
 
   private void travel() {
@@ -478,7 +529,7 @@ public final class BoringMachineEntity extends Entity {
     if (sign != travelSign) {
       int cost = (int) Math.ceil(InfrastructureConfig.boring.moveEnergy.get()
           * InfrastructureConfig.boring.gearEnergy[travelGear].get());
-      if (energy < cost) { status("energy"); return; }
+      if (energy < cost) { status(energyShortage(cost)); return; }
       energy -= cost;
       travelSign = sign;
     }

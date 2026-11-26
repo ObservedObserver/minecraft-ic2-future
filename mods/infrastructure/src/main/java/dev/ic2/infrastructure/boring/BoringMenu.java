@@ -4,6 +4,7 @@ import static dev.ic2.infrastructure.boring.BoringParts.*;
 
 import dev.ic2.infrastructure.Infrastructure;
 import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
@@ -15,7 +16,8 @@ public final class BoringMenu extends AbstractContainerMenu {
   public static final List<String> STATUSES = List.of("idle", "running", "space", "equipment", "energy",
       /* Retired status slot 5, keep network indices stable. */ "idle", "seal", "material", "material_invalid", "unloaded", "occupied", "protected",
       "water", "cooling", "fluid", "drill", "cache", "cargo", "floor", "changed", "blocked",
-      "head_broken", "finish_step");
+      "head_broken", "finish_step", "charging", "energy_capacity");
+  private static final int STEP_COST_LOW = 13, STEP_DEFICIT_LOW = 15, DATA_SIZE = 17;
   public final ContainerData data;
   public final BoringMachineEntity machine;
   private final SimpleContainer sample = new SimpleContainer(1);
@@ -28,7 +30,7 @@ public final class BoringMenu extends AbstractContainerMenu {
     super(Infrastructure.BORING_MENU.get(), id);
     this.machine = machine;
     Container inventory = machine == null ? new SimpleContainer(SIZE) : machine.inventory;
-    data = machine == null ? new SimpleContainerData(13) : new ContainerData() {
+    data = machine == null ? new SimpleContainerData(DATA_SIZE) : new ContainerData() {
       public int get(int i) {
         return switch (i) {
           case 0 -> (int) (machine.energy / 16);
@@ -44,11 +46,15 @@ public final class BoringMenu extends AbstractContainerMenu {
           case 10 -> machine.cargoUsed();
           case 11 -> automaticOnBoard ? 1 : 0;
           case 12 -> machine.lightSpacing();
+          case STEP_COST_LOW -> (short) machine.energyRequired();
+          case STEP_COST_LOW + 1 -> (short) (machine.energyRequired() >>> 16);
+          case STEP_DEFICIT_LOW -> (short) machine.energyDeficit();
+          case STEP_DEFICIT_LOW + 1 -> (short) (machine.energyDeficit() >>> 16);
           default -> 0;
         };
       }
       public void set(int i, int value) {}
-      public int getCount() { return 13; }
+      public int getCount() { return DATA_SIZE; }
     };
     addDataSlots(data);
     for (int i = 0; i < SIZE; i++) {
@@ -94,6 +100,15 @@ public final class BoringMenu extends AbstractContainerMenu {
   public int page() { return data.get(7); }
   public int pages() { return tab() == 1 ? Math.max(1, (data.get(2) + 26) / 27) : tab() == 2 ? Math.max(1, (data.get(5) + 26) / 27) : 1; }
   public String status() { return STATUSES.get(Math.clamp(data.get(8), 0, STATUSES.size() - 1)); }
+
+  public Component statusMessage() {
+    return BoringMachineEntity.statusMessage(status(), energyValue(STEP_COST_LOW), energyValue(STEP_DEFICIT_LOW));
+  }
+
+  private int energyValue(int lowSlot) {
+    // Container data packets transport signed shorts. Combine both halves of the EU amount.
+    return (data.get(lowSlot) & 0xffff) | (data.get(lowSlot + 1) << 16);
+  }
 
   @Override public void broadcastChanges() {
     if (machine != null) {

@@ -210,7 +210,7 @@ public final class BoringWork {
     int available = m.materialCount();
     if (wallMaterials > available) return fail("material");
     cost = m.workEnergy(cost + InfrastructureConfig.boring.moveEnergy.get());
-    if (m.energy < cost) return fail("energy");
+    if (m.energy < cost) return fail(m.energyShortage(cost));
     var destination = m.anchor().relative(m.getDirection());
     // Validate the future body, head and ground against the planned world, including non-cubic
     // blocks.
@@ -458,7 +458,7 @@ public final class BoringWork {
         || m.isRemoved()) return fail("changed");
     for (int i = 0; i < SIZE; i++)
       if (!ItemStack.matches(installed[i], m.inventory.getItem(i))) return fail("changed");
-    if (m.energy < cost) return fail("energy");
+    if (m.energy < cost) return fail(m.energyShortage(cost));
     for (var entry : observed.entrySet())
       if (!level.hasChunkAt(entry.getKey())
           || !level.getBlockState(entry.getKey()).equals(entry.getValue())) return fail("changed");

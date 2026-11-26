@@ -58,7 +58,7 @@ public final class BoringScreen extends AbstractContainerScreen<BoringMenu> {
     previous.visible = next.visible = tab != 0 && menu.pages() > 1;
     previous.active = menu.page() > 0; next.active = menu.page() + 1 < menu.pages();
     var message = Component.translatable("boring.ic2_infrastructure.panel.status", menu.data.get(0) * 16,
-        Component.translatable("boring.ic2_infrastructure." + menu.status()));
+        menu.statusMessage());
     status.setMessage(Component.literal(font.plainSubstrByWidth(message.getString(), 274)));
   }
   @Override protected void containerTick() { super.containerTick(); updateControls(); }
