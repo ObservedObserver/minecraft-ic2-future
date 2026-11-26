@@ -3,6 +3,7 @@ package dev.ic2.infrastructure.boring;
 import static dev.ic2.infrastructure.boring.BoringParts.*;
 
 import dev.ic2.infrastructure.InfrastructureConfig;
+import ic2.core.item.tool.ItemDrill;
 import ic2.core.ref.Ic2Items;
 import java.util.*;
 import net.minecraft.core.*;
@@ -53,6 +54,7 @@ public final class BoringWork {
   private final ServerLevel level;
   private final LinkedHashMap<BlockPos, Change> changes = new LinkedHashMap<>();
   private final ItemStack tool, materialSelection;
+  private final TagKey<Block> blocksRequiringBetterDrill;
   private final ItemStack[] installed = new ItemStack[SIZE];
   private final Map<BlockPos, BlockState> observed = new HashMap<>();
   private final BlockPos start;
@@ -64,11 +66,12 @@ public final class BoringWork {
   private int wallMaterials, cost, cutBlocks;
   private String failure;
 
-  private BoringWork(BoringMachineEntity m, Player player) {
+  private BoringWork(BoringMachineEntity m, Player player, ItemDrill drill) {
     this.m = m;
     this.player = player;
     level = (ServerLevel) m.level();
     tool = m.inventory.getItem(DRILL).copy();
+    blocksRequiringBetterDrill = drill.getTier().getIncorrectBlocksForDrops();
     materialSelection = m.liningMaterial();
     for (int i = 0; i < SIZE; i++) installed[i] = m.inventory.getItem(i).copy();
     start = m.anchor();
@@ -95,11 +98,13 @@ public final class BoringWork {
         || machine.getControllingPassenger() != player
         || player.isSpectator()
         || !player.mayBuild()) return false;
-    if (!machine.has(HEAD) || !machine.has(DRILL) || !machine.has(BATTERY)) {
+    if (!machine.has(HEAD)
+        || !(machine.inventory.getItem(DRILL).getItem() instanceof ItemDrill drill)
+        || !machine.has(BATTERY)) {
       machine.status("equipment");
       return false;
     }
-    var work = new BoringWork(machine, player);
+    var work = new BoringWork(machine, player, drill);
     if (!work.plan() || !work.commit()) {
       machine.status(work.failure == null ? "blocked" : work.failure);
       return false;
@@ -273,7 +278,8 @@ public final class BoringWork {
       cost += InfrastructureConfig.boring.fluidEnergy.get();
     }
     if (!mined.isAir()) {
-      if (mined.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(mined))
+      // Drill tier limits excavation. Blocks such as cobwebs can be cleared with no drops.
+      if (mined.requiresCorrectToolForDrops() && mined.is(blocksRequiringBetterDrill))
         return fail("drill");
       cost += InfrastructureConfig.boring.blockEnergy.get();
       if (!placing) cutBlocks++;
@@ -322,7 +328,8 @@ public final class BoringWork {
     }
     if (needed != 0) return fail("material");
     for (var c : changes.values())
-      if (!c.mined.isAir()) {
+      if (!c.mined.isAir()
+          && (!c.mined.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(c.mined))) {
         var loot = m.lootCache.get(c.pos);
         if (loot == null
             || !loot.state.equals(c.mined)

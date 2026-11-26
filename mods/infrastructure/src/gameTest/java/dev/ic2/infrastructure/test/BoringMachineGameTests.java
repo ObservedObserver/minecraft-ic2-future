@@ -350,6 +350,44 @@ public final class BoringMachineGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void cobwebDoesNotStopExcavation(GameTestHelper h) {
+    var r = rig(h, 3);
+    r.m.inventory.setItem(DRILL, new ItemStack(Ic2Items.DRILL));
+    var start = r.m.anchor();
+    var web = r.m.cell(0, 1, 3);
+    var stone = r.m.cell(1, 0, 3);
+    h.getLevel().setBlockAndUpdate(web, Blocks.COBWEB.defaultBlockState());
+    h.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());
+
+    h.assertTrue(advance(r), "a cobweb in the mine must not stop the machine: " + r.m.status());
+    h.assertValueEqual(r.m.anchor(), start.north(), "machine advances a full block");
+    h.assertTrue(h.getLevel().getBlockState(web).isAir(), "cobweb cleared");
+    h.assertTrue(h.getLevel().getBlockState(stone).isAir(), "adjacent stone mined");
+    h.assertValueEqual(count(r.m, Items.COBBLESTONE), 1, "stone drops collected");
+    h.assertValueEqual(count(r.m, Items.STRING), 0, "no drops from using the wrong tool on a cobweb");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(), 2, "both blocks wear the head");
+    h.assertTrue(r.m.energy == 65536 - r.m.workEnergy(180), "both blocks cost excavation energy");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void cobwebDoesNotStopLining(GameTestHelper h) {
+    var r = rig(h, 3);
+    environmental(r);
+    naturalRoof(r);
+    var cap = r.m.cell(0, 1, 4);
+    h.getLevel().setBlockAndUpdate(cap, Blocks.COBWEB.defaultBlockState());
+
+    h.assertTrue(advance(r), "a cobweb must not block a bulkhead: " + r.m.status());
+    h.assertTrue(h.getLevel().getBlockState(cap).is(Blocks.STONE_BRICKS), "bulkhead seals the opening");
+    h.assertValueEqual(r.m.materialCount(), 63, "one block spent on the bulkhead");
+    h.assertValueEqual(r.m.inventory.getItem(HEAD).getDamageValue(), 0, "lining does not wear the head");
+    r.m.discard();
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
   public static void containersAndBedrockStopWholeStep(GameTestHelper h) {
     var r = rig(h, 3);
     layer(r, Blocks.STONE, 3);
