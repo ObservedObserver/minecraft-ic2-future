@@ -1,0 +1,353 @@
+{
+  "textures": {
+    "sheet": "firearms:block/heavy_machine_gun",
+    "particle": "firearms:block/heavy_machine_gun"
+  },
+  "elements": [
+    {
+      "name": "saddle",
+      "from": [
+        5.55,
+        3.5,
+        5.9
+      ],
+      "to": [
+        10.45,
+        6.5,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.02
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.02
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.428,
+            5.02
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.428,
+            5.02
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.428
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            1.666,
+            5.428
+          ]
+        }
+      }
+    },
+    {
+      "name": "saddle ear",
+      "from": [
+        5.1,
+        4.8,
+        6.4
+      ],
+      "to": [
+        5.699999999999999,
+        7.5,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot cap",
+      "from": [
+        4.949999999999999,
+        6.6,
+        7.2
+      ],
+      "to": [
+        5.85,
+        7.5,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        }
+      }
+    },
+    {
+      "name": "saddle ear",
+      "from": [
+        10.3,
+        4.8,
+        6.4
+      ],
+      "to": [
+        10.9,
+        7.5,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            0.918
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.122,
+            0.918
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.204,
+            1.122
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot cap",
+      "from": [
+        10.15,
+        6.6,
+        7.2
+      ],
+      "to": [
+        11.05,
+        7.5,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.306
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.544,
+            4.306
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.306,
+            4.544
+          ]
+        }
+      }
+    }
+  ]
+}

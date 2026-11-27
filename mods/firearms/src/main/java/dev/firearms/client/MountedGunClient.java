@@ -61,10 +61,19 @@ final class MountedGunClient {
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->tick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e)->leave());
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered e)->{
-            var p=Minecraft.getInstance().player;
+            var mc = Minecraft.getInstance();
+            var p = mc.player;
             if (p!=null && p.getVehicle() instanceof GunnerSeat && (e.isAttack()||e.isUseItem())) {
                 e.setSwingHand(false);
                 e.setCanceled(true);
+            } else if (p != null && e.isUseItem() && e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                    && mc.getCameraEntity() == p && !p.isSpectator() && !p.isPassenger()) {
+                var hit = MountedGunTarget.pick(p, 1);
+                if (hit != null) {
+                    p.connection.send(new ServerboundMovePlayerPacket.Rot(p.getYRot(), p.getXRot(), p.onGround(), p.horizontalCollision));
+                    ClientPacketDistributor.sendToServer(new UseMountedGun(hit.getBlockPos()));
+                    e.setCanceled(true);
+                }
             }
         });
     }
@@ -97,7 +106,6 @@ final class MountedGunClient {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
         }
         boolean vulcan=seat.isVulcan();
-        if (!vulcan && !mc.options.getCameraType().isFirstPerson()) mc.options.setCameraType(CameraType.FIRST_PERSON);
         if (mc.gui.screen()!=null || !mc.isWindowActive()) { armed=false; return; }
         if (!mc.options.keyAttack.isDown()) { armed=true; return; }
         if (!armed || p.tickCount<nextShot || seat.availableRounds()==0 || seat.reloadEnd()!=0) return;

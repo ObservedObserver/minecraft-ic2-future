@@ -1,4 +1,4 @@
-# 制式枪械 local38 生存试玩版
+# 制式枪械 local39 生存试玩版
 
 ## 火神机枪
 
@@ -17,9 +17,11 @@
 
 普通弹药箱有 27 格。用两个普通弹药箱物品在工作台任意位置合成一个 54 格的大型弹药箱，最多装 8,100 发。旧弹药箱升级后保留原先九格里的物品。连上箱后，操作位显示枪上、箱内和合计余弹。
 
-本版联机协议为 18，联机双方都要更新。[设计参数和模型](../../docs/design/firearms-vulcan.md) · [黑色金属实机预览](../../docs/verification/vulcan-local36/README.md) · [连续供弹与旧箱升级验证](../../docs/verification/vulcan-feed-local38/README.md)
+本版联机协议为 19，联机双方都要更新。[设计参数和模型](../../docs/design/firearms-vulcan.md) · [黑色金属实机预览](../../docs/verification/vulcan-local36/README.md) · [连续供弹与旧箱升级验证](../../docs/verification/vulcan-feed-local38/README.md)
 
 ## 重型机枪座上换链与弹药箱
+
+普通重型机枪和火神机枪都可以空手右键枪身、枪管或底座上座，手持弹链右键空台即可装链。上座默认第一人称，按 F5 切换视角。普通机枪转向时托架跟随座柱，抬枪和压枪时枪身绕托架两侧的耳轴转动。[两种机枪的右键与视角验证](../../docs/verification/mounted-interaction-local39/README.md)
 
 坐上机枪座后按换弹键（默认 R），会从快捷栏、背包依次取第一条有弹的备用链。还有余弹也能提前换。换链用时 3 秒，期间可以转动视角。旧链回到备用链原来的格子，保留名字和余弹。换到一半离座会取消操作。
 

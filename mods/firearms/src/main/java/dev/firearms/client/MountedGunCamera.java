@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 
-public final class VulcanCamera {
+public final class MountedGunCamera {
     // The lens sits above the controls and behind the breech, in the pitching head's frame.
     private static final Vec3 LENS = new Vec3(.22, .54, -1.22);
     private static WeakReference<GunnerSeat> aimSeat = new WeakReference<>(null);
@@ -19,7 +19,7 @@ public final class VulcanCamera {
         LocalPlayer player = mc.player;
         if (player == null || camera.entity() != player
                 || !mc.options.getCameraType().isFirstPerson()) return null;
-        return player.getVehicle() instanceof GunnerSeat seat && seat.isVulcan() ? seat : null;
+        return player.getVehicle() instanceof GunnerSeat seat ? seat : null;
     }
 
     public static void place(Camera camera, float partial) {
@@ -34,10 +34,11 @@ public final class VulcanCamera {
         var player = mc.player;
         Vec3 eye = player.getEyePosition(partial);
         Vec3 forward = Vec3.directionFromRotation(player.getViewXRot(partial), player.getViewYRot(partial));
-        aimPoint = ShoulderAim.pickAimPoint(mc.level, player, eye, forward, GunDefinitions.VULCAN.range());
+        var profile = seat.isVulcan() ? GunDefinitions.VULCAN : GunDefinitions.HEAVY_MACHINE_GUN;
+        aimPoint = ShoulderAim.pickAimPoint(mc.level, player, eye, forward, profile.range());
         if (aimSeat.get() != seat) aimSeat = new WeakReference<>(seat);
 
-        Vec3 lens = HeavyMachineGunRenderer.modelToWorld(mc, seat, player, partial, LENS);
+        Vec3 lens = HeavyMachineGunRenderer.modelToWorld(seat, player, partial, LENS);
         Vec3 offset = lens.subtract(eye);
         // Keep the true hit point in frame at short ranges, including narrow FOVs.
         // From the lens its axial distance is distance - t*along, its lateral displacement t*side.
@@ -65,5 +66,5 @@ public final class VulcanCamera {
         return Double.isFinite(projected.x) && Double.isFinite(projected.y) ? projected : Vec3.ZERO;
     }
 
-    private VulcanCamera() {}
+    private MountedGunCamera() {}
 }

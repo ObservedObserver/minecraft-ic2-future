@@ -12,7 +12,7 @@ final class MountedGunMotion {
     private float initialKick;
     private double initialLink, nextLink;
 
-    static void confirm(GunnerSeat seat, float partialTick) {
+    static MountedGunMotion confirm(GunnerSeat seat, float partialTick) {
         double now = (double) seat.tickCount + partialTick;
         var cycle = seats.computeIfAbsent(seat, ignored -> new MountedGunMotion());
         // A late packet can overlap a return stroke. Continue from the displayed pose.
@@ -20,6 +20,7 @@ final class MountedGunMotion {
         cycle.initialLink = cycle.link(now);
         cycle.nextLink++;
         cycle.start = now;
+        return cycle;
     }
 
     static MountedGunMotion active(GunnerSeat seat, double now) {
@@ -38,7 +39,7 @@ final class MountedGunMotion {
         return 1 - ease((age-.35)/(RETURN_TICKS-.35));
     }
 
-    float observerKick(double now) {
+    float displayKick(double now) {
         // Keep the turn-around visible when a distant viewer samples only 2–3 frames per shot.
         float remaining = 1 - kick(now);
         return 1 - remaining * remaining;

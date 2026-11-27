@@ -19,6 +19,7 @@ final class HeavyMachineGunTests {
     private static final InteractionHand HAND=InteractionHand.MAIN_HAND;
 
     static void install(Map<String,Consumer<GameTestHelper>> tests) {
+        MountedGunTargetTests.install(tests);
         tests.put("heavy_survival_recipes",h->{
             var i=Items.IRON_INGOT; var a=Items.AIR;
             var belt=AmmunitionTests.craft(h,a,i,a,i,a,i,a,i,a);

@@ -118,7 +118,6 @@ def pedestal():
         for x0, x1, z0, z1 in ((-r, r, -r+.95, r-.95),
                                (-r+1.1, r-1.1, -r, -r+.95), (-r+1.1, r-1.1, r-.95, r)):
             parts.append(part("turntable", [8+x0, low, 8+z0], [8+x1, high, 8+z1], finish))
-    parts.append(part("saddle", [5.55, 15.5, 5.9], [10.45, 18.5, 10.1], "blue"))
     return parts
 
 
@@ -128,6 +127,7 @@ def upper_body():
     def add(name, lo, hi, material, **kwargs):
         parts.append(part(name, lo, hi, material, **kwargs))
 
+    add("saddle", [5.55, 3.5, 5.9], [10.45, 6.5, 10.1], "blue")
     add("lower receiver", [5.85, 5.5, 1.8], [10.15, 7.1, 13.2], "blue")
     add("receiver", [5.35, 6.9, 1.7], [10.65, 10.1, 13.5], "steel", panels={"east": "panel", "west": "panel"})
     add("case opening", [10.64, 8.05, 7.1], [10.76, 9.65, 10.35], "black")
@@ -206,11 +206,15 @@ def generate(root, save):
 
     base, upper = pedestal(), upper_body()
     model("block/heavy_machine_gun", base)
-    model("item/heavy_machine_gun_upper", upper)
-    fixed = {"saddle ear", "pivot cap", "box bracket", "ammo tin", "tin lower hem", "tin lid", "tin clasp"}
+    fork_parts = {"saddle", "saddle ear", "pivot cap"}
+    cradle = [p for p in upper if p["name"] in fork_parts]
+    head = [p for p in upper if p["name"] not in fork_parts]
+    model("item/heavy_machine_gun_upper", head)
+    fixed = {"box bracket", "ammo tin", "tin lower hem", "tin lid", "tin clasp"}
     link_names = {piece["name"] for piece in fed_link(8, 8)}
-    groups = {"receiver": [p for p in upper if p["name"] not in fixed | link_names],
-              "saddle": [p for p in upper if p["name"] in fixed],
+    groups = {"cradle": cradle,
+              "receiver": [p for p in head if p["name"] not in fixed | link_names],
+              "saddle": [p for p in head if p["name"] in fixed],
               "link": fed_link(8, 8)}
     for group, parts in groups.items():
         path = "item/heavy_machine_gun_" + group

@@ -5,8 +5,8 @@
   "client": [
     "AimSprintMixin",
     "AimBobMixin",
-    "VulcanCameraMixin",
-    "VulcanCrosshairMixin"
+    "MountedGunCameraMixin",
+    "MountedGunCrosshairMixin"
   ],
   "injectors": {
     "defaultRequire": 1

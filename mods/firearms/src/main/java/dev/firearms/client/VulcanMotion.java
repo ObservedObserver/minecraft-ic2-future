@@ -2,6 +2,7 @@ package dev.firearms.client;
 
 import dev.firearms.Firearms;
 import dev.firearms.GunnerSeat;
+import dev.firearms.MountedGunTarget;
 import java.util.IdentityHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
@@ -122,7 +123,7 @@ final class VulcanMotion {
             this.firing = firing;
             started = seat.tickCount;
             x = seat.getX();
-            y = seat.blockPosition().getY() + HeavyMachineGunRenderer.WORLD_PIVOT;
+            y = seat.blockPosition().getY() + MountedGunTarget.PIVOT_HEIGHT;
             z = seat.getZ();
             looping = true;
             tick();

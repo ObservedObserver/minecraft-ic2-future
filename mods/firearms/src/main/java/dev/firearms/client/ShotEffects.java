@@ -50,20 +50,26 @@ public final class ShotEffects {
         if(mc.player==null||mc.player.position().distanceToSqr(shot.start())>128*128)return;
         var shooter=level.getEntity(shot.shooter());
         boolean mounted=shot.seatId()>=0;
-        Vec3 vulcanMuzzle=null;
+        Vec3 mountedMuzzle=null;
+        boolean rotary=false;
         if (mounted) {
             if (level.getEntity(shot.seatId()) instanceof GunnerSeat seat) {
                 float partial=mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
                 if (seat.isVulcan()) {
+                    rotary=true;
                     var spin=VulcanMotion.confirm(seat,partial,shot.roundsFired());
                     if (shooter!=null) {
                         float angle=spin.angle((double)seat.tickCount+partial)+spin.barrelOffset();
-                        vulcanMuzzle=HeavyMachineGunRenderer.modelToWorld(mc,seat,shooter,partial,HeavyMachineGunRenderer.vulcanTip(angle));
-                        ejectMounted(mc,seat,shooter,partial,HeavyMachineGunRenderer.VULCAN_PORT,shot.roundsFired()>2?2:1);
+                        mountedMuzzle=HeavyMachineGunRenderer.modelToWorld(seat,shooter,partial,HeavyMachineGunRenderer.vulcanTip(angle));
+                        ejectMounted(mc,seat,shooter,partial,HeavyMachineGunRenderer.VULCAN_PORT,0,shot.roundsFired()>2?2:1);
                     }
                 } else {
-                    MountedGunMotion.confirm(seat,partial);
-                    if (shooter!=null) ejectMounted(mc,seat,shooter,partial,new Vec3(2.95/16,.85/16,.73/16),1);
+                    var cycle=MountedGunMotion.confirm(seat,partial);
+                    if (shooter!=null) {
+                        float kick=cycle.displayKick((double)seat.tickCount+partial);
+                        mountedMuzzle=HeavyMachineGunRenderer.modelToWorld(seat,shooter,partial,HeavyMachineGunRenderer.HEAVY_TIP,kick);
+                        ejectMounted(mc,seat,shooter,partial,HeavyMachineGunRenderer.HEAVY_PORT,kick,1);
+                    }
                 }
             }
         } else {
@@ -74,8 +80,8 @@ public final class ShotEffects {
         boolean first=shot.shooter()==mc.player.getId()&&mc.options.getCameraType().isFirstPerson();
         double reach=first?(shot.boltAction()?.85:.65):(shot.boltAction()?1.65:1.45);
         Vec3 muzzle=shot.start().add(forward.scale(reach)).add(side.scale(first?.16:.30)).add(0,shot.boltAction()?-.30:-.22,0);
-        if (vulcanMuzzle!=null) {
-            muzzle=vulcanMuzzle;
+        if (mountedMuzzle!=null) {
+            muzzle=mountedMuzzle;
             reach=muzzle.distanceTo(shot.start());
         }
         // Held models extend much farther than the eye ray's old 0.45-block offset.
@@ -87,7 +93,7 @@ public final class ShotEffects {
         // Do not start a cosmetic streak beyond a very close authoritative impact.
         if(shot.start().distanceToSqr(shot.end())>.7*.7){
             add(tracers,new Trace(level,muzzle,shot.end()),32);
-            if(smokeSprites!=null && vulcanMuzzle==null)add(smoke,new SmokeTrail(level,muzzle,shot.end()),24);
+            if(smokeSprites!=null && !rotary)add(smoke,new SmokeTrail(level,muzzle,shot.end()),24);
         }
         Vec3 eject=shot.start().add(forward.scale(.20)).add(side.scale(.23)).add(0,-.17,0);
         if(shot.boltAction())RifleActions.confirm(shot);
@@ -96,10 +102,10 @@ public final class ShotEffects {
             add(marks,new Mark(level,shot),128);
     }
     private static void ejectMounted(Minecraft mc,GunnerSeat seat,net.minecraft.world.entity.Entity shooter,float partial,
-                                    Vec3 port,int count) {
+                                    Vec3 port,float kick,int count) {
         float yaw=(float)Math.toRadians(-shooter.getViewYRot(partial));
         float pitch=(float)Math.toRadians(-shooter.getViewXRot(partial));
-        Vec3 at=HeavyMachineGunRenderer.modelToWorld(mc,seat,shooter,partial,port);
+        Vec3 at=HeavyMachineGunRenderer.modelToWorld(seat,shooter,partial,port,kick);
         var random=seat.level().getRandom();
         for (int i=0; i<count; i++) {
             var velocity=new Vec3(.17+random.nextDouble()*.045,.14+random.nextDouble()*.035,-.035-.055*i).xRot(pitch).yRot(yaw);
