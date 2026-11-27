@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Playtest-2026-11-21-r6.zip",
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-27.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,19 +15,19 @@
       "bytes": 57950
     },
     {
-      "file": "mods/firearms-neoforge-26.3.0-local.32.jar",
-      "bytes": 840823,
-      "sha256": "71ee2c4f97d9d3ee59a84c7387de660e5486195be7258826840f68d2632949fa"
+      "file": "mods/firearms-neoforge-26.3.0-local.36.jar",
+      "bytes": 924819,
+      "sha256": "d15b04b4b5d7c911bca6cb786baa71063c3ab352104e4fdb91b48c6683794ff1"
     },
     {
-      "file": "mods/ic2-infrastructure-26.3.0-local.12.jar",
-      "sha256": "822ec09a1408ebec001073904779a85233e6d7af17c02c9a51d6cf1704896181",
-      "bytes": 375827
+      "file": "mods/ic2-infrastructure-26.3.0-local.17.jar",
+      "sha256": "eb28f020999f85b9874c3c0e4bdd8c05efe953e426b49105c1dc6cb3d92e95ad",
+      "bytes": 381000
     },
     {
-      "file": "mods/ic2-neoforge-26.3.0-local.37.jar",
-      "sha256": "55a26740650a818d51923e70b54f36ce2369c0a8467fef0c1281e78708df13d7",
-      "bytes": 9011317
+      "file": "mods/ic2-neoforge-26.3.0-local.38.jar",
+      "sha256": "8ba44e93e5cc8153441faabbc4c035779d1b39992e76b3c34762060618e88081",
+      "bytes": 9011402
     },
     {
       "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
@@ -314,18 +314,18 @@
     "source_archive_sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
   },
   "source_versions": {
-    "ic2": "26.3.0-local.37",
+    "ic2": "26.3.0-local.38",
     "twilightforest": "4.9-local.10",
     "teacraft": "1.4.19-local.3",
     "packaging": "26.3.0-local.3",
-    "ic2_infrastructure": "26.3.0-local.12",
+    "ic2_infrastructure": "26.3.0-local.17",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.4",
-    "firearms": "26.3.0-local.32"
+    "firearms": "26.3.0-local.36"
   },
-  "scope": "Private integrated 15-mod Windows/LAN playtest with eight maintained-source archives.",
-  "source_commit": "a2fad779d159d7ef29a82d9086ad801318f5dc48",
-  "release_date": "2026-11-21",
+  "scope": "Private integrated 15-mod LAN playtest with eight maintained-source archives.",
+  "source_commit": "b5a8b9355da436d91ab92391a0a5fd27fa0a3195",
+  "release_date": "2026-11-27",
   "shader": {
     "bundled": false,
     "version": "r5.9.3",
@@ -335,7 +335,7 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 6,
+  "packaging_revision": 8,
   "installation": {
     "method": "copy_jars_to_mods",
     "required_files": "mods/*.jar",
@@ -350,8 +350,8 @@
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements",
     "source_archive_sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
   },
-  "base_source_commit": "1c4dbb2a9839faa04cf053ebf8dab98a7e643c92",
-  "source_state": "Infrastructure local12 open-water boring fix. Fourteen production JARs and seven source archives match revision 5.",
+  "base_source_commit": "b5a8b9355da436d91ab92391a0a5fd27fa0a3195",
+  "source_state": "Consolidated from the verified Vulcan local36 maintenance and install bundles. All 15 production JARs and eight source archives match the source release byte for byte.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -384,31 +384,31 @@
   },
   "ic2_infrastructure": {
     "source": "mods/infrastructure",
-    "commit": "a2fad779d159d7ef29a82d9086ad801318f5dc48",
-    "version": "26.3.0-local.12",
+    "commit": "da4bd24d6f35720c8345ed94d5a0a8134cd0ec5d",
+    "version": "26.3.0-local.17",
     "license": "AGPL-3.0-only",
     "optional": true,
     "requires": "locally maintained IC2 26.3.0-local.29 or newer",
-    "source_archive_sha256": "04c5761f62511826095517ef369a3d8ec65abeaad70fb25289e47b330b302b5b",
-    "base_commit": "23c8691cf5a9cabafc82f5d447a51997f89d9181",
-    "protocol": 3
+    "source_archive_sha256": "54c50f8dfc017ab0d8881ee2529cd6cfd2e05b5edb3ee1c9b0b1f3f1d01df88b",
+    "base_commit": "e85de7edde82a17d3b7478f80c8d753dbcda95ff",
+    "protocol": 5
   },
   "firearms": {
-    "version": "26.3.0-local.32",
+    "version": "26.3.0-local.36",
     "source": "mods/firearms",
-    "commit": "c0cc6dbab92dadf31d95fa46998ebc30c0bf0896",
-    "protocol": 15,
-    "source_archive_sha256": "2d241f4b754640a38e3b886dfed544cf8ebc2bf4d84bbce13a8cfe89190d33d7",
-    "distribution": "private LAN playtest; user-supplied GTA sound attribution retained"
+    "commit": "b5a8b9355da436d91ab92391a0a5fd27fa0a3195",
+    "protocol": 17,
+    "source_archive_sha256": "148ce35877aa28da0bb49e7371f18e3d26f2797d8a20da3094f262054aa9851e",
+    "distribution": "private LAN playtest; user-supplied GTA sound attribution retained",
+    "base_commit": "aeb2f0d9809d9ae636995908b214ca603d1b4d2c"
   },
   "ic2": {
-    "version": "26.3.0-local.37",
+    "version": "26.3.0-local.38",
     "source": "mods/ic2",
-    "source_archive_sha256": "fb46c0746d1f630858d3fbe352707f284b757716d6828fcba25f7eefb01ebc51",
+    "source_archive_sha256": "852b5003d3f6eeee2a5526dc0b0eba5eeb3c7017ea3ffc1f6799bbc3f2ffe6aa",
     "license": "AGPL-3.0",
     "base_commit": "bc4c574ec817e8885ea5fa0b100b8b6c9216f308",
-    "commit": "1c4dbb2a9839faa04cf053ebf8dab98a7e643c92",
-    "provenance": "IC2 local36 release source archive plus the local37 sorter delta, including the previously released biome and Nano Saber sources."
+    "provenance": "Verified IC2 local38 transformer source snapshot based on the local37 release archive."
   },
   "twilightforest": {
     "source": "mods/twilightforest",
@@ -418,14 +418,14 @@
   },
   "source_archives": {
     "ic2": {
-      "file": "sources/ic2-local37-source.zip",
-      "bytes": 10288917,
-      "sha256": "fb46c0746d1f630858d3fbe352707f284b757716d6828fcba25f7eefb01ebc51"
+      "file": "sources/ic2-local38-source.zip",
+      "bytes": 10288977,
+      "sha256": "852b5003d3f6eeee2a5526dc0b0eba5eeb3c7017ea3ffc1f6799bbc3f2ffe6aa"
     },
     "ic2_infrastructure": {
-      "file": "sources/ic2-infrastructure-local12-source.zip",
-      "bytes": 1176301,
-      "sha256": "04c5761f62511826095517ef369a3d8ec65abeaad70fb25289e47b330b302b5b"
+      "file": "sources/ic2-infrastructure-local17-source.zip",
+      "bytes": 1160953,
+      "sha256": "54c50f8dfc017ab0d8881ee2529cd6cfd2e05b5edb3ee1c9b0b1f3f1d01df88b"
     },
     "twilightforest": {
       "file": "sources/twilightforest-local10-source.zip",
@@ -438,9 +438,9 @@
       "sha256": "f85f56b68f6451893c6f80e57d6ea190e1f2e4bdf9504c5f1cc98c96d474e586"
     },
     "firearms": {
-      "file": "sources/firearms-local32-source.zip",
-      "bytes": 984670,
-      "sha256": "2d241f4b754640a38e3b886dfed544cf8ebc2bf4d84bbce13a8cfe89190d33d7"
+      "file": "sources/firearms-local36-source.zip",
+      "bytes": 1115612,
+      "sha256": "148ce35877aa28da0bb49e7371f18e3d26f2797d8a20da3094f262054aa9851e"
     },
     "music": {
       "file": "sources/music-local5-source.zip",
@@ -458,11 +458,25 @@
       "sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
     }
   },
-  "package_sha256": "31e0318a62ca6e65f6860d8e4c7a5f9bb1b363d995116c641acd89f5ba573477",
-  "package_bytes": 141259477,
+  "base_package": "Minecraft26.3-Mods-Vulcan-local36.zip",
+  "previous_published_package": "Minecraft26.3-Mods-Playtest-2026-11-21-r6.zip",
+  "release_inputs": {
+    "maintenance": {
+      "file": "Minecraft26.3-Mods-Vulcan-local36.zip",
+      "bytes": 141417781,
+      "sha256": "18db7f6579674a63b1a919684819ec22ce22bab88d18d3481a6b0b62c5839abb"
+    },
+    "player_install": {
+      "file": "Minecraft26.3-Mods-Vulcan-local36-Install.zip",
+      "bytes": 71109588,
+      "sha256": "6c52bea8e64ccf374dda114c1f14dcfb0d459623d50f38d1dcf2d404371f2ab9"
+    }
+  },
+  "package_bytes": 141412460,
+  "package_sha256": "eaaff4fe5866dd71d0b03bdc54bd766fb315cc7161989d5d73f86779d0e706d5",
   "player_install": {
-    "file": "Minecraft26.3-Mods-Playtest-2026-11-21-r6-Install.zip",
-    "bytes": 71035482,
-    "sha256": "307dee13c3de0971a370862ba0e58a98cb39ad0cce93e3917d186dc88dd602db"
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-Install.zip",
+    "bytes": 71116331,
+    "sha256": "7c83fba4a510bcdf0cbf6c3db3c2c73290c5c61b62c124032c0a328dadc42701"
   }
 }

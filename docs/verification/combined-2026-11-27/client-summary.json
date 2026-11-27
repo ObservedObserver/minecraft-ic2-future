@@ -1,0 +1,94 @@
+{
+  "installation_zip": "Minecraft26.3-Mods-Playtest-2026-11-27-Install.zip",
+  "sha256": "7c83fba4a510bcdf0cbf6c3db3c2c73290c5c61b62c124032c0a328dadc42701",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "platform": "macOS arm64, Java 25, client with integrated server",
+  "mods": {
+    "packaging": "26.3.0-local.3",
+    "client_utilities": "26.3.0-local.4",
+    "ic2_infrastructure": "26.3.0-local.17",
+    "ic2": "26.3.0-local.38",
+    "inventoryprofilesnext": "2.3.8",
+    "iris": "1.11.7+mc26.3",
+    "jei": "31.16.0.90",
+    "libipn": "6.9.0",
+    "music": "26.3.0-local.5",
+    "firearms": "26.3.0-local.36",
+    "sodium": "0.9.3-beta.1+mc26.3",
+    "twilightforest": "4.9-local.10",
+    "xaerominimap": "26.6.1",
+    "xaeroworldmap": "1.47.1",
+    "teacraft": "1.4.19-local.3"
+  },
+  "jars_extracted_from_final_zip": 15,
+  "jar_bytes_compared_to": "Minecraft26.3-Mods-Vulcan-local36-Install.zip",
+  "fixture": {
+    "source": ".local/ev-transformer-local38/client-auofjqbe/saves/Transformer",
+    "source_files": 45,
+    "tree_digest_sha256": "dcf044ef7b82b619bff9ee670b3bf0629ad941573eaad670b6401fc2b63c4cab",
+    "copied_file_by_file_compared": true,
+    "original_tree_identical_after_each_run": true,
+    "prior_level_dat_sha256": "69b5b462d249bc8b0b142fd62e3ab3f4b82e464c8ea07ca075ba4850e26d75d2"
+  },
+  "probe": {
+    "id": "combined_qa",
+    "sha256": "f30c4202cfe884fe79ded732c89bbdbe363331ad094d1db6b1bf9220032c13d0",
+    "role": "Read existing block entity, skip duplicate backup of the disposable copy, request normal client save and exit."
+  },
+  "jvms": [
+    {
+      "phase": "first",
+      "fresh_jvm": true,
+      "save_folder": "CombinedQA",
+      "observed": {
+        "position": "[0,120,0]",
+        "block": "ic2:ev_transformer",
+        "blockEntity": "ic2.core.block.wiring.tileentity.TileEntityTransformerEV",
+        "player": "EVVerifier",
+        "world": "Transformer",
+        "gameTime": 121,
+        "integrated": true
+      },
+      "level_dat_sha256_after_exit": "92acd97e79e380d24f926eb1eede4743ff378343151a28619598fed5e9d004c5",
+      "exit_code": 0,
+      "saved_dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "twilightforest:twilight_forest"
+      ],
+      "saved_players": true,
+      "stopped_client_and_cleared_modloader": true,
+      "log_sha256": "090eb9eb3bc90cfa116c8c3be5dbe39741751d9c4a7f51c9a8fba8a621287518"
+    },
+    {
+      "phase": "reopen",
+      "fresh_jvm": true,
+      "save_folder": "CombinedQA",
+      "observed": {
+        "blockEntity": "ic2.core.block.wiring.tileentity.TileEntityTransformerEV",
+        "block": "ic2:ev_transformer",
+        "position": "[0,120,0]",
+        "integrated": true,
+        "gameTime": 199,
+        "world": "Transformer",
+        "player": "EVVerifier"
+      },
+      "level_dat_sha256_after_exit": "b5d3a4ed903b5dacb15d609a5bd4c68ee48445ee2369268e8412e84d54d27cf8",
+      "exit_code": 0,
+      "saved_dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "twilightforest:twilight_forest"
+      ],
+      "saved_players": true,
+      "stopped_client_and_cleared_modloader": true,
+      "log_sha256": "1828298f2da646ae700943ab6a55895ee2ffe7d4a649b9f24fcf448fc56ffd77"
+    }
+  ],
+  "scope": "Offline QA account, macOS integrated client, shaders off. Observed old-save load, persisted EV transformer, and normal saves. Did not exercise Windows, remote multiplayer or a dedicated server.",
+  "log_notes": "Offline account profile/Realms queries and third-party update services reported login/connection failures. NeoForge reported existing mod metadata / OnlyIn warnings. First-open mod-version differences refer to the old test profile. Both final JVMs reached the saved world and exited normally.",
+  "harness_iterations": "A preparatory run waited at the experimental-world backup screen. A probe retry invoked its callback more than once before the server joined. Final runs guarded the callback per screen and verified all four client-side dimension-save messages."
+}

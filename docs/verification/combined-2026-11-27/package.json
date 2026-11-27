@@ -1,0 +1,32 @@
+{
+  "source_lock": "pack/history/mods-vulcan-local36.lock.json",
+  "source_packages": {
+    "maintenance": {
+      "file": "Minecraft26.3-Mods-Vulcan-local36.zip",
+      "bytes": 141417781,
+      "sha256": "18db7f6579674a63b1a919684819ec22ce22bab88d18d3481a6b0b62c5839abb"
+    },
+    "player_install": {
+      "file": "Minecraft26.3-Mods-Vulcan-local36-Install.zip",
+      "bytes": 71109588,
+      "sha256": "6c52bea8e64ccf374dda114c1f14dcfb0d459623d50f38d1dcf2d404371f2ab9"
+    }
+  },
+  "packages": [
+    {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27.zip",
+      "bytes": 141412460,
+      "sha256": "eaaff4fe5866dd71d0b03bdc54bd766fb315cc7161989d5d73f86779d0e706d5"
+    },
+    {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-Install.zip",
+      "bytes": 71116331,
+      "sha256": "7c83fba4a510bcdf0cbf6c3db3c2c73290c5c61b62c124032c0a328dadc42701"
+    }
+  ],
+  "same_jars_in_clean_extractions": 15,
+  "same_sources_as_verified_local36": 8,
+  "unchanged_jars_against_r6": 12,
+  "zip_integrity": "Validated CRC for both inputs/outputs and each nested production JAR/source ZIP.",
+  "chinese_path_clean_extraction": "Separate fresh directories; compared all extracted files with source entries."
+}

@@ -1,6 +1,6 @@
 # Minecraft 26.3 模组维护仓库
 
-玩家安装包为 **Minecraft26.3-Mods-Playtest-2026-11-21-r6-Install.zip**，共 15 个模组。基建扩展 local12 支持已进水的盾构机从敞口起步。安装包和含源码的维护包可从[局域网首页](http://192.168.1.6:8778/)下载。[7×7 实测与安装](docs/verification/boring-water-local12/README.md)
+玩家下载 **Minecraft26.3-Mods-Playtest-2026-11-27-Install.zip**，解压后将 `mods` 中的 15 个 JAR 复制到游戏实例。本版收录石墨黑火神机枪、盾构机自动等电和变压器修复。维护包 `Minecraft26.3-Mods-Playtest-2026-11-27.zip` 另附 8 份对应源码。独立物流可在同一首页单独下载。[局域网下载](http://192.168.1.3:8778/) · [安装与版本清单](docs/verification/combined-2026-11-27/README.md)
 
 此前完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip**，含 15 个模组和 8 份本地维护源码。IC2 local37 更新电动分拣机，D 可选择取料面，六面分别设置白名单。联机双方使用同一套包。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/sorting-local37/README.md)
 
@@ -54,7 +54,7 @@
 
 此前完整十二模组包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29 与可选扩展 **IC2 Infrastructure local1**。盾构机已从 IC2 拆出，后续工程载具在扩展中开发，车型和 local28 玩法保持不变。不需要载具时可以省略扩展 JAR，IC2 单独运行。其他十个 JAR 与 local28 字节一致，完整复制 12 个 JAR，无 CMD。旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。见[安装与使用](mods/infrastructure/README.md)、[验证交付](docs/verification/infrastructure-local1/README.md)。独立物流仍另行交付，潜影盒自动打包仅未来计划。历史 [local28](docs/verification/boring-storage-local28/README.md) 保留。
 
-局域网下载首页：[192.168.1.6:8778](http://192.168.1.6:8778/)，最新完整包置顶，下载字节与哈希已核对。提供下载的电脑需保持开机并与玩家处于同一局域网。
+在同一局域网打开[下载首页](http://192.168.1.3:8778/)，选择置顶的 11 月 27 日玩家安装包。提供下载的电脑需保持开机联网。
 
 IC2、IC2 Infrastructure、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 
