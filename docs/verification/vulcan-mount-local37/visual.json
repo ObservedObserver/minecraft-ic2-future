@@ -1,0 +1,1305 @@
+{
+  "method": "Each settled pose was rendered by the macOS integrated client; for the same player and station a second submitItem collector copied all model matrices. At 1.0 partial tick, test overlap of the baked pedestal neck and cradle crossmember on the 15 separating axes of two oriented boxes. Positive values mean separation; negative values indicate overlap. Receiver hinge distances use the shared centre of the two cradle bolts and the yaw-rotated fixed mount axis. Sources use 16 units per block. The three heavy-machine-gun rows are controls.",
+  "versions": {
+    "old27": {
+      "firearms-neoforge-26.3.0-local.36.jar": "d15b04b4b5d7c911bca6cb786baa71063c3ab352104e4fdb91b48c6683794ff1"
+    },
+    "intermediate": {
+      "firearms-neoforge-26.3.0-local.37.jar": "be43b8706f329a443edc23d5e49e2c3c2cbe7b5e1467fb059a8df368c448e360"
+    },
+    "new": {
+      "firearms-neoforge-26.3.0-local.37.jar": "34f7d7e2892a0a488ccbae0df377c4bf234e085ee9470a1232f72efbb4a38dfc"
+    }
+  },
+  "identical_other_jars": 14,
+  "runs": {
+    "old27": {
+      "level": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2406251,
+        "receiver_hinge_error_to_seat_blocks": 0.5033886,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 1008
+      },
+      "turn": {
+        "yaw": 90.0,
+        "pitch": 0.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.196875,
+        "receiver_hinge_error_to_seat_blocks": 0.5033886,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 1008
+      },
+      "raised": {
+        "yaw": -132.0,
+        "pitch": -45.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.91577,
+        "receiver_hinge_error_to_seat_blocks": 1.1284567,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001831,
+        "port_effect_error_blocks": 9.85e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.6246914,
+        "receiver_hinge_error_to_seat_blocks": 0.9158393,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0002064,
+        "port_effect_error_blocks": 8.5e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered-f5": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "THIRD_PERSON_BACK",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.0635791,
+        "receiver_hinge_error_to_seat_blocks": 0.0380365,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001239,
+        "port_effect_error_blocks": 9.7e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered-f5-front": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "THIRD_PERSON_FRONT",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.0635791,
+        "receiver_hinge_error_to_seat_blocks": 0.0380365,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001239,
+        "port_effect_error_blocks": 9.7e-06,
+        "barrel_vertices_in_view": 0
+      },
+      "lowered-return": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.6246914,
+        "receiver_hinge_error_to_seat_blocks": 0.9158393,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0002064,
+        "port_effect_error_blocks": 8.5e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "raised-limit": {
+        "yaw": 112.0,
+        "pitch": -83.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 1.6800173,
+        "receiver_hinge_error_to_seat_blocks": 1.6898152,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0002108,
+        "port_effect_error_blocks": 0.0001014,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered-limit": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 1.1707652,
+        "receiver_hinge_error_to_seat_blocks": 1.4177843,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001038,
+        "port_effect_error_blocks": 4.56e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "steep-45": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 45,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 1.1707652,
+        "receiver_hinge_error_to_seat_blocks": 1.4177843,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001038,
+        "port_effect_error_blocks": 4.56e-05,
+        "barrel_vertices_in_view": 990
+      },
+      "steep-30": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 30,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 1.1707652,
+        "receiver_hinge_error_to_seat_blocks": 1.4177843,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001038,
+        "port_effect_error_blocks": 4.56e-05,
+        "barrel_vertices_in_view": 666
+      },
+      "upper-30": {
+        "yaw": 112.0,
+        "pitch": -83.0,
+        "fov": 30,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 1.6800173,
+        "receiver_hinge_error_to_seat_blocks": 1.6898152,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0002108,
+        "port_effect_error_blocks": 0.0001014,
+        "barrel_vertices_in_view": 666
+      },
+      "narrow": {
+        "yaw": 31.0,
+        "pitch": 18.0,
+        "fov": 45,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.1874727,
+        "receiver_hinge_error_to_seat_blocks": 0.5010755,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0002194,
+        "port_effect_error_blocks": 8.84e-05,
+        "barrel_vertices_in_view": 990
+      },
+      "wide": {
+        "yaw": 31.0,
+        "pitch": 18.0,
+        "fov": 100,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.1874727,
+        "receiver_hinge_error_to_seat_blocks": 0.5010755,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0002194,
+        "port_effect_error_blocks": 8.84e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "firing": {
+        "yaw": 81.0,
+        "pitch": 27.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 118,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.3070173,
+        "receiver_hinge_error_to_seat_blocks": 0.5856038,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 0.0001598,
+        "port_effect_error_blocks": 6.35e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "near-target": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 86,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2266129,
+        "receiver_hinge_error_to_seat_blocks": 0.4967119,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 2.9e-06,
+        "port_effect_error_blocks": 5.8e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "near-target-hud": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 82,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2266129,
+        "receiver_hinge_error_to_seat_blocks": 0.4967119,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 1.46e-05,
+        "port_effect_error_blocks": 5.8e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "near-target-hidden": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 82,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2266129,
+        "receiver_hinge_error_to_seat_blocks": 0.4967119,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 1.46e-05,
+        "port_effect_error_blocks": 5.8e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "far-target": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 58,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2266129,
+        "receiver_hinge_error_to_seat_blocks": 0.4967119,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 6.7e-06,
+        "port_effect_error_blocks": 5.8e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "far-target-hud": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2266129,
+        "receiver_hinge_error_to_seat_blocks": 0.4967119,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 1.36e-05,
+        "port_effect_error_blocks": 5.8e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "far-target-hidden": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.2266129,
+        "receiver_hinge_error_to_seat_blocks": 0.4967119,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "muzzle_effect_error_blocks": 1.36e-05,
+        "port_effect_error_blocks": 5.8e-06,
+        "barrel_vertices_in_view": 1008
+      },
+      "rear-wall": {
+        "yaw": 0.0,
+        "pitch": -30.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": 1.185717,
+        "receiver_hinge_error_to_seat_blocks": 1.3327955,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "camera": [
+          8.5,
+          181.7399998855591,
+          8.300000011920929
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          8.300000011920929
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false,
+        "muzzle_effect_error_blocks": 8.78e-05,
+        "port_effect_error_blocks": 4.05e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "low-roof": {
+        "yaw": 0.0,
+        "pitch": 65.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.956942,
+        "receiver_hinge_error_to_seat_blocks": 1.1548776,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "camera": [
+          8.5,
+          181.7399998855591,
+          7.73
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          7.73
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false,
+        "muzzle_effect_error_blocks": 0.0001037,
+        "port_effect_error_blocks": 4.73e-05,
+        "barrel_vertices_in_view": 1008
+      },
+      "clear-again": {
+        "yaw": 0.0,
+        "pitch": 65.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": 0.956942,
+        "receiver_hinge_error_to_seat_blocks": 1.1548776,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 8,
+        "camera": [
+          8.5,
+          181.7399998855591,
+          7.73
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          7.73
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false,
+        "muzzle_effect_error_blocks": 0.0001037,
+        "port_effect_error_blocks": 4.73e-05,
+        "barrel_vertices_in_view": 1008
+      }
+    },
+    "intermediate": {
+      "level": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9
+      },
+      "turn": {
+        "yaw": 90.0,
+        "pitch": 0.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9
+      },
+      "raised": {
+        "yaw": -132.0,
+        "pitch": -45.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9
+      },
+      "lowered": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "lowered-f5": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "THIRD_PERSON_BACK",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "lowered-f5-front": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "THIRD_PERSON_FRONT",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "lowered-return": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "raised-limit": {
+        "yaw": 112.0,
+        "pitch": -83.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9
+      },
+      "lowered-limit": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "narrow": {
+        "yaw": 31.0,
+        "pitch": 18.0,
+        "fov": 45,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "wide": {
+        "yaw": 31.0,
+        "pitch": 18.0,
+        "fov": 100,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "firing": {
+        "yaw": 81.0,
+        "pitch": 27.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 122,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9
+      },
+      "rear-wall": {
+        "yaw": 0.0,
+        "pitch": -30.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 118,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "camera": [
+          8.5,
+          181.7399998855591,
+          8.300000011920929
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          8.300000011920929
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false
+      },
+      "low-roof": {
+        "yaw": 0.0,
+        "pitch": 65.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 118,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "camera": [
+          8.5,
+          181.7399998855591,
+          7.73
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          7.73
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false
+      },
+      "clear-again": {
+        "yaw": 0.0,
+        "pitch": 65.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 118,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "camera": [
+          8.5,
+          181.7399998855591,
+          7.73
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          7.73
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false
+      }
+    },
+    "new": {
+      "level": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 0.0,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "turn": {
+        "yaw": 90.0,
+        "pitch": 0.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 0.0,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "raised": {
+        "yaw": -132.0,
+        "pitch": -45.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered-f5": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "THIRD_PERSON_BACK",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered-f5-front": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "THIRD_PERSON_FRONT",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 0
+      },
+      "lowered-return": {
+        "yaw": 66.0,
+        "pitch": 50.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "raised-limit": {
+        "yaw": 112.0,
+        "pitch": -83.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 0.0,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "lowered-limit": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 1008
+      },
+      "steep-45": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 45,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 1008,
+        "crosshair_ndc": [
+          0.07661912590265274,
+          -0.7883996367454529
+        ]
+      },
+      "steep-30": {
+        "yaw": -55.0,
+        "pitch": 82.0,
+        "fov": 30,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 792,
+        "crosshair_ndc": [
+          0.07661344856023788,
+          -0.788439929485321
+        ]
+      },
+      "upper-30": {
+        "yaw": 112.0,
+        "pitch": -83.0,
+        "fov": 30,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 0.0,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 612,
+        "crosshair_ndc": [
+          0.006707244552671909,
+          0.01306801289319992
+        ]
+      },
+      "narrow": {
+        "yaw": 31.0,
+        "pitch": 18.0,
+        "fov": 45,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 990
+      },
+      "wide": {
+        "yaw": 31.0,
+        "pitch": 18.0,
+        "fov": 100,
+        "view": "FIRST_PERSON",
+        "rounds": 150,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1e-07,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "firing": {
+        "yaw": 81.0,
+        "pitch": 27.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 122,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 3.1e-06,
+        "port_effect_error_blocks": 1e-07,
+        "barrel_vertices_in_view": 1008
+      },
+      "near-target": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 90,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 1.5e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008,
+        "target_eye_ray_world": [
+          8.5,
+          181.64803427592835,
+          13.0
+        ],
+        "distance_to_target": 5.2708024,
+        "native_crosshair_ndc": [
+          0.030942969024181366,
+          -0.015878554433584213
+        ],
+        "independent_target_ndc": [
+          0.030942969,
+          -0.015878519
+        ],
+        "impact_count": 8,
+        "server_impacts": [
+          {
+            "distance_to_eye_ray_hit": 0.03367592370815897,
+            "ndc": [
+              0.03513747,
+              -0.0119626
+            ],
+            "point": [
+              8.47018964298444,
+              181.66369985769867,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.002259974902565448,
+            "ndc": [
+              0.031085288,
+              -0.015373234
+            ],
+            "point": [
+              8.49898949014942,
+              181.65005574974765,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.03837948557873823,
+            "ndc": [
+              0.02973148,
+              -0.02522736
+            ],
+            "point": [
+              8.508589341097233,
+              181.61062828532786,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.06110504660891817,
+            "ndc": [
+              0.02305627,
+              -0.009815613
+            ],
+            "point": [
+              8.556085413809464,
+              181.67228820507188,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.06810872076796075,
+            "ndc": [
+              0.03890695,
+              -0.006404431
+            ],
+            "point": [
+              8.443409273949575,
+              181.68593266071892,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.024966581750003547,
+            "ndc": [
+              0.028099135,
+              -0.01954238
+            ],
+            "point": [
+              8.5202102953317,
+              181.63337568913136,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.036619078179840864,
+            "ndc": [
+              0.028666034,
+              -0.024090411
+            ],
+            "point": [
+              8.516168208773069,
+              181.61517783193617,
+              13.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.04162218554916066,
+            "ndc": [
+              0.036700122,
+              -0.013984226
+            ],
+            "point": [
+              8.459073528463964,
+              181.65561255129276,
+              13.0
+            ]
+          }
+        ]
+      },
+      "near-target-hud": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 86,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 4.3e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "near-target-hidden": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 86,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 4.3e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "far-target": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 58,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 3e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008,
+        "target_eye_ray_world": [
+          8.5,
+          181.35137063450892,
+          30.0
+        ],
+        "distance_to_target": 22.2733907,
+        "native_crosshair_ndc": [
+          0.007780751213431358,
+          -0.00398821197450161
+        ],
+        "independent_target_ndc": [
+          0.0077807517,
+          -0.00398817
+        ],
+        "impact_count": 8,
+        "server_impacts": [
+          {
+            "distance_to_eye_ray_hit": 0.20081174856207568,
+            "ndc": [
+              0.0007578824,
+              -0.0058688847
+            ],
+            "point": [
+              8.698570456174338,
+              181.32145187291567,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.11080392833588448,
+            "ndc": [
+              0.004231791,
+              -0.001034732
+            ],
+            "point": [
+              8.600350825959124,
+              181.39835171861716,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.250144324213491,
+            "ndc": [
+              0.01639025,
+              -0.00036446142
+            ],
+            "point": [
+              8.256587819600169,
+              181.40901344298686,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.1693392195222577,
+            "ndc": [
+              0.0018151269,
+              -0.0049287523
+            ],
+            "point": [
+              8.668676871754045,
+              181.33640787394555,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.11498589337994715,
+            "ndc": [
+              0.011254867,
+              -0.00022915895
+            ],
+            "point": [
+              8.401784326445068,
+              181.41116559369894,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.2416443583308538,
+            "ndc": [
+              0.008235353,
+              0.011183557
+            ],
+            "point": [
+              8.487189342358544,
+              181.59267517852732,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.1764460526954154,
+            "ndc": [
+              0.013595992,
+              3.9004175e-05
+            ],
+            "point": [
+              8.335593587045938,
+              181.41543108167699,
+              30.0
+            ]
+          },
+          {
+            "distance_to_eye_ray_hit": 0.16552769336429893,
+            "ndc": [
+              0.013595121,
+              -0.005197242
+            ],
+            "point": [
+              8.335593577582014,
+              181.3321366661658,
+              30.0
+            ]
+          }
+        ]
+      },
+      "far-target-hud": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 9.1e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "far-target-hidden": {
+        "yaw": 0.0,
+        "pitch": 1.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "muzzle_effect_error_blocks": 9.1e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "rear-wall": {
+        "yaw": 0.0,
+        "pitch": -30.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 0.0,
+        "receiver_hinge_to_cradle_pin_blocks": 0.0,
+        "submitted_parts": 9,
+        "camera": [
+          8.531691204444222,
+          181.64801895477555,
+          8.134484178548803
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          8.300000011920929
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false,
+        "muzzle_effect_error_blocks": 9.1e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 759
+      },
+      "low-roof": {
+        "yaw": 0.0,
+        "pitch": 65.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "camera": [
+          8.535400858175798,
+          181.87166070285082,
+          7.8562807060389845
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          7.73
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false,
+        "muzzle_effect_error_blocks": 9.1e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      },
+      "clear-again": {
+        "yaw": 0.0,
+        "pitch": 65.0,
+        "fov": 70,
+        "view": "FIRST_PERSON",
+        "rounds": 54,
+        "neck_to_crossmember_signed_axis_gap_blocks": -0.075,
+        "receiver_hinge_error_to_seat_blocks": 1e-07,
+        "receiver_hinge_to_cradle_pin_blocks": 1e-07,
+        "submitted_parts": 9,
+        "camera": [
+          8.719999998807907,
+          182.5582104921341,
+          8.514776319265366
+        ],
+        "player_eye": [
+          8.5,
+          181.74000000476838,
+          7.73
+        ],
+        "camera_block": "Block{minecraft:air}",
+        "eye_to_camera_obstructed": false,
+        "muzzle_effect_error_blocks": 9.1e-06,
+        "port_effect_error_blocks": 0.0,
+        "barrel_vertices_in_view": 1008
+      }
+    }
+  },
+  "heavy_control_max_abs_transform_change_idle": 0.0,
+  "heavy_control_rounds_after_fire": {
+    "old": 146,
+    "new": 146
+  },
+  "narrow_fov_prior_camera_sha256": "c3c8b2d71718439d3e5de5807905b5554647591ca12b73a99b9f6838bc7bfe98",
+  "narrow_fov_prior_and_final_ndc": {
+    "steep-45": {
+      "previous": [
+        0.1311127245426178,
+        -1.3490025997161865
+      ],
+      "final": [
+        0.07661912590265274,
+        -0.7883996367454529
+      ]
+    },
+    "steep-30": {
+      "previous": [
+        0.20268277823925018,
+        -2.0853776931762695
+      ],
+      "final": [
+        0.07661344856023788,
+        -0.788439929485321
+      ]
+    },
+    "upper-30": {
+      "previous": [
+        0.006707244552671909,
+        0.01306801289319992
+      ],
+      "final": [
+        0.006707244552671909,
+        0.01306801289319992
+      ]
+    }
+  },
+  "native_crosshair_pixel_measurement": {
+    "near": {
+      "image_size": [
+        1920,
+        1080
+      ],
+      "projected_player_eye_ray_px": [
+        989.705,
+        548.574
+      ],
+      "observed_differing_pixel_bounds": [
+        980,
+        539,
+        997,
+        556
+      ],
+      "observed_crosshair_center_px": [
+        989.0,
+        548.0
+      ],
+      "peak_coordinate_error_px": 0.705,
+      "hud_on_off_changed_pixels_in_53px_window": 68
+    },
+    "far": {
+      "image_size": [
+        1920,
+        1080
+      ],
+      "projected_player_eye_ray_px": [
+        967.47,
+        542.154
+      ],
+      "observed_differing_pixel_bounds": [
+        957,
+        532,
+        974,
+        549
+      ],
+      "observed_crosshair_center_px": [
+        966.0,
+        541.0
+      ],
+      "peak_coordinate_error_px": 1.47,
+      "hud_on_off_changed_pixels_in_53px_window": 68
+    }
+  },
+  "sample_counts": {
+    "local36": 27,
+    "final_local37": 27
+  },
+  "matching_final_install": {
+    "filename": "Minecraft26.3-Mods-Playtest-2026-11-27-r2-Install.zip",
+    "sha256": "3d2e78864b80c46512286d62f5630babe6fb056519c2fa1a294d9c0b7da2553c",
+    "identical_jars": 15
+  },
+  "normal_shutdown": true,
+  "evidence_images": [
+    "comparison.webp",
+    "views.webp",
+    "camera-iterations.webp"
+  ]
+}

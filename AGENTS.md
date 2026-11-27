@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-11-27 枪械 local37 火神枪座
+
+火神的第一人称和 F5 视角共用方块上的转盘中心。托架绕转盘水平旋转，机身绕托架两侧的轴销俯仰。改动模型或渲染时，分别在连续转向、抬枪、压枪和切换视角时检查轴销及枪口特效的位置。[修复与验收](docs/verification/vulcan-mount-local37/README.md)
+
 ## 2026-11-27 综合试玩包
 
 本包采用枪械 local36、基建 local17 和 IC2 local38。复核交付时按整包清单核对两个 ZIP 中的 15 个运行 JAR，以及维护包里的 8 份源码。物流 local4 继续单独分发。[版本清单与局域网交付记录](docs/verification/combined-2026-11-27/README.md)
