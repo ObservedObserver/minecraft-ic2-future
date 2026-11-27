@@ -11,9 +11,9 @@ from heavy_machine_gun_art import part as sheet_part
 
 NAME = 'vulcan_machine_gun'
 MATERIALS = {
-    'enamel': '#456a70', 'deep': '#2e4953', 'lip': '#719398', 'coal': '#283139',
-    'steel': '#4b5c68', 'alloy': '#8998a2', 'rubber': '#33393b', 'orange': '#d9844d',
-    'motor': '#42646a', 'tin': '#375961', 'grille': '#35434b', 'bore': '#485868',
+    'enamel': '#373a3f', 'deep': '#26282c', 'lip': '#62676d', 'coal': '#1c1e22',
+    'steel': '#4b4f55', 'alloy': '#91979e', 'rubber': '#29292b', 'orange': '#d9844d',
+    'motor': '#34373c', 'tin': '#303337', 'grille': '#383b40', 'bore': '#43474d',
     'copper': ROUND_COLORS[2], 'tip': ROUND_COLORS[1], 'ivory': '#f2cc83', 'white': '#fff1ba',
 }
 TILES = {key: i for i, key in enumerate(MATERIALS)}
@@ -31,6 +31,13 @@ def paint_atlas(root):
         def shade(delta):
             return tuple(max(0, min(255, v + delta)) for v in rgb)
 
+        # The diffuse atlas carries a soft brushed highlight even with vanilla lighting.
+        if name in ('enamel', 'lip', 'steel', 'alloy', 'motor', 'tin'):
+            strength = 14 if name in ('lip', 'steel', 'alloy') else 7
+            for y in range(32):
+                sheen = max(0, 1 - abs(y - 7) / 9)
+                pen.line((0, y, 31, y), fill=shade(round(strength * sheen)))
+
         for _ in range(50):
             x, y = rng.randrange(32), rng.randrange(32)
             pen.line((x, y, x + rng.randrange(1, 5), y), fill=shade(rng.choice((-5, -3, 4))))
@@ -43,9 +50,9 @@ def paint_atlas(root):
                     pen.point((x, y), fill=shade(47))
         if name == 'grille':
             for y in range(7, 27, 4):
-                pen.line((6, y, 25, y), fill='#728387')
-                pen.rectangle((6, y+1, 25, y+2), fill='#222c35')
-                pen.point((24, y+1), fill='#414f58')
+                pen.line((6, y, 25, y), fill='#7a7e83')
+                pen.rectangle((6, y+1, 25, y+2), fill='#1d1e22')
+                pen.point((24, y+1), fill='#45484d')
         if name == 'tin':
             # A stencilled V/6 on the ammunition box, also legible on the back wall.
             pen.rectangle((5, 8, 26, 23), fill=shade(-10))
@@ -54,15 +61,15 @@ def paint_atlas(root):
             pen.line((6, 25, 24, 25), fill='#c78254')
         if name == 'motor':
             for x in (7, 13, 19):
-                pen.line((x, 11, x+5, 17, x+2, 21), fill='#2d4850', width=3)
-                pen.line((x, 10, x+6, 16), fill='#648287')
+                pen.line((x, 11, x+5, 17, x+2, 21), fill='#222428', width=3)
+                pen.line((x, 10, x+6, 16), fill='#575b61')
             pen.rectangle((6, 23, 15, 24), fill='#e3a276')
         if name == 'bore':
             pen.polygon([(8, 2), (23, 2), (29, 8), (29, 23), (23, 29), (8, 29), (2, 23), (2, 8)],
-                        fill='#839199')
-            pen.rounded_rectangle((5, 5, 26, 26), radius=4, fill='#303a44')
-            pen.rounded_rectangle((8, 8, 23, 23), radius=3, fill='#151c21')
-            pen.line((9, 23, 22, 23, 24, 21), fill='#495964')
+                        fill='#82878d')
+            pen.rounded_rectangle((5, 5, 26, 26), radius=4, fill='#32353a')
+            pen.rounded_rectangle((8, 8, 23, 23), radius=3, fill='#141518')
+            pen.line((9, 23, 22, 23, 24, 21), fill='#484c52')
         if name in ('rubber', 'copper', 'tip'):
             for x in range(1, 32, 5 if name == 'rubber' else 10):
                 pen.line((x, 0, x, 31), fill=shade(18))
