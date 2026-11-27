@@ -31,6 +31,10 @@ public final class ShoulderAim {
         Vec3 right=new Vec3(-Math.cos(angle),0,-Math.sin(angle));
         Vec3 offset=forward.scale(-(IDLE_DISTANCE+(AIM_DISTANCE-IDLE_DISTANCE)*amount))
                 .add(right.scale(SHOULDER*amount)).add(0,HEIGHT*amount,0);
+        return clipCameraOffset(level,shooter,eye,offset);
+    }
+
+    public static Vec3 clipCameraOffset(Level level, Entity shooter, Vec3 eye, Vec3 offset) {
         double length=offset.length(), fraction=1;
         // Sweep eight corners, not just the centre: the lens cannot slip through a wall edge.
         for(int i=0;i<8;i++) {
@@ -59,15 +63,7 @@ public final class ShoulderAim {
         // backwards must never grant additional weapon range.
         double projection=offset.dot(forward);
         double distance=Math.max(0,-projection+Math.sqrt(Math.max(0,projection*projection+range*range-offset.lengthSqr())));
-        Vec3 end=loadedEnd(level,cameraPos,cameraPos.add(forward.scale(distance)));
-        var cameraHit=level.clip(new ClipContext(cameraPos,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,shooter));
-        if(cameraHit.getType()!=HitResult.Type.MISS) end=cameraHit.getLocation();
-        Vec3 target=end;
-        double nearest=cameraPos.distanceToSqr(target);
-        for(var entity:level.getEntities(shooter,new AABB(cameraPos,end).inflate(1),e->e instanceof LivingEntity&&e.isAlive()&&!e.isSpectator())) {
-            var hit=entity.getBoundingBox().clip(cameraPos,end);
-            if(hit.isPresent()&&cameraPos.distanceToSqr(hit.get())<nearest) {target=hit.get();nearest=cameraPos.distanceToSqr(target);}
-        }
+        Vec3 target=pickAimPoint(level,shooter,cameraPos,forward,distance);
         // A wall between the camera and the player's forward plane must not turn a
         // shot backwards into the player. Keep the weapon pointed forwards instead.
         boolean behind=target.subtract(eye).dot(forward)<MIN_FORWARD;
@@ -79,6 +75,19 @@ public final class ShoulderAim {
         boolean blocked=behind||actualEnd.distanceToSqr(target)>.0001
                 ||actualHit.getType()!=HitResult.Type.MISS&&eye.distanceToSqr(actualHit.getLocation())+.01<eye.distanceToSqr(target);
         return new ShotSolution(cameraPos,target,delta.normalize(),blocked);
+    }
+
+    public static Vec3 pickAimPoint(Level level, Entity shooter, Vec3 origin, Vec3 forward, double distance) {
+        Vec3 end=loadedEnd(level,origin,origin.add(forward.scale(distance)));
+        var cameraHit=level.clip(new ClipContext(origin,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,shooter));
+        if(cameraHit.getType()!=HitResult.Type.MISS) end=cameraHit.getLocation();
+        Vec3 target=end;
+        double nearest=origin.distanceToSqr(target);
+        for(var entity:level.getEntities(shooter,new AABB(origin,end).inflate(1),e->e instanceof LivingEntity&&e.isAlive()&&!e.isSpectator())) {
+            var hit=entity.getBoundingBox().clip(origin,end);
+            if(hit.isPresent()&&origin.distanceToSqr(hit.get())<nearest) {target=hit.get();nearest=origin.distanceToSqr(target);}
+        }
+        return target;
     }
 
     /** Traverse chunk boundaries exactly, including narrow diagonal crossings. */

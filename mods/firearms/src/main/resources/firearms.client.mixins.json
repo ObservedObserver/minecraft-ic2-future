@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AimSprintMixin",
-    "AimBobMixin"
+    "AimBobMixin",
+    "VulcanCameraMixin",
+    "VulcanCrosshairMixin"
   ],
   "injectors": {
     "defaultRequire": 1
