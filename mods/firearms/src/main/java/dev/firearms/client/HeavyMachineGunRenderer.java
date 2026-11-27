@@ -25,6 +25,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
     private static final Identifier RECEIVER = Firearms.id("heavy_machine_gun_receiver");
     private static final Identifier SADDLE = Firearms.id("heavy_machine_gun_saddle");
     private static final Identifier LINK = Firearms.id("heavy_machine_gun_link");
+    private static final Identifier VULCAN_CRADLE = Firearms.id("vulcan_machine_gun_cradle");
     private static final Identifier VULCAN_UPPER = Firearms.id("vulcan_machine_gun_upper");
     private static final Identifier VULCAN_ROTOR = Firearms.id("vulcan_machine_gun_rotor");
     private static final Identifier VULCAN_FLASH = Firearms.id("vulcan_machine_gun_flash");
@@ -35,7 +36,9 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
 
     static final double WORLD_PIVOT = 1.25;
     static final Vec3 EYE_OFFSET = new Vec3(0, -.30, .98);
-    private static final Vec3 VULCAN_EYE_OFFSET = new Vec3(-.22, -.54, 1.22);
+    // The cradle bolts share an X axis through (Y=7.28, Z=8.005) in the 16-unit item model.
+    private static final float VULCAN_HINGE_Y = (7.28f - 8f) / 16f;
+    private static final float VULCAN_HINGE_Z = (8.005f - 8f) / 16f;
     private static final Vec3 BLOCK_PIVOT = new Vec3(.5, WORLD_PIVOT, .5);
     // Centre of one barrel mouth, in blocks from the rotor's item-model centre.
     private static final Vec3 VULCAN_TIP = new Vec3(0, 2.05/16, 23.5/16);
@@ -53,7 +56,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         int visibleLinks;
         float rotorAngle, barrelOffset, flashScale;
         float yaw,pitch;
-        boolean operatorView;
+        boolean eyeRelative;
         Vec3 pivot;
     }
 
@@ -70,11 +73,10 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         var rider=seat==null?null:seat.getFirstPassenger();
         state.yaw=rider==null?0:rider.getViewYRot(partial);
         state.pitch=rider==null?0:rider.getViewXRot(partial);
-        var mc=Minecraft.getInstance();
-        state.operatorView=rider!=null && rider==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
-        state.pivot=state.operatorView?camera.subtract(Vec3.atLowerCornerOf(station.getBlockPos())):BLOCK_PIVOT;
-        double now=seat==null?0:(double)seat.tickCount+partial;
         state.vulcan=station.isVulcan();
+        state.eyeRelative=usesEyeOrigin(Minecraft.getInstance(), state.vulcan, rider);
+        state.pivot=state.eyeRelative?camera.subtract(Vec3.atLowerCornerOf(station.getBlockPos())):BLOCK_PIVOT;
+        double now=seat==null?0:(double)seat.tickCount+partial;
         if (state.vulcan) {
             var spin=VulcanMotion.forSeat(seat);
             state.cycling=false;
@@ -83,6 +85,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
             state.flashScale=spin==null?0:spin.flashScale(now);
             state.visibleLinks=Math.clamp(seat==null?station.visibleRounds():seat.rounds(),0,VULCAN_LINK_HEIGHT.length-1);
             state.feed=spin==null?0:(float)Mth.frac(spin.feed(now));
+            resolve(station,state.saddle,VULCAN_CRADLE);
             resolve(station,state.gun,VULCAN_UPPER);
             resolve(station,state.rotor,VULCAN_ROTOR);
             if (state.visibleLinks>0) resolve(station,state.link,VULCAN_LINK);
@@ -93,7 +96,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         state.cycling=cycle!=null;
         resolve(station,state.gun,state.cycling?RECEIVER:UPPER);
         if (cycle!=null) {
-            state.kick=state.operatorView?cycle.kick(now):cycle.observerKick(now);
+            state.kick=state.eyeRelative?cycle.kick(now):cycle.observerKick(now);
             double link=cycle.link(now);
             state.feed=(float)(link-Math.floor(link));
             resolve(station,state.saddle,SADDLE);
@@ -113,14 +116,11 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         pose.pushPose();
         pose.translate(state.pivot.x,state.pivot.y,state.pivot.z);
         pose.rotateDegrees(Axis.YP,-state.yaw);
-        pose.rotateDegrees(Axis.XP,state.pitch);
-        if (state.operatorView) {
-            var offset = state.vulcan ? VULCAN_EYE_OFFSET : EYE_OFFSET;
-            pose.translate(offset.x, offset.y, offset.z);
-        }
+        if (state.vulcan) state.saddle.submit(pose,collector,state.lightCoords,OverlayTexture.NO_OVERLAY,0);
+        pitchHead(pose,state.pitch,state.vulcan,state.eyeRelative);
         if (state.cycling) {
-            float travel=(state.operatorView?.049f:.098f)*state.kick;
-            float rise=(state.operatorView?1.65f:2.8f)*state.kick;
+            float travel=(state.eyeRelative?.049f:.098f)*state.kick;
+            float rise=(state.eyeRelative?1.65f:2.8f)*state.kick;
             state.saddle.submit(pose,collector,state.lightCoords,OverlayTexture.NO_OVERLAY,0);
             for (int i=0; i<LINK_HEIGHT.length-1; i++) {
                 float t=i+state.feed;
@@ -163,12 +163,27 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
         return VULCAN_TIP.zRot((float)Math.toRadians(-angle));
     }
 
+    private static boolean usesEyeOrigin(Minecraft mc, boolean vulcan, Entity rider) {
+        return !vulcan && rider != null && rider == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
+    }
+
+    private static void pitchHead(PoseStack pose, float pitch, boolean vulcan, boolean eyeRelative) {
+        if (vulcan) {
+            pose.rotateAround(Axis.XP.rotationDegrees(pitch), 0, VULCAN_HINGE_Y, VULCAN_HINGE_Z);
+        } else {
+            pose.rotateDegrees(Axis.XP,pitch);
+            if (eyeRelative) pose.translate(EYE_OFFSET.x,EYE_OFFSET.y,EYE_OFFSET.z);
+        }
+    }
+
     static Vec3 modelToWorld(Minecraft mc, GunnerSeat seat, Entity shooter, float partial, Vec3 point) {
-        boolean operator=shooter==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
-        Vec3 pivot=operator?mc.gameRenderer.mainCamera().position():Vec3.atLowerCornerOf(seat.blockPosition()).add(BLOCK_PIVOT);
-        if (operator) point=point.add(seat.isVulcan() ? VULCAN_EYE_OFFSET : EYE_OFFSET);
-        return pivot.add(point.xRot((float)Math.toRadians(-shooter.getViewXRot(partial)))
-                .yRot((float)Math.toRadians(-shooter.getViewYRot(partial))));
+        boolean vulcan = seat.isVulcan();
+        boolean eyeRelative = usesEyeOrigin(mc, vulcan, shooter);
+        Vec3 origin = eyeRelative ? mc.gameRenderer.mainCamera().position() : Vec3.atLowerCornerOf(seat.blockPosition()).add(BLOCK_PIVOT);
+        var pose = new PoseStack();
+        pose.rotateDegrees(Axis.YP,-shooter.getViewYRot(partial));
+        pitchHead(pose,shooter.getViewXRot(partial),vulcan,eyeRelative);
+        return origin.add(new Vec3(pose.last().pose().transformPosition(point.toVector3f())));
     }
     @Override public AABB getRenderBoundingBox(HeavyMachineGunStation station) {return new AABB(station.getBlockPos()).inflate(1.5);}
 }

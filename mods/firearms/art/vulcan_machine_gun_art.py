@@ -117,17 +117,21 @@ def pedestal():
     return pieces
 
 
+def cradle():
+    pieces = [part('cradle crossmember', [3.75, 3.95, 6.35], [12.25, 5.35, 9.65], 'deep')]
+    for x in (3.75, 11.35):
+        pieces.append(part('cradle fork', [x, 4.95, 6.4], [x+.9, 8.85, 9.6], 'enamel'))
+        pieces.append(part('trunnion cover', [x-.13, 6.15, 6.58], [x+1.03, 8.4, 9.43], 'steel'))
+        pieces.append(part('trunnion bolt', [x-.23, 6.85, 7.36], [x+1.13, 7.71, 8.65], 'alloy'))
+    return pieces
+
+
 def upper():
     pieces = []
 
     def add(*args, **kwargs):
         pieces.append(part(*args, **kwargs))
 
-    add('cradle crossmember', [3.75, 3.95, 6.35], [12.25, 5.35, 9.65], 'deep')
-    for x in (3.75, 11.35):
-        add('cradle fork', [x, 4.95, 6.4], [x+.9, 8.85, 9.6], 'enamel')
-        add('trunnion cover', [x-.13, 6.15, 6.58], [x+1.03, 8.4, 9.43], 'steel')
-        add('trunnion bolt', [x-.23, 6.85, 7.36], [x+1.13, 7.71, 8.65], 'alloy')
     add('power unit lower casing', [4.73, 5.05, 0.4], [11.27, 6.48, 13.8], 'deep')
     add('power unit', [4.42, 6.48, 0.3], [11.58, 9.86, 13.85], 'enamel',
         panels={'east':'motor', 'west':'motor', 'north':'grille'})
@@ -231,9 +235,10 @@ def generate(root, save):
         model('item/'+name, elements, **extra)
         save(prefix+'items/'+name+'.json', {'model': {'type':'minecraft:model', 'model':'firearms:item/'+name}})
 
-    base, head, barrels = pedestal(), upper(), rotor()
+    base, fork, head, barrels = pedestal(), cradle(), upper(), rotor()
     model('block/'+NAME, base)
     save(prefix+'blockstates/'+NAME+'.json', {'variants': {'': {'model':tex}}})
+    item('_cradle', fork)
     item('_upper', head)
     item('_rotor', barrels)
     item('_link', fed_link(8, 8))
@@ -241,7 +246,7 @@ def generate(root, save):
     kit_feed = []
     for i, y in enumerate((9.14, 9.44, 9.61, 9.58, 9.43, 9.22)):
         kit_feed.extend(fed_link(-.37+i*.86, y))
-    item('', base + [lifted(e) for e in head+kit_feed+barrels], parent='minecraft:block/block',
+    item('', base + [lifted(e) for e in fork+head+kit_feed+barrels], parent='minecraft:block/block',
          display={'gui': {'rotation':[22, 133, 0], 'translation':[0, -1.5, 0], 'scale':[.56]*3},
                   'fixed': {'rotation':[0, 90, 0], 'translation':[0,-4,0], 'scale':[.53]*3},
                   'ground': {'translation':[0,2,0], 'scale':[.33]*3}})

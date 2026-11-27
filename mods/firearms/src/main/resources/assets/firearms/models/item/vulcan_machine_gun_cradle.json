@@ -1,0 +1,491 @@
+{
+  "textures": {
+    "sheet": "firearms:block/vulcan_machine_gun",
+    "particle": "firearms:block/vulcan_machine_gun"
+  },
+  "elements": [
+    {
+      "name": "cradle crossmember",
+      "from": [
+        3.75,
+        3.95,
+        6.35
+      ],
+      "to": [
+        12.25,
+        5.35,
+        9.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.89,
+            0.476
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.89,
+            0.476
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            5.122,
+            0.476
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            5.122,
+            0.476
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.89,
+            1.122
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            0,
+            6.89,
+            1.122
+          ]
+        }
+      }
+    },
+    {
+      "name": "cradle fork",
+      "from": [
+        3.75,
+        4.95,
+        6.4
+      ],
+      "to": [
+        4.65,
+        8.85,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.326
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.326
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.088,
+            1.326
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.088,
+            1.326
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.088
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.088
+          ]
+        }
+      }
+    },
+    {
+      "name": "trunnion cover",
+      "from": [
+        3.62,
+        6.15,
+        6.58
+      ],
+      "to": [
+        4.78,
+        8.4,
+        9.43
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.765
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.765
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.969,
+            4.765
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.969,
+            4.765
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.969
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.969
+          ]
+        }
+      }
+    },
+    {
+      "name": "trunnion bolt",
+      "from": [
+        3.52,
+        6.85,
+        7.36
+      ],
+      "to": [
+        4.88,
+        7.71,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.292
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.292
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.439,
+            4.292
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.439,
+            4.292
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.439
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.439
+          ]
+        }
+      }
+    },
+    {
+      "name": "cradle fork",
+      "from": [
+        11.35,
+        4.95,
+        6.4
+      ],
+      "to": [
+        12.25,
+        8.85,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.326
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.326
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.088,
+            1.326
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            1.088,
+            1.326
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.088
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            0,
+            0.306,
+            1.088
+          ]
+        }
+      }
+    },
+    {
+      "name": "trunnion cover",
+      "from": [
+        11.219999999999999,
+        6.15,
+        6.58
+      ],
+      "to": [
+        12.379999999999999,
+        8.4,
+        9.43
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.765
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.765
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.969,
+            4.765
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.969,
+            4.765
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.969
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            0,
+            4,
+            0.394,
+            4.969
+          ]
+        }
+      }
+    },
+    {
+      "name": "trunnion bolt",
+      "from": [
+        11.12,
+        6.85,
+        7.36
+      ],
+      "to": [
+        12.48,
+        7.71,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.292
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.292
+          ]
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.439,
+            4.292
+          ]
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.439,
+            4.292
+          ]
+        },
+        "up": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.439
+          ]
+        },
+        "down": {
+          "texture": "#sheet",
+          "uv": [
+            4,
+            4,
+            4.462,
+            4.439
+          ]
+        }
+      }
+    }
+  ]
+}
