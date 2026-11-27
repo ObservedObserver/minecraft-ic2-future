@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 abstract class VulcanCrosshairMixin {
     @WrapMethod(method="extractCrosshair")
     private void firearms$placeVulcanCrosshair(GuiGraphicsExtractor gui, DeltaTracker time, Operation<Void> original) {
-        var aim = VulcanCamera.projectedAim(time.getGameTimeDeltaPartialTick(false));
+        var aim = VulcanCamera.projectedAim();
         if (aim == null) {
             original.call(gui, time);
             return;
