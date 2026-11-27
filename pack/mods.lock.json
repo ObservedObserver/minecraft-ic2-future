@@ -1,5 +1,5 @@
 {
-  "package": "Minecraft26.3-Mods-Playtest-2026-11-27-r2.zip",
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-27-r3.zip",
   "minecraft": "26.3",
   "neoforge": "26.3.0.83",
   "java": 25,
@@ -15,9 +15,9 @@
       "bytes": 57950
     },
     {
-      "file": "mods/firearms-neoforge-26.3.0-local.37.jar",
-      "bytes": 930745,
-      "sha256": "34f7d7e2892a0a488ccbae0df377c4bf234e085ee9470a1232f72efbb4a38dfc"
+      "file": "mods/firearms-neoforge-26.3.0-local.38.jar",
+      "bytes": 935119,
+      "sha256": "abe0e897a6fc482ef227e0c1fc675ab77abc4a7074cd659d0e2c73d5c02f2204"
     },
     {
       "file": "mods/ic2-infrastructure-26.3.0-local.17.jar",
@@ -321,10 +321,10 @@
     "ic2_infrastructure": "26.3.0-local.17",
     "music": "26.3.0-local.5",
     "client_utilities": "26.3.0-local.4",
-    "firearms": "26.3.0-local.37"
+    "firearms": "26.3.0-local.38"
   },
   "scope": "Private integrated 15-mod LAN playtest with eight maintained-source archives.",
-  "source_commit": "c9dafbcb9ee3a1346e254bb806da96fe8e5d8d63",
+  "source_commit": "a191b36c4d5648b5b8d5c3eacc77db6cd5f55e6c",
   "release_date": "2026-11-27",
   "shader": {
     "bundled": false,
@@ -335,7 +335,7 @@
     "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
     "installation": "optional, separately managed; not configured by this bundle"
   },
-  "packaging_revision": 9,
+  "packaging_revision": 10,
   "installation": {
     "method": "copy_jars_to_mods",
     "required_files": "mods/*.jar",
@@ -350,8 +350,8 @@
     "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements",
     "source_archive_sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
   },
-  "base_source_commit": "b5a8b9355da436d91ab92391a0a5fd27fa0a3195",
-  "source_state": "Replaced firearms using the committed local37 source tree and its verified production JAR. Retained all other JARs and corresponding source archives from the November 27 combined release.",
+  "base_source_commit": "c9dafbcb9ee3a1346e254bb806da96fe8e5d8d63",
+  "source_state": "Replaced firearms using the committed local38 source tree and its verified production JAR. Retained all other JARs and corresponding source archives from the November 27 combined release.",
   "music": {
     "version": "26.3.0-local.5",
     "source": "mods/music",
@@ -394,13 +394,13 @@
     "protocol": 5
   },
   "firearms": {
-    "version": "26.3.0-local.37",
+    "version": "26.3.0-local.38",
     "source": "mods/firearms",
-    "commit": "c9dafbcb9ee3a1346e254bb806da96fe8e5d8d63",
-    "protocol": 17,
-    "source_archive_sha256": "0a1a544a21c3832f683b8b88473f7e2b915889288fb630cdc78e6e66d70d008c",
+    "commit": "a191b36c4d5648b5b8d5c3eacc77db6cd5f55e6c",
+    "protocol": 18,
+    "source_archive_sha256": "2de6ab3e4eae9d7ecc577599bf36d61564f6d00311f303950f4030ea9b624048",
     "distribution": "private LAN playtest; user-supplied GTA sound attribution retained",
-    "base_commit": "b5a8b9355da436d91ab92391a0a5fd27fa0a3195"
+    "base_commit": "c9dafbcb9ee3a1346e254bb806da96fe8e5d8d63"
   },
   "ic2": {
     "version": "26.3.0-local.38",
@@ -438,9 +438,9 @@
       "sha256": "f85f56b68f6451893c6f80e57d6ea190e1f2e4bdf9504c5f1cc98c96d474e586"
     },
     "firearms": {
-      "file": "sources/firearms-local37-source.zip",
-      "bytes": 1119585,
-      "sha256": "0a1a544a21c3832f683b8b88473f7e2b915889288fb630cdc78e6e66d70d008c"
+      "file": "sources/firearms-local38-source.zip",
+      "bytes": 1125869,
+      "sha256": "2de6ab3e4eae9d7ecc577599bf36d61564f6d00311f303950f4030ea9b624048"
     },
     "music": {
       "file": "sources/music-local5-source.zip",
@@ -458,25 +458,25 @@
       "sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
     }
   },
-  "base_package": "Minecraft26.3-Mods-Playtest-2026-11-27.zip",
-  "previous_published_package": "Minecraft26.3-Mods-Playtest-2026-11-27.zip",
+  "base_package": "Minecraft26.3-Mods-Playtest-2026-11-27-r2.zip",
+  "previous_published_package": "Minecraft26.3-Mods-Playtest-2026-11-27-r2.zip",
   "release_inputs": {
     "maintenance": {
-      "file": "Minecraft26.3-Mods-Playtest-2026-11-27.zip",
-      "sha256": "eaaff4fe5866dd71d0b03bdc54bd766fb315cc7161989d5d73f86779d0e706d5",
-      "bytes": 141412460
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r2.zip",
+      "sha256": "dc795c8df3b7c903e105969ef1abe511708af28f4a34e424972a55136e2558ed",
+      "bytes": 141421332
     },
     "player_install": {
-      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-Install.zip",
-      "bytes": 71116331,
-      "sha256": "7c83fba4a510bcdf0cbf6c3db3c2c73290c5c61b62c124032c0a328dadc42701"
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r2-Install.zip",
+      "bytes": 71121860,
+      "sha256": "3d2e78864b80c46512286d62f5630babe6fb056519c2fa1a294d9c0b7da2553c"
     }
   },
-  "package_sha256": "dc795c8df3b7c903e105969ef1abe511708af28f4a34e424972a55136e2558ed",
-  "package_bytes": 141421332,
+  "package_sha256": "43439694c3c77abaa8dea1c7a79083736084d4e76a8fd4f45440d1ab35db88d0",
+  "package_bytes": 141430665,
   "player_install": {
-    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r2-Install.zip",
-    "bytes": 71121860,
-    "sha256": "3d2e78864b80c46512286d62f5630babe6fb056519c2fa1a294d9c0b7da2553c"
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r3-Install.zip",
+    "bytes": 71125774,
+    "sha256": "4cab8f371496b480d74ec67f892afba9c98c3a31d7c913248a7d69afc8c7f36e"
   }
 }

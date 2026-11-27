@@ -1,0 +1,521 @@
+{
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "fixture": "Same disposable FeedTest save across three independent client JVMs with integrated server. A separate QA-only probe mod creates named fixtures, clicks the game menu, holds the attack binding and observes per-tick stock.",
+  "productionMods": {
+    "InventoryProfilesNext-neoforge-26.3-2.3.8.jar": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de",
+    "client-utilities-neoforge-26.3.0-local.4.jar": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+    "firearms-neoforge-26.3.0-local.38.jar": "abe0e897a6fc482ef227e0c1fc675ab77abc4a7074cd659d0e2c73d5c02f2204",
+    "ic2-infrastructure-26.3.0-local.17.jar": "eb28f020999f85b9874c3c0e4bdd8c05efe953e426b49105c1dc6cb3d92e95ad",
+    "ic2-neoforge-26.3.0-local.38.jar": "8ba44e93e5cc8153441faabbc4c035779d1b39992e76b3c34762060618e88081",
+    "iris-neoforge-1.11.7+mc26.3.jar": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93",
+    "jei-26.3-neoforge-31.16.0.90.jar": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133",
+    "libIPN-neoforge-26.3-6.9.0.jar": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c",
+    "music-neoforge-26.3.0-local.5.jar": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6",
+    "packaging-neoforge-26.3.0-local.3.jar": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b",
+    "sodium-neoforge-0.9.3-beta.1+mc26.3.jar": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f",
+    "tea-craft-neoforge-26.3-1.4.19-local.3.jar": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3",
+    "twilightforest-26.3-4.9-local.10-universal.jar": "33c719025104d1a5b6d4dc00b16eefdab014e7b5e45cdcb92725da422f3b3704",
+    "xaerominimap-neoforge-26.3-26.6.1.jar": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112",
+    "xaeroworldmap-neoforge-26.3-1.47.1.jar": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+  },
+  "seedFirearmsSha256": "34f7d7e2892a0a488ccbae0df377c4bf234e085ee9470a1232f72efbb4a38dfc",
+  "seed": {
+    "size": 9,
+    "slot0": 150,
+    "slot8": 2,
+    "world": 1
+  },
+  "play": {
+    "emptyHudRounds": 0,
+    "firedAcrossTwoBoxes": 333,
+    "initialBatches": 79,
+    "initialHudRounds": 313,
+    "initialRounds": 313,
+    "largeMenuSlots": 54,
+    "largeScreen": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
+    "legacyUpgrade": {
+      "oldLastRounds": 2,
+      "after": 27,
+      "oldFirstRounds": 150,
+      "before": 9
+    },
+    "maxTickGapInitial": 2,
+    "ordinaryMenuSlots": 27,
+    "ordinaryScreen": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
+    "refillToResumedShotTicks": 3,
+    "remainingAfterRelease": 130
+  },
+  "reopen": {
+    "largeSlots": 54,
+    "ordinarySlots": 27,
+    "persistedNamedBelts": 5,
+    "remaining": 130,
+    "verifiedClientFinalSlot": 52
+  },
+  "logs": {
+    "seed": {
+      "sha256": "334cbd7a4fa424daa4d2aef4063848863fbba980163ccdbf628ed383ce66f8d9",
+      "normalGameSave": true,
+      "loaderClosed": true
+    },
+    "play": {
+      "sha256": "ef02a422ee052e18c2e313dabc2aeba7bbf25af3b6676ae11bb765a4369cdec9",
+      "normalGameSave": true,
+      "loaderClosed": true
+    },
+    "reopen": {
+      "sha256": "8616746c4451678c4449f1429aa27a372bd50992040fe0f05311bd78b79e24f8",
+      "normalGameSave": true,
+      "loaderClosed": true
+    }
+  },
+  "screenshots": {
+    "ordinary": {
+      "preview": "ordinary.webp",
+      "originalPngSha256": "20fdf27ec440758ad41baca684789188d54b872e816e1ff30752376645d3940f"
+    },
+    "large": {
+      "preview": "large.webp",
+      "originalPngSha256": "2088c4a9760ddbe10a9b1007f2b873340437d675926a6ca18a9545fe93b94545"
+    },
+    "continuous": {
+      "preview": "continuous.webp",
+      "originalPngSha256": "f070b8da5964246ea54ea880b04d276bee93a70069174039dffba1e14ba49685"
+    },
+    "empty-linked": {
+      "preview": "empty-linked.webp",
+      "originalPngSha256": "6027c68904c9053c98979785482a4d83fe0a9288dc768b3bee86701adad56b01"
+    }
+  },
+  "serverDebits": {
+    "columns": [
+      "serverSampleTick",
+      "totalBoxRoundsAfter",
+      "roundsConsumedThisTick"
+    ],
+    "rows": [
+      [
+        2,
+        309,
+        4
+      ],
+      [
+        4,
+        305,
+        4
+      ],
+      [
+        5,
+        301,
+        4
+      ],
+      [
+        6,
+        297,
+        4
+      ],
+      [
+        7,
+        293,
+        4
+      ],
+      [
+        9,
+        289,
+        4
+      ],
+      [
+        11,
+        285,
+        4
+      ],
+      [
+        12,
+        281,
+        4
+      ],
+      [
+        13,
+        277,
+        4
+      ],
+      [
+        15,
+        273,
+        4
+      ],
+      [
+        17,
+        269,
+        4
+      ],
+      [
+        19,
+        265,
+        4
+      ],
+      [
+        20,
+        261,
+        4
+      ],
+      [
+        21,
+        257,
+        4
+      ],
+      [
+        22,
+        253,
+        4
+      ],
+      [
+        24,
+        249,
+        4
+      ],
+      [
+        26,
+        245,
+        4
+      ],
+      [
+        27,
+        241,
+        4
+      ],
+      [
+        28,
+        237,
+        4
+      ],
+      [
+        29,
+        233,
+        4
+      ],
+      [
+        30,
+        229,
+        4
+      ],
+      [
+        32,
+        225,
+        4
+      ],
+      [
+        34,
+        221,
+        4
+      ],
+      [
+        35,
+        217,
+        4
+      ],
+      [
+        36,
+        213,
+        4
+      ],
+      [
+        38,
+        209,
+        4
+      ],
+      [
+        40,
+        205,
+        4
+      ],
+      [
+        41,
+        201,
+        4
+      ],
+      [
+        42,
+        197,
+        4
+      ],
+      [
+        43,
+        193,
+        4
+      ],
+      [
+        44,
+        189,
+        4
+      ],
+      [
+        46,
+        185,
+        4
+      ],
+      [
+        48,
+        181,
+        4
+      ],
+      [
+        49,
+        177,
+        4
+      ],
+      [
+        50,
+        173,
+        4
+      ],
+      [
+        51,
+        169,
+        4
+      ],
+      [
+        52,
+        165,
+        4
+      ],
+      [
+        54,
+        161,
+        4
+      ],
+      [
+        56,
+        157,
+        4
+      ],
+      [
+        57,
+        153,
+        4
+      ],
+      [
+        58,
+        149,
+        4
+      ],
+      [
+        59,
+        145,
+        4
+      ],
+      [
+        60,
+        141,
+        4
+      ],
+      [
+        62,
+        137,
+        4
+      ],
+      [
+        64,
+        133,
+        4
+      ],
+      [
+        66,
+        129,
+        4
+      ],
+      [
+        68,
+        125,
+        4
+      ],
+      [
+        69,
+        121,
+        4
+      ],
+      [
+        70,
+        117,
+        4
+      ],
+      [
+        71,
+        113,
+        4
+      ],
+      [
+        72,
+        109,
+        4
+      ],
+      [
+        73,
+        105,
+        4
+      ],
+      [
+        74,
+        101,
+        4
+      ],
+      [
+        76,
+        97,
+        4
+      ],
+      [
+        77,
+        93,
+        4
+      ],
+      [
+        78,
+        89,
+        4
+      ],
+      [
+        79,
+        85,
+        4
+      ],
+      [
+        80,
+        81,
+        4
+      ],
+      [
+        81,
+        77,
+        4
+      ],
+      [
+        82,
+        73,
+        4
+      ],
+      [
+        83,
+        69,
+        4
+      ],
+      [
+        84,
+        65,
+        4
+      ],
+      [
+        86,
+        61,
+        4
+      ],
+      [
+        88,
+        57,
+        4
+      ],
+      [
+        89,
+        53,
+        4
+      ],
+      [
+        90,
+        49,
+        4
+      ],
+      [
+        92,
+        45,
+        4
+      ],
+      [
+        94,
+        41,
+        4
+      ],
+      [
+        96,
+        37,
+        4
+      ],
+      [
+        98,
+        33,
+        4
+      ],
+      [
+        100,
+        29,
+        4
+      ],
+      [
+        102,
+        25,
+        4
+      ],
+      [
+        103,
+        21,
+        4
+      ],
+      [
+        104,
+        17,
+        4
+      ],
+      [
+        105,
+        13,
+        4
+      ],
+      [
+        106,
+        9,
+        4
+      ],
+      [
+        108,
+        5,
+        4
+      ],
+      [
+        109,
+        1,
+        4
+      ],
+      [
+        110,
+        0,
+        1
+      ],
+      [
+        120,
+        146,
+        4
+      ],
+      [
+        121,
+        142,
+        4
+      ],
+      [
+        122,
+        138,
+        4
+      ],
+      [
+        123,
+        134,
+        4
+      ],
+      [
+        124,
+        130,
+        4
+      ]
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "base_packages": {
+    "maintenance": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r2.zip",
+      "sha256": "dc795c8df3b7c903e105969ef1abe511708af28f4a34e424972a55136e2558ed",
+      "bytes": 141421332
+    },
+    "player_install": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r2-Install.zip",
+      "bytes": 71121860,
+      "sha256": "3d2e78864b80c46512286d62f5630babe6fb056519c2fa1a294d9c0b7da2553c"
+    }
+  },
+  "new_commit": "a191b36c4d5648b5b8d5c3eacc77db6cd5f55e6c",
+  "vulcan_jar": {
+    "file": "mods/firearms-neoforge-26.3.0-local.38.jar",
+    "bytes": 935119,
+    "sha256": "abe0e897a6fc482ef227e0c1fc675ab77abc4a7074cd659d0e2c73d5c02f2204"
+  },
+  "vulcan_source_archive": {
+    "file": "sources/firearms-local38-source.zip",
+    "bytes": 1125869,
+    "sha256": "2de6ab3e4eae9d7ecc577599bf36d61564f6d00311f303950f4030ea9b624048"
+  },
+  "jar_entry_differences": {
+    "changed": [
+      "META-INF/neoforge.mods.toml",
+      "assets/firearms/lang/en_us.json",
+      "assets/firearms/lang/zh_cn.json",
+      "data/minecraft/tags/block/mineable/pickaxe.json",
+      "dev/firearms/AmmoBoxBlock.class",
+      "dev/firearms/AmmoBoxEntity.class",
+      "dev/firearms/AmmoBoxMenu$1.class",
+      "dev/firearms/AmmoBoxMenu.class",
+      "dev/firearms/Firearms.class",
+      "dev/firearms/GunnerSeat.class",
+      "dev/firearms/HeavyMachineGunStation$PendingReload.class",
+      "dev/firearms/HeavyMachineGunStation.class",
+      "dev/firearms/client/CarbineClient.class",
+      "dev/firearms/client/HeavyMachineGunRenderer.class",
+      "dev/firearms/client/MountedGunClient.class"
+    ],
+    "added": [
+      "assets/firearms/blockstates/large_ammo_box.json",
+      "assets/firearms/items/large_ammo_box.json",
+      "assets/firearms/models/block/large_ammo_box.json",
+      "data/firearms/advancement/recipes/large_ammo_box.json",
+      "data/firearms/recipe/large_ammo_box.json"
+    ],
+    "removed": []
+  },
+  "source_file_differences": {
+    "changed": [
+      "mods/firearms/README.md",
+      "mods/firearms/art/heavy_machine_gun.py",
+      "mods/firearms/art/survival_assets.py",
+      "mods/firearms/gradle.properties",
+      "mods/firearms/src/gameTest/java/dev/firearms/test/HeavyMachineGunTests.java",
+      "mods/firearms/src/gameTest/java/dev/firearms/test/VulcanTests.java",
+      "mods/firearms/src/main/java/dev/firearms/AmmoBoxBlock.java",
+      "mods/firearms/src/main/java/dev/firearms/AmmoBoxEntity.java",
+      "mods/firearms/src/main/java/dev/firearms/AmmoBoxMenu.java",
+      "mods/firearms/src/main/java/dev/firearms/Firearms.java",
+      "mods/firearms/src/main/java/dev/firearms/GunnerSeat.java",
+      "mods/firearms/src/main/java/dev/firearms/HeavyMachineGunStation.java",
+      "mods/firearms/src/main/java/dev/firearms/client/CarbineClient.java",
+      "mods/firearms/src/main/java/dev/firearms/client/HeavyMachineGunRenderer.java",
+      "mods/firearms/src/main/java/dev/firearms/client/MountedGunClient.java",
+      "mods/firearms/src/main/resources/assets/firearms/lang/en_us.json",
+      "mods/firearms/src/main/resources/assets/firearms/lang/zh_cn.json",
+      "mods/firearms/src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json"
+    ],
+    "added": [
+      "mods/firearms/src/main/resources/assets/firearms/blockstates/large_ammo_box.json",
+      "mods/firearms/src/main/resources/assets/firearms/items/large_ammo_box.json",
+      "mods/firearms/src/main/resources/assets/firearms/models/block/large_ammo_box.json",
+      "mods/firearms/src/main/resources/data/firearms/advancement/recipes/large_ammo_box.json",
+      "mods/firearms/src/main/resources/data/firearms/recipe/large_ammo_box.json"
+    ],
+    "removed": []
+  },
+  "jar_differences_all_trace_to_git_changes": true,
+  "unchanged_jars": 14,
+  "unchanged_source_archives": [
+    "ic2",
+    "ic2_infrastructure",
+    "twilightforest",
+    "client_utilities",
+    "music",
+    "packaging",
+    "teacraft"
+  ],
+  "crc_checked_including_nested_archives": true,
+  "clean_unicode_path_extraction_checked": true,
+  "maintenance": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r3.zip",
+    "bytes": 141430665,
+    "sha256": "43439694c3c77abaa8dea1c7a79083736084d4e76a8fd4f45440d1ab35db88d0"
+  },
+  "player_install": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r3-Install.zip",
+    "bytes": 71125774,
+    "sha256": "4cab8f371496b480d74ec67f892afba9c98c3a31d7c913248a7d69afc8c7f36e"
+  }
+}
