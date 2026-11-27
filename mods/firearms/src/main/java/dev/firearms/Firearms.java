@@ -10,6 +10,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.*;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -56,14 +59,25 @@ public final class Firearms {
     public static final DeferredBlock<WorkshopBlock> BENCH=BLOCKS.registerBlock("gunsmith_bench",p->new WorkshopBlock(p,false),()->net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3f).sound(net.minecraft.world.level.block.SoundType.METAL));
     public static final DeferredBlock<WorkshopBlock> LOADER=BLOCKS.registerBlock("magazine_loader",p->new WorkshopBlock(p,true),()->net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3f).sound(net.minecraft.world.level.block.SoundType.METAL));
     public static final DeferredItem<MagazineItem> AMMO_BELT = ITEMS.registerItem("ammo_belt", p -> new MagazineItem(p.stacksTo(1)));
-    public static final DeferredBlock<AmmoBoxBlock> AMMO_BOX = BLOCKS.registerBlock("ammo_box", AmmoBoxBlock::new,
-            () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3f)
-                    .sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<AmmoBoxBlock> AMMO_BOX = ammoBox("ammo_box", AmmoBoxEntity.SLOTS);
+    public static final DeferredBlock<AmmoBoxBlock> LARGE_AMMO_BOX = ammoBox("large_ammo_box", AmmoBoxEntity.LARGE_SLOTS);
     public static final DeferredItem<BlockItem> AMMO_BOX_ITEM = ITEMS.registerSimpleBlockItem(AMMO_BOX);
+    public static final DeferredItem<BlockItem> LARGE_AMMO_BOX_ITEM = ITEMS.registerSimpleBlockItem(LARGE_AMMO_BOX);
     public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<AmmoBoxEntity>> AMMO_BOX_ENTITY =
-            ENTITIES.register("ammo_box", () -> new net.minecraft.world.level.block.entity.BlockEntityType<>(AmmoBoxEntity::new, AMMO_BOX.get()));
-    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.DispenserMenu>> AMMO_BOX_MENU =
-            MENUS.register("ammo_box", () -> new net.minecraft.world.inventory.MenuType<>(AmmoBoxMenu::new, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+            ENTITIES.register("ammo_box", () -> new net.minecraft.world.level.block.entity.BlockEntityType<>(AmmoBoxEntity::new, AMMO_BOX.get(), LARGE_AMMO_BOX.get()));
+    public static final DeferredHolder<MenuType<?>, MenuType<ChestMenu>> AMMO_BOX_MENU = ammoBoxMenu("ammo_box", AmmoBoxEntity.SLOTS);
+    public static final DeferredHolder<MenuType<?>, MenuType<ChestMenu>> LARGE_AMMO_BOX_MENU = ammoBoxMenu("large_ammo_box", AmmoBoxEntity.LARGE_SLOTS);
+
+    private static DeferredBlock<AmmoBoxBlock> ammoBox(String name, int slots) {
+        return BLOCKS.registerBlock(name, p -> new AmmoBoxBlock(p, slots),
+                () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3f)
+                        .sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion());
+    }
+
+    private static DeferredHolder<MenuType<?>, MenuType<ChestMenu>> ammoBoxMenu(String name, int slots) {
+        return MENUS.register(name, () -> new MenuType<>((id, inventory) ->
+                new AmmoBoxMenu(id, inventory, new SimpleContainer(slots)), net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+    }
     private static DeferredBlock<HeavyMachineGunBlock> emplacement(String name) {
         return BLOCKS.registerBlock(name, HeavyMachineGunBlock::new,
                 () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(5f, 8f)
@@ -95,8 +109,8 @@ public final class Firearms {
     public Firearms(IEventBus bus) {
         VEHICLES.register(bus); PARTICLES.register(bus); COMPONENTS.register(bus); BLOCKS.register(bus); ITEMS.register(bus); SOUNDS.register(bus); ENTITIES.register(bus); MENUS.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,WORKSHOP_ENTITY.get(),(station,side)->new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(station,side)));
-        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.firearms")).icon(() -> new ItemStack(CARBINE.get())).displayItems((p,out) -> { out.accept(CARBINE.get());out.accept(KAR98K.get());out.accept(RIFLE_AMMO.get());out.accept(RIFLE_CASE.get());out.accept(RIFLE_PROJECTILE.get());out.accept(BOLT_RECEIVER.get());out.accept(WOOD_STOCK.get());out.accept(SCOPE.get());out.accept(RED_DOT.get()); out.accept(EXTENDED_MAGAZINE.get());out.accept(DRUM_MAGAZINE.get());out.accept(MAGAZINE_SHELL.get());out.accept(MAGAZINE.get()); out.accept(magazine(30)); out.accept(AMMO.get());out.accept(CASE.get());out.accept(PROJECTILE.get());out.accept(POWDER.get());out.accept(RECEIVER.get());out.accept(BARREL.get());out.accept(FURNITURE.get());out.accept(REPAIR_KIT.get());out.accept(BENCH_ITEM.get());out.accept(LOADER_ITEM.get());out.accept(HEAVY_GUN_ITEM.get());out.accept(VULCAN_GUN_ITEM.get());out.accept(AMMO_BELT.get());out.accept(AMMO_BOX_ITEM.get());out.accept(FLAMETHROWER.get());out.accept(FUEL_CANISTER.get()); }).build()); TABS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("17").playToServer(MountedShot.TYPE,MountedShot.CODEC,MountedShot::handle).playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToServer(ShoulderInput.TYPE,ShoulderInput.CODEC,ShoulderInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle).playToClient(ShotVisual.TYPE,ShotVisual.CODEC,ShotVisual::handle).playToClient(AimPose.TYPE,AimPose.CODEC,AimPose::handle));
+        TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.firearms")).icon(() -> new ItemStack(CARBINE.get())).displayItems((p,out) -> { out.accept(CARBINE.get());out.accept(KAR98K.get());out.accept(RIFLE_AMMO.get());out.accept(RIFLE_CASE.get());out.accept(RIFLE_PROJECTILE.get());out.accept(BOLT_RECEIVER.get());out.accept(WOOD_STOCK.get());out.accept(SCOPE.get());out.accept(RED_DOT.get()); out.accept(EXTENDED_MAGAZINE.get());out.accept(DRUM_MAGAZINE.get());out.accept(MAGAZINE_SHELL.get());out.accept(MAGAZINE.get()); out.accept(magazine(30)); out.accept(AMMO.get());out.accept(CASE.get());out.accept(PROJECTILE.get());out.accept(POWDER.get());out.accept(RECEIVER.get());out.accept(BARREL.get());out.accept(FURNITURE.get());out.accept(REPAIR_KIT.get());out.accept(BENCH_ITEM.get());out.accept(LOADER_ITEM.get());out.accept(HEAVY_GUN_ITEM.get());out.accept(VULCAN_GUN_ITEM.get());out.accept(AMMO_BELT.get());out.accept(AMMO_BOX_ITEM.get());out.accept(LARGE_AMMO_BOX_ITEM.get());out.accept(FLAMETHROWER.get());out.accept(FUEL_CANISTER.get()); }).build()); TABS.register(bus);
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("18").playToServer(MountedShot.TYPE,MountedShot.CODEC,MountedShot::handle).playToServer(GunInput.TYPE,GunInput.CODEC,GunInput::handle).playToServer(ShoulderInput.TYPE,ShoulderInput.CODEC,ShoulderInput::handle).playToClient(GunFeedback.TYPE,GunFeedback.CODEC,GunFeedback::handle).playToClient(ShotVisual.TYPE,ShotVisual.CODEC,ShotVisual::handle).playToClient(AimPose.TYPE,AimPose.CODEC,AimPose::handle));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) { GunService.tick(p); Flamethrower.tick(p); } });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> {if(e.getEntity() instanceof ServerPlayer p){GunService.clear(p);Flamethrower.stop(p);}});
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {if(e.getEntity() instanceof ServerPlayer p){GunService.clear(p);Flamethrower.stop(p);}});

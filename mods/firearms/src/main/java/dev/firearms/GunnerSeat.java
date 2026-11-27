@@ -17,6 +17,8 @@ public final class GunnerSeat extends Entity {
     private static final EntityDataAccessor<Integer> ROUNDS = SynchedEntityData.defineId(GunnerSeat.class,EntityDataSerializers.INT);
 
     private static final EntityDataAccessor<Long> RELOAD_END = SynchedEntityData.defineId(GunnerSeat.class, EntityDataSerializers.LONG);
+    // -1 means no accessible adjacent ammo box. The mounted belt is reported separately.
+    private static final EntityDataAccessor<Integer> BOX_ROUNDS = SynchedEntityData.defineId(GunnerSeat.class, EntityDataSerializers.INT);
     public long reloadEnd() { return entityData.get(RELOAD_END); }
     void setReloadEnd(long end) { entityData.set(RELOAD_END, end); }
     public boolean reload(ServerPlayer player) {
@@ -28,8 +30,15 @@ public final class GunnerSeat extends Entity {
         noPhysics=true;
         setNoGravity(true);
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder data) { data.define(ROUNDS,0); data.define(RELOAD_END,0L); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder data) {
+        data.define(ROUNDS, 0);
+        data.define(RELOAD_END, 0L);
+        data.define(BOX_ROUNDS, -1);
+    }
     public int rounds() { return entityData.get(ROUNDS); }
+    public int boxRounds() { return entityData.get(BOX_ROUNDS); }
+    public int availableRounds() { return rounds() + Math.max(0, boxRounds()); }
+    void setBoxRounds(int count) { entityData.set(BOX_ROUNDS, count); }
     public boolean isVulcan() { return level().getBlockState(blockPosition()).is(Firearms.VULCAN_GUN.get()); }
     void setRounds(int count) { entityData.set(ROUNDS,count); }
 

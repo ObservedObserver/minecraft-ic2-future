@@ -29,6 +29,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
     public static final int RELOAD_TICKS = 60;
     private PendingReload pending;
     private long nextBoxCheck;
+    private long lastLinkedBoxSync = Long.MIN_VALUE;
     private record PendingReload(Container source, int slot, ItemStack expected, long end) {}
 
     public HeavyMachineGunStation(BlockPos pos, BlockState state) {
@@ -45,6 +46,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
         if (seat != incoming) {
             pending = null;
             nextBoxCheck = 0;
+            lastLinkedBoxSync = Long.MIN_VALUE;
         }
         seat = incoming;
         return true;
@@ -73,6 +75,7 @@ public final class HeavyMachineGunStation extends BlockEntity {
         attach(mounted);
         mounted.positionRider(player);
         mounted.setRounds(rounds());
+        if (isVulcan() && canOperate(player, mounted)) feedFromLinkedBoxes(player, mounted, 0);
         return true;
     }
 
@@ -109,19 +112,48 @@ public final class HeavyMachineGunStation extends BlockEntity {
     }
 
     boolean manualReload(ServerPlayer player, GunnerSeat mounted) {
-        if (!canOperate(player, mounted) || pending != null) return false;
+        if (!canOperate(player, mounted)) return false;
+        if (isVulcan()) {
+            feedFromLinkedBoxes(player, mounted, 0);
+            if (mounted.boxRounds() > 0) return false;
+        }
+        if (pending != null) return false;
         if (startReload(player.getInventory(), Inventory.INVENTORY_SIZE, mounted)) return true;
         player.sendSystemMessage(Component.translatable("message.firearms.no_spare_belt"), true);
         return false;
     }
 
+    private AmmoBoxEntity accessibleBox(ServerPlayer player, BlockPos pos) {
+        if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof AmmoBoxEntity box
+                && level.mayInteract(player, pos) && !box.isRemoved() && box.canOpen(player)) return box;
+        return null;
+    }
+
+    // A Vulcan draws rounds in place. Empty belts and their item components stay in the same box slots.
+    // A request for zero only refreshes the mounted HUD and checks whether a manual reload is still needed.
+    private int feedFromLinkedBoxes(ServerPlayer player, GunnerSeat mounted, int requested) {
+        int supplied = 0;
+        int remaining = -1;
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            AmmoBoxEntity box = accessibleBox(player, worldPosition.relative(direction));
+            if (box == null) continue;
+            if (supplied < requested) supplied += box.consumeRounds(requested - supplied);
+            remaining = Math.max(0, remaining) + box.usableRounds();
+        }
+        mounted.setBoxRounds(remaining);
+        lastLinkedBoxSync = level.getGameTime();
+        if (pending != null && (remaining > 0 || supplied > 0)) {
+            pending = null;
+            mounted.setReloadEnd(0);
+        }
+        return supplied;
+    }
+
     private void tryBoxReload(ServerPlayer player, GunnerSeat mounted) {
         nextBoxCheck = level.getGameTime() + 10;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            BlockPos pos = worldPosition.relative(direction);
-            if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof AmmoBoxEntity box
-                    && level.mayInteract(player, pos) && box.canOpen(player)
-                    && startReload(box, box.getContainerSize(), mounted)) return;
+            AmmoBoxEntity box = accessibleBox(player, worldPosition.relative(direction));
+            if (box != null && startReload(box, box.getContainerSize(), mounted)) return;
         }
     }
 
@@ -130,19 +162,20 @@ public final class HeavyMachineGunStation extends BlockEntity {
         if (!canOperate(player, mounted)) {
             pending = null;
             mounted.setReloadEnd(0);
+            mounted.setBoxRounds(-1);
             return;
         }
-        if (pending == null) {
-            if (rounds() == 0 && level.getGameTime() >= nextBoxCheck) tryBoxReload(player, mounted);
-            return;
+        if (isVulcan()) {
+            if (lastLinkedBoxSync != level.getGameTime()) feedFromLinkedBoxes(player, mounted, 0);
+        } else if (pending == null && rounds() == 0 && level.getGameTime() >= nextBoxCheck) {
+            tryBoxReload(player, mounted);
         }
-        if (level.getGameTime() < pending.end()) return;
+        if (pending == null || level.getGameTime() < pending.end()) return;
         Container source = pending.source();
         int slot = pending.slot();
         // The belt stays in the source slot throughout the delay. Another player may remove it or the box.
         boolean accessible = source == player.getInventory() || source instanceof AmmoBoxEntity box
-                && !box.isRemoved() && level.hasChunkAt(box.getBlockPos()) && level.getBlockEntity(box.getBlockPos()) == box
-                && level.mayInteract(player, box.getBlockPos()) && box.canOpen(player);
+                && accessibleBox(player, box.getBlockPos()) == box;
         if (accessible && ItemStack.matches(source.getItem(slot), pending.expected())) {
             ItemStack replacement = source.getItem(slot);
             source.setItem(slot, belt);
@@ -156,19 +189,26 @@ public final class HeavyMachineGunStation extends BlockEntity {
     }
 
     boolean shoot(ServerPlayer player, GunnerSeat mounted) {
-        if (!canOperate(player, mounted) || pending != null) return false;
-        int count = rounds();
-        if (count == 0 || level.getGameTime() < nextShot) return false;
+        long now = level.getGameTime();
+        if (now < nextShot || !canOperate(player, mounted)) return false;
         boolean vulcan = isVulcan();
+        int count = rounds();
+        if (!vulcan && (count == 0 || pending != null)) return false;
+        int batch = vulcan ? GunDefinitions.VULCAN_ROUNDS_PER_TICK : 1;
+        int fromBelt = Math.min(count, batch);
+        int fired = fromBelt;
         var profile = vulcan ? GunDefinitions.VULCAN : GunDefinitions.HEAVY_MACHINE_GUN;
-        int fired = vulcan ? Math.min(count, GunDefinitions.VULCAN_ROUNDS_PER_TICK) : 1;
-        nextShot = level.getGameTime() + profile.interval();
-        belt.set(Firearms.ROUNDS.get(), count - fired);
-        mounted.setRounds(count - fired);
-        beltChanged();
+        nextShot = now + profile.interval();
+        if (vulcan) fired += feedFromLinkedBoxes(player, mounted, batch - fromBelt);
+        if (fired == 0 || pending != null) return false;
+        if (fromBelt > 0) {
+            belt.set(Firearms.ROUNDS.get(), count - fromBelt);
+            mounted.setRounds(count - fromBelt);
+            beltChanged();
+        }
         // The shot packet can arrive with a new rotation before the next ride tick.
         mounted.positionRider(player);
-        if (count == fired) tryBoxReload(player, mounted);
+        if (!vulcan && count == fromBelt) tryBoxReload(player, mounted);
         if (vulcan) GunService.fireVulcanBatch(player, fired);
         else GunService.resolveShot(player,profile,player.getLookAngle(),-1,false);
         return true;

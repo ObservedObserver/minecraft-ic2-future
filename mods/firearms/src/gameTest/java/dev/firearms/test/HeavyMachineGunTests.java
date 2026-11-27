@@ -161,14 +161,35 @@ final class HeavyMachineGunTests {
             var box = box(h, h.absolutePos(new BlockPos(2,2,2)));
             var menu = box.createMenu(1, p.getInventory(), p);
             p.getInventory().setItem(0, new ItemStack(Items.STONE));
-            check(!menu.getSlot(0).mayPlace(p.getMainHandItem()) && menu.quickMoveStack(p,36).isEmpty(), "menu filters loose items");
+            check(box.getContainerSize()==27 && menu.slots.size()==63, "27 box slots plus player inventory");
+            check(!menu.getSlot(0).mayPlace(p.getMainHandItem()) && menu.quickMoveStack(p,box.getContainerSize()+27).isEmpty(), "menu filters loose items");
             p.getInventory().setItem(0, belt(42));
-            check(!menu.quickMoveStack(p,36).isEmpty() && Firearms.rounds(box.getItem(0)) == 42, "shift click inserts belt");
+            check(!menu.quickMoveStack(p,box.getContainerSize()+27).isEmpty() && Firearms.rounds(box.getItem(0)) == 42, "shift click inserts belt");
             box.setItem(8, belt(150));
             var saved = box.saveWithFullMetadata(h.getLevel().registryAccess());
             var copy = new AmmoBoxEntity(box.getBlockPos(), box.getBlockState());
             copy.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,h.getLevel().registryAccess(),saved));
             check(Firearms.rounds(copy.getItem(0)) == 42 && Firearms.rounds(copy.getItem(8)) == 150, "saved exact slots and counts");
+            h.succeed();
+        });
+        tests.put("large_ammo_box_recipe_menu_and_storage", h -> {
+            var a=Items.AIR;
+            var ordinary=Firearms.AMMO_BOX_ITEM.get();
+            check(AmmunitionTests.craft(h,a,ordinary,a,a,a,a,ordinary,a,a).is(Firearms.LARGE_AMMO_BOX_ITEM.get()),"two loose boxes craft a large box in any arrangement");
+            var pos=h.absolutePos(new BlockPos(2,2,2));
+            h.getLevel().setBlockAndUpdate(pos,Firearms.LARGE_AMMO_BOX.get().defaultBlockState());
+            var box=(AmmoBoxEntity)h.getLevel().getBlockEntity(pos);
+            var p=player(h);
+            var menu=box.createMenu(1,p.getInventory(),p);
+            check(box.getContainerSize()==54 && menu.slots.size()==90,"54 box slots plus player inventory");
+            for(int slot=0;slot<53;slot++)box.setItem(slot,belt(150));
+            p.getInventory().setItem(0,belt(113));
+            check(!menu.quickMoveStack(p,81).isEmpty() && Firearms.rounds(box.getItem(53))==113,"shift-click reaches last slot");
+            check(!menu.getSlot(53).mayPlace(new ItemStack(Items.ARROW)),"last row also filters non-belts");
+            var registry=h.getLevel().registryAccess();
+            var copy=new AmmoBoxEntity(pos,box.getBlockState());
+            copy.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,registry,box.saveWithFullMetadata(registry)));
+            check(copy.getContainerSize()==54 && Firearms.rounds(copy.getItem(53))==113,"last slot survives a save and reload");
             h.succeed();
         });
         tests.put("heavy_rotation_damage_and_cover",h->{

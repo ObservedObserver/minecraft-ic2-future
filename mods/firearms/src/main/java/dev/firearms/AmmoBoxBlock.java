@@ -17,9 +17,17 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class AmmoBoxBlock extends BaseEntityBlock {
-    private static final VoxelShape SHAPE = box(0, 0, 0, 16, 13, 16);
+    private static final VoxelShape SMALL_SHAPE = box(0, 0, 0, 16, 13, 16);
 
-    public AmmoBoxBlock(Properties properties) { super(properties); }
+    private static final VoxelShape LARGE_SHAPE = box(0, 0, 0, 16, 16, 16);
+    private final int slots;
+
+    public AmmoBoxBlock(Properties properties, int slots) {
+        super(properties);
+        this.slots = slots;
+    }
+
+    int slots() { return slots; }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AmmoBoxEntity(pos, state);
@@ -28,7 +36,7 @@ public final class AmmoBoxBlock extends BaseEntityBlock {
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPE;
+        return slots == AmmoBoxEntity.LARGE_SLOTS ? LARGE_SHAPE : SMALL_SHAPE;
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -38,6 +46,6 @@ public final class AmmoBoxBlock extends BaseEntityBlock {
     }
 
     @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        return List.of(new ItemStack(Firearms.AMMO_BOX_ITEM.get()));
+        return List.of(new ItemStack(this));
     }
 }

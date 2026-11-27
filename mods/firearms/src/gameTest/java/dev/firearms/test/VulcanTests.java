@@ -3,12 +3,15 @@ package dev.firearms.test;
 import dev.firearms.*;
 import java.util.Map;
 import java.util.function.Consumer;
+import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.LockCode;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,6 +19,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.ProblemReporter;
@@ -27,7 +31,14 @@ final class VulcanTests {
     static void install(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("vulcan_recipe_storage_drops", VulcanTests::recipeStorageDrops);
         tests.put("vulcan_sustained_rate", VulcanTests::sustainedRate);
-        tests.put("vulcan_partial_batch_box_reload", VulcanTests::partialBatchReload);
+        for (int tail : new int[]{1, 2, 3}) {
+            tests.put("vulcan_box_continues_after_" + tail, h -> crossBeltBoundary(h, tail));
+        }
+        tests.put("vulcan_shared_box_last_rounds", VulcanTests::sharedBox);
+        tests.put("vulcan_multiple_boxes_exhausted_and_removed", VulcanTests::multipleBoxes);
+        tests.put("vulcan_locked_and_diagonal_boxes", VulcanTests::lockedAndDiagonalBoxes);
+        tests.put("vulcan_manual_reload_no_box", VulcanTests::manualWithoutBox);
+        tests.put("vulcan_link_cancels_pocket_reload", VulcanTests::linkCancelsPocketReload);
         tests.put("vulcan_per_round_obstruction", VulcanTests::perRoundObstruction);
     }
 
@@ -109,23 +120,145 @@ final class VulcanTests {
         });
     }
 
-    private static void partialBatchReload(GameTestHelper h) {
-        var player = player(h);
+    private static AmmoBoxEntity placeBox(GameTestHelper h, BlockPos pos, Block type) {
+        h.getLevel().setBlockAndUpdate(pos, type.defaultBlockState());
+        return (AmmoBoxEntity) h.getLevel().getBlockEntity(pos);
+    }
+
+    private static ItemStack namedBelt(int rounds, String name) {
+        ItemStack stack = belt(rounds);
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        return stack;
+    }
+
+    private static void crossBeltBoundary(GameTestHelper h, int tail) {
+        var operator = player(h);
         var station = station(h);
-        var seat = mount(player, station, 6);
-        var boxPos = station.getBlockPos().west();
-        h.getLevel().setBlockAndUpdate(boxPos, Firearms.AMMO_BOX.get().defaultBlockState());
-        var box = (AmmoBoxEntity) h.getLevel().getBlockEntity(boxPos);
-        box.setItem(0, belt(27));
-        check(seat.shoot(player) && seat.rounds() == 2 && station.visibleRounds() == 2 && seat.reloadEnd() == 0, "leave two rounds");
+        var box = placeBox(h, station.getBlockPos().west(), Firearms.AMMO_BOX.get());
+        box.setItem(25, namedBelt(1, "short"));
+        box.setItem(26, namedBelt(10, "long"));
+        var seat = mount(operator, station, tail);
+        operator.getInventory().setItem(2, belt(99));
+        check(seat.availableRounds() == tail + 11 && !seat.reload(operator) && seat.reloadEnd() == 0,
+                "linked stock is visible and blocks a needless pocket swap");
+        check(seat.shoot(operator) && !seat.shoot(operator), "one four-round batch across belts");
+        check(station.rounds() == 0 && seat.reloadEnd() == 0, "local tail spent without reload");
+        check(ItemStack.matches(box.getItem(25), namedBelt(0, "short"))
+                && ItemStack.matches(box.getItem(26), namedBelt(7 + tail, "long")), "box debited exact shortfall");
+        check(Firearms.rounds(operator.getInventory().getItem(2)) == 99, "pocket belt was not consumed");
         h.runAfterDelay(1, () -> {
-            check(seat.shoot(player) && seat.rounds() == 0 && station.visibleRounds() == 0 && seat.reloadEnd() > 0, "spend final two and start reload");
-            check(!seat.shoot(player) && Firearms.rounds(box.getItem(0)) == 27, "no extra shot or early exchange");
+            check(seat.shoot(operator) && seat.reloadEnd() == 0, "following tick also fires");
+            check(ItemStack.matches(box.getItem(26), namedBelt(3 + tail, "long")), "second batch spent exactly four");
+            h.succeed();
         });
-        h.runAfterDelay(HeavyMachineGunStation.RELOAD_TICKS + 3, () -> {
-            check(seat.rounds() == 27 && station.visibleRounds() == 6 && box.getItem(0).is(Firearms.AMMO_BELT.get())
-                    && Firearms.rounds(box.getItem(0)) == 0, "exchange once after reload");
-            check(seat.shoot(player) && seat.rounds() == 23, "mounted operator resumes fire");
+    }
+
+    private static void sharedBox(GameTestHelper h) {
+        var left = station(h);
+        var center = left.getBlockPos().east();
+        var box = placeBox(h, center, Firearms.LARGE_AMMO_BOX.get());
+        box.setItem(53, namedBelt(5, "shared"));
+        h.getLevel().setBlockAndUpdate(center.east(), Firearms.VULCAN_GUN.get().defaultBlockState());
+        var right = (HeavyMachineGunStation) h.getLevel().getBlockEntity(center.east());
+        var one = player(h);
+        var two = player(h);
+        check(left.mount(one) && right.mount(two), "mount both empty stations");
+        check(left.seat().shoot(one) && Firearms.rounds(box.getItem(53)) == 1, "first station takes four");
+        check(right.seat().shoot(two) && ItemStack.matches(box.getItem(53), namedBelt(0, "shared")), "second station gets only last round");
+        h.runAfterDelay(1, () -> {
+            check(!left.seat().shoot(one) && !right.seat().shoot(two), "neither station reuses progress or ammo");
+            check(left.rounds() == 0 && right.rounds() == 0, "empty stations keep no virtual belts");
+            h.succeed();
+        });
+    }
+
+    private static void multipleBoxes(GameTestHelper h) {
+        var station = station(h);
+        var west = placeBox(h, station.getBlockPos().west(), Firearms.AMMO_BOX.get());
+        var east = placeBox(h, station.getBlockPos().east(), Firearms.LARGE_AMMO_BOX.get());
+        var operator = player(h);
+        west.setItem(26, namedBelt(2,"west"));
+        east.setItem(53, namedBelt(2,"east"));
+        check(station.mount(operator) && station.seat().shoot(operator), "empty station can start from two boxes");
+        check(ItemStack.matches(west.getItem(26),namedBelt(0,"west"))
+                && ItemStack.matches(east.getItem(53),namedBelt(0,"east")), "both end slots contribute to one batch");
+        east.setItem(53, namedBelt(13,"removed"));
+        h.getLevel().destroyBlock(east.getBlockPos(),true);
+        h.runAfterDelay(1, () -> {
+            check(!station.seat().shoot(operator) && station.seat().reloadEnd()==0, "removed stock is unavailable");
+            var drops=h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(east.getBlockPos()).inflate(1));
+            check(drops.stream().filter(e->ItemStack.matches(e.getItem(),namedBelt(13,"removed"))).count()==1, "removed box drops its full named belt once");
+            west.setItem(26, namedBelt(3,"restocked"));
+            check(!station.seat().shoot(operator) && station.seat().boxRounds() == 0
+                    && ItemStack.matches(west.getItem(26), namedBelt(3, "restocked")),
+                    "a second request in the dry tick neither refreshes stock nor consumes it");
+        });
+        h.runAfterDelay(2, () -> {
+            check(station.seat().shoot(operator) && ItemStack.matches(west.getItem(26),namedBelt(0,"restocked")), "next tick fires the restocked partial batch");
+            h.succeed();
+        });
+    }
+
+    private static void lockedAndDiagonalBoxes(GameTestHelper h) {
+        var station = station(h);
+        var operator = player(h);
+        var diagonal = placeBox(h, station.getBlockPos().west().north(), Firearms.LARGE_AMMO_BOX.get());
+        diagonal.setItem(53, namedBelt(17, "diagonal"));
+        var locked = placeBox(h, station.getBlockPos().east(), Firearms.AMMO_BOX.get());
+        var boxItem = new ItemStack(Firearms.AMMO_BOX_ITEM.get());
+        var keys = ItemPredicate.Builder.item().of(h.getLevel().registryAccess().lookupOrThrow(Registries.ITEM), Items.TRIAL_KEY);
+        boxItem.set(DataComponents.LOCK, new LockCode(keys.build()));
+        locked.applyComponentsFromItemStack(boxItem);
+        locked.setItem(26, namedBelt(9, "locked"));
+
+        check(station.mount(operator), "mount without key");
+        var seat = station.seat();
+        check(seat.boxRounds() == -1 && !seat.shoot(operator), "ignore locked and diagonal boxes");
+        h.runAfterDelay(1, () -> {
+            operator.setItemInHand(HAND, new ItemStack(Items.TRIAL_KEY));
+            check(seat.shoot(operator) && seat.boxRounds() == 5, "main-hand key enables only the adjacent box");
+        });
+        h.runAfterDelay(2, () -> {
+            operator.setItemInHand(HAND, ItemStack.EMPTY);
+            check(!seat.shoot(operator) && seat.boxRounds() == -1, "removing key blocks the next batch");
+            check(ItemStack.matches(locked.getItem(26), namedBelt(5, "locked"))
+                    && ItemStack.matches(diagonal.getItem(53), namedBelt(17, "diagonal")), "restricted stock stays in its slot");
+            h.succeed();
+        });
+    }
+
+    private static void linkCancelsPocketReload(GameTestHelper h) {
+        var station = station(h);
+        var operator = player(h);
+        var seat = mount(operator, station, 1);
+        operator.getInventory().setItem(2, namedBelt(19, "spare"));
+        check(seat.reload(operator) && seat.reloadEnd() > 0, "start timed pocket reload");
+        var box = placeBox(h, station.getBlockPos().west(), Firearms.AMMO_BOX.get());
+        box.setItem(26, namedBelt(3, "supply"));
+        h.runAfterDelay(2, () -> {
+            check(seat.reloadEnd() == 0 && seat.availableRounds() == 4, "new linked stock cancels reload while idle");
+            check(seat.shoot(operator) && station.rounds() == 0
+                    && ItemStack.matches(box.getItem(26), namedBelt(0, "supply")), "fire on-gun and box rounds immediately");
+        });
+        h.runAfterDelay(HeavyMachineGunStation.RELOAD_TICKS + 1, () -> {
+            check(seat.reloadEnd() == 0 && station.rounds() == 0
+                    && ItemStack.matches(operator.getInventory().getItem(2), namedBelt(19, "spare")),
+                    "original reload deadline leaves the pocket belt untouched");
+            h.succeed();
+        });
+    }
+
+    private static void manualWithoutBox(GameTestHelper h) {
+        var operator = player(h);
+        var station = station(h);
+        var seat = mount(operator, station, 2);
+        operator.getInventory().setItem(2, namedBelt(19, "spare"));
+        check(seat.shoot(operator) && station.rounds()==0 && seat.reloadEnd()==0, "isolated station uses only its belt");
+        check(seat.reload(operator) && seat.reloadEnd()>0, "pocket reload waits");
+        h.runAfterDelay(HeavyMachineGunStation.RELOAD_TICKS - 1, () ->
+                check(!seat.shoot(operator) && Firearms.rounds(operator.getInventory().getItem(2))==19, "no early pocket swap"));
+        h.runAfterDelay(HeavyMachineGunStation.RELOAD_TICKS + 1, () -> {
+            check(station.rounds()==19 && seat.reloadEnd()==0 && operator.getInventory().getItem(2).is(Firearms.AMMO_BELT.get()), "replacement is loaded and empty belt returned");
             h.succeed();
         });
     }

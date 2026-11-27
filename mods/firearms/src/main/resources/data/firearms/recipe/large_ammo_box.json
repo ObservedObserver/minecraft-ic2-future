@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "firearms:ammo_box",
+    "firearms:ammo_box"
+  ],
+  "result": {
+    "id": "firearms:large_ammo_box"
+  }
+}

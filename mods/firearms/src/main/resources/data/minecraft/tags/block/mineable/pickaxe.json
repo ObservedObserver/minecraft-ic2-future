@@ -2,6 +2,7 @@
   "values": [
     "firearms:gunsmith_bench",
     "firearms:magazine_loader",
-    "firearms:ammo_box"
+    "firearms:ammo_box",
+    "firearms:large_ammo_box"
   ]
 }

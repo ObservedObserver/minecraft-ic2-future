@@ -51,6 +51,8 @@
   "item.firearms.ammo_belt": "机枪弹链",
   "block.firearms.ammo_box": "机枪弹药箱",
   "hud.firearms.mounted": "余弹 %s / %s   ·   随身备用 %s 条   ·   %s 换链   ·   %s 离座",
+  "hud.firearms.linked": "连续供弹 %s 发   ·   枪上 %s   ·   箱内 %s   ·   %s 离座",
+  "hud.firearms.linked_empty": "余弹 0   ·   往箱里补链或按 %s 从背包换链   ·   %s 离座",
   "hud.firearms.belt_reload": "换链中 · 还需 %s 秒",
   "message.firearms.no_spare_belt": "背包里没有装着子弹的备用弹链",
   "message.firearms.belt_only": "先把标准弹装入弹链，再装进机枪台",
@@ -65,5 +67,6 @@
   "hud.firearms.need_canister": "需要一个余量更多的燃料罐",
   "hud.firearms.canister_no_space": "背包需要一个空位才能卸罐",
   "death.attack.firearms.flame_stream": "%1$s 被 %2$s 的火流吞没了",
-  "death.attack.firearms.flame_stream.item": "%1$s 被 %2$s 用 %3$s 烧着了"
+  "death.attack.firearms.flame_stream.item": "%1$s 被 %2$s 用 %3$s 烧着了",
+  "block.firearms.large_ammo_box": "大型机枪弹药箱"
 }

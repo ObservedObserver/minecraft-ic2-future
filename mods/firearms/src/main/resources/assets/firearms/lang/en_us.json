@@ -51,6 +51,8 @@
   "item.firearms.ammo_belt": "Machine Gun Belt",
   "block.firearms.ammo_box": "Ammo Belt Box",
   "hud.firearms.mounted": "Belt %s / %s   ·   Spares %s   ·   %s reload   ·   %s dismount",
+  "hud.firearms.linked": "Linked rounds %s   ·   Gun %s   ·   Box %s   ·   %s dismount",
+  "hud.firearms.linked_empty": "Out of rounds   ·   Restock box or %s to reload   ·   %s dismount",
   "hud.firearms.belt_reload": "Changing belt · %s s",
   "message.firearms.no_spare_belt": "No loaded spare belt in your inventory",
   "message.firearms.belt_only": "Load standard rounds into a belt first",
@@ -65,5 +67,6 @@
   "hud.firearms.need_canister": "A canister with more fuel is required",
   "hud.firearms.canister_no_space": "Free an inventory slot to unload the canister",
   "death.attack.firearms.flame_stream": "%1$s was scorched by %2$s",
-  "death.attack.firearms.flame_stream.item": "%1$s was scorched by %2$s using %3$s"
+  "death.attack.firearms.flame_stream.item": "%1$s was scorched by %2$s using %3$s",
+  "block.firearms.large_ammo_box": "Large Ammo Belt Box"
 }

@@ -83,7 +83,7 @@ public final class HeavyMachineGunRenderer implements BlockEntityRenderer<HeavyM
             state.rotorAngle=spin==null?0:spin.angle(now);
             state.barrelOffset=spin==null?0:spin.barrelOffset();
             state.flashScale=spin==null?0:spin.flashScale(now);
-            state.visibleLinks=Math.clamp(seat==null?station.visibleRounds():seat.rounds(),0,VULCAN_LINK_HEIGHT.length-1);
+            state.visibleLinks=Math.clamp(seat==null?station.visibleRounds():seat.availableRounds(),0,VULCAN_LINK_HEIGHT.length-1);
             state.feed=spin==null?0:(float)Mth.frac(spin.feed(now));
             resolve(station,state.saddle,VULCAN_CRADLE);
             resolve(station,state.gun,VULCAN_UPPER);

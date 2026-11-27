@@ -47,7 +47,10 @@ public final class CarbineClient {
         FlameClient.install(bus);
         ShotEffects.install(bus);
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.WORKSHOP_MENU.get(),WorkshopScreen::new));
-        bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->e.register(Firearms.AMMO_BOX_MENU.get(),net.minecraft.client.gui.screens.inventory.DispenserScreen::new));
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e)->{
+            e.register(Firearms.AMMO_BOX_MENU.get(), net.minecraft.client.gui.screens.inventory.ContainerScreen::new);
+            e.register(Firearms.LARGE_AMMO_BOX_MENU.get(), net.minecraft.client.gui.screens.inventory.ContainerScreen::new);
+        });
         bus.addListener((RegisterKeyMappingsEvent e)->e.register(RELOAD));
         bus.addListener((RegisterGuiLayersEvent e)->e.registerBelowAll(Firearms.id("scope_view"),(g,dt)->{
             var mc=Minecraft.getInstance();
