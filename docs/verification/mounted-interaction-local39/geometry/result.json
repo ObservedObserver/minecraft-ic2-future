@@ -1,0 +1,14 @@
+{
+  "local38_reference": "a191b36c4d5648b5b8d5c3eacc77db6cd5f55e6c",
+  "neutral_geometry_matched_elements_including_faces_and_uvs": 102,
+  "matching_rigid_elements_in_cycling_model": 84,
+  "inventory_model_unchanged": true,
+  "cradle_elements": 5,
+  "visible_belt_links_at_both_cycle_ends": 6,
+  "hidden_end_links_checked_against_geometry": 2,
+  "world_hinge_height_above_block": 1.190625,
+  "yaw_pitch_combinations": 925,
+  "recoil_samples_per_pin": 101,
+  "largest_pin_drift_blocks": 0,
+  "minimum_pin_to_receiver_surface_blocks": 0.00166219
+}

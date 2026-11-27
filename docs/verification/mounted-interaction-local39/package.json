@@ -1,0 +1,116 @@
+{
+  "base_packages": {
+    "maintenance": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r3.zip",
+      "sha256": "43439694c3c77abaa8dea1c7a79083736084d4e76a8fd4f45440d1ab35db88d0",
+      "bytes": 141430665
+    },
+    "player_install": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r3-Install.zip",
+      "bytes": 71125774,
+      "sha256": "4cab8f371496b480d74ec67f892afba9c98c3a31d7c913248a7d69afc8c7f36e"
+    }
+  },
+  "new_commit": "20e688acd130afec7e81fdf96eef2a1534d22a9a",
+  "firearms_jar": {
+    "file": "mods/firearms-neoforge-26.3.0-local.39.jar",
+    "bytes": 943067,
+    "sha256": "1021eed02b208351f0f0452594f47b714d158ff46f491522272444b7492a7b27"
+  },
+  "firearms_source_archive": {
+    "file": "sources/firearms-local39-source.zip",
+    "bytes": 1132245,
+    "sha256": "c91ce89726f64b2db0bb95f00836df3ba80ad823994e40646745110f67b23dd9"
+  },
+  "jar_entry_differences": {
+    "changed": [
+      "META-INF/neoforge.mods.toml",
+      "assets/firearms/models/block/heavy_machine_gun.json",
+      "assets/firearms/models/item/heavy_machine_gun_saddle.json",
+      "assets/firearms/models/item/heavy_machine_gun_upper.json",
+      "dev/firearms/Firearms.class",
+      "dev/firearms/client/HeavyMachineGunRenderer$State.class",
+      "dev/firearms/client/HeavyMachineGunRenderer.class",
+      "dev/firearms/client/MountedGunClient.class",
+      "dev/firearms/client/MountedGunMotion.class",
+      "dev/firearms/client/ShotEffects$Casing.class",
+      "dev/firearms/client/ShotEffects$Mark.class",
+      "dev/firearms/client/ShotEffects$SmokeTrail.class",
+      "dev/firearms/client/ShotEffects$Trace.class",
+      "dev/firearms/client/ShotEffects.class",
+      "dev/firearms/client/VulcanMotion$Loop.class",
+      "dev/firearms/client/VulcanMotion.class",
+      "firearms.client.mixins.json"
+    ],
+    "added": [
+      "assets/firearms/items/heavy_machine_gun_cradle.json",
+      "assets/firearms/models/item/heavy_machine_gun_cradle.json",
+      "dev/firearms/MountedGunTarget.class",
+      "dev/firearms/UseMountedGun.class",
+      "dev/firearms/client/MountedGunCamera.class",
+      "dev/firearms/client/mixin/MountedGunCameraMixin.class",
+      "dev/firearms/client/mixin/MountedGunCrosshairMixin.class"
+    ],
+    "removed": [
+      "dev/firearms/client/VulcanCamera.class",
+      "dev/firearms/client/mixin/VulcanCameraMixin.class",
+      "dev/firearms/client/mixin/VulcanCrosshairMixin.class"
+    ]
+  },
+  "source_file_differences": {
+    "changed": [
+      "mods/firearms/README.md",
+      "mods/firearms/art/heavy_machine_gun_art.py",
+      "mods/firearms/gradle.properties",
+      "mods/firearms/src/gameTest/java/dev/firearms/test/HeavyMachineGunTests.java",
+      "mods/firearms/src/main/java/dev/firearms/Firearms.java",
+      "mods/firearms/src/main/java/dev/firearms/client/HeavyMachineGunRenderer.java",
+      "mods/firearms/src/main/java/dev/firearms/client/MountedGunClient.java",
+      "mods/firearms/src/main/java/dev/firearms/client/MountedGunMotion.java",
+      "mods/firearms/src/main/java/dev/firearms/client/ShotEffects.java",
+      "mods/firearms/src/main/java/dev/firearms/client/VulcanMotion.java",
+      "mods/firearms/src/main/resources/assets/firearms/models/block/heavy_machine_gun.json",
+      "mods/firearms/src/main/resources/assets/firearms/models/item/heavy_machine_gun_saddle.json",
+      "mods/firearms/src/main/resources/assets/firearms/models/item/heavy_machine_gun_upper.json",
+      "mods/firearms/src/main/resources/firearms.client.mixins.json"
+    ],
+    "added": [
+      "mods/firearms/src/gameTest/java/dev/firearms/test/MountedGunTargetTests.java",
+      "mods/firearms/src/main/java/dev/firearms/MountedGunTarget.java",
+      "mods/firearms/src/main/java/dev/firearms/UseMountedGun.java",
+      "mods/firearms/src/main/java/dev/firearms/client/MountedGunCamera.java",
+      "mods/firearms/src/main/java/dev/firearms/client/mixin/MountedGunCameraMixin.java",
+      "mods/firearms/src/main/java/dev/firearms/client/mixin/MountedGunCrosshairMixin.java",
+      "mods/firearms/src/main/resources/assets/firearms/items/heavy_machine_gun_cradle.json",
+      "mods/firearms/src/main/resources/assets/firearms/models/item/heavy_machine_gun_cradle.json"
+    ],
+    "removed": [
+      "mods/firearms/src/main/java/dev/firearms/client/VulcanCamera.java",
+      "mods/firearms/src/main/java/dev/firearms/client/mixin/VulcanCameraMixin.java",
+      "mods/firearms/src/main/java/dev/firearms/client/mixin/VulcanCrosshairMixin.java"
+    ]
+  },
+  "jar_differences_all_trace_to_git_changes": true,
+  "unchanged_jars": 14,
+  "unchanged_source_archives": [
+    "ic2",
+    "ic2_infrastructure",
+    "twilightforest",
+    "client_utilities",
+    "music",
+    "packaging",
+    "teacraft"
+  ],
+  "crc_checked_including_nested_archives": true,
+  "clean_unicode_path_extraction_checked": true,
+  "maintenance": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r4.zip",
+    "bytes": 141443490,
+    "sha256": "1bd82a81417db3318c02f98c1c99c94658a3bb39e55a88f6988d3f50821c281c"
+  },
+  "player_install": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r4-Install.zip",
+    "bytes": 71133288,
+    "sha256": "1ac8737547029e7cbe5bf86a94d509ee8c99f5332af85f243aef2a7c3e446c6f"
+  }
+}

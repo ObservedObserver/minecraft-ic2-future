@@ -1,0 +1,1542 @@
+{
+  "platform": "macOS integrated Minecraft 26.3, NeoForge 26.3.0.83, Java 25",
+  "input": "Physical binding click queued by KeyMapping.click; native use-key dispatch and client/server gameplay. No gun or packet handler called by probe for test clicks. Occupied-seat fixture uses a separate server player and its client-visible entity.",
+  "pedestalContact": "Views were captured in separate operator-only instances so the prior occupied-seat player does not obscure the camera. Signed maximum separation of the actual central pedestal and saddle mesh boxes on their face and edge cross-product axes. Negative means the two boxes overlap. Matrix is Minecraft renderer submission in block coordinates.",
+  "installedJars": {
+    "old": {
+      "InventoryProfilesNext-neoforge-26.3-2.3.8.jar": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de",
+      "client-utilities-neoforge-26.3.0-local.4.jar": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+      "firearms-neoforge-26.3.0-local.38.jar": "abe0e897a6fc482ef227e0c1fc675ab77abc4a7074cd659d0e2c73d5c02f2204",
+      "ic2-infrastructure-26.3.0-local.17.jar": "eb28f020999f85b9874c3c0e4bdd8c05efe953e426b49105c1dc6cb3d92e95ad",
+      "ic2-neoforge-26.3.0-local.38.jar": "8ba44e93e5cc8153441faabbc4c035779d1b39992e76b3c34762060618e88081",
+      "iris-neoforge-1.11.7+mc26.3.jar": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93",
+      "jei-26.3-neoforge-31.16.0.90.jar": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133",
+      "libIPN-neoforge-26.3-6.9.0.jar": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c",
+      "music-neoforge-26.3.0-local.5.jar": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6",
+      "packaging-neoforge-26.3.0-local.3.jar": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b",
+      "sodium-neoforge-0.9.3-beta.1+mc26.3.jar": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f",
+      "tea-craft-neoforge-26.3-1.4.19-local.3.jar": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3",
+      "twilightforest-26.3-4.9-local.10-universal.jar": "33c719025104d1a5b6d4dc00b16eefdab014e7b5e45cdcb92725da422f3b3704",
+      "xaerominimap-neoforge-26.3-26.6.1.jar": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112",
+      "xaeroworldmap-neoforge-26.3-1.47.1.jar": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    },
+    "new": {
+      "InventoryProfilesNext-neoforge-26.3-2.3.8.jar": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de",
+      "client-utilities-neoforge-26.3.0-local.4.jar": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+      "firearms-neoforge-26.3.0-local.39.jar": "1021eed02b208351f0f0452594f47b714d158ff46f491522272444b7492a7b27",
+      "ic2-infrastructure-26.3.0-local.17.jar": "eb28f020999f85b9874c3c0e4bdd8c05efe953e426b49105c1dc6cb3d92e95ad",
+      "ic2-neoforge-26.3.0-local.38.jar": "8ba44e93e5cc8153441faabbc4c035779d1b39992e76b3c34762060618e88081",
+      "iris-neoforge-1.11.7+mc26.3.jar": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93",
+      "jei-26.3-neoforge-31.16.0.90.jar": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133",
+      "libIPN-neoforge-26.3-6.9.0.jar": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c",
+      "music-neoforge-26.3.0-local.5.jar": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6",
+      "packaging-neoforge-26.3.0-local.3.jar": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b",
+      "sodium-neoforge-0.9.3-beta.1+mc26.3.jar": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f",
+      "tea-craft-neoforge-26.3-1.4.19-local.3.jar": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3",
+      "twilightforest-26.3-4.9-local.10-universal.jar": "33c719025104d1a5b6d4dc00b16eefdab014e7b5e45cdcb92725da422f3b3704",
+      "xaerominimap-neoforge-26.3-26.6.1.jar": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112",
+      "xaeroworldmap-neoforge-26.3-1.47.1.jar": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    }
+  },
+  "cases": {
+    "old": {
+      "heavy-belt": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.735229206085204,
+            181.05802082270384,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "1 firearms:ammo_belt",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": true,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-mount": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.735229206085204,
+            181.05802082270384,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-receiver": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.737306040525436,
+            181.04175852239132,
+            8.4
+          ],
+          "block": "19, 181, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.4
+        ],
+        "aimPoint": [
+          21.5,
+          181.27,
+          8.4
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-base": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            21.625,
+            180.57100076042846,
+            8.5
+          ],
+          "block": "21, 180, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.5
+        ],
+        "aimPoint": [
+          21.5,
+          180.52,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "heavy-occupied": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            20.617391360551117,
+            182.11299820244312,
+            6.727134031057357
+          ],
+          "block": "20, 182, 6"
+        },
+        "eye": [
+          20.617391360551117,
+          181.62000000476837,
+          11.2
+        ],
+        "aimPoint": [
+          20.617391360551117,
+          181.91766685713083,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "SeatTester"
+      },
+      "heavy-occluded": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            23.0,
+            181.4689564126994,
+            9.64
+          ],
+          "block": "22, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-range": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            24.604490286111833,
+            181.4190195184201,
+            9.64
+          ],
+          "block": "24, 181, 9"
+        },
+        "eye": [
+          29.1,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-beside": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.700125795602798,
+            181.65321997436695,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.64000000000001,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-belt": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.72070692181587,
+            181.18879909813404,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "1 firearms:ammo_belt",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": true,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-mount": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.72070692181587,
+            181.18879909813404,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-receiver": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.737306040525436,
+            181.04175852239132,
+            8.4
+          ],
+          "block": "19, 181, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.4
+        ],
+        "aimPoint": [
+          21.5,
+          181.27,
+          8.4
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-base": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            21.625,
+            180.57100076042846,
+            8.5
+          ],
+          "block": "21, 180, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.5
+        ],
+        "aimPoint": [
+          21.5,
+          180.52,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "vulcan-occupied": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            20.655029451847078,
+            182.22390311956406,
+            6.740764212608337
+          ],
+          "block": "20, 182, 6"
+        },
+        "eye": [
+          20.655029451847078,
+          181.62000000476837,
+          11.2
+        ],
+        "aimPoint": [
+          20.655029451847078,
+          181.98580071359874,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "SeatTester"
+      },
+      "vulcan-occluded": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            23.0,
+            181.50448153367716,
+            9.64
+          ],
+          "block": "22, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-range": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            24.602620786428453,
+            181.46644000150263,
+            9.64
+          ],
+          "block": "24, 181, 9"
+        },
+        "eye": [
+          29.1,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-beside": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.703097146749496,
+            181.78649477660656,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.72000000000003,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "local38",
+        "clientPickBeforeUse": "local38",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-level": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          21.5,
+          181.7399998855591,
+          7.73
+        ],
+        "layers": [
+          {
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.9399998,
+              0.21000004,
+              1.0
+            ],
+            "hinge": [
+              0.5,
+              1.380624771118164,
+              0.7100000381469727
+            ],
+            "quads": 378,
+            "hingeError": 0.283195919897665
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": 0.14625
+      },
+      "heavy-raised": {
+        "yaw": 120.0,
+        "pitch": -50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          22.166851848959922,
+          181.7399998855591,
+          8.884978681504727
+        ],
+        "layers": [
+          {
+            "matrix": [
+              -0.5,
+              0.0,
+              0.8660254,
+              0.0,
+              0.66341394,
+              0.64278764,
+              0.38302222,
+              0.0,
+              -0.5566704,
+              0.76604444,
+              -0.32139382,
+              0.0,
+              0.6189189,
+              1.593471,
+              -0.008720845,
+              1.0
+            ],
+            "hinge": [
+              0.3829004764556885,
+              2.259721517562866,
+              0.4323641061782837
+            ],
+            "quads": 378,
+            "hingeError": 1.077615087316624
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": 1.00406
+      },
+      "heavy-lowered": {
+        "yaw": 70.0,
+        "pitch": 50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          22.22356051504612,
+          181.7399998855591,
+          8.236636770963669
+        ],
+        "layers": [
+          {
+            "matrix": [
+              0.34202018,
+              0.0,
+              0.9396926,
+              0.0,
+              -0.7198463,
+              0.64278764,
+              0.26200265,
+              0.0,
+              -0.6040228,
+              -0.76604444,
+              0.21984634,
+              0.0,
+              1.3384964,
+              0.85806847,
+              -0.33728537,
+              1.0
+            ],
+            "hinge": [
+              0.8903128504753113,
+              0.7582745552062988,
+              0.3579290211200714
+            ],
+            "quads": 378,
+            "hingeError": 0.5995458209339593
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": 0.189107
+      },
+      "heavy-f5": {
+        "yaw": 70.0,
+        "pitch": 50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          22.22356051504612,
+          181.7399998855591,
+          8.236636770963669
+        ],
+        "layers": [
+          {
+            "matrix": [
+              0.34202018,
+              0.0,
+              0.9396926,
+              0.0,
+              -0.7198463,
+              0.64278764,
+              0.26200265,
+              0.0,
+              -0.6040228,
+              -0.76604444,
+              0.21984634,
+              0.0,
+              1.3384964,
+              0.85806847,
+              -0.33728537,
+              1.0
+            ],
+            "hinge": [
+              0.8903128504753113,
+              0.7582745552062988,
+              0.3579290211200714
+            ],
+            "quads": 378,
+            "hingeError": 0.5995458209339593
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": 0.189107
+      },
+      "heavy-f5-return": {
+        "yaw": 70.0,
+        "pitch": 50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          22.22356051504612,
+          181.7399998855591,
+          8.236636770963669
+        ],
+        "layers": [
+          {
+            "matrix": [
+              0.34202018,
+              0.0,
+              0.9396926,
+              0.0,
+              -0.7198463,
+              0.64278764,
+              0.26200265,
+              0.0,
+              -0.6040228,
+              -0.76604444,
+              0.21984634,
+              0.0,
+              1.3384964,
+              0.85806847,
+              -0.33728537,
+              1.0
+            ],
+            "hinge": [
+              0.8903128504753113,
+              0.7582745552062988,
+              0.3579290211200714
+            ],
+            "quads": 378,
+            "hingeError": 0.5995458209339593
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": 0.189107
+      }
+    },
+    "new": {
+      "heavy-belt": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.735229206085204,
+            181.05802082270384,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "1 firearms:ammo_belt",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 37,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "heavy-mount": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.735229206085204,
+            181.05802082270384,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": true,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "heavy-receiver": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.737306040525436,
+            181.04175852239132,
+            8.4
+          ],
+          "block": "19, 181, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.4
+        ],
+        "aimPoint": [
+          21.5,
+          181.27,
+          8.4
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "heavy-base": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            21.625,
+            180.57100076042846,
+            8.5
+          ],
+          "block": "21, 180, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.5
+        ],
+        "aimPoint": [
+          21.5,
+          180.52,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "heavy-occupied": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            20.617391360551117,
+            182.11299820244312,
+            6.727134031057357
+          ],
+          "block": "20, 182, 6"
+        },
+        "eye": [
+          20.617391360551117,
+          181.62000000476837,
+          11.2
+        ],
+        "aimPoint": [
+          20.617391360551117,
+          181.91766685713083,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": "SeatTester"
+      },
+      "heavy-occluded": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            23.0,
+            181.4689564126994,
+            9.64
+          ],
+          "block": "22, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": ""
+      },
+      "heavy-range": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            24.604490286111833,
+            181.4190195184201,
+            9.64
+          ],
+          "block": "24, 181, 9"
+        },
+        "eye": [
+          29.1,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.28,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": ""
+      },
+      "heavy-beside": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.700125795602798,
+            181.65321997436695,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.64000000000001,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": ""
+      },
+      "vulcan-belt": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.72070692181587,
+            181.18879909813404,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "1 firearms:ammo_belt",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 37,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": ""
+      },
+      "vulcan-mount": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.72070692181587,
+            181.18879909813404,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "vulcan-receiver": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.737306040525436,
+            181.04175852239132,
+            8.4
+          ],
+          "block": "19, 181, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.4
+        ],
+        "aimPoint": [
+          21.5,
+          181.27,
+          8.4
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "vulcan-base": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            21.625,
+            180.57100076042846,
+            8.5
+          ],
+          "block": "21, 180, 8"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          8.5
+        ],
+        "aimPoint": [
+          21.5,
+          180.52,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": true,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": false,
+        "rider": "FeedVerifier"
+      },
+      "vulcan-occupied": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            20.655029451847078,
+            182.22390311956406,
+            6.740764212608337
+          ],
+          "block": "20, 182, 6"
+        },
+        "eye": [
+          20.655029451847078,
+          181.62000000476837,
+          11.2
+        ],
+        "aimPoint": [
+          20.655029451847078,
+          181.98580071359874,
+          8.5
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "21, 180, 8",
+        "clientPickBeforeUse": "21, 180, 8",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": "SeatTester"
+      },
+      "vulcan-occluded": {
+        "pickBeforeUse": {
+          "type": "BLOCK",
+          "location": [
+            23.0,
+            181.50448153367716,
+            9.64
+          ],
+          "block": "22, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": ""
+      },
+      "vulcan-range": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            24.602620786428453,
+            181.46644000150263,
+            9.64
+          ],
+          "block": "24, 181, 9"
+        },
+        "eye": [
+          29.1,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.36,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": ""
+      },
+      "vulcan-beside": {
+        "pickBeforeUse": {
+          "type": "MISS",
+          "location": [
+            19.703097146749496,
+            181.78649477660656,
+            9.64
+          ],
+          "block": "19, 181, 9"
+        },
+        "eye": [
+          24.2,
+          181.62000000476837,
+          9.64
+        ],
+        "aimPoint": [
+          21.5,
+          181.72000000000003,
+          9.64
+        ],
+        "serverHandBeforeUse": "0 minecraft:air",
+        "serverPickBeforeUse": "miss",
+        "clientPickBeforeUse": "miss",
+        "serverHeadroom": true,
+        "mounted": false,
+        "rounds": 0,
+        "clientBeltInHand": false,
+        "occupiedMessage": true,
+        "rider": ""
+      },
+      "heavy-level": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          21.719999998807907,
+          181.79000002145767,
+          7.2799999713897705
+        ],
+        "layers": [
+          {
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.75,
+              0.0,
+              1.0
+            ],
+            "hingeError": 4.768371586472142e-08,
+            "quads": 30,
+            "hinge": [
+              0.5,
+              1.1906249523162842,
+              0.5
+            ]
+          },
+          {
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.75,
+              0.0,
+              1.0
+            ],
+            "hingeError": 4.768371586472142e-08,
+            "quads": 354,
+            "hinge": [
+              0.5,
+              1.1906249523162842,
+              0.5
+            ]
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": -0.04375
+      },
+      "heavy-raised": {
+        "yaw": 120.0,
+        "pitch": -50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          22.466771483421326,
+          180.64132153987885,
+          9.3121999502182
+        ],
+        "layers": [
+          {
+            "matrix": [
+              -0.5,
+              0.0,
+              0.8660254,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              -0.8660254,
+              0.0,
+              -0.5,
+              0.0,
+              1.1830127,
+              0.75,
+              0.3169873,
+              1.0
+            ],
+            "hingeError": 4.768371586472142e-08,
+            "quads": 30,
+            "hinge": [
+              0.5,
+              1.1906249523162842,
+              0.5
+            ]
+          },
+          {
+            "matrix": [
+              -0.49999997,
+              0.0,
+              0.8660253,
+              0.0,
+              0.66341394,
+              0.6427875,
+              0.38302222,
+              0.0,
+              -0.5566703,
+              0.76604444,
+              -0.32139376,
+              0.0,
+              0.73601836,
+              0.5243746,
+              0.05891502,
+              1.0
+            ],
+            "hingeError": 7.748603816701497e-08,
+            "quads": 354,
+            "hinge": [
+              0.5,
+              1.1906250715255737,
+              0.4999999701976776
+            ]
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": -0.04375
+      },
+      "heavy-lowered": {
+        "yaw": 70.0,
+        "pitch": 50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          21.94935772053638,
+          182.35617317079877,
+          8.523679005984587
+        ],
+        "layers": [
+          {
+            "matrix": [
+              0.34202018,
+              0.0,
+              0.9396926,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              -0.9396926,
+              0.0,
+              0.34202018,
+              0.0,
+              0.79883623,
+              0.75,
+              -0.14085639,
+              1.0
+            ],
+            "hingeError": 4.768371586472142e-08,
+            "quads": 30,
+            "hinge": [
+              0.5,
+              1.1906249523162842,
+              0.5
+            ]
+          },
+          {
+            "matrix": [
+              0.34202015,
+              0.0,
+              0.93969256,
+              0.0,
+              -0.7198463,
+              0.6427875,
+              0.26200265,
+              0.0,
+              -0.6040227,
+              -0.76604444,
+              0.21984631,
+              0.0,
+              0.9481835,
+              1.290419,
+              -0.19521436,
+              1.0
+            ],
+            "hingeError": 9.310543147378931e-08,
+            "quads": 354,
+            "hinge": [
+              0.4999999403953552,
+              1.1906250715255737,
+              0.5
+            ]
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": -0.04375
+      },
+      "heavy-f5": {
+        "yaw": 70.0,
+        "pitch": 50.0,
+        "view": "THIRD_PERSON_BACK",
+        "camera": [
+          24.639651480317116,
+          184.80417763710022,
+          7.357251657247543
+        ],
+        "layers": [
+          {
+            "matrix": [
+              0.34202018,
+              0.0,
+              0.9396926,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              -0.9396926,
+              0.0,
+              0.34202018,
+              0.0,
+              0.79883623,
+              0.75,
+              -0.14085639,
+              1.0
+            ],
+            "hingeError": 4.768371586472142e-08,
+            "quads": 30,
+            "hinge": [
+              0.5,
+              1.1906249523162842,
+              0.5
+            ]
+          },
+          {
+            "matrix": [
+              0.34202015,
+              0.0,
+              0.93969256,
+              0.0,
+              -0.7198463,
+              0.6427875,
+              0.26200265,
+              0.0,
+              -0.6040227,
+              -0.76604444,
+              0.21984631,
+              0.0,
+              0.9481835,
+              1.290419,
+              -0.19521436,
+              1.0
+            ],
+            "hingeError": 9.310543147378931e-08,
+            "quads": 354,
+            "hinge": [
+              0.4999999403953552,
+              1.1906250715255737,
+              0.5
+            ]
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": -0.04375
+      },
+      "heavy-f5-return": {
+        "yaw": 70.0,
+        "pitch": 50.0,
+        "view": "FIRST_PERSON",
+        "camera": [
+          21.94935772053638,
+          182.35617317079877,
+          8.523679005984587
+        ],
+        "layers": [
+          {
+            "matrix": [
+              0.34202018,
+              0.0,
+              0.9396926,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              -0.9396926,
+              0.0,
+              0.34202018,
+              0.0,
+              0.79883623,
+              0.75,
+              -0.14085639,
+              1.0
+            ],
+            "hingeError": 4.768371586472142e-08,
+            "quads": 30,
+            "hinge": [
+              0.5,
+              1.1906249523162842,
+              0.5
+            ]
+          },
+          {
+            "matrix": [
+              0.34202015,
+              0.0,
+              0.93969256,
+              0.0,
+              -0.7198463,
+              0.6427875,
+              0.26200265,
+              0.0,
+              -0.6040227,
+              -0.76604444,
+              0.21984631,
+              0.0,
+              0.9481835,
+              1.290419,
+              -0.19521436,
+              1.0
+            ],
+            "hingeError": 9.310543147378931e-08,
+            "quads": 354,
+            "hinge": [
+              0.4999999403953552,
+              1.1906250715255737,
+              0.5
+            ]
+          }
+        ],
+        "pedestalToSaddleSignedGapBlocks": -0.04375
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # 整合包发布流程
 
+## 2026-11-27 综合试玩包修订 4
+
+玩家包 `Minecraft26.3-Mods-Playtest-2026-11-27-r4-Install.zip` 和含源码的维护包 `Minecraft26.3-Mods-Playtest-2026-11-27-r4.zip` 都有 15 个运行 JAR。枪械升级至 local39，联机协议 19，另 14 个 JAR 沿用修订 3。[局域网下载](http://192.168.1.3:8778/) · [版本清单与校验值](verification/mounted-interaction-local39/README.md)
+
 ## 2026-11-27 综合试玩包修订 3
 
 玩家安装包 `Minecraft26.3-Mods-Playtest-2026-11-27-r3-Install.zip` 和维护包 `Minecraft26.3-Mods-Playtest-2026-11-27-r3.zip` 各含 15 个运行 JAR。枪械升级至 local38，火神机枪可从相邻的 27 格和 54 格弹药箱连续取弹。联机两端使用枪械协议 18。其余 14 个 JAR 沿用修订 2，维护包另附 8 份对应源码。[局域网下载](http://192.168.1.3:8778/) · [版本清单与校验值](verification/vulcan-feed-local38/README.md)
