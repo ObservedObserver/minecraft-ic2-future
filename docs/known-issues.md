@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## r6 整包的 IC2 GameTest 假玩家限制
+
+IC2 local38 和 local39 在 15 模组环境运行 `ic2:*` 时，均有 129 项因暮色森林的 `sync_quests` 消息不能发给测试客户端而失败，另 1 项未观察到废料盒奖励掉落。IC2 加基建扩展的同一套 675 项回归全部通过。[新旧对照](verification/batch-crafter-local39/README.md)
+
 ## 火神机枪整包的专用服务端验证
 
 2026-11-26，火神 local35 安装包内的暮色森林 local10 在独立专用服务端注册网络消息时仍尝试加载客户端类 `ClientLevel`，启动中止。整包验证使用客户端内的集成服务端，枪械模组单独运行时另测了专用服务器。[本次验证](verification/vulcan-local35/README.md)

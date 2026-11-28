@@ -24,6 +24,8 @@ public interface EnvItemHandler {
 
   EnvItemHandler.AdjacentInventory wrapInventory(BlockEntity var1, Direction var2);
 
+  boolean eject(BlockEntity source, Direction side, int maxAmount, Predicate<ItemStack> filter);
+
   int transfer(
       EnvItemHandler.AdjacentInventory var1, EnvItemHandler.AdjacentInventory var2, int var3);
 

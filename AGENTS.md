@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-11-28 IC2 批量工作台向高级漏斗出货 local39
+
+物品弹出升级保留原来的容器查找，并在需要时按相邻面查询 NeoForge 物品能力。事务按实际接收量同时提交两端库存。调整时复测定向出货、筛选、满仓、部分接收及旧存档。[整包实机与回归](docs/verification/batch-crafter-local39/README.md)
+
 ## 2026-11-27 枪械 local39 固定机枪枪身交互
 
 两种机枪的枪身选取按当前转轴计算。调整时检查枪管伸出底座的部分、前方有玻璃或实体、实际操作距离，以及第一人称和 F5 下的座柱、托架与枪身。[实机与回归](docs/verification/mounted-interaction-local39/README.md)

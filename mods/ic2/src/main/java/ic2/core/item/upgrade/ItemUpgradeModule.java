@@ -514,28 +514,17 @@ public class ItemUpgradeModule extends Item
     boolean ret = false;
     double pow = Math.pow(4.0, Math.min(4, size - 1));
     switch (this.type) {
-      case ejector:
+      case ejector, advanced_ejector:
         {
-          for (EnvItemHandler.AdjacentInventory inv : getTargetInventories(stack, te)) {
-            if (StackUtil.ENV.transfer(
-                    StackUtil.ENV.wrapInventory(te, inv.getSide()), inv, (int) pow)
-                > 0) {
-              ret = true;
-            }
+          Predicate<ItemStack> filter =
+              this.type == UpgradeType.advanced_ejector ? stackChecker(stack) : item -> true;
+          Direction side = getDirection(stack);
+          if (side != null) {
+            return StackUtil.ENV.eject(te, side, (int) pow, filter);
           }
-          break;
-        }
-      case advanced_ejector:
-        {
-          for (EnvItemHandler.AdjacentInventory inv : getTargetInventories(stack, te)) {
-            if (StackUtil.ENV.transfer(
-                    StackUtil.ENV.wrapInventory(te, inv.getSide()),
-                    inv,
-                    (int) pow,
-                    stackChecker(stack))
-                > 0) {
-              ret = true;
-            }
+
+          for (Direction direction : Util.ALL_DIRS) {
+            ret |= StackUtil.ENV.eject(te, direction, (int) pow, filter);
           }
           break;
         }

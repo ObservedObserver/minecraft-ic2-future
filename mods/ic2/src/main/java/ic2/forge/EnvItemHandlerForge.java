@@ -20,6 +20,9 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -187,6 +190,39 @@ final class EnvItemHandlerForge implements EnvItemHandler {
   @Override
   public EnvItemHandler.AdjacentInventory wrapInventory(BlockEntity inventory, Direction side) {
     return new EnvItemHandlerForge.HandlerForge((Container) inventory, side);
+  }
+
+  @Override
+  public boolean eject(
+      BlockEntity source, Direction side, int maxAmount, Predicate<ItemStack> filter) {
+    Level level = source.getLevel();
+    var targetPos = source.getBlockPos().relative(side);
+    if (level == null || !level.hasChunkAt(targetPos)) {
+      return false;
+    }
+
+    var inventory = getStorage(source, side, null);
+    if (inventory != null) {
+      return this.transfer(this.wrapInventory(source, side), inventory, maxAmount, filter) > 0;
+    }
+
+    // Personal inventories must keep using the owner-aware lookup above.
+    if (level.getBlockEntity(targetPos) instanceof IPersonalBlock) {
+      return false;
+    }
+    var target = level.getCapability(Capabilities.Item.BLOCK, targetPos, side.getOpposite());
+    if (target == null) {
+      return false;
+    }
+
+    var output = level.getCapability(Capabilities.Item.BLOCK, source.getBlockPos(), side);
+    return ResourceHandlerUtil.moveFirstStacking(
+            output,
+            target,
+            resource -> filter.test(resource.toStack()),
+            maxAmount,
+            Transaction.getCurrentOpenedTransaction())
+        != null;
   }
 
   @Override

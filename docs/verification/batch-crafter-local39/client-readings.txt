@@ -1,0 +1,5 @@
+local38 recipe=crafting_table direction=east machine=1 side_hopper=0
+local39 same save machine=0 side_hopper=1
+local39 full side_hopper=320_stone machine=1
+local39 after removing 64_stone side_hopper=1_table+256_stone machine=0
+local39 reopened side_hopper=1_table+256_stone machine=0 direction=east
