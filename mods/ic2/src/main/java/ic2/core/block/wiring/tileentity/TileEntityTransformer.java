@@ -170,11 +170,11 @@ public abstract class TileEntityTransformer extends TileEntityInventory
   }
 
   public double getInputFlow() {
-    return !this.isStepUp() ? this.inputFlow : this.outputFlow;
+    return this.inputFlow;
   }
 
   public double getOutputFlow() {
-    return this.isStepUp() ? this.inputFlow : this.outputFlow;
+    return this.outputFlow;
   }
 
   private boolean isStepUp() {

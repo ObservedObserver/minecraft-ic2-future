@@ -1,0 +1,13 @@
+EV_RESULT down_32 received=32.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+EV_RESULT down_8192 received=8192.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+EV_RESULT down_8193 received=8193.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+EV_RESULT down_wired_8192 received=8191.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+EV_RESULT down_wired_8193 received=8192.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+EV_RESULT down_wired_8194 received=8192.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+EV_RESULT up_2048 received=2048.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5
+EV_RESULT up_2049 received=2049.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5
+EV_RESULT up_32 received=32.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5
+EV_RESULT up_four_2048 received=8192.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5
+EV_RESULT up_wired_2048 received=2047.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5
+EV_RESULT up_wired_2049 received=2048.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5
+EV_RESULT up_wired_2050 received=2047.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=4 sourceTier=5

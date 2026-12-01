@@ -1,0 +1,5 @@
+0 redstone input=8192.0 output=2048.0
+1 stepUp input=2048.0 output=8192.0
+2 stepDown input=8192.0 output=2048.0
+3 redstone input=2048.0 output=8192.0
+4 redstone input=8192.0 output=2048.0

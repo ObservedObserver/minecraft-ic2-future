@@ -35,7 +35,7 @@ public class GuiTransformer extends Ic2Gui<ContainerTransformer> {
                 () ->
                     this.menu.base.getOutputFlow()
                         + " "
-                        + Component.translatable("ic2.generic.text.EUt").getString()),
+                        + Component.translatable("ic2.Transformer.gui.packetUnit").getString()),
             2157374,
             true));
     this.addElement(
@@ -47,7 +47,7 @@ public class GuiTransformer extends Ic2Gui<ContainerTransformer> {
                 () ->
                     this.menu.base.getInputFlow()
                         + " "
-                        + Component.translatable("ic2.generic.text.EUt").getString()),
+                        + Component.translatable("ic2.Transformer.gui.packetUnit").getString()),
             2157374,
             true));
     this.addElement(

@@ -567,17 +567,20 @@ public class EnergyCalculatorUnified implements IEnergyCalculator {
       return 0.0;
     }
 
-    double effectiveAmount = Math.max(0.0, amount - rejected + path.loss);
+    double received = amount - rejected;
+    double effectiveAmount = Math.max(0.0, received + path.loss);
     if (path.lastCalcId != calcId) {
       path.lastCalcId = calcId;
       path.energySupplied = 0.0;
       path.maxPacketConducted = 0.0;
+      path.maxPacketReceived = 0.0;
     }
 
-    path.energySupplied += amount - rejected;
+    path.energySupplied += received;
+    path.maxPacketReceived = Math.max(received, path.maxPacketReceived);
     path.maxPacketConducted = Math.max(effectiveAmount, path.maxPacketConducted);
     if (effectiveAmount > path.minEffectEnergy
-        || amount > EnergyNet.instance.getPowerFromTier(sink.getSinkTier())) {
+        || received > EnergyNet.instance.getPowerFromTier(sink.getSinkTier())) {
       data.eventPaths.add(path);
     }
 
@@ -671,12 +674,13 @@ public class EnergyCalculatorUnified implements IEnergyCalculator {
 
         Tile sinkTile = path.target.getTile();
         IEnergySink sink = (IEnergySink) sinkTile.getMainTile();
-        if (amount > EnergyNet.instance.getPowerFromTier(sink.getSinkTier())) {
+        double received = path.maxPacketReceived;
+        if (received > EnergyNet.instance.getPowerFromTier(sink.getSinkTier())) {
           MutableDouble prev = sinksToExplode.get(sinkTile);
           if (prev == null) {
-            sinksToExplode.put(sinkTile, new MutableDouble(amount));
-          } else if (prev.doubleValue() < amount) {
-            prev.setValue(amount);
+            sinksToExplode.put(sinkTile, new MutableDouble(received));
+          } else if (prev.doubleValue() < received) {
+            prev.setValue(received);
           }
         }
       }

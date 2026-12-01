@@ -26,6 +26,7 @@ class EnergyPath {
   int lastCalcId = -1;
   double energySupplied;
   double maxPacketConducted;
+  double maxPacketReceived;
 
   EnergyPath(Node source, Node target, List<Node> conductors, double loss) {
     this(source, target, conductors, loss, null);
