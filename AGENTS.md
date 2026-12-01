@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-12-01 IC2 local40 多电源共线
+
+计算线损时沿当前供电端到接收端的导线寻路。调整电网时保留空 MFSU 支线对照，验证 2048 EU 单包到达后仍为 2048，同时复测真正超压与同刻多包。[接线与回归](docs/verification/ev-network-local40/README.md)
+
 ## 2026-11-28 IC2 批量工作台向高级漏斗出货 local39
 
 物品弹出升级保留原来的容器查找，并在需要时按相邻面查询 NeoForge 物品能力。事务按实际接收量同时提交两端库存。调整时复测定向出货、筛选、满仓、部分接收及旧存档。[整包实机与回归](docs/verification/batch-crafter-local39/README.md)
