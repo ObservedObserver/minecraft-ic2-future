@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_sparse_vegetation",
+      "required": false
+    },
+    {
+      "id": "twilightforest:clearing",
+      "required": false
+    },
+    {
+      "id": "twilightforest:oak_savannah",
+      "required": false
+    },
+    {
+      "id": "twilightforest:glacier",
+      "required": false
+    },
+    {
+      "id": "twilightforest:final_plateau",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "crop_present": true,
+  "save_returned": true,
+  "chunk_unsaved_after_flush": false
+}

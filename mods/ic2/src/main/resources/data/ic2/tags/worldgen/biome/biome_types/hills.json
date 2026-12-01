@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_hill",
+      "required": false
+    },
+    {
+      "id": "twilightforest:thornlands",
+      "required": false
+    }
+  ]
+}

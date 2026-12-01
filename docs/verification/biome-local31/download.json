@@ -1,0 +1,32 @@
+[
+  {
+    "url": "http://192.168.1.6:8778/",
+    "status": 200,
+    "bytes": 5309,
+    "sha256": "1ced65904d2cad921439045e401faa9a8ddb3112e76a1a959edbe131494e087e"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Biome-local31.zip",
+    "status": 200,
+    "bytes": 69986314,
+    "sha256": "e907d1bc4ab238ee4fe3c8c1f43131658687eef61ae2f8b0ad47dfbfec6fe51b"
+  },
+  {
+    "url": "http://192.168.1.6:8778/ic2-neoforge-26.3.0-local.31.jar",
+    "status": 200,
+    "bytes": 8989755,
+    "sha256": "bf358bd0be3ed229f898b4d54d7980e7f2a70d58710793e70b5622817b43178e"
+  },
+  {
+    "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 1554,
+    "sha256": "b270dc29853204eae6a5a04e7aaadedf67255adc9236646621237df9fbc9d163"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-NanoSaber-local30.zip",
+    "status": 200,
+    "bytes": 69974620,
+    "sha256": "32a7c877f0df081c4774c661c452d76f8ef2519af742836d5066930eae76542d"
+  }
+]

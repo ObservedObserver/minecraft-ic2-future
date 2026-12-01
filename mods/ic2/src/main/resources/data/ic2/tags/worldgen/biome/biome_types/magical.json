@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_magical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:enchanted_forest",
+      "required": false
+    },
+    {
+      "id": "twilightforest:dark_forest_center",
+      "required": false
+    }
+  ]
+}

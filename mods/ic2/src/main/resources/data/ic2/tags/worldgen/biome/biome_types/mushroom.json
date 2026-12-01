@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_mushroom",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mushroom_forest",
+      "required": false
+    },
+    {
+      "id": "twilightforest:dense_mushroom_forest",
+      "required": false
+    }
+  ]
+}

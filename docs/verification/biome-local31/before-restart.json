@@ -1,0 +1,13 @@
+{
+  "water": 0,
+  "crop": "wheat",
+  "fertilizer": 0,
+  "types": [
+    "OVERWORLD",
+    "SWAMP",
+    "WET"
+  ],
+  "biome": "minecraft:swamp",
+  "humidity": 12,
+  "nutrients": 10
+}

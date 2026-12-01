@@ -1,0 +1,9 @@
+{
+  "pid": 25558,
+  "ip": "192.168.1.6",
+  "port": 8778,
+  "public": "/Users/observedobserver/Documents/GitHub/minecraft26-modpack/.local/packaging-lan/public",
+  "package": "Minecraft26.3-Mods-NanoSaber-local30.zip",
+  "standalone_logistics": "logistics-neoforge-26.3.0-local.4.jar",
+  "updated": "2026-11-10"
+}

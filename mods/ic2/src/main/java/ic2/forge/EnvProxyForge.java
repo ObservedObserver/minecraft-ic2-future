@@ -325,12 +325,12 @@ public final class EnvProxyForge implements EnvProxy {
 
   @Override
   public boolean biomeHasType(Holder<Biome> biome, EnvProxy.BiomeType type) {
-    return false;
+    return Ic2BiomeTypes.hasType(biome, type);
   }
 
   @Override
   public Collection<EnvProxy.BiomeType> getBiomeTypes(Holder<Biome> biome) {
-    return Collections.emptySet();
+    return Ic2BiomeTypes.getTypes(biome);
   }
 
   @Override

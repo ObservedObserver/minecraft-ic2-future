@@ -1,0 +1,17 @@
+[
+  {
+    "biome": "minecraft:desert",
+    "distiller_ticks": 36,
+    "steam_ambient": 45
+  },
+  {
+    "biome": "minecraft:snowy_plains",
+    "distiller_ticks": 144,
+    "steam_ambient": 0
+  },
+  {
+    "biome": "minecraft:plains",
+    "distiller_ticks": 72,
+    "steam_ambient": 25
+  }
+]

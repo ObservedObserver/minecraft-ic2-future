@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_dry",
+      "required": false
+    },
+    {
+      "id": "twilightforest:thornlands",
+      "required": false
+    },
+    {
+      "id": "twilightforest:final_plateau",
+      "required": false
+    }
+  ]
+}

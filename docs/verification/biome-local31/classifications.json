@@ -1,0 +1,129 @@
+[
+  {
+    "biome": "minecraft:swamp",
+    "types": [
+      "OVERWORLD",
+      "SWAMP",
+      "WET"
+    ],
+    "humidity": 10,
+    "nutrients": 10
+  },
+  {
+    "biome": "minecraft:mangrove_swamp",
+    "types": [
+      "DENSE",
+      "OVERWORLD",
+      "SWAMP",
+      "WET"
+    ],
+    "humidity": 10,
+    "nutrients": 10
+  },
+  {
+    "biome": "minecraft:jungle",
+    "types": [
+      "DENSE",
+      "HOT",
+      "JUNGLE",
+      "OVERWORLD",
+      "WET"
+    ],
+    "humidity": 10,
+    "nutrients": 10
+  },
+  {
+    "biome": "minecraft:forest",
+    "types": [
+      "FOREST",
+      "OVERWORLD"
+    ],
+    "humidity": 0,
+    "nutrients": 5
+  },
+  {
+    "biome": "minecraft:mushroom_fields",
+    "types": [
+      "HOT",
+      "MUSHROOM",
+      "OVERWORLD",
+      "RARE"
+    ],
+    "humidity": 0,
+    "nutrients": 5
+  },
+  {
+    "biome": "minecraft:river",
+    "types": [
+      "OVERWORLD",
+      "RIVER",
+      "WATER"
+    ],
+    "humidity": 10,
+    "nutrients": 2
+  },
+  {
+    "biome": "minecraft:desert",
+    "types": [
+      "DRY",
+      "HOT",
+      "OVERWORLD",
+      "SANDY"
+    ],
+    "humidity": 0,
+    "nutrients": 0
+  },
+  {
+    "biome": "minecraft:snowy_plains",
+    "types": [
+      "COLD",
+      "OVERWORLD",
+      "SNOWY"
+    ],
+    "humidity": 0,
+    "nutrients": 0
+  },
+  {
+    "biome": "twilightforest:forest",
+    "types": [
+      "FOREST"
+    ],
+    "humidity": 0,
+    "nutrients": 5
+  },
+  {
+    "biome": "twilightforest:swamp",
+    "types": [
+      "SWAMP"
+    ],
+    "humidity": 0,
+    "nutrients": 10
+  },
+  {
+    "biome": "twilightforest:mushroom_forest",
+    "types": [
+      "FOREST",
+      "MUSHROOM"
+    ],
+    "humidity": 0,
+    "nutrients": 5
+  },
+  {
+    "biome": "twilightforest:stream",
+    "types": [
+      "WATER"
+    ],
+    "humidity": 10,
+    "nutrients": 0
+  },
+  {
+    "biome": "twilightforest:glacier",
+    "types": [
+      "COLD",
+      "SPARSE",
+      "WASTELAND"
+    ],
+    "humidity": 0,
+    "nutrients": 0
+  }
+]

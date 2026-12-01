@@ -1,0 +1,7 @@
+{
+  "water": "Block{minecraft:water}[level\u003d0]",
+  "below": "Block{minecraft:farmland}[moisture\u003d7]",
+  "biome": "Optional[ResourceKey[minecraft:worldgen/biome / minecraft:swamp]]",
+  "block": "Block{ic2:wheat_crop}[age\u003d7]",
+  "saved": "{active:0b,components:{},cropId:\"wheat\",cropOwner:\"ic2\",crossingBase:0b,currentAge:0b,customData:{},growthPoints:0s,id:\"ic2:wheat_crop\",scanLevel:0b,statGain:0b,statGrowth:0b,statResistance:0b,storageNutrients:0s,storageWater:0s,storageWeedEX:0s,terrainAirQuality:10b,terrainHumidity:12b,terrainNutrients:10b,x:1,y:102,z:1}"
+}

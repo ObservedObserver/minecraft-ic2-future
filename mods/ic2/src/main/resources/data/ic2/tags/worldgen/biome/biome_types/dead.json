@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_dead",
+      "required": false
+    },
+    {
+      "id": "twilightforest:spooky_forest",
+      "required": false
+    },
+    {
+      "id": "twilightforest:thornlands",
+      "required": false
+    },
+    {
+      "id": "twilightforest:final_plateau",
+      "required": false
+    }
+  ]
+}

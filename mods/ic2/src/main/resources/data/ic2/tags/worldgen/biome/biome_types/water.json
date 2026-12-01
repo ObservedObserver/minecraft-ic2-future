@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_aquatic",
+      "required": false
+    },
+    {
+      "id": "twilightforest:lake",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stream",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+[
+  {
+    "legacy_type": "BEACH",
+    "private_tag": "ic2:biome_types/beach",
+    "values": [
+      {
+        "id": "#c:is_beach",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "COLD",
+    "private_tag": "ic2:biome_types/cold",
+    "values": [
+      {
+        "id": "#c:is_cold",
+        "required": false
+      },
+      {
+        "id": "twilightforest:snowy_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:glacier",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "CONIFEROUS",
+    "private_tag": "ic2:biome_types/coniferous",
+    "values": [
+      {
+        "id": "#c:is_tree/coniferous",
+        "required": false
+      },
+      {
+        "id": "twilightforest:snowy_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:highlands",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "DEAD",
+    "private_tag": "ic2:biome_types/dead",
+    "values": [
+      {
+        "id": "#c:is_dead",
+        "required": false
+      },
+      {
+        "id": "twilightforest:spooky_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:thornlands",
+        "required": false
+      },
+      {
+        "id": "twilightforest:final_plateau",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "DENSE",
+    "private_tag": "ic2:biome_types/dense",
+    "values": [
+      {
+        "id": "#c:is_dense_vegetation",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dense_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dense_mushroom_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest_center",
+        "required": false
+      },
+      {
+        "id": "twilightforest:snowy_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:thornlands",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "DRY",
+    "private_tag": "ic2:biome_types/dry",
+    "values": [
+      {
+        "id": "#c:is_dry",
+        "required": false
+      },
+      {
+        "id": "twilightforest:thornlands",
+        "required": false
+      },
+      {
+        "id": "twilightforest:final_plateau",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "END",
+    "private_tag": "ic2:biome_types/end",
+    "values": [
+      {
+        "id": "#c:is_end",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "FOREST",
+    "private_tag": "ic2:biome_types/forest",
+    "values": [
+      {
+        "id": "#c:is_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dense_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:firefly_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:oak_savannah",
+        "required": false
+      },
+      {
+        "id": "twilightforest:mushroom_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dense_mushroom_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest_center",
+        "required": false
+      },
+      {
+        "id": "twilightforest:snowy_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:highlands",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "HILLS",
+    "private_tag": "ic2:biome_types/hills",
+    "values": [
+      {
+        "id": "#c:is_hill",
+        "required": false
+      },
+      {
+        "id": "twilightforest:thornlands",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "HOT",
+    "private_tag": "ic2:biome_types/hot",
+    "values": [
+      {
+        "id": "#c:is_hot",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "JUNGLE",
+    "private_tag": "ic2:biome_types/jungle",
+    "values": [
+      {
+        "id": "#c:is_jungle",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "LUSH",
+    "private_tag": "ic2:biome_types/lush",
+    "values": [
+      {
+        "id": "#c:is_lush",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "MAGICAL",
+    "private_tag": "ic2:biome_types/magical",
+    "values": [
+      {
+        "id": "#c:is_magical",
+        "required": false
+      },
+      {
+        "id": "twilightforest:enchanted_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest_center",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "MESA",
+    "private_tag": "ic2:biome_types/mesa",
+    "values": [
+      {
+        "id": "#c:is_badlands",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "MODIFIED",
+    "private_tag": "ic2:biome_types/modified",
+    "values": []
+  },
+  {
+    "legacy_type": "MOUNTAIN",
+    "private_tag": "ic2:biome_types/mountain",
+    "values": [
+      {
+        "id": "#c:is_mountain",
+        "required": false
+      },
+      {
+        "id": "twilightforest:highlands",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "MUSHROOM",
+    "private_tag": "ic2:biome_types/mushroom",
+    "values": [
+      {
+        "id": "#c:is_mushroom",
+        "required": false
+      },
+      {
+        "id": "twilightforest:mushroom_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dense_mushroom_forest",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "NETHER",
+    "private_tag": "ic2:biome_types/nether",
+    "values": [
+      {
+        "id": "#c:is_nether",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "OCEAN",
+    "private_tag": "ic2:biome_types/ocean",
+    "values": [
+      {
+        "id": "#c:is_ocean",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "OVERWORLD",
+    "private_tag": "ic2:biome_types/overworld",
+    "values": [
+      {
+        "id": "#c:is_overworld",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "PLAINS",
+    "private_tag": "ic2:biome_types/plains",
+    "values": [
+      {
+        "id": "#c:is_plains",
+        "required": false
+      },
+      {
+        "id": "twilightforest:clearing",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "PLATEAU",
+    "private_tag": "ic2:biome_types/plateau",
+    "values": [
+      {
+        "id": "#c:is_plateau",
+        "required": false
+      },
+      {
+        "id": "twilightforest:final_plateau",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "RARE",
+    "private_tag": "ic2:biome_types/rare",
+    "values": [
+      {
+        "id": "#c:is_rare",
+        "required": false
+      },
+      {
+        "id": "twilightforest:enchanted_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:spooky_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:clearing",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dense_mushroom_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:lake",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "RIVER",
+    "private_tag": "ic2:biome_types/river",
+    "values": [
+      {
+        "id": "#c:is_river",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "SANDY",
+    "private_tag": "ic2:biome_types/sandy",
+    "values": [
+      {
+        "id": "#c:is_sandy",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "SAVANNA",
+    "private_tag": "ic2:biome_types/savanna",
+    "values": [
+      {
+        "id": "#c:is_savanna",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "SNOWY",
+    "private_tag": "ic2:biome_types/snowy",
+    "values": [
+      {
+        "id": "#c:is_snowy",
+        "required": false
+      },
+      {
+        "id": "twilightforest:snowy_forest",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "SPARSE",
+    "private_tag": "ic2:biome_types/sparse",
+    "values": [
+      {
+        "id": "#c:is_sparse_vegetation",
+        "required": false
+      },
+      {
+        "id": "twilightforest:clearing",
+        "required": false
+      },
+      {
+        "id": "twilightforest:oak_savannah",
+        "required": false
+      },
+      {
+        "id": "twilightforest:glacier",
+        "required": false
+      },
+      {
+        "id": "twilightforest:final_plateau",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "SPOOKY",
+    "private_tag": "ic2:biome_types/spooky",
+    "values": [
+      {
+        "id": "#c:is_spooky",
+        "required": false
+      },
+      {
+        "id": "twilightforest:spooky_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest",
+        "required": false
+      },
+      {
+        "id": "twilightforest:dark_forest_center",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "SWAMP",
+    "private_tag": "ic2:biome_types/swamp",
+    "values": [
+      {
+        "id": "#c:is_swamp",
+        "required": false
+      },
+      {
+        "id": "twilightforest:swamp",
+        "required": false
+      },
+      {
+        "id": "twilightforest:fire_swamp",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "VOID",
+    "private_tag": "ic2:biome_types/void",
+    "values": [
+      {
+        "id": "#c:is_void",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "WASTELAND",
+    "private_tag": "ic2:biome_types/wasteland",
+    "values": [
+      {
+        "id": "#c:is_wasteland",
+        "required": false
+      },
+      {
+        "id": "twilightforest:glacier",
+        "required": false
+      },
+      {
+        "id": "twilightforest:thornlands",
+        "required": false
+      },
+      {
+        "id": "twilightforest:final_plateau",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "WATER",
+    "private_tag": "ic2:biome_types/water",
+    "values": [
+      {
+        "id": "#c:is_aquatic",
+        "required": false
+      },
+      {
+        "id": "twilightforest:lake",
+        "required": false
+      },
+      {
+        "id": "twilightforest:stream",
+        "required": false
+      }
+    ]
+  },
+  {
+    "legacy_type": "WET",
+    "private_tag": "ic2:biome_types/wet",
+    "values": [
+      {
+        "id": "#c:is_wet",
+        "required": false
+      }
+    ]
+  }
+]
