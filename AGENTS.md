@@ -4,6 +4,18 @@
 
 物品弹出升级保留原来的容器查找，并在需要时按相邻面查询 NeoForge 物品能力。事务按实际接收量同时提交两端库存。调整时复测定向出货、筛选、满仓、部分接收及旧存档。[整包实机与回归](docs/verification/batch-crafter-local39/README.md)
 
+## 2026-11-27 爆破矿机自主排液 local20
+
+选区内的水和岩浆由矿机直接清理。施工时，液源生成检查使用目标格坐标，流动回灌只在已挖格拦截。外缘依据实际液源决定是否补壁。调整时复测池水在外缘留下尾水、池子跨滑轨批次、邻区无限水源、暂停恢复与旧存档。[实机与综合试玩包修订 6](docs/verification/quarry-void-local20/README.md)
+
+## 2026-11-27 爆破矿机隔水、补给与筛选 local19
+
+沿开挖区外缘追查来水，先补壁再挖。吸水插盒会处理回流进工作区的水，普通水流的等级变化不作地形更换。顶部和四侧可用漏斗补 TNT 和建材，底部出产物。补给仓保留旧槽位，废料样本只筛选新掉落。调整时复测 72 处补壁、跨堆扣料、长水柱分批抽水、旧存档和现有产物保留。[实机与回归](docs/verification/quarry-water-local19/README.md) · [综合试玩包修订 5](docs/verification/playtest-2026-11-27-r5/README.md)
+
+## 2026-11-27 爆破矿机滑轨与三层开挖 local18
+
+控制端按实铺的 L 形锁定主轨与横梁方向，沿轨端续放自动对轴。空层快进先检查外围来水。每批三层共用预检、补壁、掉落和扣费。调整时复测八种 L 形、客户端连续滑行、第三层保护回滚，以及旧存档的半层进度。[实机与回归](docs/verification/quarry-motion-local18/README.md)
+
 ## 2026-11-27 枪械 local39 固定机枪枪身交互
 
 两种机枪的枪身选取按当前转轴计算。调整时检查枪管伸出底座的部分、前方有玻璃或实体、实际操作距离，以及第一人称和 F5 下的座柱、托架与枪身。[实机与回归](docs/verification/mounted-interaction-local39/README.md)
@@ -108,7 +120,23 @@ IC2 local36 合回海晶碎片冷却液与海晶砂粒荧石粉配方。基建�
 
 机枪台持有一条 150 发弹链。骑乘实体只同步余弹显示，每次射击由方块实体核对当前乘客、扣弹并控制射速。弹链共用装弹台和手装逻辑，独立的供弹类型防止卡宾枪装入弹链。协议 13。独立 JAR、113 项原生用例、十五模组输入与保存重启见 [验证记录](docs/verification/heavy-machine-gun-local27/README.md)。
 
-## 2026-11-13 当前交付：枪械 local20 红点镜占屏比例
+## 2026-11-14 历史交付：Client Utilities local3 自由攻击视角
+
+完整包 `Minecraft26.3-Mods-Utilities-local3.zip` 只更新客户端助手，其余十四个 JAR 与暮色森林 local10 一致。默认自由视角，旧 `rotate` 配置也升级为自由，可在攻击设置切换“跟随目标”。保留砍脚口采样、原版攻击和手动暂停。14 项 JUnit、13 项视角专项、20 项功能回归、10 项菜单与输入测试、保存重进和完整 LAN 下载通过。见 [验证与安装](docs/verification/client-utilities-local3/README.md)。
+
+## 2026-11-14 历史交付：暮色森林 local10 冰盾同步
+
+完整包 `Minecraft26.3-Mods-TwilightForest-local10.zip` 只替换暮色森林。部件同步在客户端世界仍存在、消息属于当前连接时应用。旧存档、七块冰盾实时更新、连续退出重进与新 JVM 保存重进通过。资源构建显式跟踪版本，避免增量构建保留旧模组元数据。[验证与安装](docs/verification/twilight-queen-local10/README.md)。
+
+## 2026-11-14 历史交付：暮色森林 local9 地表荆棘
+
+完整包 `Minecraft26.3-Mods-TwilightForest-local9.zip` 只换暮色，其余十四个 JAR 与 local8 整合包一致。荆棘读取 `WORLD_SURFACE_WG`，各分枝与附属落块避让最终城堡部件所在区块；邻区引用超出当前生成范围时跳过该目标。两组种子四座城堡的落点、所有部件、城堡材料和主堡下方死岩一致，高原边缘新增荆棘。雪怪洞窟和极光宫殿刷怪实测通过，女王在场退出有冰盾同步异常留档。旧锁 `pack/history/mods-twilightforest-local8.lock.json`；[验证与安装](docs/verification/twilight-thorns-local9/README.md)。
+
+## 2026-11-14 历史交付：暮色森林 local8 黑暗森林树干修复
+
+完整包 `Minecraft26.3-Mods-TwilightForest-local8.zip` 只替换暮色森林，另外十四个 JAR 与 Firearms-local26 一致。补厚暮色橡树叶的 `blocks_motion_in_heightmap` 标签，使水深过滤器通过叶盖下的干地。旧世界已生成区块保持原样。85 项暮色、72 项独立验证、十五模组同种子新世界／保存重进／旧世界副本及完整 HTTP 下载通过。荆棘之地死岩同类漏标已隔离复现，待验证最终高原影响。旧锁 `pack/history/mods-firearms-local26.lock.json`；[验证与安装](docs/verification/twilight-trees-local8/README.md)。
+
+## 2026-11-13 历史交付：枪械 local20 红点镜占屏比例
 
 枪械 local20 按参考图占屏比例将整套红点镜缩至 local19 的 60%。16∶9 实机外框从 23.4% 屏宽降至 13.8%，参考图人工估计约 13.7%。围绕原瞄线中心缩放，APERTURE_Y、抵肩距离、红点与原生手臂保持；四部件窄导轨支座连接缩小的镜体，79 部件同源生成。91 项最终 JAR、十五模组 30／60 FPS、三种画幅、左右手、射击换弹、旧世界库存与保存重进通过。仅 RedDotGeometry、两个模型 JSON 和版本元数据变化，其他 60 个生产类、137 个资源字节保持。协议 11，完整包 Minecraft26.3-Mods-Firearms-local20.zip 仅更新 firearms，其他十四个 JAR 与 local19 一致；旧锁 pack/history/mods-firearms-local19.lock.json。LAN 仍 http://192.168.1.6:8778/。Windows、远端多人与完整光影未新增验收。见 [参考与实机对照](docs/verification/carbine-local20/README.md)。
 
@@ -246,9 +274,15 @@ IC2 local36 合回海晶碎片冷却液与海晶砂粒荧石粉配方。基建�
 4. 使用当前源码、锁定版本的 API、实际调用入口和产物核实问题。旧任务绝对路径只是历史定位记录，不能成为当前构建依赖。`tools/migration-archive` 是一次性迁移脚本档案，不再对当前源码重跑。
 5. 仓库整理时的已验证基线是 IC2 local17、暮色森林 local5。之后的当前版本以各模组 `gradle.properties`、Git 历史及最新验证记录为准；`pack/mods.lock.json` 记录已交付包，可能落后于开发中的源码。
 
-当前开发已将盾构机拆分为 **IC2 Infrastructure**，工程 `mods/infrastructure`，模组 ID `ic2_infrastructure`，IC2 local29 + 扩展 local1。用户明确接受旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 注册、数据和普通已铺管壁必须保留。扩展为可选安装，但安装时客户端与服务端都依赖新版 IC2。所有后续基建载具在该扩展中开发，不再向 IC2 本体加入盾构机入口。美术源现为 `mods/infrastructure/art/tunnel-boring`，生成命令不变，冻结几何与像素不改。`./dev build/gametest/client infrastructure` 先构建 IC2；独立测试源集不进生产 JAR。玩法继续保留下文 local28 约束。见[说明](mods/infrastructure/README.md)与[拆分验证](docs/verification/infrastructure-local1/README.md)。
+最新完整包为 `Minecraft26.3-Mods-Biome-local31.zip`，IC2 local31 用 34 个私有群系标签接通旧平台分类，恢复作物群系加成及食人花/蒸馏器/蒸汽/太阳能的既有群系判断。暮色可选分类按原注释列表只加到 IC2 私有标签，不改公共标签或其他模组生成；加成仍取最高非负值，原有负数不突然生效，不改水肥库存/土层/空气规则。662 全量、6 专项、12 JUnit、十三模组客户端、显式原生保存 flush 后 JVM 重启与数据包重载、干净安装和 HTTP 校验见 [local31 记录](docs/verification/biome-local31/README.md)，早期存档夹具失败与边界保留。纳米剑修复保留；其余十二个 JAR 与 NanoSaber-local30 字节相同，13 个复制、可选省略扩展则 12 个，八首唱片保留，独立物流仍另交。旧锁 `pack/history/mods-nanosaber-local30.lock.json`，LAN 首页仍 http://192.168.1.6:8778/。
 
-最新完整包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29、可选扩展 local1 和其他十个原样 JAR。复制 12 个 JAR，省略扩展则为 11 个。当前锁已更新，local28 锁原样归档；651 本体、71 扩展最终 JAR、12 JUnit、十二模组真实 UI／半程重启、旧存档与卸扩展验证，以及 LAN 完整 HTTP 下载校验见[拆分交付](docs/verification/infrastructure-local1/README.md)。当前 LAN 地址为 http://10.32.3.188:8778/，新完整包已置顶。旧 192.168.1.6 地址因本机换网已不可取回；未停止旧服务，在当前地址启动本任务服务。
+此前完整包为 `Minecraft26.3-Mods-NanoSaber-local30.zip`，IC2 local30 修复纳米剑开机待机计时丢失，恢复快捷栏 64 EU/16 tick、背包 16 EU/64 tick；关闭不扣待机电，原攻击和容量保持。计时随物品保存，旧剑直接兼容。656 全量、11 专项、12 JUnit、十三模组客户端自然 tick／使用网络包与 JVM 保存重启，以及干净复制安装和完整 HTTP 下载校验见 [local30 交付](docs/verification/nanosaber-local30/README.md)。其余十二个 JAR 与 Music-local5 字节一致，13 个全复制、可选省略基建扩展则 12 个；八首唱片保留，独立物流仍单独交付。当前锁更新，旧锁为 `pack/history/mods-music-local5.lock.json`，LAN 首页仍为 http://192.168.1.6:8778/。
+
+此前完整包为 `Minecraft26.3-Mods-Music-local5.zip`，在 Infrastructure-local1 的十二个原样 JAR 上加入独立唱片 local5，共 13 个，省略可选基建扩展则为 12 个。曲目共八首；swim、壱雫空二级各 2 票，春日影三级 4 票，其他五首一级 1 票。64 绿宝石换一门票，唱片商二级开放全部曲目。当前锁已更新，前一锁归档 `pack/history/mods-infrastructure-local1.lock.json`。十三模组实机购买/保存重启/三首播放、干净安装及完整 HTTP 下载校验见 [交付](docs/verification/music-pack-local5/README.md)。当前 LAN 地址已回到 http://192.168.1.6:8778/，新包置顶，复用既有服务；旧 10.32.3.188 地址不再作为当前入口。独立物流仍单独交付。
+
+当前开发已将盾构机拆分为 **IC2 Infrastructure**，工程 `mods/infrastructure`，模组 ID `ic2_infrastructure`，IC2 当前 local31 + 扩展 local1，拆分首版为 IC2 local29。用户明确接受旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 注册、数据和普通已铺管壁必须保留。扩展为可选安装，但安装时客户端与服务端都依赖新版 IC2。所有后续基建载具在该扩展中开发，不再向 IC2 本体加入盾构机入口。美术源现为 `mods/infrastructure/art/tunnel-boring`，生成命令不变，冻结几何与像素不改。`./dev build/gametest/client infrastructure` 先构建 IC2；独立测试源集不进生产 JAR。玩法继续保留下文 local28 约束。见[说明](mods/infrastructure/README.md)与[拆分验证](docs/verification/infrastructure-local1/README.md)。
+
+此前完整包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29、可选扩展 local1 和其他十个原样 JAR。复制 12 个 JAR，省略扩展则为 11 个。当前锁已更新，local28 锁原样归档；651 本体、71 扩展最终 JAR、12 JUnit、十二模组真实 UI／半程重启、旧存档与卸扩展验证，以及 LAN 完整 HTTP 下载校验见[拆分交付](docs/verification/infrastructure-local1/README.md)。当前 LAN 地址为 http://10.32.3.188:8778/，新完整包已置顶。旧 192.168.1.6 地址因本机换网已不可取回；未停止旧服务，在当前地址启动本任务服务。
 
 2026-11-05 此前完整包为 `Minecraft26.3-Mods-Boring-local28.zip`，IC2 local28 增加三 Tab、独立扩容仓库和有人自动驾驶，其余十个 JAR 保持 local27 字节。完整 11 个 JAR 直接复制，旧版移出，无 CMD。721 全量、70 最终 JAR 专项、12 JUnit、实际十一模组 UI／输入／旧车升级／170 槽与半程保存重启，以及完整 HTTP 下载校验见[local28 验证交付](docs/verification/boring-storage-local28/README.md)。当前锁对应本包，旧锁为 `pack/history/mods-boring-local27.lock.json`；[LAN 首页](http://192.168.1.6:8778/)已置顶 local28。
 

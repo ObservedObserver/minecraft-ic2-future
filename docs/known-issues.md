@@ -100,6 +100,10 @@ local5 调整手／弹匣接触路径、原生前臂朝向和分轴后坐；30�
 
 盾构机 local3 十四模组客户端验证完成后，第二次正常退出时出现 `twilightforest:travellers_wings_state` 调用 `ClientPayloadContext.player()` 的异常：`Cannot retrieve the client player during the configuration phase`。当时世界已保存，进程退出码 0；此前半程重启与续行断言通过。本轮未修改暮色网络代码，也未定位其复现条件。日志见[记录](verification/boring-contact-local3/twilight-exit-warning.txt)，不能将客户端功能验证通过表述为整个整合环境无日志异常。
 
+## IC2 纳米剑待机耗电，local30 已修复
+
+2026-11-09 在 local29 确认能力对象每次重建导致计时归零，开机待机不耗电。2026-11-10 在 local30 将计时保存到物品组件，恢复快捷栏每 16 tick/64 EU、背包每 64 tick/16 EU。656 项原生回归、12 项 JUnit、最终十三模组客户端自然 tick、实际使用网络包及完整 JVM 保存重启通过。Windows 原生与多人长期运行未验。见 [修复与交付](verification/nanosaber-local30/README.md)，原始 [核查证据](verification/nanosaber-idle-audit/README.md) 保留。
+
 ## IC2 Infrastructure local1 拆分边界
 
 盾构机已独立为 IC2 Infrastructure，依赖 IC2 local29。按用户确认不迁移旧 `ic2:boring_*` 车辆、物品及车内物资，旧版本取出需要保留的电池／钻头／材料后再升级。其他 IC2 注册与普通已铺管壁保持；旧世界单独 IC2、加扩展及卸扩展加载已实测，见[验证](verification/infrastructure-local1/README.md)。旧盾构自定义配置不自动复制，新配置为 `ic2_infrastructure-local.toml`。本轮 651 本体、71 扩展最终 JAR、12 JUnit 和十二模组 UI／保存重启通过。Windows、光影和多人长期压力未验；下文 local28 的“旧车可升级”仅指拆分前的历史升级。
@@ -143,6 +147,16 @@ local22 及此前版本的核反应堆压力容器和访问、流体、红石接
 
 local5 的 `RegistrationEvents.setupPackets` 存在客户端 `ClientLevel` 类引用，在此前独立专服验证中可复现。加装或移除茶工艺均能触发，因此不能归因于茶工艺。当前完整八模组交付按客户端与集成服务器使用，不宣称支持独立专服。本次只整理仓库，没有顺手修改网络注册。
 
+## 暮色森林高度图与世界生成
+
+local8 修复黑暗森林只生成叶盖、缺少树干的问题。local9 修复荆棘起点落在死岩内部的问题，改读地表高度并避开最终城堡部件。两个修复都作用于新生成区块。最终高原边缘可见荆棘变化。[对照记录](verification/twilight-thorns-local9/README.md)
+
+## 极光宫殿与冰雪女王
+
+雪怪洞窟普通雪怪和极光宫殿三类小怪在本机集成服务器实测均可自然刷新，顶层会生成女王。local10 修复女王在场时退出的冰盾同步报错。[退出与重进验证](verification/twilight-queen-local10/README.md)
+
+冰霜光束的方块遮挡和战斗阶段重进行为有源码疑点，未做完整击杀回归。[雪地关卡核对](verification/twilight-thorns-local9/README.md)
+
 ## 暮色刷怪笼处理器
 
 此前审计定位到 `SpawnerProcessor` 对缺失属性列表、已有 SpawnData 以及旧 scale 属性名称的条件分支风险。尚未证明当前随包模板在自然生成中必定触发，也未在 local5 交付中列为完成修复。后续修改前应重新复现，并分别检查空实体、已有实体、普通蜘蛛和已有缩放属性。
@@ -157,9 +171,11 @@ local18 已补齐原版树苗、竹子、浆果、下界菌和花卉等 19 种�
 
 ## IC2 作物环境与分析仪
 
-2026-11-01 源码核查发现：平台的 `getBiomeTypes()` 返回空集合，作物群系水肥加成当前不生效；泥土养分扫描从正下方开始，正常耕地会提前终止，垫土层不能加养分；空气检查实际只扫描包含自身的偏向一侧 2×2。分析仪中文水分上限标成 100，实际为 200；“杂草”一项实际是除草剂储量。手动施肥在储量已达 100、拒绝加肥时仍消耗肥料，监管机无此消耗问题。
+群系类型查询已于 2026-11-10 在 IC2 local31 修复，恢复原有群系加成和相关冷热查询，保留最高非负加成规则。662 项全量、12 项 JUnit、十三模组客户端与显式原生保存后 JVM 重启及数据包重载验证见 [local31 交付](verification/biome-local31/README.md)。
 
-这些是源码证据，尚未在本轮进行客户端复现或修复。杂交、水肥储量和遗传属性的现有规则、公式与操作说明见 [作物机制核查](verification/crop-mechanics-audit/README.md)。不要用旧版攻略里的群系和垫泥土加成解释当前版本。
+其余 2026-11-01 源码核查问题仍保留：泥土养分扫描从正下方开始，正常耕地会提前终止，垫土层不能加养分；空气检查实际只扫描包含自身的偏向一侧 2×2。分析仪中文水分上限标成 100，实际为 200；“杂草”一项实际是除草剂储量。手动施肥在储量已达 100、拒绝加肥时仍消耗肥料，监管机无此消耗问题。
+
+以上其余问题是此前源码证据，本轮未修复或逐项客户端复现。杂交、水肥储量和遗传属性的现有规则、公式与操作说明见 [作物机制核查](verification/crop-mechanics-audit/README.md)。群系以 local31 实际标签映射为准；垫泥土仍不能按旧版攻略解释。
 
 ## 无线输电运行边界
 

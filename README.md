@@ -1,6 +1,6 @@
 # Minecraft 26.3 模组维护仓库
 
-玩家下载 **Minecraft26.3-Mods-Playtest-2026-11-27-r4-Install.zip**，解压后将 `mods` 中的 15 个 JAR 复制到游戏实例。枪械 local39 修复普通重型机枪转动时枪身与枪座分离的问题。普通机枪和火神机枪现在都能直接右键枪身或枪管上座、装链。维护包 `Minecraft26.3-Mods-Playtest-2026-11-27-r4.zip` 另附 8 份源码。物流模组仍在同一首页单独下载。[局域网下载](http://192.168.1.3:8778/) · [实机对照与安装](docs/verification/mounted-interaction-local39/README.md)
+玩家下载 **Minecraft26.3-Mods-Playtest-2026-11-27-r6-Install.zip**，解压后将 `mods` 中的 15 个 JAR 复制到游戏实例。基建扩展 local20 让爆破矿机无需插盒即可清除选区内的水和岩浆。选区内的池水流到边缘时会继续开挖。其余 14 个模组沿用修订 5。维护包 `Minecraft26.3-Mods-Playtest-2026-11-27-r6.zip` 另附 8 份源码。物流模组在同一首页单独下载。[局域网下载](http://192.168.1.3:8778/) · [安装与验证](docs/verification/quarry-void-local20/README.md)
 
 此前完整内测包为 **Minecraft26.3-Mods-Playtest-2026-11-21-r5.zip**，含 15 个模组和 8 份本地维护源码。IC2 local37 更新电动分拣机，D 可选择取料面，六面分别设置白名单。联机双方使用同一套包。[局域网下载](http://192.168.1.6:8778/) · [安装与验收](docs/verification/sorting-local37/README.md)
 
@@ -16,7 +16,27 @@
 
 此前完整内测包为 **Minecraft26.3-Mods-Firearms-local28.zip**。固定重型机枪配有四脚支架、侧挂弹箱和 150 发弹链，可原地旋转射击。[局域网下载](http://192.168.1.6:8778/) · [实机新旧对照与安装](docs/verification/heavy-machine-gun-local28/README.md)。
 
-最新完整内测包为 **Minecraft26.3-Mods-Firearms-local20.zip**，15 个模组。整套红点镜缩至前版六成，宽屏外框从约 23% 屏宽降到约 14%，接近参考图；抵肩距离与原生手臂保持。其他十四个 JAR 与 local19 一致。[局域网下载](http://192.168.1.6:8778/) · [参考图与实机对照](docs/verification/carbine-local20/README.md)。
+此前完整内测包为 **Minecraft26.3-Mods-Utilities-local3.zip**。自动攻击默认保留玩家视角，可在右 Shift → 参数 → 攻击设置切回“跟随目标”。包内 15 个模组中仅客户端助手更新。[局域网下载](http://192.168.1.6:8778/) · [验证安装](docs/verification/client-utilities-local3/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-TwilightForest-local10.zip**。修复冰雪女王在场时保存退出的冰盾同步报错。旧存档可直接打开，保留黑森林和荆棘之地修复。[验证安装](docs/verification/twilight-queen-local10/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-TwilightForest-local9.zip**。荆棘之地新区块恢复地表荆棘，分枝避开最终城堡。两组种子的四座城堡逐块核对通过。[验证安装](docs/verification/twilight-thorns-local9/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-TwilightForest-local8.zip**，修复黑暗森林外围和中心新区块缺少暮色橡树树干的问题。[验证安装](docs/verification/twilight-trees-local8/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local26.zip**，修复光影下瞄准时红点漂移、消失的问题。[验证安装](docs/verification/carbine-local26/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local25.zip**，接入第二版 12 张独立物品栏／制造台图标。手持模型和玩法保持，其他十四个模组不变。[局域网下载](http://192.168.1.6:8778/) · [验证安装](docs/verification/carbine-local25/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local24.zip**，98K 射程延长到 160 格，96 格后继续衰减，128／160 格身体伤害为 14.4／7.2 点，爆头乘 3。卡宾枪和其他十四个模组保持。[局域网下载](http://192.168.1.6:8778/) · [验证与安装](docs/verification/carbine-local24/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local23.zip**，98K 4 倍镜支持第一人称瞄准时滚轮在 1～4 倍之间平滑调焦，每格 0.5 倍。保留 local22 红点、瞄准移动与玻璃修复。[局域网下载](http://192.168.1.6:8778/) · [验证与操作](docs/verification/carbine-local23/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local22.zip**，修复镜内红点与射击方向，瞄准减速并降低行走晃动，加入玻璃／玻璃板中弹破坏。其他十四个 JAR 与 local21 相同。[局域网下载](http://192.168.1.6:8778/) · [验证与说明](docs/verification/carbine-local22/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local21.zip**，新增 45 发扩容弹匣和 100 发弹鼓，普通及长条弹匣换弹约缩至原来的 60%。协议 12，两端同更；其他十四个 JAR 与 local20 相同。[局域网下载](http://192.168.1.6:8778/) · [配方与规则](docs/design/firearms-expanded-magazines.md) · [验证](docs/verification/carbine-local21/README.md)。
+
+此前完整内测包为 **Minecraft26.3-Mods-Firearms-local20.zip**，15 个模组。整套红点镜缩至前版六成，宽屏外框从约 23% 屏宽降到约 14%，接近参考图；抵肩距离与原生手臂保持。其他十四个 JAR 与 local19 一致。[局域网下载](http://192.168.1.6:8778/) · [参考图与实机对照](docs/verification/carbine-local20/README.md)。
 
 此前完整内测包为 **Minecraft26.3-Mods-Firearms-local19.zip**，15 个模组。红点镜改为略扁的圆角轮廓，外框宽约缩小 15%、高约缩小 25%；抵肩距离、安装位置与原生手臂保持。其他十四个 JAR 与 local18 一致。[局域网下载](http://192.168.1.6:8778/) · [画面对比与验收](docs/verification/carbine-local19/README.md)。
 
@@ -52,9 +72,15 @@
 
 此前完整十四模组包 `Minecraft26.3-Mods-Utilities-local1.zip` 新增可选客户端“生活与战斗助手”，右 Shift 打开中文菜单，自动钓鱼、攻击和吃饭默认关闭。见 [助手使用](mods/client-utilities/README.md)与[验收记录](docs/verification/client-utilities-local1/README.md)。
 
-此前完整十二模组包 `Minecraft26.3-Mods-Infrastructure-local1.zip` 包含 IC2 local29 与可选扩展 **IC2 Infrastructure local1**。盾构机已从 IC2 拆出，后续工程载具在扩展中开发，车型和 local28 玩法保持不变。不需要载具时可以省略扩展 JAR，IC2 单独运行。其他十个 JAR 与 local28 字节一致，完整复制 12 个 JAR，无 CMD。旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。见[安装与使用](mods/infrastructure/README.md)、[验证交付](docs/verification/infrastructure-local1/README.md)。独立物流仍另行交付，潜影盒自动打包仅未来计划。历史 [local28](docs/verification/boring-storage-local28/README.md) 保留。
+此前完整十三模组包 `Minecraft26.3-Mods-Biome-local31.zip` 将 IC2 升至 local31，修复作物群系加成及相关冷热分类判断；暮色分类只供 IC2 查询，不改全局群系标签或生成。保留纳米剑待机修复，另外十二个 JAR 与 NanoSaber-local30 包字节相同，八首唱片和可选 IC2 Infrastructure local1 保留。退出游戏，移出同模组旧版，将全部 13 个 JAR 复制到实例 mods；省略可选基建扩展时为 12 个，无 CMD。见 [修复、验证与下载](docs/verification/biome-local31/README.md)。独立物流仍另行交付。
 
-在同一局域网打开[下载首页](http://192.168.1.3:8778/)，选择置顶的 11 月 27 日修订 4 玩家安装包。提供下载的电脑需保持开机联网。
+此前纳米剑 local30 完整包及其 [验收记录](docs/verification/nanosaber-local30/README.md) 保留。
+
+此前唱片 Music-local5 完整包及其 [验收记录](docs/verification/music-pack-local5/README.md) 保留，唱片玩法见 [说明](mods/music/README.md)。
+
+在同一局域网打开[下载首页](http://192.168.1.3:8778/)，选择置顶的 11 月 27 日修订 6 玩家安装包。提供下载的电脑需保持开机联网。
+
+IC2 基建拆分规则保持：从旧内置盾构版升级时，旧 `ic2:boring_*` 车辆、模块及车内物资不迁移，其他 IC2 内容与普通管壁保留。详见 [拆分说明](mods/infrastructure/README.md)与 [历史交付](docs/verification/infrastructure-local1/README.md)。
 
 IC2、IC2 Infrastructure、暮色森林、独立物流、打包模组和 TeaCraft 维护版的源码、必要资源及测试直接提交在本仓库中，没有子模块，也不依赖原 Codex 任务目录。此前发布的 JAR 与整合包 ZIP 通过版本清单和 SHA-256 追踪，不放进 Git。
 
@@ -65,6 +91,7 @@ mods/twilightforest/        暮色森林全部源码、资源、ASM 子工程与
 validation/twilightforest/  密度、地形、资源及原生 ASM 挂钩独立验证工程
 mods/logistics/            独立物流 local4 试玩模组：传送带、分拣器、连续铺设
 mods/packaging/            一次性单品货箱 local3：漏斗打包／拆包台、木铁箱与大标签
+mods/music/                独立唱片 local5：八曲分级、正式像素美术与门票交易
 mods/teacraft/             TeaCraft 1.4.19-local.2：成熟茶树采叶与窑炉批量点火修复
 tools/project.py           统一构建与检查入口
 tools/migration-archive/    一次性迁移脚本档案，不作为日常构建步骤
