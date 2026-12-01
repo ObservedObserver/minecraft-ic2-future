@@ -1,0 +1,5 @@
+STEAM_LOOP bypass boilerWater=162 firstKU=0 secondKU=0
+STEAM_LOOP ordinary firstKU=197 secondKU=0 condenserWater=100 turbineWater=12
+STEAM_LOOP compact firstSteamTick=3292 producingTicks=1000 boilerWater=99 KU=400/200
+STEAM_LOOP loop producingTicks=358 peakKU=400/200 boilerWater=177 turbineProgress=80 condenserProgress=2220
+[09:25:11] [Server thread/INFO] [minecraft/GameTestServer]: All 4 required tests passed :)

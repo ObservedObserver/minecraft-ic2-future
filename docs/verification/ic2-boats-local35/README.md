@@ -8,6 +8,14 @@
 
 三种船现共用原版划桨入口上的推力修正。橡皮艇的推力是原版的 1.05 倍，碳纤维轻艇 1.15 倍，带电电力船 1.5 倍，无电电力船 0.25 倍。水面和冰面的自然滑行按原版计算。电力船继续从乘客穿戴且能输出电量的装备取电，每刻由服务端扣 4 EU 并同步动力状态。余额不足 4 EU 时进入慢速划行，保留余额。沿用物品与实体 ID 和船只存档格式。[推力入口](../../../mods/ic2/src/main/java/ic2/mixin/BoatPaddleThrustMixin.java) · [电力船](../../../mods/ic2/src/main/java/ic2/core/entity/boat/ElectricBoatEntity.java)
 
+## IC2 Experimental 1.12.2 的速度
+
+碳纤维轻艇在静水里与木船同速。IC2 官方 Wiki 介绍的卖点是船身耐用，MC 百科也明确记载它与木船同速。[IC2 官方 Wiki](https://wiki.industrial-craft.net/index.php?title=Boats#Carbon_Fibre_Canoe) · [MC 百科](https://www.mcmod.cn/item/4674.html)
+
+用 `javap -p -c` 对照了三个 IC2 Experimental 官方发布包。三个包的 `EntityBoatCarbon` 和 `EntityIC2Boat` 类逐字节相同。轻艇沿用基础船的 `getAccelerationFactor()`，倍率为 `1.0`。再与 Mojang 的 Minecraft 1.12.2 客户端木船对照，两者静水水平速度都每刻乘 `0.9`，直划增加约 `0.04 格/刻`，换算得到的稳态速度均约 `8.0 格/秒`，按 20 TPS 计算。这里的 1.12.2 速度来自字节码推算。[2.8.66](https://www.curseforge.com/minecraft/mc-mods/industrial-craft/files/2541777) · [2.8.221](https://www.curseforge.com/minecraft/mc-mods/industrial-craft/files/3078604) · [2.8.222](https://www.curseforge.com/minecraft/mc-mods/industrial-craft/files/3838713)
+
+整合包采用的社区版 IC2R 基线已有 `1.15`。local35 把这个倍率应用到划桨推力，因此下方实测的 `9.2 格/秒` 比 1.12.2 同版本木船的基准快 15%。[社区版基线源码](https://github.com/neo-industrial-mc/IC2R/blob/417fddb1fd23b926accc02b380cd658121f5c9e1/src/main/java/ic2/core/entity/boat/CarbonBoatEntity.java#L43-L47)
+
 ## 整包实测
 
 从最终完整 ZIP 取出 15 个 JAR，在 macOS 单机跑同一条两格深水道。测试通过原版按键状态划船，直行 100 刻、向右划行 12 刻、松键滑行 20 刻，然后倒划 24 刻。速度按 20 TPS 的实际位移换算，方向相对起步朝向。
