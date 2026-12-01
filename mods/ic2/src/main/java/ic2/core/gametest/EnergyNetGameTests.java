@@ -6,6 +6,7 @@ import ic2.api.energy.tile.IEnergySink;
 import ic2.api.info.ILocatable;
 import ic2.compat.GameTest;
 import ic2.core.block.ChunkLoadAwareBlockHandler;
+import ic2.core.block.comp.Energy;
 import ic2.core.block.machine.tileentity.TileEntityMacerator;
 import ic2.core.block.tileentity.Ic2TileEntityBlock;
 import ic2.core.block.wiring.AbstractDetectorCableBlock;
@@ -315,6 +316,37 @@ public class EnergyNetGameTests {
           helper.assertTrue(
               cesu.energy.getEnergy() >= 1024.0,
               "CESU should have received stepped-down energy, has " + cesu.energy.getEnergy());
+          helper.succeed();
+        });
+  }
+
+  @GameTest(template = TALL, batch = "ic2EnetExplosion")
+  public static void idleSourceOnLossyBranchCannotRaisePacketVoltage(GameTestHelper helper) {
+    BlockPos junction = new BlockPos(1, 2, 1);
+    BlockPos sinkPos = junction.below();
+    helper.setBlock(junction.west().above(), Ic2Blocks.MFSU);
+    helper.setBlock(junction.west(), Ic2Blocks.IRON_CABLE);
+    helper.setBlock(junction, Ic2Blocks.GLASS_FIBRE_CABLE);
+    helper.setBlock(junction.above(), Ic2Blocks.MFSU);
+    helper.setBlock(
+        sinkPos,
+        Ic2Blocks.EV_TRANSFORMER
+            .defaultBlockState()
+            .setValue(Ic2TileEntityBlock.anyFacingProperty, Direction.DOWN));
+    helper.setBlock(sinkPos.east(), Blocks.REDSTONE_BLOCK);
+
+    TileEntityTransformer sink = getTe(helper, sinkPos, TileEntityTransformer.class);
+    TileEntityElectricMFSU source = getTe(helper, junction.above(), TileEntityElectricMFSU.class);
+    helper.runAtTickTime(20, () -> source.energy.addEnergy(2048));
+    helper.runAtTickTime(
+        40,
+        () -> {
+          helper.assertBlockPresent(Ic2Blocks.EV_TRANSFORMER, sinkPos);
+          Ic2GameTestAssertions.assertNear(
+              helper, sink.getInputFlow(), 2048, "EV transformer in step-up mode");
+          Ic2GameTestAssertions.assertNear(
+              helper, sink.getComponent(Energy.class).getEnergy(), 2048, "received packet");
+          Ic2GameTestAssertions.assertNear(helper, source.energy.getEnergy(), 0, "source buffer");
           helper.succeed();
         });
   }

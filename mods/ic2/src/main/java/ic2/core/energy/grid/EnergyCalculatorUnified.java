@@ -139,18 +139,19 @@ public class EnergyCalculatorUnified implements IEnergyCalculator {
               List<OptLink> optLinks = optGraph.nodeToLinks.get(node);
               if (optLinks != null) {
                 for (OptLink optLink : optLinks) {
-                  processLink(
-                      optLink,
-                      node,
-                      srcNode,
-                      loss,
-                      lossMap,
-                      parentMap,
-                      incomingLinkMap,
-                      queue,
-                      paths,
-                      data,
-                      sinkCount);
+                  Node neighbor = optLink.getNeighbor(node);
+                  // A second source is an endpoint. Its cached loss has already been rounded.
+                  if (neighbor.getType() == NodeType.Source) continue;
+
+                  double newLoss = loss + optLink.loss;
+                  Double prevLoss = lossMap.get(neighbor);
+                  if (prevLoss == null || newLoss < prevLoss) {
+                    if (prevLoss != null) queue.remove(neighbor);
+                    lossMap.put(neighbor, newLoss);
+                    parentMap.put(neighbor, node);
+                    incomingLinkMap.put(neighbor, optLink);
+                    queue.add(neighbor);
+                  }
                 }
               }
             }
@@ -170,126 +171,6 @@ public class EnergyCalculatorUnified implements IEnergyCalculator {
         if (!data.energySourceToEnergyPathMap.isEmpty()) {
           data.active = true;
         }
-      }
-    }
-  }
-
-  private static void processLink(
-      NodeLink link,
-      Node node,
-      Node srcNode,
-      double loss,
-      Map<Node, Double> lossMap,
-      Map<Node, Node> parentMap,
-      Queue<Node> queue,
-      Map<IEnergyTile, EnergyPath> paths,
-      GridData data,
-      int sinkCount) {
-    Node neighbor = link.getNeighbor(node);
-    if (neighbor.getType() == NodeType.Source) {
-      List<EnergyPath> srcPaths = data.energySourceToEnergyPathMap.get(neighbor);
-      if (srcPaths != null) {
-        if (srcPaths.isEmpty()) {
-          return;
-        }
-
-        loss -= link.getLoss();
-        List<Node> pathToHere = null;
-
-        for (EnergyPath cPath : srcPaths) {
-          double cLoss = loss + cPath.loss;
-          IEnergyTile tile = cPath.target.getTile().getMainTile();
-          EnergyPath prev = paths.get(tile);
-          if (prev == null || !(prev.loss <= cLoss)) {
-            if (EnergyNetSettings.roundLossDown) {
-              cLoss = Math.floor(cLoss);
-            }
-
-            if (pathToHere == null) {
-              pathToHere = reconstructPath(srcNode, node, parentMap);
-            }
-
-            List<Node> conductors = new ArrayList<>(pathToHere.size() + cPath.conductors.size());
-            conductors.addAll(pathToHere);
-            conductors.addAll(cPath.conductors);
-            paths.put(tile, new EnergyPath(srcNode, cPath.target, conductors, cLoss));
-          }
-        }
-      }
-    } else {
-      double newLoss = loss + link.getLoss();
-      Double prevLoss = lossMap.get(neighbor);
-      if (prevLoss == null || prevLoss > newLoss) {
-        if (prevLoss != null) {
-          queue.remove(neighbor);
-        }
-
-        lossMap.put(neighbor, newLoss);
-        parentMap.put(neighbor, node);
-        queue.add(neighbor);
-      }
-    }
-  }
-
-  private static void processLink(
-      OptLink optLink,
-      Node node,
-      Node srcNode,
-      double loss,
-      Map<Node, Double> lossMap,
-      Map<Node, Node> parentMap,
-      Map<Node, OptLink> incomingLinkMap,
-      Queue<Node> queue,
-      Map<IEnergyTile, EnergyPath> paths,
-      GridData data,
-      int sinkCount) {
-    Node neighbor = optLink.getNeighbor(node);
-    if (neighbor.getType() == NodeType.Source) {
-      List<EnergyPath> srcPaths = data.energySourceToEnergyPathMap.get(neighbor);
-      if (srcPaths != null) {
-        if (srcPaths.isEmpty()) {
-          return;
-        }
-
-        loss -= optLink.loss;
-        List<Node> pathToHere = null;
-
-        for (EnergyPath cPath : srcPaths) {
-          double cLoss = loss + cPath.loss;
-          IEnergyTile tile = cPath.target.getTile().getMainTile();
-          EnergyPath prev = paths.get(tile);
-          if (prev == null || !(prev.loss <= cLoss)) {
-            if (EnergyNetSettings.roundLossDown) {
-              cLoss = Math.floor(cLoss);
-            }
-
-            if (pathToHere == null) {
-              pathToHere = reconstructPathWithLinks(srcNode, node, parentMap, incomingLinkMap);
-            }
-
-            List<Node> conductors =
-                new ArrayList<>(
-                    pathToHere.size() + optLink.skippedNodes.size() + cPath.conductors.size());
-            conductors.addAll(pathToHere);
-            conductors.addAll(optLink.skippedNodes);
-            conductors.addAll(cPath.conductors);
-            Direction targetDir = cPath.conductors.isEmpty() ? cPath.targetDirection : null;
-            paths.put(tile, new EnergyPath(srcNode, cPath.target, conductors, cLoss, targetDir));
-          }
-        }
-      }
-    } else {
-      double newLoss = loss + optLink.loss;
-      Double prevLoss = lossMap.get(neighbor);
-      if (prevLoss == null || prevLoss > newLoss) {
-        if (prevLoss != null) {
-          queue.remove(neighbor);
-        }
-
-        lossMap.put(neighbor, newLoss);
-        parentMap.put(neighbor, node);
-        incomingLinkMap.put(neighbor, optLink);
-        queue.add(neighbor);
       }
     }
   }
@@ -370,19 +251,6 @@ public class EnergyCalculatorUnified implements IEnergyCalculator {
     } while (changed);
 
     return new OptimizedGraph(nodeToLinks);
-  }
-
-  private static List<Node> reconstructPath(Node srcNode, Node dstNode, Map<Node, Node> path) {
-    List<Node> ret = new ArrayList<>();
-    Node node = dstNode;
-
-    while ((node = path.get(node)) != srcNode) {
-      assert node != null;
-      ret.add(node);
-    }
-
-    Collections.reverse(ret);
-    return ret;
   }
 
   private static List<Node> reconstructPathWithLinks(

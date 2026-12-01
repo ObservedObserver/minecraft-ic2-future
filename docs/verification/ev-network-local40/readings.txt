@@ -1,0 +1,63 @@
+[old38] EV_RESULT branch_7 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_2 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old38] EV_RESULT branch_12 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old38] EV_RESULT branch_9 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_1 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_14 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old38] EV_RESULT branch_10 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old38] EV_RESULT branch_3 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_13 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_6 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_5 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_4 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old38] EV_RESULT branch_0 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_8 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old38] EV_RESULT branch_11 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old38] EV_RESULT branch_15 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_5 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old39] EV_RESULT branch_11 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_0 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old39] EV_RESULT branch_8 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old39] EV_RESULT branch_2 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_9 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old39] EV_RESULT branch_15 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_4 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_12 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_14 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_1 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old39] EV_RESULT branch_10 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_3 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_13 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[old39] EV_RESULT branch_6 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[old39] EV_RESULT branch_7 sourceLeft=0.0 received=2049.0 alive=false inputCap=2048.0
+[local40] EV_RESULT branch_2 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_13 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_12 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_4 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_10 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_7 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_5 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_9 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_14 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_0 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_1 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_15 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_6 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_11 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_8 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[local40] EV_RESULT branch_3 sourceLeft=0.0 received=2048.0 alive=true inputCap=2048.0
+[limits] EV_RESULT down_8192 received=8192.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT up_wired_over received=2049.0 exploded=true menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT down_8193 received=8193.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT up_32 received=32.0 exploded=false menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT up_wired_2048 received=2047.0 exploded=false menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT down_wired_8193 received=8192.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT up_2049 received=2049.0 exploded=true menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT down_32 received=32.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT up_wired_2050 received=2047.0 exploded=false menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT up_wired_2049 received=2048.0 exploded=false menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT down_wired_8192 received=8191.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT up_four_2048 received=8192.0 exploded=false menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
+[limits] EV_RESULT down_wired_8194 received=8192.0 exploded=false menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT down_wired_over received=8193.0 exploded=true menuIn=8192.0 menuOut=2048.0 sinkTier=5 sourceTier=4
+[limits] EV_RESULT up_2048 received=2048.0 exploded=false menuIn=2048.0 menuOut=8192.0 sinkTier=4 sourceTier=5
