@@ -1,0 +1,110 @@
+[
+  {
+    "id": "scope_4x",
+    "label": "四倍镜",
+    "file": "icons/scope_4x.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "red_dot_sight",
+    "label": "红点瞄准镜",
+    "file": "icons/red_dot_sight.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "service_carbine",
+    "label": "制式卡宾枪",
+    "file": "icons/service_carbine.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "kar98k",
+    "label": "98K",
+    "file": "icons/kar98k.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "wood_stock",
+    "label": "步枪木托",
+    "file": "icons/wood_stock.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "furniture",
+    "label": "握持组件",
+    "file": "icons/furniture.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "receiver",
+    "label": "机匣组件",
+    "file": "icons/receiver.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "bolt_receiver",
+    "label": "栓动机匣",
+    "file": "icons/bolt_receiver.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "barrel_assembly",
+    "label": "枪管组件",
+    "file": "icons/barrel_assembly.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "carbine_magazine",
+    "label": "标准弹匣 · 30",
+    "file": "icons/carbine_magazine.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "extended_magazine",
+    "label": "加长弹匣 · 45",
+    "file": "icons/extended_magazine.png",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "drum_magazine",
+    "label": "弹鼓 · 100",
+    "file": "icons/drum_magazine.png",
+    "size": [
+      32,
+      32
+    ]
+  }
+]
