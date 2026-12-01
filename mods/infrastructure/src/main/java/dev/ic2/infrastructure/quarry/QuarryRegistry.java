@@ -2,13 +2,16 @@ package dev.ic2.infrastructure.quarry;
 
 import dev.ic2.infrastructure.Infrastructure;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.*;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.registries.*;
 
 public final class QuarryRegistry {
@@ -51,6 +54,9 @@ public final class QuarryRegistry {
       Infrastructure.MENUS.register("quarry", () -> IMenuTypeExtension.create(QuarryMenu::new));
 
   public static void register(IEventBus bus) {
+    NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> {
+      if (event.getLevel() instanceof ServerLevel server) QuarryFluidControl.unload(server);
+    });
     BLOCKS.register(bus);
     TILES.register(bus);
     bus.addListener(

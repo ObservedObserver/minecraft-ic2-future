@@ -1,0 +1,8 @@
+{
+  "source_archive_sha256": "7cc4fd34258cfbe4cc276bd182b3a7dac34855cf2cc9691d86790a6f30fcf14e",
+  "compiled_jar_entries": 177,
+  "all_entry_bytes_match": true,
+  "independent_source_build": true,
+  "asset_checks_passed": true,
+  "production_jar_sha256": "f23b841bcb310ac230eebfdd81314ca96b6054e84c68a5ba662fa55d43e63b03"
+}

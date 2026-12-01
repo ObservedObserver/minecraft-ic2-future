@@ -15,6 +15,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -176,11 +177,9 @@ public final class QuarryGameTests {
   }
 
   @GameTest(template = ROOM)
-  public static void waterRequiresExistingModuleAndNoTnt(GameTestHelper h) {
+  public static void waterDrainsWithoutModulesOrTnt(GameTestHelper h) {
     var q = rig(h, false).q;
     layer(q, Blocks.WATER);
-    h.assertTrue(!work(q) && q.status.equals("water"), "module needed");
-    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
     h.assertTrue(work(q), q.status);
     h.assertTrue(
         q.energy == 65536 - 9 * 256 && q.credits == 0 && q.storage.stack(TNT).getCount() == 16,
@@ -192,7 +191,6 @@ public final class QuarryGameTests {
   public static void lavaSourceProducesObsidianWithExistingModule(GameTestHelper h) {
     var q = rig(h, false).q;
     layer(q, Blocks.LAVA);
-    h.assertTrue(!work(q) && q.status.equals("cooling"), "cooling needed");
     put(q, COOLING, new ItemStack(Infrastructure.BORING_COOLING.get()));
     h.assertTrue(work(q), q.status);
     h.assertValueEqual(count(q, Items.OBSIDIAN), 9, "obsidian recovered");
@@ -211,6 +209,116 @@ public final class QuarryGameTests {
             2 | 16);
     h.assertTrue(work(q), q.status);
     h.assertValueEqual(count(q, Items.COBBLESTONE), 1, "flow cooling");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void pooledWaterRunoffIsNotAnExteriorSource(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var level = h.getLevel();
+    q.stopY = q.workY;
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    var rim = q.workPos(0, 1);
+    var runoff = rim.west();
+    for (var pos : new BlockPos[] {rim, rim.east(), rim.east().south()})
+      level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2 | 16);
+    level.setBlock(runoff, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 3), 2 | 16);
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(rim).isAir() && level.getBlockState(rim.east()).isAir()
+        && level.getBlockState(rim.east().south()).isAir(), "all three pond sources drain");
+    h.assertTrue(level.getBlockState(runoff).is(Blocks.WATER) && q.credits == 0
+        && q.energy == 65536 - 3 * 256, "the machine does not excavate runoff outside the selection");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM, timeoutTicks = 140)
+  public static void sourceRegenerationIsScopedToTheActiveExcavation(GameTestHelper h) {
+    var r = rig(h, false);
+    var q = r.q;
+    var level = h.getLevel();
+    var inside = q.workPos(1, 1);
+    var outside = inside.west(5);
+    for (var pos : new BlockPos[] {inside, outside}) {
+      for (var solid : new BlockPos[] {pos.below(), pos.north(), pos.south(), pos.west(2), pos.east(2)})
+        level.setBlock(solid, Blocks.STONE.defaultBlockState(), 2 | 16);
+      for (var source : new BlockPos[] {pos.east(), pos.west()}) {
+        level.setBlock(source.below(), Blocks.STONE.defaultBlockState(), 2 | 16);
+        level.setBlock(source, Blocks.WATER.defaultBlockState(), 2 | 16);
+      }
+      level.setBlock(pos, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1), 2 | 16);
+    }
+    h.assertTrue(q.start(r.p), "start");
+    level.scheduleTick(inside, Fluids.FLOWING_WATER, 1);
+    level.scheduleTick(outside, Fluids.FLOWING_WATER, 1);
+    var checked = new boolean[1];
+    h.succeedWhen(() -> {
+      h.assertTrue(level.getFluidState(outside).isSource(), "vanilla source conversion outside");
+      if (!checked[0]) {
+        h.assertTrue(!level.getFluidState(inside).isSource(), "no new sources within the working area");
+        h.assertTrue(q.start(r.p) && !q.running, "pause before the blast");
+        level.scheduleTick(inside, Fluids.FLOWING_WATER, 1);
+        checked[0] = true;
+      }
+      h.assertTrue(level.getFluidState(inside).isSource(), "paused machinery restores vanilla conversion");
+    });
+  }
+
+  @GameTest(template = ROOM, timeoutTicks = 700)
+  public static void wideWaterAndLavaPoolsClearAcrossRailBatchesWithoutCartridges(GameTestHelper h) {
+    var r = rail(h, 6, 6);
+    var q = r.q;
+    var level = h.getLevel();
+    int top = q.workY;
+    q.stopY = top - 3;
+    for (int x = -1; x <= 6; x++)
+      for (int z = -1; z <= 6; z++) {
+        boolean rim = x < 0 || x >= 6 || z < 0 || z >= 6;
+        var pos = q.workPos(x, z);
+        level.setBlock(pos, (rim ? Blocks.STONE : Blocks.WATER).defaultBlockState(), 2 | 16);
+        level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), 2 | 16);
+        level.setBlock(pos.below(2), Blocks.STONE.defaultBlockState(), 2 | 16);
+        level.setBlock(pos.below(3), (rim ? Blocks.STONE : Blocks.LAVA).defaultBlockState(), 2 | 16);
+        level.setBlock(pos.below(4), Blocks.STONE.defaultBlockState(), 2 | 16);
+      }
+    var cap = q.workPos(2, 2).above();
+    level.setBlock(cap, Blocks.WATER.defaultBlockState(), 2 | 16);
+    h.assertTrue(q.start(r.p), "start and leave the machine alone");
+    h.succeedWhen(() -> {
+      h.assertTrue(q.status.equals("complete") && q.workY == top - 4, "complete, got " + q.status + " " + q.failure());
+      for (int x = 0; x < 6; x++)
+        for (int z = 0; z < 6; z++) {
+          var pos = q.workPos(x, z).atY(top);
+          for (int depth = 0; depth <= 3; depth++)
+            h.assertTrue(level.getBlockState(pos.below(depth)).isAir(), "entire selected layer is empty");
+          h.assertTrue(level.getBlockState(pos.below(4)).is(Blocks.STONE), "stop floor intact");
+        }
+      h.assertTrue(level.getBlockState(cap).isAir()
+          && q.storage.stack(TNT).getCount() == 14 && q.credits == 56, "liquids use no TNT: " + q.credits + " credits, " + q.storage.stack(TNT));
+      h.assertTrue(count(q, Items.OBSIDIAN) == 0, "uncooled lava is drained directly");
+    });
+  }
+
+  @GameTest(template = ROOM)
+  public static void liningCanIsolateExternalLavaWithStoneButLeavesItsSource(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var level = h.getLevel();
+    q.stopY = q.workY;
+    q.liningEnabled = true;
+    put(q, LINING, new ItemStack(Items.OAK_PLANKS, 3));
+    put(q, LINING + 1, new ItemStack(Items.GLASS, 3));
+    var gap = q.workPos(-1, 1);
+    var source = gap.west();
+    for (var side : new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.DOWN, Direction.UP})
+      level.setBlock(source.relative(side), Blocks.STONE.defaultBlockState(), 2 | 16);
+    level.setBlock(gap.north(), Blocks.STONE.defaultBlockState(), 2 | 16);
+    level.setBlock(gap.south(), Blocks.STONE.defaultBlockState(), 2 | 16);
+    level.setBlock(source, Blocks.LAVA.defaultBlockState(), 2 | 16);
+    level.setBlock(q.workPos(0, 1), Blocks.LAVA.defaultBlockState(), 2 | 16);
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(q.workPos(0, 1)).isAir() && level.getBlockState(gap).is(Blocks.GLASS)
+        && level.getBlockState(source).is(Blocks.LAVA), "only the inlet and in-bounds lava were changed");
+    h.assertTrue(q.storage.stack(LINING).getCount() == 3 && q.storage.stack(LINING + 1).getCount() == 2,
+        "one nonflammable seal");
     h.succeed();
   }
 

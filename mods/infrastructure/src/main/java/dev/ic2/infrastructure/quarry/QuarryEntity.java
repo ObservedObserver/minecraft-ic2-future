@@ -179,6 +179,36 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     return Math.max(Math.max(stopY, level.getMinY()), bottom);
   }
 
+  int fluidCeilingY() {
+    return worldPosition.getY() - (controller ? 0 : 1);
+  }
+
+  boolean worksAt(BlockPos pos) {
+    if (!running || isRemoved() || pos.getY() < workBottomY() || pos.getY() > fluidCeilingY())
+      return false;
+    int x = workX(pos), z = workZ(pos);
+    return x >= 0 && x < width && z >= 0 && z < depth;
+  }
+
+  boolean alreadyCut(BlockPos pos) {
+    if (pos.getY() > workY || layerPending) return true;
+    int z = workZ(pos);
+    return z < cellZ || z < cellZ + 3 && workX(pos) < cellX;
+  }
+
+  private int workX(BlockPos pos) {
+    return controller ? distanceAlong(pos, railDirection()) - 1 : pos.getX() - worldPosition.getX() + 1;
+  }
+
+  private int workZ(BlockPos pos) {
+    return controller ? distanceAlong(pos, forward()) - 1 : pos.getZ() - worldPosition.getZ() + 1;
+  }
+
+  private int distanceAlong(BlockPos pos, Direction direction) {
+    return (pos.getX() - worldPosition.getX()) * direction.getStepX()
+        + (pos.getZ() - worldPosition.getZ()) * direction.getStepZ();
+  }
+
   public boolean allowed(Player p) {
     return p.isAlive()
         && p.mayBuild()
@@ -359,6 +389,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     if (!validMenu(p) || busy) return false;
     if (running) {
       running = false;
+      QuarryFluidControl.setActive(this, false);
       setStatus("idle");
       changed();
       return true;
@@ -367,6 +398,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     if (!structure()) return false;
     if (workY < stopY) return fail("complete");
     running = true;
+    QuarryFluidControl.setActive(this, true);
     fluidPass = 0;
     setStatus("running");
     changed();
@@ -397,8 +429,9 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       }
     }
     if (level.getGameTime() % 4 == 0) outputProducts();
-    if (!running) return;
-    if (!structure()) return;
+    boolean active = running && structure();
+    QuarryFluidControl.setActive(this, active);
+    if (!active) return;
     if (layerPending) {
       if (!finishLayer()) return;
     }
@@ -406,6 +439,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     if (workY >= Math.max(stopY, level.getMinY()) && !prepareBand()) return;
     if (workY < Math.max(stopY, level.getMinY())) {
       running = false;
+      QuarryFluidControl.setActive(this, false);
       fail("complete");
       return;
     }
@@ -448,16 +482,15 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   private boolean motionClear(double x, double z) {
     // Scan the swept beam/head region without requesting chunks. The current and next positions
     // are less than one block apart, so expanding their union prevents tunneling.
-    boolean canPump = !storage.stack(WATER).isEmpty();
     int lo = (int) Math.floor(Math.min(headX, x)), hi = (int) Math.ceil(Math.max(headX, x));
     for (int ix = lo; ix <= hi; ix++)
       for (int iz = 1; iz <= depth; iz++) {
         BlockPos p = relative(ix, iz, worldPosition.getY());
         if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
         var state = level.getBlockState(p);
-        if (obstructsMotion(state, canPump)) return fail("blocked", p, state);
+        if (obstructsMotion(state)) return fail("blocked", p, state);
       }
-    int side = canPump || !storage.stack(COOLING).isEmpty() ? 1 : 0;
+    int side = storage.stack(WATER).isEmpty() && storage.stack(COOLING).isEmpty() ? 0 : 1;
     for (int ix = lo - side; ix <= hi + side; ix++)
       for (int iz = (int) Math.floor(Math.min(headZ, z));
           iz <= Math.ceil(Math.max(headZ, z));
@@ -465,17 +498,18 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
         BlockPos p = relative(ix, iz, worldPosition.getY() - 1);
         if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
         var state = level.getBlockState(p);
-        if (obstructsMotion(state, canPump)) return fail("blocked", p, state);
+        if (obstructsMotion(state)) return fail("blocked", p, state);
         if (!level
-            .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p))
+            .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p),
+                entity -> !QuarryFluidControl.freeLiquid(state) || entity instanceof Player)
             .isEmpty()) return fail("occupied", p, null);
       }
     return true;
   }
 
-  private static boolean obstructsMotion(BlockState state, boolean canPump) {
+  private static boolean obstructsMotion(BlockState state) {
     // A single vanilla snow layer has no collision. Ground removal handles its support normally.
-    return !state.isAir() && !(canPump && state.is(Blocks.WATER))
+    return !state.isAir() && !QuarryFluidControl.freeLiquid(state)
         && !(state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) == 1);
   }
 
@@ -548,7 +582,8 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   }
 
   private boolean finishLayer() {
-    BlockPos remaining = null;
+    BlockPos remainingSolid = null;
+    boolean remainingLiquid = false;
     int bottom = workBottomY();
     for (int y = workY; y >= bottom; y--)
       for (int x = 0; x < width; x++)
@@ -556,17 +591,21 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           var p = workPos(x, z, y);
           if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
           var state = level.getBlockState(p);
-          if (remaining == null && !state.isAir() && !state.is(Blocks.BEDROCK)) remaining = p;
+          if (QuarryFluidControl.freeLiquid(state)) remainingLiquid = true;
+          else if (remainingSolid == null && !state.isAir() && !state.is(Blocks.BEDROCK)) remainingSolid = p;
         }
-    if (remaining != null && ++fluidPass > 2) {
+    if (remainingSolid != null && ++fluidPass > 2) {
       running = false;
+      QuarryFluidControl.setActive(this, false);
       changed();
-      return fail("inflow", remaining, level.getBlockState(remaining));
+      return fail("changed", remainingSolid, level.getBlockState(remainingSolid));
     }
-    if (remaining == null) {
-      workY = bottom - 1;
-      bandBottomY = UNPLANNED_BAND;
+    if (remainingSolid == null) {
       fluidPass = 0;
+      if (!remainingLiquid) {
+        workY = bottom - 1;
+        bandBottomY = UNPLANNED_BAND;
+      }
     }
     layerPending = false;
     changed();
@@ -601,6 +640,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   }
 
   private void unregister() {
+    QuarryFluidControl.setActive(this, false);
     if (energyRegistered && level != null && !level.isClientSide() && EnergyNet.instance != null) {
       EnergyNet.instance.removeTile(this);
       energyRegistered = false;

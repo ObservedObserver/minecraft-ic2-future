@@ -1,0 +1,77 @@
+{
+  "base_packages": {
+    "maintenance": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r5.zip",
+      "bytes": 141551103,
+      "sha256": "86117cb126569a6372fb1b4c594263dc1faa522cea6ea1a6fd5f31b1e2c0ea70"
+    },
+    "player_install": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r5-Install.zip",
+      "bytes": 71147900,
+      "sha256": "4154922ea0d56bf0b90464c91e5fa6998535e2e56cfbe3426d9e3757683a5511"
+    }
+  },
+  "new_jar": {
+    "file": "mods/ic2-infrastructure-26.3.0-local.20.jar",
+    "bytes": 400974,
+    "sha256": "f23b841bcb310ac230eebfdd81314ca96b6054e84c68a5ba662fa55d43e63b03"
+  },
+  "new_source_archive": {
+    "file": "sources/ic2-infrastructure-local20-source.zip",
+    "bytes": 1242034,
+    "sha256": "7cc4fd34258cfbe4cc276bd182b3a7dac34855cf2cc9691d86790a6f30fcf14e"
+  },
+  "other_jars_byte_identical": [
+    "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+    "mods/client-utilities-neoforge-26.3.0-local.4.jar",
+    "mods/firearms-neoforge-26.3.0-local.39.jar",
+    "mods/ic2-neoforge-26.3.0-local.38.jar",
+    "mods/iris-neoforge-1.11.7+mc26.3.jar",
+    "mods/jei-26.3-neoforge-31.16.0.90.jar",
+    "mods/libIPN-neoforge-26.3-6.9.0.jar",
+    "mods/music-neoforge-26.3.0-local.5.jar",
+    "mods/packaging-neoforge-26.3.0-local.3.jar",
+    "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+    "mods/tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+    "mods/twilightforest-26.3-4.9-local.10-universal.jar",
+    "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+    "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar"
+  ],
+  "other_source_archives_byte_identical": [
+    "ic2",
+    "twilightforest",
+    "client_utilities",
+    "firearms",
+    "music",
+    "packaging",
+    "teacraft"
+  ],
+  "infrastructure_changed_module_files": [
+    "mods/infrastructure/gradle.properties",
+    "mods/infrastructure/src/gameTest/java/dev/ic2/infrastructure/test/QuarryGameTests.java",
+    "mods/infrastructure/src/main/java/dev/ic2/infrastructure/quarry/QuarryEntity.java",
+    "mods/infrastructure/src/main/java/dev/ic2/infrastructure/quarry/QuarryLining.java",
+    "mods/infrastructure/src/main/java/dev/ic2/infrastructure/quarry/QuarryRegistry.java",
+    "mods/infrastructure/src/main/java/dev/ic2/infrastructure/quarry/QuarryWork.java",
+    "mods/infrastructure/src/main/resources/assets/ic2_infrastructure/lang/en_us.json",
+    "mods/infrastructure/src/main/resources/assets/ic2_infrastructure/lang/zh_cn.json",
+    "mods/infrastructure/src/main/resources/ic2_infrastructure.mixins.json",
+    "tools/blast_quarry_runtime_assets.py"
+  ],
+  "infrastructure_added_source_files": [
+    "mods/infrastructure/src/main/java/dev/ic2/infrastructure/mixin/QuarryFluidSourceMixin.java",
+    "mods/infrastructure/src/main/java/dev/ic2/infrastructure/quarry/QuarryFluidControl.java"
+  ],
+  "native_gametests_against_bundled_infrastructure": 179,
+  "maintenance": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r6.zip",
+    "bytes": 141559025,
+    "sha256": "dcfc90f89bcca07b6a36f0ccb321240012f13757a0e7afb8af57dc38fdb10457"
+  },
+  "player_install": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r6-Install.zip",
+    "bytes": 71152665,
+    "sha256": "91d31c6c957ba50a3b5591135d70ca4b6f98ea2cda7fc923c3f574385d93eb2d"
+  },
+  "clean_unicode_path_extraction": true
+}

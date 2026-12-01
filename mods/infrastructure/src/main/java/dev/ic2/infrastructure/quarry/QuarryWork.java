@@ -7,6 +7,8 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,7 +26,7 @@ public final class QuarryWork {
   public record Loot(BlockState state, List<ItemStack> drops) {}
 
   record Cell(BlockPos pos, int x, int z) {}
-  private static final int MAX_EXTRA_WATER = 27;
+  private static final int MAX_EXTRA_LIQUID = 27;
   private final QuarryEntity q;
   private boolean repairOnly;
 
@@ -46,7 +48,7 @@ public final class QuarryWork {
     boolean liningEnabled = q.liningEnabled;
     var states = new LinkedHashMap<BlockPos, BlockState>();
     var mined = new LinkedHashMap<BlockPos, BlockState>();
-    var cells = cells(level, cx, cz, y, bottom, !initial[WATER].isEmpty());
+    var cells = cells(level, cx, cz, y, bottom);
     if (cells == null) return false;
     var plan = initial.clone();
     var pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
@@ -62,22 +64,20 @@ public final class QuarryWork {
       if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
       var tool = isSnow(s) ? shovel : pickaxe;
       if (s.hasBlockEntity()) return q.fail("block_entity", p, s);
-      if (s.getDestroySpeed(level, p) < 0) return q.fail("unbreakable", p, s);
+      boolean freeLiquid = QuarryFluidControl.freeLiquid(s);
+      if (!freeLiquid && s.getDestroySpeed(level, p) < 0) return q.fail("unbreakable", p, s);
       if (!level.mayInteract(player, p) || !player.mayUseItemAt(p, Direction.UP, tool))
         return q.fail("protected", p, s);
-      if (!level
-          .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p))
-          .isEmpty()) return q.fail("occupied", p, null);
+      if (occupied(level, p, s)) return q.fail("occupied", p, null);
       var lootState = s;
       var f = s.getFluidState();
       if (!f.isEmpty()) {
-        if (f.is(FluidTags.WATER)) {
-          if (initial[WATER].isEmpty()) return q.fail("water", p, s);
-          if (s.getBlock() instanceof LiquidBlock) lootState = Blocks.AIR.defaultBlockState();
-        } else if (f.is(FluidTags.LAVA)) {
-          if (initial[COOLING].isEmpty()) return q.fail("cooling", p, s);
-          lootState = (f.isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState();
-        } else return q.fail("fluid", p, s);
+        if (!QuarryFluidControl.supported(f)) return q.fail("fluid", p, s);
+        if (freeLiquid) {
+          lootState = f.is(FluidTags.LAVA) && !initial[COOLING].isEmpty()
+              ? (f.isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState()
+              : Blocks.AIR.defaultBlockState();
+        }
         cost += InfrastructureConfig.quarry.fluidEnergy.get();
       }
       if (!lootState.isAir()) {
@@ -85,7 +85,7 @@ public final class QuarryWork {
           return q.fail("wrong_tool", p, s);
         cost += InfrastructureConfig.quarry.blockEnergy.get();
       }
-      if (!(s.getBlock() instanceof LiquidBlock)) solids++;
+      if (!freeLiquid) solids++;
       mined.put(p, lootState);
     }
     var lining = new QuarryLining(q, level, states, plan);
@@ -121,7 +121,7 @@ public final class QuarryWork {
             .post(new BreakBlockEvent(level, p, states.get(p), player))
             .isCanceled()) return q.fail("protected", p, states.get(p));
       if (!unchanged(level, states, initial, eu, credits, cx, cz, y, bottom, owner, liningEnabled,
-          lining.walls.keySet(), cells)) return false;
+          lining.walls.keySet(), mined.keySet())) return false;
       for (var e : mined.entrySet())
         if (!e.getValue().isAir()) {
           Loot loot = q.lootCache.get(e.getKey());
@@ -139,7 +139,7 @@ public final class QuarryWork {
           if (!q.storage.insertDrops(plan, loot.drops)) return q.fail("cargo");
         }
       if (!unchanged(level, states, initial, eu, credits, cx, cz, y, bottom, owner, liningEnabled,
-          lining.walls.keySet(), cells)) return false;
+          lining.walls.keySet(), mined.keySet())) return false;
       // Write the perimeter seals first. No neighbor propagation until the cut and costs commit.
       var changes = new LinkedHashMap<BlockPos, BlockState>();
       lining.walls.forEach((pos, wall) -> changes.put(pos, wall.state()));
@@ -198,38 +198,41 @@ public final class QuarryWork {
     }
   }
 
-  private List<Cell> cells(ServerLevel level, int cx, int cz, int top, int bottom, boolean pump) {
-    var extraWater = new ArrayList<Cell>();
+  private List<Cell> cells(ServerLevel level, int cx, int cz, int top, int bottom) {
+    var extraLiquid = new ArrayList<Cell>();
     int endX = Math.min(cx + 3, q.width), endZ = Math.min(cz + 3, q.depth);
-    int ceiling = q.getBlockPos().getY() - 1;
-    if (pump) {
-      for (int x = cx; x < endX; x++)
-        for (int z = cz; z < endZ; z++) {
-          var above = q.workPos(x, z, top + 1);
-          if (!level.hasChunkAt(above)) {
-            q.fail("unloaded", above, null);
+    for (int x = cx; x < endX; x++)
+      for (int z = cz; z < endZ; z++) {
+        var above = q.workPos(x, z, top + 1);
+        if (!level.hasChunkAt(above)) {
+          q.fail("unloaded", above, null);
+          return null;
+        }
+        for (var state = level.getBlockState(above);
+            QuarryLining.canDrainFromAbove(state, level, above);
+            state = level.getBlockState(above)) {
+          if (above.getY() > q.fluidCeilingY() || !QuarryFluidControl.freeLiquid(state)) {
+            q.fail("water_above", above, state);
             return null;
           }
-          for (var state = level.getBlockState(above);
-              QuarryLining.canDrainFromAbove(state, level, above);
-              state = level.getBlockState(above)) {
-            if (above.getY() > ceiling || !state.is(Blocks.WATER)) {
-              q.fail("water_above", above, state);
-              return null;
-            }
-            extraWater.add(new Cell(above, x, z));
-            above = above.above();
-          }
+          extraLiquid.add(new Cell(above, x, z));
+          above = above.above();
         }
-    }
-    extraWater.sort(Comparator.comparingInt((Cell cell) -> cell.pos.getY()).reversed());
-    repairOnly = extraWater.size() > MAX_EXTRA_WATER;
-    if (repairOnly) return extraWater.subList(0, MAX_EXTRA_WATER);
+      }
+    extraLiquid.sort(Comparator.comparingInt((Cell cell) -> cell.pos.getY()).reversed());
+    repairOnly = extraLiquid.size() > MAX_EXTRA_LIQUID;
+    if (repairOnly) return extraLiquid.subList(0, MAX_EXTRA_LIQUID);
 
     for (int layer = top; layer >= bottom; layer--)
       for (int x = cx; x < endX; x++)
-        for (int z = cz; z < endZ; z++) extraWater.add(new Cell(q.workPos(x, z, layer), x, z));
-    return extraWater;
+        for (int z = cz; z < endZ; z++) extraLiquid.add(new Cell(q.workPos(x, z, layer), x, z));
+    return extraLiquid;
+  }
+
+  private static boolean occupied(ServerLevel level, BlockPos pos, BlockState state) {
+    boolean liquid = QuarryFluidControl.freeLiquid(state);
+    return !level.getEntitiesOfClass(LivingEntity.class, new AABB(pos),
+        entity -> !liquid || entity instanceof Player).isEmpty();
   }
 
   private static boolean isSnow(BlockState state) {
@@ -249,7 +252,7 @@ public final class QuarryWork {
       UUID owner,
       boolean liningEnabled,
       Set<BlockPos> walls,
-      List<Cell> cells) {
+      Set<BlockPos> mined) {
     if (q.isRemoved()
         || level.getBlockEntity(q.getBlockPos()) != q
         || !Objects.equals(q.owner, owner)
@@ -267,18 +270,20 @@ public final class QuarryWork {
       if (!level.hasChunkAt(pos)) return q.fail("unloaded", pos, null);
       var current = level.getBlockState(pos);
       if (current.equals(entry.getValue())) continue;
-      // Pure water is pumped at the same cost at every vanilla flow level. A level change
-      // leaves the permissions, the wall and the planned drops intact.
-      if (!current.is(Blocks.WATER) || !entry.getValue().is(Blocks.WATER))
+      var before = entry.getValue();
+      // A flow change must preserve exterior inlet decisions and cooling rewards.
+      boolean sourceChanged = before.getFluidState().isSource() != current.getFluidState().isSource();
+      boolean usesSource = !mined.contains(pos) || current.is(Blocks.LAVA) && !inventory[COOLING].isEmpty();
+      if (!current.is(before.getBlock()) || !QuarryFluidControl.freeLiquid(current)
+          || sourceChanged && usesSource)
         return q.fail("changed", pos, current);
       entry.setValue(current);
     }
     for (var pos : walls)
-      if (!level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(pos)).isEmpty())
+      if (!level.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty())
         return q.fail("occupied", pos, null);
-    for (var cell : cells)
-      if (!level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(cell.pos)).isEmpty())
-        return q.fail("occupied", cell.pos, null);
+    for (var pos : mined)
+      if (occupied(level, pos, states.get(pos))) return q.fail("occupied", pos, null);
     return true;
   }
 
