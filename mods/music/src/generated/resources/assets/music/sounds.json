@@ -1,0 +1,66 @@
+{
+  "record.mygo_swim_cover": {
+    "sounds": [
+      {
+        "name": "music:records/mygo_swim_cover",
+        "stream": true
+      }
+    ]
+  },
+  "record.mygo_hitoshizuku": {
+    "sounds": [
+      {
+        "name": "music:records/mygo_hitoshizuku",
+        "stream": true
+      }
+    ]
+  },
+  "record.mygo_haruhikage": {
+    "sounds": [
+      {
+        "name": "music:records/mygo_haruhikage",
+        "stream": true
+      }
+    ]
+  },
+  "record.andy_lau_gongxi_facai": {
+    "sounds": [
+      {
+        "name": "music:records/andy_lau_gongxi_facai",
+        "stream": true
+      }
+    ]
+  },
+  "record.weilan_turan_de_tuoluo": {
+    "sounds": [
+      {
+        "name": "music:records/weilan_turan_de_tuoluo",
+        "stream": true
+      }
+    ]
+  },
+  "record.guaidao_jiumei": {
+    "sounds": [
+      {
+        "name": "music:records/guaidao_jiumei",
+        "stream": true
+      }
+    ]
+  },
+  "record.mygo_fuji_shanxia": {
+    "sounds": [
+      {
+        "name": "music:records/mygo_fuji_shanxia",
+        "stream": true
+      }
+    ]
+  },
+  "record.minato_stay_with_me": {
+    "sounds": [
+      {
+        "name": "music:records/minato_stay_with_me",
+        "stream": true
+      }
+    ]
+  }
+}

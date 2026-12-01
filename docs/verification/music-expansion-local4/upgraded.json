@@ -1,0 +1,100 @@
+{
+  "level": 2,
+  "xp": 25,
+  "offers": [
+    {
+      "result": "1 music:live_ticket",
+      "uses": 5,
+      "cost": "64 minecraft:emerald"
+    },
+    {
+      "result": "1 minecraft:jukebox",
+      "uses": 0,
+      "cost": "16 minecraft:emerald"
+    },
+    {
+      "result": "1 minecraft:note_block",
+      "uses": 0,
+      "cost": "4 minecraft:emerald"
+    },
+    {
+      "result": "1 music:disc_mygo_swim_cover",
+      "uses": 1,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_mygo_hitoshizuku",
+      "uses": 1,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_mygo_haruhikage",
+      "uses": 1,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_andy_lau_gongxi_facai",
+      "uses": 0,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_weilan_turan_de_tuoluo",
+      "uses": 0,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_guaidao_jiumei",
+      "uses": 0,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_mygo_fuji_shanxia",
+      "uses": 0,
+      "cost": "1 music:live_ticket"
+    },
+    {
+      "result": "1 music:disc_minato_stay_with_me",
+      "uses": 0,
+      "cost": "1 music:live_ticket"
+    }
+  ],
+  "inventory": [
+    "1 music:disc_mygo_haruhikage",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "2 music:live_ticket",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air"
+  ],
+  "carried": "0 minecraft:air"
+}

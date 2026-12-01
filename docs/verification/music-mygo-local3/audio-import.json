@@ -1,0 +1,54 @@
+{
+  "playlist": "/Users/observedobserver/Downloads/MyGO_BV1vtJ8z5E2Z/MyGO.m3u8",
+  "conversion": "FFmpeg libvorbis -q:a 5 -ac 1 -ar 44100; no intermediate lossy encode",
+  "tracks": [
+    {
+      "number": "01",
+      "id": "mygo_swim_cover",
+      "source_file": "01 - swim (Cover).m4a",
+      "source_bytes": 5571909,
+      "source_sha256": "16d80665c8ebbdd4c95ac5bb4968f1a6f456ce98f4d5df1b75d67c7a92323b50",
+      "source_codec": "aac",
+      "source_duration": 209.557333,
+      "output_bytes": 2196516,
+      "output_sha256": "ee5dabc116cf314c854238e9ec1e4c922c1386ab4f395ff490d418eb927afdf2",
+      "output_duration": 209.557347,
+      "output_codec": "vorbis",
+      "channels": 1,
+      "sample_rate": "44100",
+      "bitrate": "83853"
+    },
+    {
+      "number": "08",
+      "id": "mygo_hitoshizuku",
+      "source_file": "08 - 壱雫空.m4a",
+      "source_bytes": 4988165,
+      "source_sha256": "129b11620d68438779bd20b3ed00d733009b9f9afc40e3cbdeb2e53b901d0724",
+      "source_codec": "aac",
+      "source_duration": 189.589333,
+      "output_bytes": 1995119,
+      "output_sha256": "49fc5fb94a36fa44b8cb8bf690eb83a822e1c1623a542d1b7a4a564585f92d86",
+      "output_duration": 189.58932,
+      "output_codec": "vorbis",
+      "channels": 1,
+      "sample_rate": "44100",
+      "bitrate": "84186"
+    },
+    {
+      "number": "14",
+      "id": "mygo_haruhikage",
+      "source_file": "14 - 春日影 (MyGO!!!!! ver.).m4a",
+      "source_bytes": 6539287,
+      "source_sha256": "d13f152af510855021a3712842a88e3feffd70304c47e96c632c4d3115ff5ade",
+      "source_codec": "aac",
+      "source_duration": 256.618667,
+      "output_bytes": 2670519,
+      "output_sha256": "dc5b7f9e6e9e0380c32fc78a39767b710123a35e74da9be72b4bcdb37fbf2536",
+      "output_duration": 256.618685,
+      "output_codec": "vorbis",
+      "channels": 1,
+      "sample_rate": "44100",
+      "bitrate": "83252"
+    }
+  ]
+}

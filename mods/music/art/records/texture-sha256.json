@@ -1,0 +1,11 @@
+{
+  "textures/block/cabinet_back.png": "1fb37ec1c4d2847eca6dccb55480c2c66c519b00d0c59a399806c018140166e8",
+  "textures/block/cabinet_front.png": "ffc69531613fd74ccf813b58e51bc5a46b3a04fa2ff8f6d43ff35bbad0810e08",
+  "textures/block/cabinet_side.png": "db4addcbafa976332076eb0a980a987a753ae0d1569a8b5d1617f3b77145d0ed",
+  "textures/block/cabinet_top.png": "aae8af01cbc06585ca3f55c2d64ada42c30f4734ed109624b6397e8188ac08ba",
+  "textures/entity/villager/profession/record_merchant.png": "59ebb44ab8a9d443060ae55122482cd30b4533c55119737607a822ec98e13e42",
+  "textures/item/live_ticket.png": "a297037935dd61b73b922e19a04c1b63316fbc3abcd4afd712fe3dc7a4b562e2",
+  "textures/item/record_collector.png": "4c94577ed7d1634d88c3b629225ea7de73ccc0ca1d7b90dbe645c64bae158bbe",
+  "textures/item/record_premium.png": "25d771cfb7c7ae5319e0b64be395f066edcf716cc18556ba40ca41965199c243",
+  "textures/item/record_standard.png": "819dc6dc40cfe1dd166635897fc36c83c621171f98eb2398c2d038692572c8c3"
+}

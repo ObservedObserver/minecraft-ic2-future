@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "music:block/cabinet_front",
+    "south": "music:block/cabinet_back",
+    "east": "music:block/cabinet_side",
+    "west": "music:block/cabinet_side",
+    "up": "music:block/cabinet_top",
+    "down": "music:block/cabinet_back",
+    "particle": "music:block/cabinet_side"
+  }
+}

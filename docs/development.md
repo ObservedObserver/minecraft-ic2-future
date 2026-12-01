@@ -118,9 +118,11 @@
 ./dev gametest teacraft
 ./dev build packaging
 ./dev gametest packaging
+./dev build music
+./dev gametest music
 ```
 
-`build all` 按顺序组装 IC2、IC2 Infrastructure、物流、打包、茶工艺、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
+`build all` 按顺序组装 IC2、IC2 Infrastructure、物流、打包、唱片、茶工艺、暮色森林和独立验证工程。IC2 使用 `assemble`；暮色森林使用 `assemble shadowJar`，交付应取带 `universal` 的 JAR，因为它包含 ASM 子包和迁移所需依赖。各模组 Gradle 工程保持独立，避免合并模组 ID、映射环境及资源处理流程。
 
 `test all` 按顺序运行各工程的 JUnit 任务，打包与茶工艺当前没有 JUnit 用例，其交互回归使用 GameTests。独立验证工程先构建暮色森林的 ASM 类并执行 `runClientData`，再加载真实迁移代码，检查数据生成输出与随包资源一致；不依赖旧任务目录残留的生成文件。
 
@@ -187,6 +189,10 @@ git log --oneline -- mods/ic2
 `mods/infrastructure` 为独立的 IC2 Infrastructure 工程，模组 ID 为 `ic2_infrastructure`。`./dev build/gametest/client infrastructure` 会先构建 IC2，然后引用其当前版本 JAR；扩展不内嵌 IC2，IC2 不反向引用扩展。`gametest infrastructure` 必须检查 `ic2_infrastructure:*` 报告，测试源码集不进入生产 JAR。
 
 盾构机模型和贴图源已移至 `mods/infrastructure/art/tunnel-boring`，原有两个美术生成命令不变。普通配方发现工具也覆盖该工程。拆分后的 IC2 单独回归与扩展回归分别执行；旧内置盾构机不迁移，但 IC2 其他注册与数据必须保留。
+
+## 独立唱片架构
+
+`mods/music` 支持空曲目单，门票与唱片商可独立运行。`python3 tools/music_catalog.py import/build/check` 管理音频导入和生成资源；`./dev build music`、`./dev gametest music`、`./dev client music` 为统一入口。导入需要 FFmpeg/FFprobe，游戏运行不需要。价格、稳定曲目 ID 和升级约定见 [说明](../mods/music/README.md)。local5 已包含八首分级曲目，并纳入完整十三模组包，见 [完整包验收](verification/music-pack-local5/README.md)。
 
 ## 可选客户端助手
 

@@ -1,0 +1,120 @@
+{
+  "level": 2,
+  "xp": 10,
+  "offers": [
+    {
+      "uses": 5,
+      "cost": "64 minecraft:emerald",
+      "result": "1 music:live_ticket"
+    },
+    {
+      "uses": 0,
+      "cost": "16 minecraft:emerald",
+      "result": "1 minecraft:jukebox"
+    },
+    {
+      "uses": 0,
+      "cost": "4 minecraft:emerald",
+      "result": "1 minecraft:note_block"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_00"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_01"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_02"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_03"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_04"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_05"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_06"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_07"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_08"
+    },
+    {
+      "uses": 0,
+      "cost": "1 music:live_ticket",
+      "result": "1 music:disc_fixture_09"
+    },
+    {
+      "uses": 0,
+      "cost": "4 music:live_ticket",
+      "result": "1 music:disc_fixture_10"
+    },
+    {
+      "uses": 0,
+      "cost": "4 music:live_ticket",
+      "result": "1 music:disc_fixture_11"
+    }
+  ],
+  "inventory": [
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air"
+  ],
+  "carried": "5 music:live_ticket"
+}

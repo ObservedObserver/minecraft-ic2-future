@@ -1,0 +1,8 @@
+{
+  "sound_event": "music:record.mygo_swim_cover",
+  "description": {
+    "translate": "jukebox_song.music.mygo_swim_cover"
+  },
+  "length_in_seconds": 209.557347,
+  "comparator_output": 1
+}

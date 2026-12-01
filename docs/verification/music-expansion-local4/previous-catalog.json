@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "economy": {
+    "emeralds_per_ticket": 64,
+    "ticket_xp": 2,
+    "ticket_stock": 16,
+    "jukebox_emeralds": 16,
+    "note_block_emeralds": 4,
+    "equipment_xp": 1,
+    "equipment_stock": 4,
+    "disc_stock": 4,
+    "disc_xp": 5
+  },
+  "tracks": [
+    {
+      "id": "mygo_swim_cover",
+      "title": "swim (Cover)",
+      "artist": "MyGO!!!!!",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 209.557347,
+      "sha256": "ee5dabc116cf314c854238e9ec1e4c922c1386ab4f395ff490d418eb927afdf2"
+    },
+    {
+      "id": "mygo_hitoshizuku",
+      "title": "壱雫空",
+      "artist": "MyGO!!!!!",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 189.58932,
+      "sha256": "49fc5fb94a36fa44b8cb8bf690eb83a822e1c1623a542d1b7a4a564585f92d86"
+    },
+    {
+      "id": "mygo_haruhikage",
+      "title": "春日影 (MyGO!!!!! ver.)",
+      "artist": "MyGO!!!!!",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 256.618685,
+      "sha256": "dc5b7f9e6e9e0380c32fc78a39767b710123a35e74da9be72b4bcdb37fbf2536"
+    }
+  ]
+}

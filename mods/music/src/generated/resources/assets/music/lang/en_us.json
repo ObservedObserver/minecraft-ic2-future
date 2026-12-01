@@ -1,0 +1,22 @@
+{
+  "item.music.live_ticket": "Live Ticket",
+  "block.music.record_cabinet": "Record Cabinet",
+  "entity.music.villager.record_merchant": "Record Merchant",
+  "itemGroup.music": "Live Ticket Records",
+  "item.music.disc_mygo_swim_cover": "Music Disc · swim (Cover) · Tier 2",
+  "jukebox_song.music.mygo_swim_cover": "MyGO!!!!! - swim (Cover)",
+  "item.music.disc_mygo_hitoshizuku": "Music Disc · 壱雫空 · Tier 2",
+  "jukebox_song.music.mygo_hitoshizuku": "MyGO!!!!! - 壱雫空",
+  "item.music.disc_mygo_haruhikage": "Music Disc · 春日影 (MyGO!!!!! ver.) · Tier 3",
+  "jukebox_song.music.mygo_haruhikage": "MyGO!!!!! - 春日影 (MyGO!!!!! ver.)",
+  "item.music.disc_andy_lau_gongxi_facai": "Music Disc · 恭喜发财 · Tier 1",
+  "jukebox_song.music.andy_lau_gongxi_facai": "刘德华 - 恭喜发财",
+  "item.music.disc_weilan_turan_de_tuoluo": "Music Disc · 突然的陀螺 · Tier 1",
+  "jukebox_song.music.weilan_turan_de_tuoluo": "蔚蓝边际 - 突然的陀螺",
+  "item.music.disc_guaidao_jiumei": "Music Disc · 九妹九妹！滔博的大腿！ · Tier 1",
+  "jukebox_song.music.guaidao_jiumei": "怪盗剧场 - 九妹九妹！滔博的大腿！",
+  "item.music.disc_mygo_fuji_shanxia": "Music Disc · 富士山下（MyGO完整版） · Tier 1",
+  "jukebox_song.music.mygo_fuji_shanxia": "夏日枯竭中 - 富士山下（MyGO完整版）",
+  "item.music.disc_minato_stay_with_me": "Music Disc · Stay With Me（凑企鹅翻唱完整版） · Tier 1",
+  "jukebox_song.music.minato_stay_with_me": "一捆牛仔AllStar - Stay With Me（凑企鹅翻唱完整版）"
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "economy": {
+    "emeralds_per_ticket": 64,
+    "ticket_xp": 2,
+    "ticket_stock": 16,
+    "jukebox_emeralds": 16,
+    "note_block_emeralds": 4,
+    "equipment_xp": 1,
+    "equipment_stock": 4,
+    "disc_stock": 4,
+    "disc_xp": 5
+  },
+  "tracks": [
+    {
+      "id": "mygo_swim_cover",
+      "title": "swim (Cover)",
+      "artist": "MyGO!!!!!",
+      "tier": 2,
+      "tickets": 2,
+      "duration_seconds": 209.557347,
+      "sha256": "ee5dabc116cf314c854238e9ec1e4c922c1386ab4f395ff490d418eb927afdf2"
+    },
+    {
+      "id": "mygo_hitoshizuku",
+      "title": "壱雫空",
+      "artist": "MyGO!!!!!",
+      "tier": 2,
+      "tickets": 2,
+      "duration_seconds": 189.58932,
+      "sha256": "49fc5fb94a36fa44b8cb8bf690eb83a822e1c1623a542d1b7a4a564585f92d86"
+    },
+    {
+      "id": "mygo_haruhikage",
+      "title": "春日影 (MyGO!!!!! ver.)",
+      "artist": "MyGO!!!!!",
+      "tier": 3,
+      "tickets": 4,
+      "duration_seconds": 256.618685,
+      "sha256": "dc5b7f9e6e9e0380c32fc78a39767b710123a35e74da9be72b4bcdb37fbf2536"
+    },
+    {
+      "id": "andy_lau_gongxi_facai",
+      "title": "恭喜发财",
+      "artist": "刘德华",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 197.077347,
+      "sha256": "e50c81bb19ad91d3672d815027d9ea9b968ee961e766aed347f37e7296d464f1"
+    },
+    {
+      "id": "weilan_turan_de_tuoluo",
+      "title": "突然的陀螺",
+      "artist": "蔚蓝边际",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 143.40644,
+      "sha256": "52a81b92ef35d20dab280fa9c4c2449f5b0c0382e937eda38a73e7d060c9930a"
+    },
+    {
+      "id": "guaidao_jiumei",
+      "title": "九妹九妹！滔博的大腿！",
+      "artist": "怪盗剧场",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 93.653333,
+      "sha256": "98e932a6441f1a12b1a0f317258ee29708b58f435d161887d3f36144cda371fe"
+    },
+    {
+      "id": "mygo_fuji_shanxia",
+      "title": "富士山下（MyGO完整版）",
+      "artist": "夏日枯竭中",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 244.947302,
+      "sha256": "9974e4fb75f9c8df224f6e472a6a10e8512efdb4f083ea890839d33dd7e1f832"
+    },
+    {
+      "id": "minato_stay_with_me",
+      "title": "Stay With Me（凑企鹅翻唱完整版）",
+      "artist": "一捆牛仔AllStar",
+      "tier": 1,
+      "tickets": 1,
+      "duration_seconds": 290.875465,
+      "sha256": "8ced1586460e8557c955b41cce07daceb35696b6764dbc29d5c236890a53291a"
+    }
+  ]
+}

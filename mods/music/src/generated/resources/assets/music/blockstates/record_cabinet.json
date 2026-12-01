@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "music:block/record_cabinet",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "music:block/record_cabinet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "music:block/record_cabinet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "music:block/record_cabinet",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "http://192.168.1.6:8778/",
+    "status": 200,
+    "bytes": 4388,
+    "sha256": "f2145cf654823f110cfaa2c430eef387243e24939a4d1e3a45d9ef4a5460d8ea"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Music-local5.zip",
+    "status": 200,
+    "bytes": 69970593,
+    "sha256": "1c129c47f5aeee14c11609c77245a3f02f4578023543768ccbe478862e8265fe"
+  },
+  {
+    "url": "http://192.168.1.6:8778/music-neoforge-26.3.0-local.5.jar",
+    "status": 200,
+    "bytes": 17169297,
+    "sha256": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6"
+  },
+  {
+    "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 1146,
+    "sha256": "a28e3202c166c3683d783cbe69d60e61a17ba625b032e8d67c6ed7db2f3e58ac"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Infrastructure-local1.zip",
+    "status": 200,
+    "bytes": 52806171,
+    "sha256": "1c3c4fe2505bf699f662580f88f95e3a334838fe4bf7677af81e0bfa6ca0c070"
+  },
+  {
+    "url": "http://192.168.1.6:8778/logistics-neoforge-26.3.0-local.4.jar",
+    "status": 200,
+    "bytes": 169917,
+    "sha256": "4b4e3b7357b52b0f0d53b58850c44be3a5cc5c75b9d4b6d0f05d87b2f4a735e9"
+  }
+]

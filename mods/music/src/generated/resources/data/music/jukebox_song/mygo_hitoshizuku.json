@@ -1,0 +1,8 @@
+{
+  "sound_event": "music:record.mygo_hitoshizuku",
+  "description": {
+    "translate": "jukebox_song.music.mygo_hitoshizuku"
+  },
+  "length_in_seconds": 189.58932,
+  "comparator_output": 1
+}

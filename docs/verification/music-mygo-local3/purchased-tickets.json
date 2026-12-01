@@ -1,0 +1,75 @@
+{
+  "level": 2,
+  "xp": 10,
+  "offers": [
+    {
+      "result": "1 music:live_ticket",
+      "cost": "64 minecraft:emerald",
+      "uses": 5
+    },
+    {
+      "result": "1 minecraft:jukebox",
+      "cost": "16 minecraft:emerald",
+      "uses": 0
+    },
+    {
+      "result": "1 minecraft:note_block",
+      "cost": "4 minecraft:emerald",
+      "uses": 0
+    },
+    {
+      "result": "1 music:disc_mygo_swim_cover",
+      "cost": "1 music:live_ticket",
+      "uses": 0
+    },
+    {
+      "result": "1 music:disc_mygo_hitoshizuku",
+      "cost": "1 music:live_ticket",
+      "uses": 0
+    },
+    {
+      "result": "1 music:disc_mygo_haruhikage",
+      "cost": "1 music:live_ticket",
+      "uses": 0
+    }
+  ],
+  "inventory": [
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air",
+    "0 minecraft:air"
+  ],
+  "carried": "5 music:live_ticket"
+}

@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="music"
+version="${version}"
+displayName="Live Ticket Records"
+authors="minecraft26-modpack contributors"
+description='''Custom records and a catalogue-based villager record merchant.'''
+[[mixins]]
+config="music.mixins.json"
+[[dependencies.music]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.83,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.music]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"

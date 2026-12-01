@@ -21,6 +21,7 @@ PROJECTS = {
     "packaging": ROOT / "mods/packaging",
     "firearms": ROOT / "mods/firearms",
     "client-utilities": ROOT / "mods/client-utilities",
+    "music": ROOT / "mods/music",
     "teacraft": ROOT / "mods/teacraft",
     "twilightforest": ROOT / "mods/twilightforest",
     "validation": ROOT / "validation/twilightforest",
@@ -45,6 +46,8 @@ def gradle(target, tasks, extra):
 
 
 def check():
+    from music_catalog import build as check_music
+    check_music(check=True)
     from recipe_discovery import audit
     discovery = audit()
     print("Recipe discovery coverage passed: " + ", ".join(
@@ -115,7 +118,7 @@ def main():
     verify.add_argument("location", type=Path, help="Historical ZIP or extracted mods directory")
     for name in ["build", "test", "gametest", "client", "gradle"]:
         item = sub.add_parser(name)
-        choices = ["ic2", "infrastructure", "logistics", "packaging", "firearms", "teacraft"] if name == "gametest" else list(PROJECTS)
+        choices = ["ic2", "infrastructure", "logistics", "packaging", "firearms", "music", "teacraft"] if name == "gametest" else list(PROJECTS)
         if name in {"build", "test"}:
             choices += ["all"]
         item.add_argument("target", choices=choices)
