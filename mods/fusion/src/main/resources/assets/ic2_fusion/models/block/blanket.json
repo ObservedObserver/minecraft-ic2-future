@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "blanket": "ic2_fusion:block/blanket",
+    "insulator": "ic2_fusion:block/insulator",
+    "particle": "ic2_fusion:block/blanket"
+  },
+  "elements": [
+    {"from": [0.25, 0, 0.25], "to": [15.75, 16, 15.75], "faces": {
+      "north": {"uv": [0, 0, 15.5, 16], "texture": "#insulator"},
+      "east": {"uv": [0, 0, 15.5, 16], "texture": "#insulator"},
+      "south": {"uv": [0, 0, 15.5, 16], "texture": "#insulator"},
+      "west": {"uv": [0, 0, 15.5, 16], "texture": "#insulator"},
+      "up": {"uv": [0, 0, 16, 16], "texture": "#blanket", "cullface": "up"},
+      "down": {"uv": [0, 0, 16, 16], "texture": "#blanket", "cullface": "down"}
+    }},
+    {"from": [1, 0.5, 0], "to": [15, 15.5, 0.25], "faces": {
+      "north": {"uv": [0, 0, 16, 16], "texture": "#blanket", "cullface": "north"},
+      "east": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "south": {"uv": [0, 0, 14, 15.0], "texture": "#insulator"},
+      "west": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "up": {"uv": [0, 0, 14, 0.25], "texture": "#insulator"},
+      "down": {"uv": [0, 0, 14, 0.25], "texture": "#insulator"}
+    }},
+    {"from": [1, 0.5, 15.75], "to": [15, 15.5, 16], "faces": {
+      "north": {"uv": [0, 0, 14, 15.0], "texture": "#insulator"},
+      "east": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "south": {"uv": [0, 0, 16, 16], "texture": "#blanket", "cullface": "south"},
+      "west": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "up": {"uv": [0, 0, 14, 0.25], "texture": "#insulator"},
+      "down": {"uv": [0, 0, 14, 0.25], "texture": "#insulator"}
+    }},
+    {"from": [0, 0.5, 1], "to": [0.25, 15.5, 15], "faces": {
+      "north": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "east": {"uv": [0, 0, 14, 15.0], "texture": "#insulator"},
+      "south": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "west": {"uv": [0, 0, 16, 16], "texture": "#blanket", "cullface": "west"},
+      "up": {"uv": [0, 0, 0.25, 14], "texture": "#insulator"},
+      "down": {"uv": [0, 0, 0.25, 14], "texture": "#insulator"}
+    }},
+    {"from": [15.75, 0.5, 1], "to": [16, 15.5, 15], "faces": {
+      "north": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "east": {"uv": [0, 0, 16, 16], "texture": "#blanket", "cullface": "east"},
+      "south": {"uv": [0, 0, 0.25, 15.0], "texture": "#insulator"},
+      "west": {"uv": [0, 0, 14, 15.0], "texture": "#insulator"},
+      "up": {"uv": [0, 0, 0.25, 14], "texture": "#insulator"},
+      "down": {"uv": [0, 0, 0.25, 14], "texture": "#insulator"}
+    }}
+  ]
+}

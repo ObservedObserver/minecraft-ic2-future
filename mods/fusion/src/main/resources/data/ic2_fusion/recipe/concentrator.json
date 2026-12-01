@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GTG",
+    "VMV",
+    " C "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "T": "ic2:tank",
+    "V": "ic2_fusion:vessel",
+    "M": "ic2:machine",
+    "C": "ic2:circuit"
+  },
+  "result": {
+    "id": "ic2_fusion:concentrator",
+    "count": 1
+  }
+}

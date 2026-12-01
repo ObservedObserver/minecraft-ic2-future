@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "alloy": "ic2_fusion:block/alloy",
+    "vessel": "ic2_fusion:block/vessel",
+    "particle": "ic2_fusion:block/vessel"
+  },
+  "elements": [
+    {"from": [0.25, 0, 0.25], "to": [15.75, 16, 15.75], "faces": {
+      "north": {"uv": [0, 0, 15.5, 16], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 15.5, 16], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 15.5, 16], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 15.5, 16], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 16, 16], "texture": "#vessel", "cullface": "up"},
+      "down": {"uv": [0, 0, 16, 16], "texture": "#vessel", "cullface": "down"}
+    }},
+    {"from": [1, 0.5, 0], "to": [15, 15.5, 0.25], "faces": {
+      "north": {"uv": [0, 0, 16, 16], "texture": "#vessel", "cullface": "north"},
+      "east": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 14, 15.0], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 14, 0.25], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 14, 0.25], "texture": "#alloy"}
+    }},
+    {"from": [1, 0.5, 15.75], "to": [15, 15.5, 16], "faces": {
+      "north": {"uv": [0, 0, 14, 15.0], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 16, 16], "texture": "#vessel", "cullface": "south"},
+      "west": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 14, 0.25], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 14, 0.25], "texture": "#alloy"}
+    }},
+    {"from": [0, 0.5, 1], "to": [0.25, 15.5, 15], "faces": {
+      "north": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 14, 15.0], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 16, 16], "texture": "#vessel", "cullface": "west"},
+      "up": {"uv": [0, 0, 0.25, 14], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 0.25, 14], "texture": "#alloy"}
+    }},
+    {"from": [15.75, 0.5, 1], "to": [16, 15.5, 15], "faces": {
+      "north": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 16, 16], "texture": "#vessel", "cullface": "east"},
+      "south": {"uv": [0, 0, 0.25, 15.0], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 14, 15.0], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 0.25, 14], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 0.25, 14], "texture": "#alloy"}
+    }}
+  ]
+}

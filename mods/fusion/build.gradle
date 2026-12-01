@@ -1,0 +1,55 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = 'dev.ic2.fusion'
+base { archivesName = 'ic2-fusion' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories { mavenCentral() }
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+// IC2 is installed separately. The verified local41 release is the API baseline.
+def ic2Jar = file(providers.gradleProperty('ic2Jar')
+        .getOrElse('../../output/ic2-crop-breeding-local41/ic2-neoforge-26.3.0-local.41.jar'))
+def devRunDir = { name -> layout.projectDirectory.dir("run-${name}/${ic2Jar.name - '.jar'}") }
+neoForge {
+    version = '26.3.0.83'
+    mods {
+        ic2_fusion { sourceSet sourceSets.main }
+        ic2_fusion_tests { sourceSet sourceSets.gameTest }
+    }
+    runs {
+        client { client(); loadedMods = [mods.ic2_fusion] }
+        server { server(); programArgument '--nogui'; loadedMods = [mods.ic2_fusion] }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.ic2_fusion, mods.ic2_fusion_tests]
+            programArguments.addAll '--tests', 'ic2_fusion:*', '--report', file('build/reports/gametest.xml').absolutePath
+        }
+        configureEach { gameDirectory = devRunDir(name) }
+    }
+}
+processResources { inputs.property 'version', project.version; filesMatching('META-INF/neoforge.mods.toml') { expand version:project.version } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('gameTestJar', Jar) {
+    from sourceSets.gameTest.output
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('test-libs')
+}
+
+
+dependencies { compileOnly files(ic2Jar) }
+['client', 'server', 'gameTestServer'].each { run ->
+    def stage = tasks.register("stageIc2For${run.capitalize()}", Copy) {
+        from ic2Jar
+        into devRunDir(run).dir("mods")
+    }
+    tasks.named("run${run.capitalize()}") { dependsOn stage }
+}
+tasks.named('jar', Jar) { from 'LICENSE' }

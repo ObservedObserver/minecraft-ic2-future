@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="AGPL-3.0-only"
+[[mods]]
+modId="ic2_fusion"
+version="${version}"
+displayName="IC2 Fusion"
+authors="minecraft26-modpack contributors; IC2 Dev Team, HalfCooler"
+description="Tokamak and fusion fuel works for IndustrialCraft 2: Refactored."
+[[dependencies.ic2_fusion]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.83,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.ic2_fusion]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.ic2_fusion]]
+modId="ic2"
+type="required"
+versionRange="[26.3.0-local.41,26.4)"
+ordering="AFTER"
+side="BOTH"

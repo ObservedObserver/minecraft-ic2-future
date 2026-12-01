@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ic2_fusion:block/concentrator",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "ic2_fusion:block/concentrator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ic2_fusion:block/concentrator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ic2_fusion:block/concentrator",
+      "y": 270
+    }
+  }
+}

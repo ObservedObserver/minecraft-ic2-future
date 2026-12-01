@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SIS",
+    " S "
+  ],
+  "key": {
+    "S": "ic2:steel_plate",
+    "I": "ic2:iron_plate"
+  },
+  "result": {
+    "id": "ic2_fusion:vessel",
+    "count": 8
+  }
+}

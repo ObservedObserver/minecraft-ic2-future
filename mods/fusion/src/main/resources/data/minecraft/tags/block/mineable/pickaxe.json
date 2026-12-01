@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "ic2_fusion:recovery",
+    "ic2_fusion:vessel",
+    "ic2_fusion:blanket",
+    "ic2_fusion:coil",
+    "ic2_fusion:controller",
+    "ic2_fusion:concentrator",
+    "ic2_fusion:fuel_bench"
+  ]
+}

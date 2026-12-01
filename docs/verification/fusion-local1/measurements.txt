@@ -1,0 +1,6 @@
+FUSION_SAMPLE tick=4500 desk=262144.0 supply=26976.0 active=true heat=0 cold=15930 hot=0 water=162 heatInput=200
+FUSION_SAMPLE tick=8500 desk=255104.0 supply=2016.0 active=true heat=0 cold=15930 hot=0 water=162 heatInput=200
+FUSION_SAMPLE tick=12500 desk=223104.0 supply=2016.0 active=true heat=0 cold=15930 hot=0 water=162 heatInput=200
+FUSION_STEAM first=1270482.5 second=635400.0 EU; last12000ticks=1799700.0 EU
+FUSION_SAMPLE tick=16500 desk=191104.0 supply=2016.0 active=true heat=0 cold=15930 hot=0 water=162 heatInput=200
+[08:02:58] [Server thread/INFO] [minecraft/GameTestServer]: All 11 required tests passed :)

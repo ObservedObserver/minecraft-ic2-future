@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GAG",
+    "VMV",
+    " C "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "A": "ic2:advanced_circuit",
+    "V": "ic2_fusion:vessel",
+    "M": "ic2:advanced_machine",
+    "C": "ic2:circuit"
+  },
+  "result": {
+    "id": "ic2_fusion:controller",
+    "count": 1
+  }
+}

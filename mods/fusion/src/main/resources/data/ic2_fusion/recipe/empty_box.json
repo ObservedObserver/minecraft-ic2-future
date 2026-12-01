@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ITI"
+  ],
+  "key": {
+    "I": "ic2:iron_plate",
+    "T": "ic2:tin_plate"
+  },
+  "result": {
+    "id": "ic2_fusion:empty_box",
+    "count": 8
+  }
+}

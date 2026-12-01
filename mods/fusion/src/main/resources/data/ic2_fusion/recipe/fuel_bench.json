@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "VMV",
+    " E "
+  ],
+  "key": {
+    "C": "ic2:circuit",
+    "V": "ic2_fusion:vessel",
+    "M": "ic2:machine",
+    "E": "ic2:electric_motor"
+  },
+  "result": {
+    "id": "ic2_fusion:fuel_bench",
+    "count": 1
+  }
+}

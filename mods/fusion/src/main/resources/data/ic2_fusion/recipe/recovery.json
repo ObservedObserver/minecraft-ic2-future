@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CAC",
+    "BMB",
+    "CAC"
+  ],
+  "key": {
+    "C": "ic2:coil",
+    "A": "ic2:advanced_circuit",
+    "B": "ic2_fusion:blanket",
+    "M": "ic2:advanced_machine"
+  },
+  "result": {
+    "id": "ic2_fusion:recovery",
+    "count": 1
+  }
+}

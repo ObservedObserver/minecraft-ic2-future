@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "alloy": "ic2_fusion:block/alloy",
+    "controller": "ic2_fusion:block/controller",
+    "controller_front": "ic2_fusion:block/controller_front",
+    "frame": "ic2_fusion:block/frame",
+    "keys": "ic2_fusion:block/keys",
+    "particle": "ic2_fusion:block/controller"
+  },
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 2, 16], "faces": {
+      "north": {"uv": [0, 0, 16, 2], "texture": "#frame", "cullface": "north"},
+      "east": {"uv": [0, 0, 16, 2], "texture": "#frame", "cullface": "east"},
+      "south": {"uv": [0, 0, 16, 2], "texture": "#frame", "cullface": "south"},
+      "west": {"uv": [0, 0, 16, 2], "texture": "#frame", "cullface": "west"},
+      "up": {"uv": [0, 0, 16, 16], "texture": "#frame"},
+      "down": {"uv": [0, 0, 16, 16], "texture": "#frame", "cullface": "down"}
+    }},
+    {"from": [0.5, 2, 1.5], "to": [15.5, 10, 15.5], "faces": {
+      "north": {"uv": [0, 0, 16, 16], "texture": "#controller"},
+      "east": {"uv": [0, 0, 16, 16], "texture": "#controller"},
+      "south": {"uv": [0, 0, 16, 16], "texture": "#controller"},
+      "west": {"uv": [0, 0, 16, 16], "texture": "#controller"},
+      "up": {"uv": [0, 0, 15.0, 14.0], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 15.0, 14.0], "texture": "#alloy"}
+    }},
+    {"from": [0, 10, 0], "to": [16, 11, 16], "faces": {
+      "north": {"uv": [0, 0, 16, 1], "texture": "#frame", "cullface": "north"},
+      "east": {"uv": [0, 0, 16, 1], "texture": "#frame", "cullface": "east"},
+      "south": {"uv": [0, 0, 16, 1], "texture": "#frame", "cullface": "south"},
+      "west": {"uv": [0, 0, 16, 1], "texture": "#frame", "cullface": "west"},
+      "up": {"uv": [0, 0, 16, 16], "texture": "#frame"},
+      "down": {"uv": [0, 0, 16, 16], "texture": "#frame"}
+    }},
+    {"from": [1, 11, 0.5], "to": [15, 11.5, 4.4], "faces": {
+      "north": {"uv": [0, 0, 14, 0.5], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 3.9000000000000004, 0.5], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 14, 0.5], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 3.9000000000000004, 0.5], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 16, 16], "texture": "#keys", "rotation": 180},
+      "down": {"uv": [0, 0, 14, 3.9000000000000004], "texture": "#alloy"}
+    }},
+    {"from": [2, 11, 10], "to": [14, 13, 14], "faces": {
+      "north": {"uv": [0, 0, 12, 2], "texture": "#frame"},
+      "east": {"uv": [0, 0, 4, 2], "texture": "#frame"},
+      "south": {"uv": [0, 0, 12, 2], "texture": "#frame"},
+      "west": {"uv": [0, 0, 4, 2], "texture": "#frame"},
+      "up": {"uv": [0, 0, 12, 4], "texture": "#frame"},
+      "down": {"uv": [0, 0, 12, 4], "texture": "#frame"}
+    }},
+    {"from": [3, 13, 12], "to": [13, 14, 14], "faces": {
+      "north": {"uv": [0, 0, 10, 1], "texture": "#frame"},
+      "east": {"uv": [0, 0, 2, 1], "texture": "#frame"},
+      "south": {"uv": [0, 0, 10, 1], "texture": "#frame"},
+      "west": {"uv": [0, 0, 2, 1], "texture": "#frame"},
+      "up": {"uv": [0, 0, 10, 2], "texture": "#frame"},
+      "down": {"uv": [0, 0, 10, 2], "texture": "#frame"}
+    }},
+    {"from": [1, 12.5, 5], "to": [15, 13.5, 15], "rotation": {"origin": [8, 13, 10], "axis": "x", "angle": -22.5}, "faces": {
+      "north": {"uv": [0, 0, 14, 1.0], "texture": "#frame"},
+      "east": {"uv": [0, 0, 10, 1.0], "texture": "#frame"},
+      "south": {"uv": [0, 0, 14, 1.0], "texture": "#frame"},
+      "west": {"uv": [0, 0, 10, 1.0], "texture": "#frame"},
+      "up": {"uv": [0, 0, 16, 16], "texture": "#controller_front", "rotation": 180},
+      "down": {"uv": [0, 0, 14, 10], "texture": "#frame"}
+    }},
+    {"from": [0.25, 12.5, 5], "to": [1, 14, 15], "rotation": {"origin": [8, 13, 10], "axis": "x", "angle": -22.5}, "faces": {
+      "north": {"uv": [0, 0, 0.75, 1.5], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 10, 1.5], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 0.75, 1.5], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 10, 1.5], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 0.75, 10], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 0.75, 10], "texture": "#alloy"}
+    }},
+    {"from": [15, 12.5, 5], "to": [15.75, 14, 15], "rotation": {"origin": [8, 13, 10], "axis": "x", "angle": -22.5}, "faces": {
+      "north": {"uv": [0, 0, 0.75, 1.5], "texture": "#alloy"},
+      "east": {"uv": [0, 0, 10, 1.5], "texture": "#alloy"},
+      "south": {"uv": [0, 0, 0.75, 1.5], "texture": "#alloy"},
+      "west": {"uv": [0, 0, 10, 1.5], "texture": "#alloy"},
+      "up": {"uv": [0, 0, 0.75, 10], "texture": "#alloy"},
+      "down": {"uv": [0, 0, 0.75, 10], "texture": "#alloy"}
+    }}
+  ]
+}

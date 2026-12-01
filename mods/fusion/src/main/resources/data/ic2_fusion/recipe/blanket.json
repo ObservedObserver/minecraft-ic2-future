@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "CVC",
+    "HHH"
+  ],
+  "key": {
+    "H": "ic2:heat_conductor",
+    "C": "ic2:copper_plate",
+    "V": "ic2_fusion:vessel"
+  },
+  "result": {
+    "id": "ic2_fusion:blanket",
+    "count": 2
+  }
+}
