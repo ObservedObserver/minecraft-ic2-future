@@ -3,8 +3,10 @@ package dev.ic2.infrastructure.quarry;
 import dev.ic2.infrastructure.Infrastructure;
 import ic2.api.item.IElectricItem;
 import java.util.*;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.storage.*;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -19,10 +21,44 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
       CORE = 4,
       OUTPUT = 5,
       LINING = 32,
-      SIZE = 33;
+      TNT_RESERVE = LINING + 27,
+      SIZE = TNT_RESERVE + 8;
+  private static final int[] INPUT_PORT = inputSlots(false), COMBINED_PORT = inputSlots(true);
+
+  private static int[] inputSlots(boolean outputs) {
+    return java.util.stream.IntStream.range(0, SIZE)
+        .filter(slot -> isSupply(slot) || outputs && isOutput(slot)).toArray();
+  }
+
+  static boolean isSupply(int slot) {
+    return slot == TNT || slot >= LINING;
+  }
+
+  static boolean isExplosive(int slot) {
+    return slot == TNT || slot >= TNT_RESERVE;
+  }
+
+  static boolean isOutput(int slot) {
+    return slot >= OUTPUT && slot < LINING;
+  }
+
+  static int remaining(ItemStack[] inventory, boolean explosives) {
+    int count = explosives ? inventory[TNT].getCount() : 0;
+    for (int i = explosives ? TNT_RESERVE : LINING; i < (explosives ? SIZE : TNT_RESERVE); i++)
+      count += inventory[i].getCount();
+    return count;
+  }
+
+  static void spendTnt(ItemStack[] plan, int amount) {
+    for (int i = TNT; amount > 0 && i < SIZE; i = i == TNT ? TNT_RESERVE : i + 1) {
+      int taken = Math.min(amount, plan[i].getCount());
+      plan[i] = plan[i].copyWithCount(plan[i].getCount() - taken);
+      amount -= taken;
+    }
+  }
 
   static boolean isInput(int slot) {
-    return slot < OUTPUT || slot == LINING;
+    return !isOutput(slot);
   }
   private ItemStack[] stacks = empty();
   private final QuarryEntity owner;
@@ -39,6 +75,10 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
 
   public ItemStack stack(int i) {
     return stacks[Objects.checkIndex(i, SIZE)].copy();
+  }
+
+  int supplyCount(boolean explosives) {
+    return remaining(stacks, explosives);
   }
 
   public int size() {
@@ -60,13 +100,13 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
   public boolean isValid(int i, ItemResource r) {
     Objects.checkIndex(i, SIZE);
     if (r.isEmpty()) return false;
+    if (isExplosive(i)) return r.is(Items.TNT);
+    if (i >= LINING) return !r.is(Items.TNT) && r.toStack().getItem() instanceof BlockItem;
     return switch (i) {
-      case TNT -> r.is(Items.TNT);
       case BATTERY -> r.toStack().getItem() instanceof IElectricItem;
       case WATER -> r.is(Infrastructure.BORING_WATER.get());
       case COOLING -> r.is(Infrastructure.BORING_COOLING.get());
       case CORE -> owner.controller && r.is(QuarryRegistry.MINER_ITEM.get());
-      case LINING -> r.toStack().getItem() instanceof BlockItem;
       default -> true;
     };
   }
@@ -183,16 +223,10 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
     };
   }
 
+  private static final int[] OUTPUT_PORT = java.util.stream.IntStream.range(OUTPUT, LINING).toArray();
+
   public ResourceHandler<ItemResource> port(Direction side) {
-    int[] slots =
-        side == Direction.DOWN
-            ? java.util.stream.IntStream.range(OUTPUT, LINING).toArray()
-            : side == null
-                ? java.util.stream.IntStream.concat(
-                        java.util.stream.IntStream.of(TNT),
-                        java.util.stream.IntStream.range(OUTPUT, LINING))
-                    .toArray()
-                : new int[] {TNT};
+    int[] slots = side == Direction.DOWN ? OUTPUT_PORT : side == null ? COMBINED_PORT : INPUT_PORT;
     return new ResourceHandler<>() {
       private int slot(int i) {
         return slots[Objects.checkIndex(i, slots.length)];
@@ -215,15 +249,19 @@ public final class QuarryStorage extends SnapshotJournal<ItemStack[]>
       }
 
       public boolean isValid(int i, ItemResource r) {
-        return slot(i) == TNT && QuarryStorage.this.isValid(TNT, r);
+        int target = slot(i);
+        if (!isSupply(target) || !QuarryStorage.this.isValid(target, r)) return false;
+        return isExplosive(target) || QuarryLining.isSeal(
+            ((BlockItem) r.toStack().getItem()).getBlock().defaultBlockState(),
+            EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
       }
 
       public int insert(int i, ItemResource r, int n, TransactionContext t) {
-        return slot(i) == TNT ? QuarryStorage.this.insert(TNT, r, n, t) : 0;
+        return isValid(i, r) ? QuarryStorage.this.insert(slot(i), r, n, t) : 0;
       }
 
       public int extract(int i, ItemResource r, int n, TransactionContext t) {
-        return slot(i) >= OUTPUT ? QuarryStorage.this.extract(slot(i), r, n, t) : 0;
+        return isOutput(slot(i)) ? QuarryStorage.this.extract(slot(i), r, n, t) : 0;
       }
     };
   }

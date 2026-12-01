@@ -10,10 +10,13 @@ import net.minecraft.core.*;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
@@ -26,10 +29,14 @@ public final class QuarryGameTests {
   record Rig(QuarryEntity q, ServerPlayer p) {}
 
   static Rig rig(GameTestHelper h, boolean controller) {
+    return rig(h, controller, new BlockPos(7, 7, 11));
+  }
+
+  static Rig rig(GameTestHelper h, boolean controller, BlockPos center) {
     for (int x = 0; x < 16; x++)
       for (int z = 0; z < 16; z++)
         for (int y = 2; y < 10; y++) h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
-    var pos = h.absolutePos(new BlockPos(7, 7, 11));
+    var pos = h.absolutePos(center);
     h.getLevel()
         .setBlockAndUpdate(
             pos,
@@ -76,7 +83,7 @@ public final class QuarryGameTests {
               QuarryRegistry.RAIL
                   .get()
                   .defaultBlockState()
-                  .setValue(QuarryTrack.AXIS, r.q.right().getAxis()));
+                  .setValue(QuarryTrack.AXIS, r.q.railDirection().getAxis()));
     for (int z = 1; z <= d; z++)
       h.getLevel()
           .setBlockAndUpdate(
@@ -228,7 +235,11 @@ public final class QuarryGameTests {
     var level = h.getLevel();
     layer(q, Blocks.STONE);
     var gap = q.workPos(-1, 1);
-    level.setBlockAndUpdate(gap.west(), Blocks.WATER.defaultBlockState());
+    var source = gap.west();
+    for (var side : new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.DOWN, Direction.UP})
+      level.setBlockAndUpdate(source.relative(side), Blocks.STONE.defaultBlockState());
+    level.setBlockAndUpdate(gap.below(), Blocks.STONE.defaultBlockState());
+    level.setBlockAndUpdate(source, Blocks.WATER.defaultBlockState());
     level.setBlockAndUpdate(gap.north(), Blocks.STONE.defaultBlockState());
     level.setBlockAndUpdate(gap.south(), Blocks.STONE.defaultBlockState());
     h.assertTrue(!work(q) && q.status.equals("inflow"), "warn before removing dry boundary");
@@ -457,6 +468,45 @@ public final class QuarryGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void tracksAutoAlignAndAssembleAllEightLayoutsWithAnyControllerFacing(GameTestHelper h) {
+    var level = h.getLevel();
+    var center = new BlockPos(7, 7, 7);
+    for (var forward : Direction.Plane.HORIZONTAL)
+      for (var main : new Direction[] {forward.getClockWise(), forward.getCounterClockWise()}) {
+        var r = rig(h, true, center);
+        var pos = r.q.getBlockPos();
+        r.p.setPos(Vec3.atBottomCenterOf(pos.above(2)));
+        // Look across the track being placed. Placing from the rail end should win.
+        for (int i = 1; i <= 4; i++)
+          placeTrack(h, r.p, QuarryRegistry.RAIL_ITEM.get(), pos.relative(main, i), forward, main);
+        for (int i = 1; i <= 3; i++)
+          placeTrack(h, r.p, QuarryRegistry.BEAM_ITEM.get(), pos.relative(main).relative(forward, i),
+              main, forward);
+        var menu = new QuarryMenu(1, r.p.getInventory(), pos, r.q);
+        h.assertTrue(menu.clickMenuButton(r.p, 1), "assembly " + main + " / " + forward + ": " + r.q.status);
+        h.assertTrue(r.q.width == 4 && r.q.depth == 3 && r.q.forward() == forward
+            && r.q.railDirection() == main && r.q.structure(), "layout matches placed rails");
+        var saved = r.q.saveWithoutMetadata(level.registryAccess());
+        var copy = new QuarryEntity(pos, r.q.getBlockState());
+        copy.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), saved));
+        h.assertTrue(copy.workPos(3, 2).equals(r.q.workPos(3, 2)), "saved layout matches excavation");
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        r.p.discard();
+      }
+    h.succeed();
+  }
+
+  private static void placeTrack(GameTestHelper h, ServerPlayer player, BlockItem item,
+      BlockPos pos, Direction look, Direction track) {
+    player.setYRot(look.toYRot());
+    var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+    var context = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, new ItemStack(item), hit);
+    h.assertTrue(item.place(context).consumesAction(), "track item placed at " + pos);
+    h.assertValueEqual(h.getLevel().getBlockState(pos).getValue(QuarryTrack.AXIS),
+        track.getAxis(), "track snaps to connected axis");
+  }
+
+  @GameTest(template = ROOM)
   public static void misorientedFourthRailOrBeamCannotSilentlyShortenAssembly(GameTestHelper h) {
     var r = layRails(h, 5, 4);
     int y = r.q.getBlockPos().getY();
@@ -465,7 +515,7 @@ public final class QuarryGameTests {
     var mainState = h.getLevel().getBlockState(main);
     var beamState = h.getLevel().getBlockState(beam);
     h.getLevel().setBlockAndUpdate(main, mainState.setValue(QuarryTrack.AXIS, r.q.forward().getAxis()));
-    h.getLevel().setBlockAndUpdate(beam, beamState.setValue(QuarryTrack.AXIS, r.q.right().getAxis()));
+    h.getLevel().setBlockAndUpdate(beam, beamState.setValue(QuarryTrack.AXIS, r.q.railDirection().getAxis()));
     h.assertTrue(!r.q.assemble(r.p) && !r.q.assembled, "wrong fourth main rail must fail");
     h.assertTrue(r.q.status.equals("main_axis") && r.q.failure().position().equals(main), "main rail diagnostic");
     h.getLevel().setBlockAndUpdate(main, mainState);
@@ -522,7 +572,7 @@ public final class QuarryGameTests {
             QuarryRegistry.RAIL
                 .get()
                 .defaultBlockState()
-                .setValue(QuarryTrack.AXIS, q.right().getAxis()));
+                .setValue(QuarryTrack.AXIS, q.railDirection().getAxis()));
     h.assertTrue(work(q), "repaired");
     h.succeed();
   }
@@ -590,6 +640,97 @@ public final class QuarryGameTests {
   }
 
   @GameTest(template = ROOM)
+  public static void legacyCursorFinishesItsOriginalLayerBeforeStartingThreeLayerBatches(GameTestHelper h) {
+    var r = rail(h, 6, 3);
+    var q = r.q;
+    var level = h.getLevel();
+    int top = q.workY;
+    q.stopY = top - 3;
+    q.cellX = 3;
+    q.headX = 5;
+    q.headZ = 2;
+    for (int x = 0; x < 6; x++)
+      for (int z = 0; z < 3; z++) {
+        if (x >= 3) level.setBlock(q.workPos(x, z), Blocks.STONE.defaultBlockState(), 2 | 16);
+        for (int layer = 1; layer <= 3; layer++)
+          level.setBlock(q.workPos(x, z).below(layer), Blocks.STONE.defaultBlockState(), 2 | 16);
+      }
+    var old = q.saveWithoutMetadata(level.registryAccess());
+    old.remove("RailForward");
+    old.remove("RailLeft");
+    old.remove("BandBottomY");
+    q.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), old));
+    h.assertTrue(q.start(r.p), "resume previous cursor");
+    for (int i = 0; i < 100 && q.workY == top; i++) q.tick();
+    h.assertTrue(q.workY == top - 1 && count(q, Items.COBBLESTONE) == 9,
+        "finish the half-cut legacy layer");
+    h.assertTrue(level.getBlockState(q.workPos(5, 2)).is(Blocks.STONE), "next layer intact");
+    for (int i = 0; i < 300 && q.running; i++) q.tick();
+    h.assertTrue(q.workY == top - 4 && count(q, Items.COBBLESTONE) == 63 && q.status.equals("complete"),
+        "new three-layer sweep covers the entire remaining rectangle");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void highRailSkipsFullAirFloorsAndCutsThreeLayersOnFirstBlast(GameTestHelper h) {
+    var r = rail(h, 3, 3);
+    var q = r.q;
+    var level = h.getLevel();
+    int ground = q.workY - 2;
+    q.stopY = ground - 2;
+    for (int x = 0; x < 3; x++)
+      for (int z = 0; z < 3; z++)
+        for (int y = ground; y >= ground - 3; y--)
+          level.setBlock(q.workPos(x, z).atY(y), Blocks.STONE.defaultBlockState(), 2 | 16);
+    h.assertTrue(q.start(r.p), "start above ground");
+    q.tick();
+    h.assertTrue(q.workY == ground && q.headX > 1 && q.energy == 65533,
+        "both dry floors skipped on the first tick, normal movement fee only");
+    for (int i = 0; i < 100 && count(q, Items.COBBLESTONE) == 0; i++) q.tick();
+    h.assertValueEqual(count(q, Items.COBBLESTONE), 27, "one blast clears all three floors");
+    h.assertTrue(q.credits == 37 && q.storage.stack(TNT).getCount() == 15
+        && q.energy == 65536 - 2 * 16 - 27 * 128, "charge for 27 blocks and two blocks of travel");
+    q.tick();
+    h.assertTrue(!q.running && q.workY == ground - 3 && q.status.equals("complete"),
+        "stop below the inclusive depth");
+    h.assertTrue(level.getBlockState(q.workPos(0, 0)).is(Blocks.STONE), "next floor untouched");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void deepProtectionRollsBackWholeCutAndWorksWithWaterInsideTheBatch(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var level = h.getLevel();
+    var top = q.workPos(1, 1);
+    var middle = top.below();
+    var deep = top.below(2);
+    level.setBlock(top, Blocks.WATER.defaultBlockState(), 2 | 16);
+    level.setBlock(middle, Blocks.STONE.defaultBlockState(), 2 | 16);
+    level.setBlock(deep, Blocks.GOLD_ORE.defaultBlockState(), 2 | 16);
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    Consumer<BreakBlockEvent> protect = event -> {
+      if (event.getPos().equals(deep)) event.setCanceled(true);
+    };
+    NeoForge.EVENT_BUS.addListener(protect);
+    try {
+      h.assertTrue(!work(q) && q.status.equals("protected") && q.failure().position().equals(deep),
+          "third-floor protection wins");
+      h.assertTrue(level.getBlockState(top).is(Blocks.WATER) && level.getBlockState(middle).is(Blocks.STONE)
+          && level.getBlockState(deep).is(Blocks.GOLD_ORE) && q.energy == 65536 && q.credits == 0
+          && count(q, Items.COBBLESTONE) == 0 && q.storage.stack(TNT).getCount() == 16,
+          "denial leaves all three floors, resources and cargo intact");
+    } finally {
+      NeoForge.EVENT_BUS.unregister(protect);
+    }
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(top).isAir() && level.getBlockState(middle).isAir()
+        && level.getBlockState(deep).isAir() && count(q, Items.COBBLESTONE) == 1
+        && count(q, Items.RAW_GOLD) == 1 && q.energy == 65536 - 256 - 2 * 128 && q.credits == 62,
+        "drain upper water and cut the two lower blocks together");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
   public static void railPassesThinSnowAndMinesTheSnowfield(GameTestHelper h) {
     var r = rail(h, 5, 4);
     var q = r.q;
@@ -642,7 +783,7 @@ public final class QuarryGameTests {
     q.start(r.p);
     double x = q.headX;
     q.tick();
-    h.assertTrue(q.headX > x && q.headX - x <= .125, "real server incremental position");
+    h.assertTrue(q.headX - x == .1875 && q.energy == 65533, "faster server movement at 16 EU per block");
     var p = q.relative(2, 1, q.getBlockPos().getY());
     h.getLevel().setBlockAndUpdate(p, Blocks.GLASS.defaultBlockState());
     double saved = q.headX;
@@ -787,6 +928,186 @@ public final class QuarryGameTests {
           h.assertValueEqual(count(q, Items.DIAMOND), 0, "output drained");
           h.assertValueEqual(bottom.getItem(0).getCount(), 3, "diamonds received");
         });
+  }
+
+
+  @GameTest(template = ROOM)
+  public static void flowingWaterLevelCanChangeDuringTheBreakCallbacks(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var level = h.getLevel();
+    var water = q.workPos(1, 1);
+    var stone = water.east();
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    level.setBlock(water, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 2), 2 | 16);
+    level.setBlock(stone, Blocks.STONE.defaultBlockState(), 2 | 16);
+    Consumer<BreakBlockEvent> listener = event -> {
+      if (event.getPos().equals(stone))
+        level.setBlock(water, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 4), 2 | 16);
+    };
+    NeoForge.EVENT_BUS.addListener(listener);
+    try {
+      h.assertTrue(work(q), q.status);
+      h.assertTrue(level.getBlockState(water).isAir() && level.getBlockState(stone).isAir(),
+          "both targets cleared despite same-water flow level update");
+      h.assertTrue(q.energy == 65536 - 256 - 128 && q.credits == 63, "one fluid fee and one stone");
+    } finally {
+      NeoForge.EVENT_BUS.unregister(listener);
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void sealsAnOpenGalleryBeforeWaterReachesTheWorkingFace(GameTestHelper h) {
+    var q = rig(h, false).q;
+    var level = h.getLevel();
+    layer(q, Blocks.STONE);
+    q.stopY = q.workY;
+    q.liningEnabled = true;
+    put(q, LINING, new ItemStack(Items.GLASS, 8));
+    BlockPos wall = q.workPos(-1, 1);
+    for (int distance = 0; distance <= 3; distance++) {
+      var passage = wall.west(distance);
+      for (var side : new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.DOWN, Direction.UP})
+        level.setBlock(passage.relative(side), Blocks.STONE.defaultBlockState(), 2 | 16);
+    }
+    var source = wall.west(3);
+    level.setBlock(source.west(), Blocks.STONE.defaultBlockState(), 2 | 16);
+    level.setBlock(source, Blocks.WATER.defaultBlockState(), 2 | 16);
+    h.assertTrue(level.getBlockState(wall).isAir(), "inlet initially dry");
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(level.getBlockState(wall).is(Blocks.GLASS) && level.getBlockState(source).is(Blocks.WATER)
+        && level.getBlockState(q.workPos(0, 1)).isAir(), "seal before opening cut and keep exterior water");
+    h.assertValueEqual(q.storage.stack(LINING).getCount(), 7, "one new wall");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM, timeoutTicks = 220)
+  public static void railCanDrainWaterInHeadClearanceAndFinishWithoutAnOperator(GameTestHelper h) {
+    var r = rail(h, 3, 3);
+    var q = r.q;
+    var level = h.getLevel();
+    q.stopY = q.workY - 1;
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    layer(q, Blocks.STONE);
+    var inside = q.workPos(1, 1);
+    level.setBlock(inside.above(), Blocks.WATER.defaultBlockState(), 2 | 16);
+    level.setBlock(inside.below(), Blocks.GOLD_ORE.defaultBlockState(), 2 | 16);
+    h.assertTrue(q.start(r.p), "start from menu and leave it running");
+    h.succeedWhen(() -> {
+      h.assertTrue(q.status.equals("complete") && !q.running, "expected completion: " + q.status);
+      h.assertTrue(level.getBlockState(inside.above()).isAir() && level.getBlockState(inside).isAir()
+          && level.getBlockState(inside.below()).isAir(), "head water and two excavation levels cleared");
+      h.assertTrue(count(q, Items.COBBLESTONE) == 9 && count(q, Items.RAW_GOLD) == 1,
+          "normal mining resumed below the water");
+    });
+  }
+
+  @GameTest(template = ROOM)
+  public static void deepRefillPumpsInBatchesAndKeepsTheWorkCursorAndPendingDrops(GameTestHelper h) {
+    var r = rig(h, false);
+    var q = r.q;
+    var level = h.getLevel();
+    q.workY = q.getBlockPos().getY() - 5;
+    q.stopY = q.workY;
+    var ore = q.workPos(1, 1);
+    var diamondOre = Blocks.DIAMOND_ORE.defaultBlockState();
+    level.setBlock(ore, diamondOre, 2 | 16);
+    q.lootCache.put(ore, new QuarryWork.Loot(diamondOre, java.util.List.of(new ItemStack(Items.DIAMOND))));
+    put(q, WATER, new ItemStack(Infrastructure.BORING_WATER.get()));
+    for (int y = 1; y <= 4; y++)
+      for (int x = 0; x < 3; x++)
+        for (int z = 0; z < 3; z++)
+          level.setBlock(q.workPos(x, z).above(y), Blocks.WATER.defaultBlockState(), 2 | 16);
+    h.assertTrue(q.start(r.p), "begin below the flooded floors");
+    q.timer = InfrastructureConfig.quarry.interval.get() - 1;
+    q.tick();
+    h.assertTrue(q.workY == q.stopY && !q.layerPending && q.credits == 0
+        && q.lootCache.containsKey(ore) && level.getBlockState(ore).is(Blocks.DIAMOND_ORE),
+        "first pump-only batch leaves depth, terrain and cached drops ready for the original cut");
+    h.assertTrue(q.energy == 65536 - 27 * 256, "first batch pays for 27 water cells");
+    q.timer = InfrastructureConfig.quarry.interval.get() - 1;
+    q.tick();
+    q.tick();
+    h.assertTrue(q.status.equals("complete") && count(q, Items.DIAMOND) == 1 && q.credits == 63
+        && q.energy == 65536 - 36 * 256 - 128, "complete cut after paying for only the remaining nine water cells and ore");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM)
+  public static void supplyMenuAndSaveKeepTheOriginalSlotAndAllReserveSlots(GameTestHelper h) {
+    var r = rig(h, false);
+    var q = r.q;
+    put(q, LINING, new ItemStack(Items.GLASS, 64));
+    put(q, TNT, new ItemStack(Items.TNT, 64));
+    var menu = new QuarryMenu(1, r.p.getInventory(), q.getBlockPos(), q);
+    h.assertTrue(!menu.getSlot(LINING).isActive() && menu.clickMenuButton(r.p, 12),
+        "supplies have their own tab");
+    h.assertTrue(menu.getSlot(TNT_RESERVE).isActive() && !menu.getSlot(OUTPUT).isActive(),
+        "supply slots and products are separated");
+    var handoff = menu.getSlot(QuarryMenu.PLAYER_START);
+    handoff.setByPlayer(new ItemStack(Items.GLASS, 64));
+    h.assertTrue(!menu.quickMoveStack(r.p, QuarryMenu.PLAYER_START).isEmpty(), "shift-click building blocks");
+    handoff.setByPlayer(new ItemStack(Items.TNT, 64));
+    h.assertTrue(!menu.quickMoveStack(r.p, QuarryMenu.PLAYER_START).isEmpty(), "shift-click TNT");
+    var data = q.saveWithoutMetadata(h.getLevel().registryAccess());
+    var restored = new QuarryEntity(q.getBlockPos(), q.getBlockState());
+    restored.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), data));
+    h.assertTrue(restored.storage.stack(LINING).is(Items.GLASS)
+        && restored.storage.stack(LINING + 1).getCount() == 64
+        && restored.storage.stack(TNT_RESERVE).getCount() == 64, "old and new slot IDs survive reload");
+    h.succeed();
+  }
+
+  @GameTest(template = ROOM, timeoutTicks = 220)
+  public static void topAndSideHoppersFillSeparateReservesAndBottomKeepsSupplies(GameTestHelper h) {
+    var q = rig(h, false).q;
+    put(q, TNT, new ItemStack(Items.TNT, 64));
+    put(q, LINING, new ItemStack(Items.GLASS, 64));
+    var pos = q.getBlockPos();
+    var level = h.getLevel();
+    var hopper = Blocks.HOPPER.defaultBlockState();
+    level.setBlockAndUpdate(pos.above(), hopper);
+    level.setBlockAndUpdate(pos.east(), hopper.setValue(HopperBlock.FACING, Direction.WEST));
+    level.setBlockAndUpdate(pos.below(), hopper);
+    var top = (net.minecraft.world.level.block.entity.HopperBlockEntity) level.getBlockEntity(pos.above());
+    var side = (net.minecraft.world.level.block.entity.HopperBlockEntity) level.getBlockEntity(pos.east());
+    var below = (net.minecraft.world.level.block.entity.HopperBlockEntity) level.getBlockEntity(pos.below());
+    top.setItem(0, new ItemStack(Items.TNT, 4));
+    side.setItem(0, new ItemStack(Items.GLASS, 4));
+    side.setItem(1, new ItemStack(Items.SAND, 3));
+    h.succeedWhen(() -> {
+      h.assertValueEqual(q.storage.stack(TNT_RESERVE).getCount(), 4, "top TNT joins reserve");
+      h.assertValueEqual(q.storage.stack(LINING + 1).getCount(), 4, "side glass joins reserve");
+      h.assertTrue(below.isEmpty() && side.getItem(1).getCount() == 3, "bottom cannot pull supplies, and sand stays out");
+    });
+  }
+
+  @GameTest(template = ROOM)
+  public static void menuPresetsAndCustomSamplesDiscardOnlyFutureMatchingDrops(GameTestHelper h) {
+    var r = rig(h, false);
+    var q = r.q;
+    var level = h.getLevel();
+    var menu = new QuarryMenu(1, r.p.getInventory(), q.getBlockPos(), q);
+    h.assertTrue(!menu.clickMenuButton(r.p, 7) && menu.clickMenuButton(r.p, 11),
+        "common samples are set on the output tab");
+    h.assertTrue(menu.clickMenuButton(r.p, 7) && menu.clickMenuButton(r.p, 8) && q.discardEnabled,
+        "both presets enable filtration with one click each");
+    menu.setCarried(new ItemStack(Items.ANDESITE, 12));
+    menu.clicked(SIZE + 2, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, r.p);
+    h.assertTrue(menu.getCarried().getCount() == 12, "the custom sample costs no material");
+    put(q, OUTPUT, new ItemStack(Items.COBBLESTONE, 11));
+    Block[] ores = {Blocks.STONE, Blocks.DEEPSLATE, Blocks.ANDESITE, Blocks.DIAMOND_ORE};
+    for (int i = 0; i < ores.length; i++)
+      level.setBlock(q.workPos(i % 3, i / 3), ores[i].defaultBlockState(), 2 | 16);
+    h.assertTrue(work(q), q.status);
+    h.assertTrue(count(q, Items.COBBLESTONE) == 11 && count(q, Items.COBBLED_DEEPSLATE) == 0
+        && count(q, Items.ANDESITE) == 0 && count(q, Items.DIAMOND) == 1 && q.credits == 60,
+        "existing cargo and wanted ores kept, filtered items still cost a blast");
+    h.assertTrue(menu.clickMenuButton(r.p, 7), "toggle just cobblestone back to keep");
+    level.setBlock(q.workPos(0, 0), Blocks.STONE.defaultBlockState(), 2 | 16);
+    h.assertTrue(work(q) && count(q, Items.COBBLESTONE) == 12, "cobblestone collected again");
+    h.assertTrue(q.discards(new ItemStack(Items.ANDESITE)), "custom sample retained");
+    h.succeed();
   }
 
   @GameTest(template = ROOM)

@@ -60,9 +60,26 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           "lining_invalid",
           "lining_blocked",
           "lining_denied",
-          "water_above");
+          "water_above",
+          "track_ambiguous");
+
+  static final int BATCH_HEIGHT = 3;
+  private static final int UNPLANNED_BAND = Integer.MIN_VALUE;
+  private static final double SLIDE_STEP = 3.0 / 16, SLIDE_EU_PER_BLOCK = 16;
 
   public record Failure(BlockPos position, Block block) {}
+
+  private record Layout(Direction forward, boolean left) {
+    Direction main() {
+      return left ? forward.getCounterClockWise() : forward.getClockWise();
+    }
+  }
+
+  private record TrackScan(int length, String problem, BlockPos pos, BlockState state) {
+    boolean valid() {
+      return problem == null;
+    }
+  }
 
   public final QuarryStorage storage = new QuarryStorage(this);
   public final boolean controller;
@@ -71,6 +88,8 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   public int credits, width = 3, depth = 3, workY, stopY, cellX, cellZ, timer, fluidPass;
   public boolean running, assembled, busy, layerPending;
   public boolean liningEnabled;
+  private Layout layout;
+  private int bandBottomY = UNPLANNED_BAND;
   // 0 disables automatic output; 1..6 select Direction.values() in world coordinates.
   public int outputSide;
   public boolean discardEnabled;
@@ -113,8 +132,9 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       busy = false;
     }
   }
-  private double renderFromX, renderFromZ;
-  private long renderTick;
+  private double previousRenderX, previousRenderZ, renderX, renderZ;
+  private int renderTicksRemaining;
+  private boolean renderInitialized;
   public double headX, headZ;
   public String status = "idle";
   private Failure failure;
@@ -129,21 +149,34 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   }
 
   public Direction forward() {
-    return getBlockState().getValue(QuarryBlock.FACING);
+    return layout == null ? getBlockState().getValue(QuarryBlock.FACING) : layout.forward;
   }
 
-  public Direction right() {
-    return forward().getClockWise();
+  public Direction railDirection() {
+    return layout == null ? forward().getClockWise() : layout.main();
+  }
+
+  public boolean leftHanded() {
+    return layout != null && layout.left;
   }
 
   public BlockPos relative(int x, int z, int y) {
-    return worldPosition.relative(right(), x).relative(forward(), z).atY(y);
+    return worldPosition.relative(railDirection(), x).relative(forward(), z).atY(y);
   }
 
   public BlockPos workPos(int x, int z) {
+    return workPos(x, z, workY);
+  }
+
+  BlockPos workPos(int x, int z, int y) {
     return controller
-        ? relative(x + 1, z + 1, workY)
-        : worldPosition.offset(x - 1, workY - worldPosition.getY(), z - 1);
+        ? relative(x + 1, z + 1, y)
+        : worldPosition.offset(x - 1, y - worldPosition.getY(), z - 1);
+  }
+
+  int workBottomY() {
+    int bottom = bandBottomY == UNPLANNED_BAND ? workY - BATCH_HEIGHT + 1 : bandBottomY;
+    return Math.max(Math.max(stopY, level.getMinY()), bottom);
   }
 
   public boolean allowed(Player p) {
@@ -205,7 +238,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
       BlockState s = level.getBlockState(p);
       if (!s.is(QuarryRegistry.RAIL.get())) return fail("main_gap", p, s);
-      if (s.getValue(QuarryTrack.AXIS) != right().getAxis()) return fail("main_axis", p, s);
+      if (s.getValue(QuarryTrack.AXIS) != railDirection().getAxis()) return fail("main_axis", p, s);
     }
     return true;
   }
@@ -214,17 +247,44 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     if (!controller || assembled || running || busy || !validMenu(player)) return false;
     if (storage.stack(CORE).isEmpty()) return fail("core");
     int max = InfrastructureConfig.quarry.maxSpan.get();
-    Map<BlockPos, BlockState> observed = new LinkedHashMap<>();
-    int w = scanTrack(worldPosition.relative(right()), right(), QuarryRegistry.RAIL.get(), max, observed);
-    if (w < 0) return false;
-    int d = scanTrack(relative(1, 1, worldPosition.getY()), forward(), QuarryRegistry.BEAM.get(), max, observed);
-    if (d < 0) return false;
+    Layout selected = null;
+    Map<BlockPos, BlockState> observed = null;
+    TrackScan closest = null;
+    int bestScore = -1, w = 0, d = 0;
+    var preferred = getBlockState().getValue(QuarryBlock.FACING);
+    for (var direction = preferred; ; direction = direction.getClockWise()) {
+      for (boolean left : new boolean[] {false, true}) {
+        var candidate = new Layout(direction, left);
+        var states = new LinkedHashMap<BlockPos, BlockState>();
+        var anchor = worldPosition.relative(candidate.main());
+        var main = scanTrack(anchor, candidate.main(), QuarryRegistry.RAIL.get(), max, states);
+        var beam = main.valid()
+            ? scanTrack(anchor.relative(direction), direction, QuarryRegistry.BEAM.get(), max, states)
+            : null;
+        if (beam != null && beam.valid()) {
+          if (selected != null) return fail("track_ambiguous");
+          selected = candidate;
+          observed = states;
+          w = main.length;
+          d = beam.length;
+        } else {
+          int score = main.length + (beam == null ? 0 : 1 + beam.length);
+          if (score > bestScore) {
+            bestScore = score;
+            closest = beam == null ? main : beam;
+          }
+        }
+      }
+      if (direction.getClockWise() == preferred) break;
+    }
+    if (selected == null) return fail(closest.problem, closest.pos, closest.state);
+    var anchor = worldPosition.relative(selected.main());
     var before = storage.snapshot();
     var ownerBefore = owner;
     busy = true;
     try {
       for (int z = 1; z <= d; z++) {
-        var p = relative(1, z, worldPosition.getY());
+        var p = anchor.relative(selected.forward, z);
         if (!level.mayInteract(player, p)
             || !player.mayUseItemAt(p, Direction.UP, ItemStack.EMPTY)
             || NeoForge.EVENT_BUS
@@ -240,13 +300,14 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
           return fail("changed");
       List<BlockPos> removed = new ArrayList<>();
       for (int z = 1; z <= d; z++) {
-        var p = relative(1, z, worldPosition.getY());
+        var p = anchor.relative(selected.forward, z);
         if (!level.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16)) {
           for (var old : removed) level.setBlock(old, observed.get(old), 2 | 16);
           return fail("changed");
         }
         removed.add(p);
       }
+      layout = selected;
       width = w;
       depth = d;
       assembled = true;
@@ -254,6 +315,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       headX = 1;
       headZ = 1;
       workY = worldPosition.getY() - 2;
+      bandBottomY = UNPLANNED_BAND;
       lootCache.clear();
       owner = player.getUUID();
       setStatus("idle");
@@ -265,34 +327,24 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     }
   }
 
-  private int scanTrack(
+  private TrackScan scanTrack(
       BlockPos start, Direction direction, Block track, int max, Map<BlockPos, BlockState> observed) {
     String part = track == QuarryRegistry.RAIL.get() ? "main" : "beam";
     for (int length = 0; ; length++) {
       var pos = start.relative(direction, length);
-      if (!level.hasChunkAt(pos)) {
-        fail("unloaded", pos, null);
-        return -1;
-      }
+      if (!level.hasChunkAt(pos)) return new TrackScan(length, "unloaded", pos, null);
       var state = level.getBlockState(pos);
       observed.put(pos, state);
       if (state.is(track)) {
-        if (state.getValue(QuarryTrack.AXIS) != direction.getAxis()) {
-          fail(part + "_axis", pos, state);
-          return -1;
-        }
-        if (length == max) {
-          fail("track_limit", pos, state);
-          return -1;
-        }
+        if (state.getValue(QuarryTrack.AXIS) != direction.getAxis())
+          return new TrackScan(length, part + "_axis", pos, state);
+        if (length == max) return new TrackScan(length, "track_limit", pos, state);
         continue;
       }
       if (length < 3 || state.getBlock() instanceof QuarryTrack
-          || length < max && state.canBeReplaced() && trackAfterGap(pos.relative(direction), track, observed)) {
-        fail(part + "_gap", pos, state);
-        return -1;
-      }
-      return length;
+          || length < max && state.canBeReplaced() && trackAfterGap(pos.relative(direction), track, observed))
+        return new TrackScan(length, part + "_gap", pos, state);
+      return new TrackScan(length, null, null, null);
     }
   }
 
@@ -351,7 +403,8 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
       if (!finishLayer()) return;
     }
     if (controller && !motionClear(headX, headZ)) return;
-    if (workY < stopY || workY < level.getMinY()) {
+    if (workY >= Math.max(stopY, level.getMinY()) && !prepareBand()) return;
+    if (workY < Math.max(stopY, level.getMinY())) {
       running = false;
       fail("complete");
       return;
@@ -359,14 +412,15 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     double tx = cellX + 1 + Math.min(3, width - cellX) / 2.0 - .5,
         tz = cellZ + 1 + Math.min(3, depth - cellZ) / 2.0 - .5;
     if (controller && (Math.abs(headX - tx) > .001 || Math.abs(headZ - tz) > .001)) {
-      double nx = approach(headX, tx, .125),
-          nz = Math.abs(headX - tx) > .001 ? headZ : approach(headZ, tz, .125);
+      double nx = approach(headX, tx, SLIDE_STEP),
+          nz = Math.abs(headX - tx) > .001 ? headZ : approach(headZ, tz, SLIDE_STEP);
       if (!motionClear(nx, nz)) return;
-      if (energy < 2) {
+      double cost = SLIDE_EU_PER_BLOCK * (Math.abs(nx - headX) + Math.abs(nz - headZ));
+      if (energy < cost) {
         fail("energy");
         return;
       }
-      energy -= 2;
+      energy -= cost;
       headX = nx;
       headZ = nz;
       setStatus("moving");
@@ -379,9 +433,10 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     }
     if (++timer < InfrastructureConfig.quarry.interval.get()) return;
     timer = 0;
-    if (new QuarryWork(this).run()) {
+    var work = new QuarryWork(this);
+    if (work.run()) {
       setStatus("running");
-      advance();
+      if (!work.repairOnly()) advance();
       changed();
     }
   }
@@ -393,15 +448,16 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   private boolean motionClear(double x, double z) {
     // Scan the swept beam/head region without requesting chunks. The current and next positions
     // are less than one block apart, so expanding their union prevents tunneling.
+    boolean canPump = !storage.stack(WATER).isEmpty();
     int lo = (int) Math.floor(Math.min(headX, x)), hi = (int) Math.ceil(Math.max(headX, x));
     for (int ix = lo; ix <= hi; ix++)
       for (int iz = 1; iz <= depth; iz++) {
         BlockPos p = relative(ix, iz, worldPosition.getY());
         if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
         var state = level.getBlockState(p);
-        if (obstructsMotion(state)) return fail("blocked", p, state);
+        if (obstructsMotion(state, canPump)) return fail("blocked", p, state);
       }
-    int side = storage.stack(WATER).isEmpty() && storage.stack(COOLING).isEmpty() ? 0 : 1;
+    int side = canPump || !storage.stack(COOLING).isEmpty() ? 1 : 0;
     for (int ix = lo - side; ix <= hi + side; ix++)
       for (int iz = (int) Math.floor(Math.min(headZ, z));
           iz <= Math.ceil(Math.max(headZ, z));
@@ -409,7 +465,7 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
         BlockPos p = relative(ix, iz, worldPosition.getY() - 1);
         if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
         var state = level.getBlockState(p);
-        if (obstructsMotion(state)) return fail("blocked", p, state);
+        if (obstructsMotion(state, canPump)) return fail("blocked", p, state);
         if (!level
             .getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(p))
             .isEmpty()) return fail("occupied", p, null);
@@ -417,9 +473,65 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     return true;
   }
 
-  private static boolean obstructsMotion(BlockState state) {
+  private static boolean obstructsMotion(BlockState state, boolean canPump) {
     // A single vanilla snow layer has no collision. Ground removal handles its support normally.
-    return !state.isAir() && !(state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) == 1);
+    return !state.isAir() && !(canPump && state.is(Blocks.WATER))
+        && !(state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) == 1);
+  }
+
+  private boolean prepareBand() {
+    if (bandBottomY != UNPLANNED_BAND) return true;
+    int startingY = workY;
+    int limit = Math.max(stopY, level.getMinY());
+    for (int i = 0; i < BATCH_HEIGHT && workY >= limit; i++) {
+      if (!canSkipEmptyLayer()) {
+        bandBottomY = workBottomY();
+        break;
+      }
+      workY--;
+    }
+    if (workY != startingY) {
+      lootCache.clear();
+      timer = 0;
+      setStatus("running");
+      changed();
+    }
+    return bandBottomY != UNPLANNED_BAND || workY < limit;
+  }
+
+  private boolean canSkipEmptyLayer() {
+    for (int x = 0; x < width; x++)
+      for (int z = 0; z < depth; z++) {
+        var pos = workPos(x, z);
+        if (!level.hasChunkAt(pos) || !level.getBlockState(pos).isAir()
+            || !level.getBlockState(pos.above()).getFluidState().isEmpty()) return false;
+      }
+    // An empty floor can still need a perimeter seal. Leave any such floor to the normal batch.
+    var across = controller ? railDirection() : Direction.EAST;
+    var along = controller ? forward() : Direction.SOUTH;
+    for (int x = 0; x < width; x++)
+      if (!dryBoundary(workPos(x, 0), along.getOpposite())
+          || !dryBoundary(workPos(x, depth - 1), along)) return false;
+    for (int z = 0; z < depth; z++)
+      if (!dryBoundary(workPos(0, z), across.getOpposite())
+          || !dryBoundary(workPos(width - 1, z), across)) return false;
+    return true;
+  }
+
+  private boolean dryBoundary(BlockPos cell, Direction outward) {
+    var wall = cell.relative(outward);
+    if (!dry(wall)) return false;
+    var state = level.getBlockState(wall);
+    if (!(state.getBlock() instanceof FallingBlock) && state.isCollisionShapeFullBlock(level, wall))
+      return true;
+    return dry(wall.relative(outward))
+        && dry(wall.relative(outward.getClockWise()))
+        && dry(wall.relative(outward.getCounterClockWise()))
+        && dry(wall.above());
+  }
+
+  private boolean dry(BlockPos pos) {
+    return level.hasChunkAt(pos) && level.getBlockState(pos).getFluidState().isEmpty();
   }
 
   private void advance() {
@@ -436,21 +548,24 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
   }
 
   private boolean finishLayer() {
-    boolean remains = false;
-    for (int x = 0; x < width; x++)
-      for (int z = 0; z < depth; z++) {
-        var p = workPos(x, z);
-        if (!level.hasChunkAt(p)) return fail("unloaded");
-        var state = level.getBlockState(p);
-        if (!state.isAir() && !state.is(Blocks.BEDROCK)) remains = true;
-      }
-    if (remains && ++fluidPass > 2) {
+    BlockPos remaining = null;
+    int bottom = workBottomY();
+    for (int y = workY; y >= bottom; y--)
+      for (int x = 0; x < width; x++)
+        for (int z = 0; z < depth; z++) {
+          var p = workPos(x, z, y);
+          if (!level.hasChunkAt(p)) return fail("unloaded", p, null);
+          var state = level.getBlockState(p);
+          if (remaining == null && !state.isAir() && !state.is(Blocks.BEDROCK)) remaining = p;
+        }
+    if (remaining != null && ++fluidPass > 2) {
       running = false;
       changed();
-      return fail("inflow");
+      return fail("inflow", remaining, level.getBlockState(remaining));
     }
-    if (!remains) {
-      workY--;
+    if (remaining == null) {
+      workY = bottom - 1;
+      bandBottomY = UNPLANNED_BAND;
       fluidPass = 0;
     }
     layerPending = false;
@@ -458,16 +573,21 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     return true;
   }
 
+  public void tickClient() {
+    previousRenderX = renderX;
+    previousRenderZ = renderZ;
+    if (renderTicksRemaining == 0) return;
+    renderX += (headX - renderX) / renderTicksRemaining;
+    renderZ += (headZ - renderZ) / renderTicksRemaining;
+    renderTicksRemaining--;
+  }
+
   public double renderX(float partial) {
-    return renderFromX
-        + (headX - renderFromX)
-            * Math.clamp(level == null ? 1 : level.getGameTime() - renderTick + partial, 0, 1);
+    return previousRenderX + (renderX - previousRenderX) * partial;
   }
 
   public double renderZ(float partial) {
-    return renderFromZ
-        + (headZ - renderFromZ)
-            * Math.clamp(level == null ? 1 : level.getGameTime() - renderTick + partial, 0, 1);
+    return previousRenderZ + (renderZ - previousRenderZ) * partial;
   }
 
   public void onChunkUnloaded() {
@@ -518,6 +638,10 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     out.putDouble("EU", energy);
     out.putInt("Credits", credits);
     out.putBoolean("Assembled", assembled);
+    if (layout != null) {
+      out.putString("RailForward", layout.forward.getName());
+      out.putBoolean("RailLeft", layout.left);
+    }
     out.putInt("Width", width);
     out.putInt("Depth", depth);
     out.putInt("WorkY", workY);
@@ -537,12 +661,14 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     out.putBoolean("LiningEnabled", liningEnabled);
     out.putBoolean("LayerPending", layerPending);
     out.putInt("FluidPass", fluidPass);
+    out.putInt("BandBottomY", bandBottomY);
     QuarryWork.saveCache(lootCache, out);
   }
 
   protected void loadAdditional(ValueInput in) {
     super.loadAdditional(in);
-    double oldX = renderX(0), oldZ = renderZ(0), oldHeadX = headX, oldHeadZ = headZ;
+    double oldHeadX = headX, oldHeadZ = headZ;
+    boolean wasAssembled = assembled;
     storage.load(in);
     outputSide = Math.clamp(in.getIntOr("OutputSide", 0), 0, 6);
     discardEnabled = in.getBooleanOr("DiscardEnabled", false);
@@ -558,6 +684,9 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     energy = Math.clamp(in.getDoubleOr("EU", 0), 0, InfrastructureConfig.quarry.capacity.get());
     credits = Math.max(0, in.getIntOr("Credits", 0));
     assembled = controller && in.getBooleanOr("Assembled", false);
+    var railForward = Direction.byName(in.getStringOr("RailForward", ""));
+    layout = assembled && railForward != null && railForward.getAxis().isHorizontal()
+        ? new Layout(railForward, in.getBooleanOr("RailLeft", false)) : null;
     width = controller ? Math.clamp(in.getIntOr("Width", 3), 3, 64) : 3;
     depth = controller ? Math.clamp(in.getIntOr("Depth", 3), 3, 64) : 3;
     workY = in.getIntOr("WorkY", worldPosition.getY() - 1);
@@ -571,10 +700,20 @@ public final class QuarryEntity extends BlockEntity implements IEnergySink {
     liningEnabled = in.getBooleanOr("LiningEnabled", false);
     layerPending = in.getBooleanOr("LayerPending", false);
     fluidPass = in.getIntOr("FluidPass", 0);
-    if (oldHeadX != headX || oldHeadZ != headZ) {
-      renderFromX = oldX;
-      renderFromZ = oldZ;
-      renderTick = level == null ? 0 : level.getGameTime();
+    // Old saves may already have cut some cells of a one-layer sweep.
+    int oldBand = cellX != 0 || cellZ != 0 || layerPending || fluidPass != 0
+        ? workY : UNPLANNED_BAND;
+    bandBottomY = in.getIntOr("BandBottomY", oldBand);
+    if (bandBottomY != UNPLANNED_BAND)
+      bandBottomY = Math.clamp(bandBottomY, workY - BATCH_HEIGHT + 1, workY);
+    if (!renderInitialized || wasAssembled != assembled) {
+      previousRenderX = renderX = headX;
+      previousRenderZ = renderZ = headZ;
+      renderTicksRemaining = 0;
+      renderInitialized = true;
+    } else if (oldHeadX != headX || oldHeadZ != headZ) {
+      // One extra tick of travel bridges a late update. Frames blend consecutive client ticks.
+      renderTicksRemaining = 2;
     }
     status = in.getStringOr("Status", "idle");
     failure = in.read("FailurePosition", BlockPos.CODEC)

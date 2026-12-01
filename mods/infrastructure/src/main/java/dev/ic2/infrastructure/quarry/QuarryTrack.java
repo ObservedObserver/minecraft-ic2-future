@@ -22,7 +22,33 @@ public final class QuarryTrack extends Block {
   }
 
   public BlockState getStateForPlacement(BlockPlaceContext c) {
-    return defaultBlockState().setValue(AXIS, c.getHorizontalDirection().getAxis());
+    Direction.Axis axis = c.getHorizontalDirection().getAxis();
+    if (c.isSecondaryUseActive()) return defaultBlockState().setValue(AXIS, axis);
+
+    // Extend a track from its end even when the player is looking across it.
+    BlockPos pos = c.getClickedPos();
+    boolean main = this == QuarryRegistry.RAIL.get();
+    Direction.Axis connected = null;
+    for (var direction : Direction.Plane.HORIZONTAL) {
+      var neighborPos = pos.relative(direction);
+      if (!c.getLevel().hasChunkAt(neighborPos)) continue;
+      var neighbor = c.getLevel().getBlockState(neighborPos);
+      var connection = direction.getAxis();
+      boolean joins = neighbor.is(this) && neighbor.getValue(AXIS) == connection
+          || main && neighbor.is(QuarryRegistry.CONTROLLER.get())
+          || !main && neighbor.is(QuarryRegistry.RAIL.get()) && neighbor.getValue(AXIS) != connection;
+      if (!joins) continue;
+      if (connected != null && connected != connection)
+        return defaultBlockState().setValue(AXIS, axis);
+      connected = connection;
+    }
+    return defaultBlockState().setValue(AXIS, connected == null ? axis : connected);
+  }
+
+  @Override
+  protected BlockState rotate(BlockState state, Rotation rotation) {
+    var axis = state.getValue(AXIS);
+    return state.setValue(AXIS, rotation.rotate(Direction.get(Direction.AxisDirection.POSITIVE, axis)).getAxis());
   }
 
   protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {

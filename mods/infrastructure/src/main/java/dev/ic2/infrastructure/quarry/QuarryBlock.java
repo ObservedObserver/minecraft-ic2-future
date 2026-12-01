@@ -41,9 +41,11 @@ public final class QuarryBlock extends BaseEntityBlock {
 
   public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
       Level l, BlockState s, BlockEntityType<T> t) {
-    return l.isClientSide()
-        ? null
-        : createTickerHelper(t, QuarryRegistry.TILE.get(), (world, pos, state, q) -> q.tick());
+    if (l.isClientSide())
+      return controller
+          ? createTickerHelper(t, QuarryRegistry.TILE.get(), (world, pos, state, q) -> q.tickClient())
+          : null;
+    return createTickerHelper(t, QuarryRegistry.TILE.get(), (world, pos, state, q) -> q.tick());
   }
 
   @Override

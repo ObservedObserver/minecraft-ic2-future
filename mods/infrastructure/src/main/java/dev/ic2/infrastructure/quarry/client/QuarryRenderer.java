@@ -24,7 +24,7 @@ public final class QuarryRenderer
 
   public static final class State extends BlockEntityRenderState {
     final Map<String, ItemStackRenderState> parts = new HashMap<>();
-    boolean controller, assembled, water, cooling;
+    boolean controller, assembled, left, water, cooling;
     int width, depth;
     float angle;
     double x, z;
@@ -47,6 +47,7 @@ public final class QuarryRenderer
     BlockEntityRenderer.super.extractRenderState(q, s, partial, camera, overlay);
     s.controller = q.controller;
     s.assembled = q.assembled;
+    s.left = q.leftHanded();
     s.width = q.width;
     s.depth = q.depth;
     s.x = q.renderX(partial);
@@ -67,7 +68,8 @@ public final class QuarryRenderer
     double[] t = QuarryTransforms.get(name);
     pose.pushPose();
     pose.translate(x, y, z);
-    if (name.equals("drive")) pose.rotateDegrees(Axis.YP, 180);
+    if (name.equals("drive") || (name.equals("end") && s.left))
+      pose.rotateDegrees(Axis.YP, 180);
     pose.translate(t[1], t[2], t[3]);
     pose.scale((float) (1 / t[0]), (float) (1 / t[0]), (float) (1 / t[0]));
     s.parts.get(name).submit(pose, c, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -79,12 +81,14 @@ public final class QuarryRenderer
     pose.translate(.5, 0, .5);
     pose.rotateDegrees(Axis.YP, s.angle);
     if (s.controller && s.assembled) {
-      part(s, pose, c, "drive", s.x, 0, 0);
-      for (int z = 1; z <= s.depth; z++) part(s, pose, c, "beam", s.x, .5, -z);
-      part(s, pose, c, "saddle", s.x, .5, -s.z);
-      part(s, pose, c, "miner", s.x, -.8125, -s.z);
-      part(s, pose, c, "end", s.width + .5, 0, 0);
-      modules(s, pose, c, s.x, -.8125, -s.z);
+      int sign = s.left ? -1 : 1;
+      double x = sign * s.x;
+      part(s, pose, c, "drive", x, 0, 0);
+      for (int z = 1; z <= s.depth; z++) part(s, pose, c, "beam", x, .5, -z);
+      part(s, pose, c, "saddle", x, .5, -s.z);
+      part(s, pose, c, "miner", x, -.8125, -s.z);
+      part(s, pose, c, "end", sign * (s.width + .5), 0, 0);
+      modules(s, pose, c, x, -.8125, -s.z);
     } else if (!s.controller) {
       part(s, pose, c, "mount", 0, 0, 0);
       modules(s, pose, c, 0, 0, 0);

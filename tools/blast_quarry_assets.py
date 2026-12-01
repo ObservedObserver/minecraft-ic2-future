@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Art-only quarry cuboids, pixel atlas, editable Blockbench files and preview data."""
 import argparse, base64, copy, hashlib, io, json, random, uuid
+from itertools import combinations
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -56,15 +57,17 @@ def geometry():
     c('recess',(-3,0,-3),(3,.5,3),'black')
     for x in [-5,3]:c('muzzle_rim',(x,-3,-5),(x+2,-2,5),'orange')
     for z in [-5,3]:c('muzzle_rim',(-3,-3,z),(3,-2,z+2),'orange')
-    for g,along in [('rail','x'),('beam','z')]:
+    def rail_box(group,name,a,b,material):
+        if group=='beam': a,b=(a[2],a[1],a[0]),(b[2],b[1],b[0])
+        cube(group,name,a,b,material)
+    for g in ['rail','beam']:
         def r(n,a,b,m):
-            if along=='z': a,b=(a[2],a[1],a[0]),(b[2],b[1],b[0])
-            cube(g,n,a,b,m)
-        r('web',(-8,1,-2),(8,5,2),'dark')
+            rail_box(g,n,a,b,m)
+        r('web',(-6,1,-2),(6,5,2),'dark')
         r('lower_flange',(-8,0,-4),(8,1,4),'steel')
         for z in [-4,2]:r('guide',(-8,5,z),(8,7,z+2),'edge')
         for z in [-2,1]:r('busbar',(-8,5,z),(8,6,z+1),'copper')
-        r('stripe',(-7,2,-2.5),(7,3,-2),'orange')
+        r('stripe',(-6,2,-2.5),(6,3,-2),'orange')
         for x in [-7,6]:r('join_clamp',(x,1,-3),(x+1,5,3),'steel')
     c=lambda n,a,b,m:cube('drive',n,a,b,m)
     for z in [-6,4]:c('rail_jaw',(-7,-1,z),(7,9,z+2),'steel')
@@ -101,6 +104,23 @@ def geometry():
         for x in [-29,25]:cube('mount','foot',(x,-2,z-2),(x+4,-1,z+4),'dark')
         for x in [-7,5]:cube('mount','pad',(x,0,z),(x+2,1,z+2),'dark')
         for x in [-9,8]:cube('mount','clamp',(x,0,z),(x+1,4,z+2),'orange')
+    # The clamps replace the web at their own cross sections. Add the end sections
+    # last so the existing Blockbench objects keep their IDs.
+    for group in ['rail','beam']:
+        for start,end in [(-8,-7),(7,8)]:
+            rail_box(group,'web_end',(start,1,-2),(end,5,2),'dark')
+
+def check_track_faces():
+    for group in ['rail','beam']:
+        for a,b in combinations((c for c in CUBES if c['group']==group),2):
+            for axis in range(3):
+                if not any(a[side][axis]==b[side][axis] for side in ['from','to']):
+                    continue
+                other_axes=[i for i in range(3) if i!=axis]
+                assert not all(
+                    max(a['from'][i],b['from'][i]) < min(a['to'][i],b['to'][i])
+                    for i in other_axes
+                ), (group,a['name'],b['name'],axis)
 
 def build_outputs():
     CUBES.clear(); geometry()
@@ -153,6 +173,7 @@ def build_outputs():
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['build','check']);args=p.parse_args()
     outputs=build_outputs()
+    check_track_faces()
     for path,data in outputs.items():
         if args.command=='build':path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
         elif not path.exists() or path.read_bytes()!=data:raise SystemExit('Out of sync: '+str(path))

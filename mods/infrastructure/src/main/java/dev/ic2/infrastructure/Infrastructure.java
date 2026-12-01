@@ -58,7 +58,7 @@ public final class Infrastructure {
     MENUS.register(bus);
     TABS.register(bus);
     container.registerConfig(ModConfig.Type.LOCAL, InfrastructureConfig.SPEC);
-    bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("5")
+    bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("6")
         .playToServer(BoringInput.TYPE, BoringInput.CODEC, BoringInput::handle));
   }
 
