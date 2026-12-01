@@ -1,0 +1,482 @@
+{
+  "package": "Minecraft26.3-Mods-Playtest-2026-11-27-r5.zip",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.83",
+  "java": 25,
+  "mods": [
+    {
+      "file": "mods/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+      "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de",
+      "bytes": 1444212
+    },
+    {
+      "file": "mods/client-utilities-neoforge-26.3.0-local.4.jar",
+      "sha256": "b73ef0a26d047ed7252638ad65c739e85be8fae9dc367fd21b6f6fbede36bff5",
+      "bytes": 57950
+    },
+    {
+      "file": "mods/firearms-neoforge-26.3.0-local.39.jar",
+      "bytes": 943067,
+      "sha256": "1021eed02b208351f0f0452594f47b714d158ff46f491522272444b7492a7b27"
+    },
+    {
+      "file": "mods/ic2-infrastructure-26.3.0-local.19.jar",
+      "bytes": 396075,
+      "sha256": "35d57a5fa5a3dc9308029ac0eb0ec2bf22b82b48ce9e4fd8008c079670aee420"
+    },
+    {
+      "file": "mods/ic2-neoforge-26.3.0-local.38.jar",
+      "sha256": "8ba44e93e5cc8153441faabbc4c035779d1b39992e76b3c34762060618e88081",
+      "bytes": 9011402
+    },
+    {
+      "file": "mods/iris-neoforge-1.11.7+mc26.3.jar",
+      "sha256": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93",
+      "bytes": 2804761
+    },
+    {
+      "file": "mods/jei-26.3-neoforge-31.16.0.90.jar",
+      "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133",
+      "bytes": 4738735
+    },
+    {
+      "file": "mods/libIPN-neoforge-26.3-6.9.0.jar",
+      "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c",
+      "bytes": 7774399
+    },
+    {
+      "file": "mods/music-neoforge-26.3.0-local.5.jar",
+      "sha256": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6",
+      "bytes": 17169297
+    },
+    {
+      "file": "mods/packaging-neoforge-26.3.0-local.3.jar",
+      "sha256": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b",
+      "bytes": 89046
+    },
+    {
+      "file": "mods/sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+      "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f",
+      "bytes": 1209577
+    },
+    {
+      "file": "mods/tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+      "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3",
+      "bytes": 815361
+    },
+    {
+      "file": "mods/twilightforest-26.3-4.9-local.10-universal.jar",
+      "sha256": "33c719025104d1a5b6d4dc00b16eefdab014e7b5e45cdcb92725da422f3b3704",
+      "bytes": 26381354
+    },
+    {
+      "file": "mods/xaerominimap-neoforge-26.3-26.6.1.jar",
+      "sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112",
+      "bytes": 2179362
+    },
+    {
+      "file": "mods/xaeroworldmap-neoforge-26.3-1.47.1.jar",
+      "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d",
+      "bytes": 1453922
+    }
+  ],
+  "new_mod_sources": [
+    {
+      "project": "xaeros-world-map",
+      "project_url": "https://modrinth.com/mod/xaeros-world-map",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "version": {
+        "game_versions": [
+          "26.3"
+        ],
+        "loaders": [
+          "neoforge"
+        ],
+        "environment": "client_only_server_optional",
+        "id": "wmZLa8s4",
+        "project_id": "NcUtCpym",
+        "author_id": "ANNqL3WC",
+        "featured": false,
+        "name": "Xaero's World Map 1.47.1",
+        "version_number": "neoforge-26.3-1.47.1",
+        "changelog": "[Read changelogs](https://chocolateminecraft.com/update.php?mod_id=2)",
+        "changelog_url": null,
+        "date_published": "2026-10-20T11:06:02.908936Z",
+        "downloads": 12039,
+        "version_type": "release",
+        "status": "listed",
+        "requested_status": null,
+        "files": [
+          {
+            "id": "ZQUKJwnf",
+            "hashes": {
+              "sha1": "8a86e23fb37b5726a2d0d6ac89fa400cb5eb5df3",
+              "sha512": "cef2c94fcb5fcebcb4a4a8c5132bffb5b0644afaaa1afefc0a8e89b87201b9b5339b24747b9683a955c834ca36c6c1636a93d10df699626f1adbcbe7909655ae"
+            },
+            "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/wmZLa8s4/xaeroworldmap-neoforge-26.3-1.47.1.jar",
+            "filename": "xaeroworldmap-neoforge-26.3-1.47.1.jar",
+            "primary": true,
+            "size": 1453922,
+            "file_type": null
+          }
+        ],
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "gF3BGWvG",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      "verified_sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+    },
+    {
+      "project": "xaeros-minimap",
+      "project_url": "https://modrinth.com/mod/xaeros-minimap",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "version": {
+        "game_versions": [
+          "26.3"
+        ],
+        "loaders": [
+          "neoforge"
+        ],
+        "environment": "client_only_server_optional",
+        "id": "jDY46foR",
+        "project_id": "1bokaNcj",
+        "author_id": "ANNqL3WC",
+        "featured": false,
+        "name": "Xaero's Minimap 26.6.1",
+        "version_number": "neoforge-26.3-26.6.1",
+        "changelog": "[Read changelogs](https://chocolateminecraft.com/update.php?mod_id=0)",
+        "changelog_url": null,
+        "date_published": "2026-10-20T11:03:23.531863Z",
+        "downloads": 14954,
+        "version_type": "release",
+        "status": "listed",
+        "requested_status": null,
+        "files": [
+          {
+            "id": "ptxt6sTU",
+            "hashes": {
+              "sha512": "871016d70e3e02f2f8d17977f9737b662a18d2d8c3ef191512f44aaa645107d677e2612af256f3feeb4f5257362f62232c3637a33829ea0ef3462ff6e0d42bdf",
+              "sha1": "ebb6f4326b7d4fb0f390d52a0899e9a3d99d9480"
+            },
+            "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/jDY46foR/xaerominimap-neoforge-26.3-26.6.1.jar",
+            "filename": "xaerominimap-neoforge-26.3-26.6.1.jar",
+            "primary": true,
+            "size": 2179362,
+            "file_type": null
+          }
+        ],
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "gF3BGWvG",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      "verified_sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112"
+    },
+    {
+      "project": "inventory-profiles-next",
+      "project_url": "https://modrinth.com/mod/inventory-profiles-next",
+      "source_url": "https://codeberg.org/Inventory-Profiles-Next-Mod/IPN",
+      "license": {
+        "id": "AGPL-3.0-or-later",
+        "name": "GNU Affero General Public License v3.0 or later",
+        "url": null
+      },
+      "version": {
+        "game_versions": [
+          "26.3"
+        ],
+        "loaders": [
+          "neoforge"
+        ],
+        "environment": "client_only",
+        "id": "5gXp3J2W",
+        "project_id": "O7RBXm3n",
+        "author_id": "4AVTjs5A",
+        "featured": false,
+        "name": "Inventory Profiles Next 2.3.8 for neoforge 26.3",
+        "version_number": "neoforge-26.3-2.3.8",
+        "changelog": "## What's new\n\n### 2.3.8\n\n- support for Minecraft 26.3\n- added options to swap click when moving shulkers and bundles. This can be when you have a mod that changes the default for bundles and adds bundle like actions to the shulkers.\n",
+        "changelog_url": null,
+        "date_published": "2026-09-27T13:31:58.706937Z",
+        "downloads": 54857,
+        "version_type": "release",
+        "status": "listed",
+        "requested_status": null,
+        "files": [
+          {
+            "id": "JRJ1KOW1",
+            "hashes": {
+              "sha1": "0f7ef2fe5395148a8695fdaba6215a4058e20a9a",
+              "sha512": "e60ad4f04a02b85af20cd39d92b2e2be8c7525dde5952bd2d3a79920b0de570ff55acbe9f1603d984841c2ae8737af1a7313a15252af3aba5d94736f1a07b657"
+            },
+            "url": "https://cdn.modrinth.com/data/O7RBXm3n/versions/5gXp3J2W/InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+            "filename": "InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+            "primary": true,
+            "size": 1444212,
+            "file_type": null
+          }
+        ],
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "onSQdWhM",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
+    },
+    {
+      "project": "libipn",
+      "project_url": "https://modrinth.com/mod/libipn",
+      "source_url": "https://github.com/blackd/libIPN",
+      "license": {
+        "id": "AGPL-3.0-or-later",
+        "name": "GNU Affero General Public License v3.0 or later",
+        "url": null
+      },
+      "version": {
+        "game_versions": [
+          "26.3"
+        ],
+        "loaders": [
+          "neoforge"
+        ],
+        "environment": "client_only",
+        "id": "gMDIlFM0",
+        "project_id": "onSQdWhM",
+        "author_id": "4AVTjs5A",
+        "featured": false,
+        "name": "libIPN 6.9.0 for neoforge 26.3",
+        "version_number": "neoforge-26.3-6.9.0",
+        "changelog": "## What's new\n\n### 6.9.0\n\n- added support for Minecraft 26.3\n",
+        "changelog_url": null,
+        "date_published": "2026-09-27T13:09:55.508003Z",
+        "downloads": 73124,
+        "version_type": "release",
+        "status": "listed",
+        "requested_status": null,
+        "files": [
+          {
+            "id": "1gCwHhM4",
+            "hashes": {
+              "sha1": "da687142fb62c0154de52b1487b8c0371c6e9b4b",
+              "sha512": "7f959439f404fb076878cd85d7ac1184449b6d1fcd6939c60db5f884b43ebe77469cb85393d47d1a033cbaf05db61df674e7f4cf35f14ecc1f5423bb6bb621f2"
+            },
+            "url": "https://cdn.modrinth.com/data/onSQdWhM/versions/gMDIlFM0/libIPN-neoforge-26.3-6.9.0.jar",
+            "filename": "libIPN-neoforge-26.3-6.9.0.jar",
+            "primary": true,
+            "size": 7774399,
+            "file_type": null
+          }
+        ],
+        "dependencies": []
+      }
+    },
+    {
+      "project": "iris",
+      "version": "1.11.7+26.3-neoforge",
+      "url": "https://modrinth.com/mod/iris/version/Ag5S66CF",
+      "source_url": "https://github.com/IrisShaders/Iris",
+      "license": "LGPL-3.0-only"
+    },
+    {
+      "project": "sodium",
+      "version": "mc26.3-0.9.3-beta.1-neoforge",
+      "url": "https://modrinth.com/mod/sodium/version/SS023RVV",
+      "source_url": "https://github.com/CaffeineMC/sodium",
+      "license": "PolyForm-Shield-1.0.0"
+    }
+  ],
+  "teacraft": {
+    "version": "1.4.19-local.3",
+    "origin": "https://github.com/heiheids/tea-craft",
+    "commit": "cc4bc481463ebf3a497dfdec388a810e3e473605",
+    "build": "locally maintained mature-bush harvest and server-authoritative kiln ignition/countdown fixes; original non-commercial license retained; material-based recipe-book unlock advancements",
+    "additional_mod_dependencies": [],
+    "source_archive_sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
+  },
+  "source_versions": {
+    "ic2": "26.3.0-local.38",
+    "twilightforest": "4.9-local.10",
+    "teacraft": "1.4.19-local.3",
+    "packaging": "26.3.0-local.3",
+    "ic2_infrastructure": "26.3.0-local.19",
+    "music": "26.3.0-local.5",
+    "client_utilities": "26.3.0-local.4",
+    "firearms": "26.3.0-local.39"
+  },
+  "scope": "Private integrated 15-mod LAN playtest with eight maintained-source archives.",
+  "source_commit": "20e688acd130afec7e81fdf96eef2a1534d22a9a",
+  "release_date": "2026-11-27",
+  "shader": {
+    "bundled": false,
+    "version": "r5.9.3",
+    "file": "ComplementaryReimagined_r5.9.3.zip",
+    "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/Bqen1mJX/ComplementaryReimagined_r5.9.3.zip",
+    "sha256": "fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38",
+    "reason": "Complementary license 1.2.d prohibits direct file upload redistribution.",
+    "installation": "optional, separately managed; not configured by this bundle"
+  },
+  "packaging_revision": 12,
+  "installation": {
+    "method": "copy_jars_to_mods",
+    "required_files": "mods/*.jar",
+    "requires_script": false,
+    "requires_extra_mod_configuration": false,
+    "includes_mods_and_shader_configuration": false
+  },
+  "mod_count": 15,
+  "packaging": {
+    "version": "26.3.0-local.3",
+    "source": "mods/packaging",
+    "build": "single-use wooden/iron cargo crates, hopper packing/unpacking stations, art v3 and simplified UI; material-based recipe-book unlock advancements",
+    "source_archive_sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
+  },
+  "base_source_commit": "20e688acd130afec7e81fdf96eef2a1534d22a9a",
+  "source_state": "Infrastructure local19 uses the verified production JAR and a scoped working-tree source snapshot. Other mods and source archives use the r4 artifacts.",
+  "music": {
+    "version": "26.3.0-local.5",
+    "source": "mods/music",
+    "tracks": 8,
+    "tier_ticket_prices": {
+      "1": 1,
+      "2": 2,
+      "3": 4
+    },
+    "unlock_villager_level": 2,
+    "audio": "mono OGG Vorbis, included in JAR",
+    "license": "All Rights Reserved; music attribution retained",
+    "source_archive_sha256": "d213a959d6967cd65bdf504fe44b0a08e3bb59b0e2d85c3407e291ce6fe51b1d"
+  },
+  "client_utilities": {
+    "source": "mods/client-utilities",
+    "license": "GPL-3.0-only",
+    "side": "client",
+    "optional": true,
+    "default_enabled": false,
+    "menu": "Right Shift",
+    "source_archive_sha256": "f85f56b68f6451893c6f80e57d6ea190e1f2e4bdf9504c5f1cc98c96d474e586",
+    "version": "26.3.0-local.4",
+    "commit": "cd74941af255c41132d713beae34aaa7b7b88951",
+    "through_walls_default": false,
+    "face_target_default": false,
+    "highlight_range_default": 32,
+    "highlight_range_min": 1,
+    "highlight_range_max": 128
+  },
+  "ic2_infrastructure": {
+    "source": "mods/infrastructure",
+    "version": "26.3.0-local.19",
+    "license": "AGPL-3.0-only",
+    "optional": true,
+    "requires": "locally maintained IC2 26.3.0-local.29 or newer",
+    "source_archive_sha256": "bfdee2e62a4503a00064057c6dc816434ecb1e068b085b3deac77e3f0c15e8d3",
+    "base_commit": "da4bd24d6f35720c8345ed94d5a0a8134cd0ec5d",
+    "protocol": 6,
+    "working_tree_base_commit": "69286d52d6065cf1d4908bd6c1ad2a958d61e651"
+  },
+  "firearms": {
+    "version": "26.3.0-local.39",
+    "source": "mods/firearms",
+    "commit": "20e688acd130afec7e81fdf96eef2a1534d22a9a",
+    "protocol": 19,
+    "source_archive_sha256": "c91ce89726f64b2db0bb95f00836df3ba80ad823994e40646745110f67b23dd9",
+    "distribution": "private LAN playtest; user-supplied GTA sound attribution retained",
+    "base_commit": "a191b36c4d5648b5b8d5c3eacc77db6cd5f55e6c"
+  },
+  "ic2": {
+    "version": "26.3.0-local.38",
+    "source": "mods/ic2",
+    "source_archive_sha256": "852b5003d3f6eeee2a5526dc0b0eba5eeb3c7017ea3ffc1f6799bbc3f2ffe6aa",
+    "license": "AGPL-3.0",
+    "base_commit": "bc4c574ec817e8885ea5fa0b100b8b6c9216f308",
+    "provenance": "Verified IC2 local38 transformer source snapshot based on the local37 release archive."
+  },
+  "twilightforest": {
+    "source": "mods/twilightforest",
+    "version": "4.9-local.10",
+    "commit": "7aeff6b90e1500fa09c41c7cb98fc8de41323018",
+    "source_archive_sha256": "fcdaef1c72ab43c6556046f3d31dc247f9641d15f8f986c2d47375573bbf7ca9"
+  },
+  "source_archives": {
+    "ic2": {
+      "file": "sources/ic2-local38-source.zip",
+      "bytes": 10288977,
+      "sha256": "852b5003d3f6eeee2a5526dc0b0eba5eeb3c7017ea3ffc1f6799bbc3f2ffe6aa"
+    },
+    "ic2_infrastructure": {
+      "file": "sources/ic2-infrastructure-local19-source.zip",
+      "bytes": 1238625,
+      "sha256": "bfdee2e62a4503a00064057c6dc816434ecb1e068b085b3deac77e3f0c15e8d3"
+    },
+    "twilightforest": {
+      "file": "sources/twilightforest-local10-source.zip",
+      "bytes": 25233343,
+      "sha256": "fcdaef1c72ab43c6556046f3d31dc247f9641d15f8f986c2d47375573bbf7ca9"
+    },
+    "client_utilities": {
+      "file": "sources/client-utilities-local4-source.zip",
+      "bytes": 88036,
+      "sha256": "f85f56b68f6451893c6f80e57d6ea190e1f2e4bdf9504c5f1cc98c96d474e586"
+    },
+    "firearms": {
+      "file": "sources/firearms-local39-source.zip",
+      "bytes": 1132245,
+      "sha256": "c91ce89726f64b2db0bb95f00836df3ba80ad823994e40646745110f67b23dd9"
+    },
+    "music": {
+      "file": "sources/music-local5-source.zip",
+      "bytes": 37096515,
+      "sha256": "d213a959d6967cd65bdf504fe44b0a08e3bb59b0e2d85c3407e291ce6fe51b1d"
+    },
+    "packaging": {
+      "file": "sources/packaging-local3-source.zip",
+      "bytes": 114849,
+      "sha256": "35a711b4b7be3b12763b3e52141e19352b757d7c6798ad84bb32e87a1e1c4de1"
+    },
+    "teacraft": {
+      "file": "sources/teacraft-local3-source.zip",
+      "bytes": 829969,
+      "sha256": "3d07fb90398eab0ec63f74d300bf701126d115a1d2897537cabfdfd8607d855f"
+    }
+  },
+  "base_package": "Minecraft26.3-Mods-Playtest-2026-11-27-r4.zip",
+  "previous_published_package": "Minecraft26.3-Mods-Playtest-2026-11-27-r4.zip",
+  "release_inputs": {
+    "maintenance": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r4.zip",
+      "bytes": 141443490,
+      "sha256": "1bd82a81417db3318c02f98c1c99c94658a3bb39e55a88f6988d3f50821c281c"
+    },
+    "player_install": {
+      "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r4-Install.zip",
+      "bytes": 71133288,
+      "sha256": "1ac8737547029e7cbe5bf86a94d509ee8c99f5332af85f243aef2a7c3e446c6f"
+    }
+  },
+  "package_sha256": "86117cb126569a6372fb1b4c594263dc1faa522cea6ea1a6fd5f31b1e2c0ea70",
+  "package_bytes": 141551103,
+  "player_install": {
+    "file": "Minecraft26.3-Mods-Playtest-2026-11-27-r5-Install.zip",
+    "bytes": 71147900,
+    "sha256": "4154922ea0d56bf0b90464c91e5fa6998535e2e56cfbe3426d9e3757683a5511"
+  }
+}
