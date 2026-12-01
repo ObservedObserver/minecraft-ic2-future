@@ -1,0 +1,54 @@
+[
+  {
+    "file": "InventoryProfilesNext-neoforge-26.3-2.3.8.jar",
+    "sha256": "5412a1b09a7749995bada42d39182c56713a870f928fa339cff113a05fa908de"
+  },
+  {
+    "file": "ic2-infrastructure-26.3.0-local.1.jar",
+    "sha256": "7d450c65df220ae38850fe0a7c29cf99310192aa309f31dcb90c70c3673ae941"
+  },
+  {
+    "file": "ic2-neoforge-26.3.0-local.30.jar",
+    "sha256": "07656179eb98540989b3844ccaaa2175a121659ebd939e4efdced700cf0e30be"
+  },
+  {
+    "file": "iris-neoforge-1.11.7+mc26.3.jar",
+    "sha256": "2260506334a17ac566ea30169ab491201208f55c1c7212bb987bc0c7c59a8d93"
+  },
+  {
+    "file": "jei-26.3-neoforge-31.16.0.90.jar",
+    "sha256": "a7b095a510fc0247628967853b8576c8832957b0a272eebd4f00d5e186bd9133"
+  },
+  {
+    "file": "libIPN-neoforge-26.3-6.9.0.jar",
+    "sha256": "49bd1a8f96720c9bc21b0db67047657d9f57667dbf20d09a7466a0349b51a99c"
+  },
+  {
+    "file": "music-neoforge-26.3.0-local.5.jar",
+    "sha256": "a7fcd6bcb817fa893081d12c4562582e42ca794e860f9d00644973d4c6c876b6"
+  },
+  {
+    "file": "packaging-neoforge-26.3.0-local.3.jar",
+    "sha256": "f01a3d555eab5b123de94d7d5746ec20473cc4f1e0c109d1ca4762dc1bd60a2b"
+  },
+  {
+    "file": "sodium-neoforge-0.9.3-beta.1+mc26.3.jar",
+    "sha256": "2d6dc7b223f93ce5c5fcedbddacdeb175c1e65484a5bc115e954465aebc8291f"
+  },
+  {
+    "file": "tea-craft-neoforge-26.3-1.4.19-local.3.jar",
+    "sha256": "232fec638b24292fdc2f402e1d3c069ec65ca4a989862cfce429dc3b6706eda3"
+  },
+  {
+    "file": "twilightforest-26.3-4.9-local.6-universal.jar",
+    "sha256": "676e35831d49fc5b91e7748a2c5f717ed70afc9d83d295ebf8481078e94bf279"
+  },
+  {
+    "file": "xaerominimap-neoforge-26.3-26.6.1.jar",
+    "sha256": "c824af7339a6d5c6fd2b2603f3a0424ee2607843ec76e94a37532aac1df0e112"
+  },
+  {
+    "file": "xaeroworldmap-neoforge-26.3-1.47.1.jar",
+    "sha256": "adb31959c8acc2f141e3c517142f32fcf6215a76c85d3f9ec4c4af8c6925d56d"
+  }
+]

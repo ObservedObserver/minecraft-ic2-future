@@ -1,0 +1,39 @@
+
+  @GameTest(template = EMPTY)
+  public static void auditNanoSaberTimerIsLostBetweenCapabilityQueries(GameTestHelper helper) {
+    ItemStack saber = ElectricItemManager.getCharged(Ic2Items.NANO_SABER, MAX_CHARGE);
+    var first = ic2.forge.NanoSaberCapabilities.getState(saber);
+    first.setEnergyTick(15);
+    helper.assertValueEqual(first.getEnergyTick(), 15, "retained provider timer");
+    var second = ic2.forge.NanoSaberCapabilities.getState(saber);
+    helper.assertTrue(first != second, "queries create separate state providers");
+    helper.assertValueEqual(second.getEnergyTick(), 0, "fresh provider loses timer");
+    helper.succeed();
+  }
+
+  @GameTest(template = EMPTY)
+  public static void auditNativeInventoryTickDoesNotDrainActiveSaber(GameTestHelper helper) {
+    var player = helper.makeMockServerPlayerInLevel();
+    player.setGameMode(GameType.SURVIVAL);
+    try {
+      for (int index : new int[] {0, 1, 9}) {
+        player.getInventory().clearContent();
+        ItemStack saber = ElectricItemManager.getCharged(Ic2Items.NANO_SABER, MAX_CHARGE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, saber);
+        saber.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(AbstractItemNanoSaber.isActive(saber), "active before ticking");
+        player.getInventory().clearContent();
+        player.getInventory().setItem(index, saber);
+        for (int tick = 0; tick < 128; tick++) {
+          player.getInventory().tick();
+        }
+        helper.assertValueEqual(ElectricItem.manager.getCharge(saber), MAX_CHARGE,
+            "BUG: active saber consumes no idle energy in slot " + index);
+        helper.assertValueEqual(ic2.forge.NanoSaberCapabilities.getEnergyTick(saber), 0,
+            "timer never accumulates in slot " + index);
+      }
+    } finally {
+      player.discard();
+    }
+    helper.succeed();
+  }

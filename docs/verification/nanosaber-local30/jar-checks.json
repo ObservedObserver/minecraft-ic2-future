@@ -1,0 +1,11 @@
+{
+  "production_sha256": "07656179eb98540989b3844ccaaa2175a121659ebd939e4efdced700cf0e30be",
+  "changed_entries_from_local29": [
+    "META-INF/neoforge.mods.toml",
+    "ic2/core/gametest/NanoSaberGameTests.class",
+    "ic2/forge/NanoSaberStateImpl.class"
+  ],
+  "all_other_entries_identical": true,
+  "temporary_probe_absent": true,
+  "tested_classes_match_final_jar": true
+}

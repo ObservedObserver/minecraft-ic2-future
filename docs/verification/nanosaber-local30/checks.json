@@ -1,0 +1,10 @@
+{
+  "workspace_check": "passed",
+  "parsed_json_files": 11322,
+  "release_zip_verified": true,
+  "clean_install_13_jars_verified": true,
+  "client_jars_match_final_lock": true,
+  "git_diff_check": "passed",
+  "temporary_client_probe_removed": true,
+  "lan_service_pid": 25558
+}

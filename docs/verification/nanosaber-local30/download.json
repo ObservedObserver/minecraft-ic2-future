@@ -1,0 +1,32 @@
+[
+  {
+    "url": "http://192.168.1.6:8778/",
+    "status": 200,
+    "bytes": 4843,
+    "sha256": "3e915b5b09c71e75b4d39d899c726ee13947db4aae762b001c877157842c453c"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-NanoSaber-local30.zip",
+    "status": 200,
+    "bytes": 69974620,
+    "sha256": "32a7c877f0df081c4774c661c452d76f8ef2519af742836d5066930eae76542d"
+  },
+  {
+    "url": "http://192.168.1.6:8778/ic2-neoforge-26.3.0-local.30.jar",
+    "status": 200,
+    "bytes": 8972696,
+    "sha256": "07656179eb98540989b3844ccaaa2175a121659ebd939e4efdced700cf0e30be"
+  },
+  {
+    "url": "http://192.168.1.6:8778/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 1352,
+    "sha256": "d5d3c9d6e8780509a1accb320faebdd4f209872574f166028732f14c9c7e5a1c"
+  },
+  {
+    "url": "http://192.168.1.6:8778/Minecraft26.3-Mods-Music-local5.zip",
+    "status": 200,
+    "bytes": 69970593,
+    "sha256": "1c129c47f5aeee14c11609c77245a3f02f4578023543768ccbe478862e8265fe"
+  }
+]
