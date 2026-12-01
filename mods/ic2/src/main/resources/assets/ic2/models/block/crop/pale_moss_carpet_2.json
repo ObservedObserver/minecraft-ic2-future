@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout_mipped",
+  "textures": {
+    "pale_moss_block": "minecraft:block/pale_moss_block",
+    "particle": "minecraft:block/pale_moss_block"
+  },
+  "elements": [
+    {
+      "from": [
+        3.6,
+        0,
+        4.1
+      ],
+      "to": [
+        12.4,
+        1.4,
+        11.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#pale_moss_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#pale_moss_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#pale_moss_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#pale_moss_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#pale_moss_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#pale_moss_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

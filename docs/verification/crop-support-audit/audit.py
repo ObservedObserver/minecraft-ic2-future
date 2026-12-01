@@ -24,7 +24,20 @@ for namespace, name, count, card in re.findall(
 ):
     owner = "ic2" if namespace == "Ic2Items" else "minecraft"
     seeds[f"{owner}:{name.lower()}"] = {"card": card, "stack_count": int(count or 1)}
-if seed_body.count("registerBaseSeed(") != len(seeds):
+explicit_registrations = len(seeds)
+enum_path = source_path.with_name("Ic2CropType.java")
+garden = re.search(r"EnumSet\.range\(Ic2CropType\.(\w+), Ic2CropType\.(\w+)\)", seed_body)
+loop_registrations = 0
+if garden and "registerBaseSeed(new ItemStack(item), Ic2CropType.getCropCard(type)" in seed_body:
+    loop_registrations = 1
+    entries = re.findall(r'^  (\w+)\("([a-z0-9_]+)",', enum_path.read_text(), re.MULTILINE)
+    names = [name for name, _ in entries]
+    for name, item in entries[names.index(garden[1]):names.index(garden[2]) + 1]:
+        key = f"minecraft:{item}"
+        if key in seeds:
+            raise ValueError(f"Duplicate garden seed {item}")
+        seeds[key] = {"card": name, "stack_count": 1}
+if seed_body.count("registerBaseSeed(") != explicit_registrations + loop_registrations:
     raise SystemExit("Registration syntax changed or duplicate items exist; review parser first.")
 
 def sha(path):
@@ -49,8 +62,10 @@ with zipfile.ZipFile(jar) as archive:
         small_dripleaf big_dripleaf spore_blossom kelp seagrass sea_pickle
         moss_block pale_moss_block pale_hanging_moss hanging_roots crimson_roots
         warped_roots nether_sprouts short_grass tall_grass fern large_fern
-        short_dry_grass tall_dry_grass dead_bush leaf_litter
+        short_dry_grass tall_dry_grass dead_bush leaf_litter lily_pad glow_lichen moss_carpet pale_moss_carpet
     """.split()
+    candidate_names += [family + suffix for family in ("tube", "brain", "bubble", "fire", "horn")
+                        for suffix in ("_coral", "_coral_fan", "_coral_block")]
     candidates = []
     for name in candidate_names:
         if f"assets/minecraft/items/{name}.json" not in item_files:
@@ -81,6 +96,7 @@ print(json.dumps({
     "minecraft_version": version,
     "minecraft_client_sha256": sha(jar),
     "source_sha256": {str(source_path.relative_to(root)): sha(source_path),
+                      str(enum_path.relative_to(root)): sha(enum_path),
                       str(tf_tag.relative_to(root)): sha(tf_tag)},
     "base_seeds": seeds,
     "vanilla_tags": tags,

@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout_mipped",
+  "textures": {
+    "horn_coral_block": "minecraft:block/horn_coral_block",
+    "particle": "minecraft:block/horn_coral_block"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        0,
+        6.5
+      ],
+      "to": [
+        10.0,
+        2.0,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#horn_coral_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#horn_coral_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#horn_coral_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#horn_coral_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#horn_coral_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#horn_coral_block",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

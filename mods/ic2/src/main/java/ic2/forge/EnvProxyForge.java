@@ -263,7 +263,7 @@ public final class EnvProxyForge implements EnvProxy {
 
                   if (groupType == Ic2ItemGroupType.FARMING) {
                     for (CropCard crop : Crops.instance.getCrops()) {
-                      output.accept(ItemCropSeed.generateItemStackFromValues(crop, 1, 1, 1, 4));
+                      if (crop.hasSeedBag()) output.accept(ItemCropSeed.generateItemStackFromValues(crop, 1, 1, 1, 4));
                     }
                   }
                 })

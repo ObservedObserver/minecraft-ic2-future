@@ -1,0 +1,1882 @@
+{
+  "baseline_sha256": "17db1661917d4aaf7de0725af31d5728c4ce9894997a55b33ed8b40d49880b85",
+  "candidate_sha256": "f684a466655495fb6f80fc6710c25d219616215eac0a7308932c26a44149fb6a",
+  "extra_mods": [],
+  "crop_attributes": {
+    "growth": 7,
+    "gain": 11,
+    "resistance": 13,
+    "scan": 4
+  },
+  "phases": [
+    {
+      "phase": "old",
+      "server_pid": 10831,
+      "server_exit_code": 0,
+      "jar": "ic2-neoforge-26.3.0-local.40.jar",
+      "jar_sha256": "17db1661917d4aaf7de0725af31d5728c4ce9894997a55b33ed8b40d49880b85",
+      "world_marker": "e037adc989bd298df61ef8dc",
+      "legacy_crops": 86,
+      "new_crops": 0,
+      "seed_bags": 86,
+      "specimens": [
+        {
+          "id": "acacia_sapling",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "allium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "aurelia",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "azalea",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "azure_bluet",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bamboo",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "beetroots",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "birch_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blackthorn",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blazereed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blue_orchid",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bobs_yer_uncle_ranks_berries",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brown_mushroom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cactus_flower",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "carrots",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cherry_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "closed_eyeblossom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cocoa",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "coffee",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "corium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cornflower",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "corpse_plant",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "creeper_weed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "crimson_fungus",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cyazint",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cyprium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dandelion",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dark_oak_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "diareed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "eating_plant",
+          "age": 5,
+          "seed_bag_present": true
+        },
+        {
+          "id": "egg_plant",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "ender_blossom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "ferru",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "flax",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "flowering_azalea",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "glow_berries",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "golden_dandelion",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "hops",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "jungle_sapling",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "lilac",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "lily_of_the_valley",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "mangrove_propagule",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "meat_rose",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "melon",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "milk_wart",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "nether_wart",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oak_sapling",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oil_berries",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "open_eyeblossom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "orange_tulip",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oxeye_daisy",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_oak_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "peony",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pink_petals",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pink_tulip",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pitcher_plant",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "plumbiscus",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "poplar_sapling",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "poppy",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "potato",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pumpkin",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_tulip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_wheat",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "reed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "rose_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shining",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "slime_plant",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spidernip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spruce_sapling",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "stagnium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sticky_reed",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sunflower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sweet_berries",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tearstalks",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "terra_wart",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "torchflower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tulip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "venomilia",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "warped_fungus",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "weed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wheat",
+          "age": 5,
+          "seed_bag_present": true
+        },
+        {
+          "id": "white_tulip",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wildflowers",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wither_rose",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "withereed",
+          "age": 2,
+          "seed_bag_present": true
+        }
+      ]
+    },
+    {
+      "phase": "upgrade",
+      "server_pid": 12062,
+      "server_exit_code": 0,
+      "jar": "ic2-neoforge-26.3.0-local.41.jar",
+      "jar_sha256": "f684a466655495fb6f80fc6710c25d219616215eac0a7308932c26a44149fb6a",
+      "world_marker": "e037adc989bd298df61ef8dc",
+      "legacy_crops": 86,
+      "new_crops": 54,
+      "seed_bags": 139,
+      "specimens": [
+        {
+          "id": "acacia_sapling",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "allium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "aurelia",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "azalea",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "azure_bluet",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bamboo",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "beetroots",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "birch_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blackthorn",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blazereed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blue_orchid",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bobs_yer_uncle_ranks_berries",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brown_mushroom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cactus_flower",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "carrots",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cherry_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "closed_eyeblossom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cocoa",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "coffee",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "corium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cornflower",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "corpse_plant",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "creeper_weed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "crimson_fungus",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cyazint",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cyprium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dandelion",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dark_oak_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "diareed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "eating_plant",
+          "age": 5,
+          "seed_bag_present": true
+        },
+        {
+          "id": "egg_plant",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "ender_blossom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "ferru",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "flax",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "flowering_azalea",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "glow_berries",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "golden_dandelion",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "hops",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "jungle_sapling",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "lilac",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "lily_of_the_valley",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "mangrove_propagule",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "meat_rose",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "melon",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "milk_wart",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "nether_wart",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oak_sapling",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oil_berries",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "open_eyeblossom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "orange_tulip",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oxeye_daisy",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_oak_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "peony",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pink_petals",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pink_tulip",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pitcher_plant",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "plumbiscus",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "poplar_sapling",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "poppy",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "potato",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pumpkin",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_tulip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_wheat",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "reed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "rose_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shining",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "slime_plant",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spidernip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spruce_sapling",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "stagnium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sticky_reed",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sunflower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sweet_berries",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tearstalks",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "terra_wart",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "torchflower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tulip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "venomilia",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "warped_fungus",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "weed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wheat",
+          "age": 5,
+          "seed_bag_present": true
+        },
+        {
+          "id": "white_tulip",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wildflowers",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wither_rose",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "withereed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "autumn_carpet_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bell_chorus",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "big_dripleaf",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brain_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brain_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brain_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bubble_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bubble_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bubble_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "chorus_flower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "crimson_roots",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dead_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fern",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fiber_bamboo",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fire_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fire_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fire_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "firefly_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "glow_lichen",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "hanging_roots",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "horn_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "horn_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "horn_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "kelp",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "large_fern",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "layered_shelf_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "leaf_litter",
+          "age": 3,
+          "seed_bag_present": false
+        },
+        {
+          "id": "lily_pad",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "moss_block",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "moss_carpet",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "nether_sprouts",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_hanging_moss",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_moss_block",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_moss_carpet",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_shrub",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sea_pickle",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "seagrass",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shelf_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "short_dry_grass",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "short_grass",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shroomlight_fungus",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "small_dripleaf",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spore_blossom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tall_dry_grass",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tall_grass",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tidal_lantern_algae",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tube_coral",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tube_coral_block",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tube_coral_fan",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "twisting_vines",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "vine",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "warped_roots",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "weeping_vines",
+          "age": 2,
+          "seed_bag_present": true
+        }
+      ]
+    },
+    {
+      "phase": "reopen",
+      "server_pid": 13018,
+      "server_exit_code": 0,
+      "jar": "ic2-neoforge-26.3.0-local.41.jar",
+      "jar_sha256": "f684a466655495fb6f80fc6710c25d219616215eac0a7308932c26a44149fb6a",
+      "world_marker": "e037adc989bd298df61ef8dc",
+      "legacy_crops": 86,
+      "new_crops": 54,
+      "seed_bags": 139,
+      "specimens": [
+        {
+          "id": "acacia_sapling",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "allium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "aurelia",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "azalea",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "azure_bluet",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bamboo",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "beetroots",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "birch_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blackthorn",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blazereed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "blue_orchid",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bobs_yer_uncle_ranks_berries",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brown_mushroom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cactus_flower",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "carrots",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cherry_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "closed_eyeblossom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cocoa",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "coffee",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "corium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cornflower",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "corpse_plant",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "creeper_weed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "crimson_fungus",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cyazint",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "cyprium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dandelion",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dark_oak_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "diareed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "eating_plant",
+          "age": 5,
+          "seed_bag_present": true
+        },
+        {
+          "id": "egg_plant",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "ender_blossom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "ferru",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "flax",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "flowering_azalea",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "glow_berries",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "golden_dandelion",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "hops",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "jungle_sapling",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "lilac",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "lily_of_the_valley",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "mangrove_propagule",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "meat_rose",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "melon",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "milk_wart",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "nether_wart",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oak_sapling",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oil_berries",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "open_eyeblossom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "orange_tulip",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "oxeye_daisy",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_oak_sapling",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "peony",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pink_petals",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pink_tulip",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pitcher_plant",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "plumbiscus",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "poplar_sapling",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "poppy",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "potato",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pumpkin",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_tulip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_wheat",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "reed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "rose_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shining",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "slime_plant",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spidernip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spruce_sapling",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "stagnium",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sticky_reed",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sunflower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sweet_berries",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tearstalks",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "terra_wart",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "torchflower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tulip",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "venomilia",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "warped_fungus",
+          "age": 4,
+          "seed_bag_present": true
+        },
+        {
+          "id": "weed",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wheat",
+          "age": 5,
+          "seed_bag_present": true
+        },
+        {
+          "id": "white_tulip",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wildflowers",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "wither_rose",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "withereed",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "autumn_carpet_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bell_chorus",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "big_dripleaf",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brain_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brain_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "brain_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bubble_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bubble_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bubble_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "chorus_flower",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "crimson_roots",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "dead_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fern",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fiber_bamboo",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fire_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fire_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "fire_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "firefly_bush",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "glow_lichen",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "hanging_roots",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "horn_coral",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "horn_coral_block",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "horn_coral_fan",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "kelp",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "large_fern",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "layered_shelf_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "leaf_litter",
+          "age": 3,
+          "seed_bag_present": false
+        },
+        {
+          "id": "lily_pad",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "moss_block",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "moss_carpet",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "nether_sprouts",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_hanging_moss",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_moss_block",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "pale_moss_carpet",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "red_shrub",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "sea_pickle",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "seagrass",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shelf_mushroom",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "short_dry_grass",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "short_grass",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "shroomlight_fungus",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "small_dripleaf",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "spore_blossom",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tall_dry_grass",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tall_grass",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tidal_lantern_algae",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tube_coral",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tube_coral_block",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "tube_coral_fan",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "twisting_vines",
+          "age": 2,
+          "seed_bag_present": true
+        },
+        {
+          "id": "vine",
+          "age": 3,
+          "seed_bag_present": true
+        },
+        {
+          "id": "warped_roots",
+          "age": 1,
+          "seed_bag_present": true
+        },
+        {
+          "id": "weeping_vines",
+          "age": 2,
+          "seed_bag_present": true
+        }
+      ]
+    }
+  ]
+}

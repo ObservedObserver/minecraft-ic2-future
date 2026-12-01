@@ -1,0 +1,29 @@
+{
+  "artifact": "ic2-neoforge-26.3.0-local.41.jar",
+  "artifactSha256": "f684a466655495fb6f80fc6710c25d219616215eac0a7308932c26a44149fb6a",
+  "previousArtifactSha256": "17db1661917d4aaf7de0725af31d5728c4ce9894997a55b33ed8b40d49880b85",
+  "junit": [
+    {
+      "suite": "ic2.core.block.wireless.WirelessActivityTest",
+      "tests": 4
+    },
+    {
+      "suite": "ic2.core.energy.EnergyBridgeMathTest",
+      "tests": 6
+    },
+    {
+      "suite": "ic2.core.model.ModelGuardTest",
+      "tests": 2
+    }
+  ],
+  "evidenceSha256": {
+    "ic2.xml": "f0681c17c898c78f711412dff99d6f2dc3ad6345d7b9fec4284388b0508060ee",
+    "breeding.xml": "fc2bf5cc3bea556a6834d6e9f36230c85bb04a133738a879aed5a4845a7a017b",
+    "breeding-metrics.json": "6992f1519b3a30de5494c8c08dd67ee55f233173dbb61c5c2da4a5d5896b9988",
+    "client/client-results.json": "2fbe0c75f824837d4ac4aca8eb858e40df4d3cdfa3c4a19921be90f0fdadc978",
+    "migration.json": "111353122a28d1c618962a80e9f98f24f3b57ab5631a974edf1861468885157b",
+    "yields.csv": "53f3969985b1f5fa68fe6a4995af433f81308d26df43593f1278ea8bfbb3ef7a",
+    "yields.xml": "92567ed6c270392e4e091c17b7c8f63d1b583f3896164f569241c8ad0666c987",
+    "inventory.json": "cd92301f7b87d8324bf13dbf382c125fead200c31ac1191dc0d63bf05ee39716"
+  }
+}

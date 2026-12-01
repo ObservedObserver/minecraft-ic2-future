@@ -448,6 +448,11 @@ public final class Ic2BlockEntities {
   public static final BlockEntityType<TileEntityFermenter> FERMENTER =
       register("fermenter", TileEntityFermenter::new, Ic2Blocks.FERMENTER);
 
+  static {
+    Ic2Blocks.GARDEN_CROPS.forEach((type, block) ->
+        register(type.getName() + "_crop", TileEntityCrop::new, block));
+  }
+
   public static void init() {}
 
   public static final BlockEntityType<TileEntityInduction> INDUCTION_FURNACE =

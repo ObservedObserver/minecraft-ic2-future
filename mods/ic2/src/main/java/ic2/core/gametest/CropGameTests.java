@@ -215,6 +215,12 @@ public class CropGameTests {
           card.getProperties() != null, "crop card of " + type.getName() + " has no properties");
 
       ItemStack seed = ItemCropSeed.generateItemStackFromValues(card, 3, 5, 7, 4);
+      helper.assertValueEqual(
+          card.hasSeedBag(), type != Ic2CropType.leafLitter, "seed bag availability for " + type.getName());
+      if (!card.hasSeedBag()) {
+        helper.assertTrue(seed.isEmpty(), "the leaf collector cannot produce a seed bag");
+        continue;
+      }
       helper.assertTrue(
           Crops.instance.getCropCard(seed) == card,
           "seed bag does not resolve back to its card for " + type.getName());

@@ -1,0 +1,96 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout_mipped",
+  "textures": {
+    "brain_coral": "minecraft:block/brain_coral",
+    "particle": "minecraft:block/brain_coral"
+  },
+  "elements": [
+    {
+      "from": [
+        4.8,
+        0,
+        8
+      ],
+      "to": [
+        11.2,
+        6,
+        8
+      ],
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "shade": false,
+      "light_emission": 0,
+      "faces": {
+        "north": {
+          "texture": "#brain_coral",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#brain_coral",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        4.8
+      ],
+      "to": [
+        8,
+        6,
+        11.2
+      ],
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "shade": false,
+      "light_emission": 0,
+      "faces": {
+        "west": {
+          "texture": "#brain_coral",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#brain_coral",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

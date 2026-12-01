@@ -1,0 +1,58 @@
+{
+  "minecraft": "26.3",
+  "ic2": "26.3.0-local.41",
+  "ic2_jar_sha256": "f684a466655495fb6f80fc6710c25d219616215eac0a7308932c26a44149fb6a",
+  "gametest_server_mods": [
+    "IC2 local41",
+    "IC2 Infrastructure local20"
+  ],
+  "test_reports": {
+    "ic2": {
+      "tests": 697,
+      "failures": 0
+    },
+    "breeding": {
+      "tests": 12,
+      "failures": 0
+    }
+  },
+  "crop_period_game_ticks": 256,
+  "reference_tps": 20,
+  "teaching": {
+    "seeded_independent_fields": 1000,
+    "p90_crop_cycles": 46,
+    "p90_seconds_at_20_tps": 588.8,
+    "parents": "2 azalea + 2 peony; mature, low stats; center kept available"
+  },
+  "weed_patrol": {
+    "patrol_every_crop_cycles": 8,
+    "parents": "2 azalea + 2 peony; both arms protect the parents, treatment varies on the center",
+    "runs": [
+      {
+        "weed_ex": false,
+        "fields": 300,
+        "total_crop_cycles": 7360,
+        "weed_events": 79,
+        "occupied_crop_cycles": 281,
+        "occupied_seconds_at_20_tps": 3596.8,
+        "unwanted_seedlings_cleared": 0
+      },
+      {
+        "weed_ex": true,
+        "fields": 300,
+        "total_crop_cycles": 6536,
+        "weed_events": 0,
+        "occupied_crop_cycles": 0,
+        "occupied_seconds_at_20_tps": 0.0,
+        "unwanted_seedlings_cleared": 0
+      }
+    ]
+  },
+  "propagation": {
+    "first_bred_flowering_azaleas": 100,
+    "first_mothers_lost": 0,
+    "mature_clone_picks_without_bag": 0,
+    "age_zero_clone_picks_without_bag": 100
+  },
+  "source": "CropBreedingGameTests on the dedicated GameTestServer. The waiting-time test seeds individual crossings. Weed and propagation measurements use production crop ticks accelerated in place and the normal runtime RNG. Durations are equivalent times at 20 TPS."
+}

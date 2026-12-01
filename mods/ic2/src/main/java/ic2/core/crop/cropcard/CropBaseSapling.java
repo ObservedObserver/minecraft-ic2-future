@@ -55,7 +55,8 @@ public class CropBaseSapling extends CropBase {
 
   @Override
   public boolean canGrow(ICropTile crop) {
-    return crop.getCurrentAge() < this.getMaxAge() && crop.getLightLevel() >= 9;
+    int minimumLight = this.cropType == ic2.core.crop.Ic2CropType.floweringAzalea ? 12 : 9;
+    return crop.getCurrentAge() < this.getMaxAge() && crop.getLightLevel() >= minimumLight;
   }
 
   @Override

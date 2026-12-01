@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build the committed stage resources for the local18 vanilla crop additions."""
+"""Build the committed stage resources for vanilla and garden crop additions."""
 import argparse
 import copy
 import json
 from pathlib import Path
+
+from crop_garden_models import LABELS, MAX_AGE, atlas_png, stage_model
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'mods/ic2/src/main/resources'
@@ -43,7 +45,9 @@ def outputs():
     soil = json.loads(soil_path.read_text())
     languages = {lang: json.loads((RES / f'assets/ic2/lang/{lang}.json').read_text())
                  for lang in ['en_us', 'zh_cn']}
-    for name, maximum, texture, en, zh in CROPS:
+    garden = [(name, MAX_AGE.get(name, 3), None, *label) for name, label in LABELS.items()]
+    result[RES / 'assets/ic2/textures/block/crop/garden_materials.png'] = atlas_png()
+    for name, maximum, texture, en, zh in CROPS + garden:
         variants = {}
         for age in range(maximum + 1):
             model_ref = f'ic2:block/crop/{name}_{age}'
@@ -53,7 +57,9 @@ def outputs():
             height = round(6 + 8 * age / maximum, 3)
             half_width = round(3 + 4 * age / maximum, 3)
             # Low flower clusters stay flat, expanding within the crop square as they grow.
-            if name in ['pink_petals', 'wildflowers']:
+            if name in LABELS:
+                model = stage_model(name, age)
+            elif name in ['pink_petals', 'wildflowers']:
                 model = {'render_type': 'cutout_mipped',
                          'textures': {'particle': f'minecraft:block/{texture}',
                                       'flowerbed': f'minecraft:block/{texture}'},
@@ -98,10 +104,13 @@ def main():
     for path, data in generated.items():
         if args.command == 'build':
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
-        elif not path.exists() or json.loads(path.read_text()) != data:
+            if isinstance(data, bytes):
+                path.write_bytes(data)
+            else:
+                path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+        elif not path.exists() or (path.read_bytes() if isinstance(data, bytes) else json.loads(path.read_text())) != data:
             raise SystemExit(f'Stage resources are out of date: {path.relative_to(ROOT)}')
-    print(f'{args.command}: {len(CROPS)} crops, {len(generated)} resource files')
+    print(f'{args.command}: {len(CROPS) + len(LABELS)} crops, {len(generated)} resource files')
 
 
 if __name__ == '__main__':

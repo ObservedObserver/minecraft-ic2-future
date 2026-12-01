@@ -4380,6 +4380,23 @@ public final class Ic2Blocks {
     IC2.envProxy.registerFlammableBlock(RUBBER_LOG, 20, 4);
   }
 
+  public static final java.util.Map<Ic2CropType, Block> GARDEN_CROPS = registerGardenCrops();
+
+  private static java.util.Map<Ic2CropType, Block> registerGardenCrops() {
+    var blocks = new java.util.EnumMap<Ic2CropType, Block>(Ic2CropType.class);
+    for (Ic2CropType type : Ic2CropType.gardenTypes()) {
+      String id = type.getName() + "_crop";
+      Properties settings = cropSettings().setId(net.minecraft.resources.ResourceKey.create(
+          net.minecraft.core.registries.Registries.BLOCK, IC2.getIdentifier(id)));
+      if (type == Ic2CropType.tidalLanternAlgae) {
+        settings.lightLevel(state -> state.getValue(Ic2TileEntityBlock.ALGAE_LIGHT));
+      }
+      blocks.put(type, register(id, Ic2TileEntityBlock.create(settings, TileEntityCrop.class,
+          false, Ic2TileEntityBlock.DefaultDrop.Self, Util.noFacings, false, type)));
+    }
+    return java.util.Collections.unmodifiableMap(blocks);
+  }
+
   public static void init() {}
 
   private static <T extends Block> T register(String name, T block) {

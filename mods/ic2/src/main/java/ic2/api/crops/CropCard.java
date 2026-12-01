@@ -125,6 +125,11 @@ public abstract class CropCard {
     return new ItemStack[] {this.getGain(crop)};
   }
 
+  /** Independent gain-stat rolls for the items in one stack of a harvest batch. */
+  public int getGainBonusRolls(ItemStack gain) {
+    return 1;
+  }
+
   public int getAgeAfterHarvest(ICropTile cropTile) {
     return 0;
   }
@@ -148,6 +153,10 @@ public abstract class CropCard {
     }
 
     return base;
+  }
+
+  public boolean hasSeedBag() {
+    return true;
   }
 
   public ItemStack getSeeds(ICropTile crop) {

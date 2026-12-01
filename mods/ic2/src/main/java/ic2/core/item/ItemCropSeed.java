@@ -3,6 +3,7 @@ package ic2.core.item;
 import ic2.api.crops.CropCard;
 import ic2.api.crops.Crops;
 import ic2.api.crops.ICropSeed;
+import ic2.core.crop.Ic2Crops;
 import ic2.core.crop.TileEntityCrop;
 import ic2.core.ref.Ic2Items;
 import ic2.core.util.Ic2Tooltip;
@@ -38,6 +39,12 @@ public class ItemCropSeed extends Item implements ICropSeed {
 
   public static ItemStack generateItemStackFromValues(
       CropCard crop, int statGrowth, int statGain, int statResistance, int scan) {
+    return generateItemStackFromValues(crop, statGrowth, statGain, statResistance, scan, false);
+  }
+
+  public static ItemStack generateItemStackFromValues(
+      CropCard crop, int statGrowth, int statGain, int statResistance, int scan, boolean bredByRecipe) {
+    if (!crop.hasSeedBag()) return ItemStack.EMPTY;
     ItemStack stack = new ItemStack(Ic2Items.CROP_SEED_BACK);
     CompoundTag tag = new CompoundTag();
     tag.putString("owner", crop.getOwner());
@@ -46,6 +53,8 @@ public class ItemCropSeed extends Item implements ICropSeed {
     tag.putByte("gain", (byte) statGain);
     tag.putByte("resistance", (byte) statResistance);
     tag.putByte("scan", (byte) scan);
+    // The teaching result also exists in the wild. Only its bred lineage needs a seed marker.
+    if (bredByRecipe && crop == Ic2Crops.cropFloweringAzalea) tag.putBoolean("bredByRecipe", true);
     stack.set(
         net.minecraft.core.component.DataComponents.CUSTOM_DATA,
         net.minecraft.world.item.component.CustomData.of(tag));
@@ -106,13 +115,15 @@ public class ItemCropSeed extends Item implements ICropSeed {
   public InteractionResult useOn(UseOnContext context) {
     if (context.getLevel().getBlockEntity(context.getClickedPos()) instanceof TileEntityCrop crop) {
       ItemStack stack = context.getItemInHand();
+      CompoundTag seedTag = StackUtil.getTag(stack);
       if (crop.tryPlantIn(
           Crops.instance.getCropCard(stack),
           0,
           this.getGrowthFromStack(stack),
           this.getGainFromStack(stack),
           this.getResistanceFromStack(stack),
-          this.getScannedFromStack(stack))) {
+          this.getScannedFromStack(stack),
+          seedTag != null && seedTag.getBooleanOr("bredByRecipe", false))) {
         Player player = context.getPlayer();
         if (!player.getAbilities().instabuild) {
           stack.shrink(1);
@@ -128,7 +139,7 @@ public class ItemCropSeed extends Item implements ICropSeed {
   public void fillItemCategory(CreativeModeTab tabs, NonNullList<ItemStack> items) {
     if (true) {
       for (CropCard crop : Crops.instance.getCrops()) {
-        items.add(generateItemStackFromValues(crop, 1, 1, 1, 4));
+        if (crop.hasSeedBag()) items.add(generateItemStackFromValues(crop, 1, 1, 1, 4));
       }
     }
   }
@@ -151,6 +162,9 @@ public class ItemCropSeed extends Item implements ICropSeed {
   public void setCropFromStack(ItemStack is, CropCard crop) {
     CompoundTag nbt = StackUtil.getTag(is);
     if (nbt != null) {
+      if (!crop.getOwner().equals(nbt.getStringOr("owner", "")) || !crop.getId().equals(nbt.getStringOr("id", ""))) {
+        nbt.remove("bredByRecipe");
+      }
       nbt.putString("owner", crop.getOwner());
       nbt.putString("id", crop.getId());
       StackUtil.setTag(is, nbt);

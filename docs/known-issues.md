@@ -1,5 +1,9 @@
 # 已知问题与验证边界
 
+## IC2 区块加载器回归与结构起点
+
+原生回归有一项使用相邻位置的临时区块加载器。若两格刚好分属两个区块，可能报缺少自身位置。local40 用同一用例在区块边缘复现过，local41 最终全套 697 项通过。后续改测试布置时应按实际所属区块构造位置。[local41 验收](verification/crop-breeding-local41/README.md)
+
 ## r6 整包的 IC2 GameTest 假玩家限制
 
 IC2 local38 和 local39 在 15 模组环境运行 `ic2:*` 时，均有 129 项因暮色森林的 `sync_quests` 消息不能发给测试客户端而失败，另 1 项未观察到废料盒奖励掉落。IC2 加基建扩展的同一套 675 项回归全部通过。[新旧对照](verification/batch-crafter-local39/README.md)

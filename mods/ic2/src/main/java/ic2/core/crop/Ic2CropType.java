@@ -96,13 +96,75 @@ public enum Ic2CropType implements StringRepresentable, ICropType {
   roseBush("rose_bush", Ic2Blocks.ROSE_BUSH_CROP, 3),
   pinkPetals("pink_petals", Ic2Blocks.PINK_PETALS_CROP, 3),
   wildflowers("wildflowers", Ic2Blocks.WILDFLOWERS_CROP, 3),
-  cactusFlower("cactus_flower", Ic2Blocks.CACTUS_FLOWER_CROP, 3);
+  cactusFlower("cactus_flower", Ic2Blocks.CACTUS_FLOWER_CROP, 3),
+  shelfMushroom("shelf_mushroom", 3),
+  redShrub("red_shrub", 3),
+  bush("bush", 3),
+  fireflyBush("firefly_bush", 3),
+  chorusFlower("chorus_flower", 4),
+  vine("vine", 3),
+  weepingVines("weeping_vines", 3),
+  twistingVines("twisting_vines", 3),
+  glowLichen("glow_lichen", 3),
+  sporeBlossom("spore_blossom", 3),
+  lilyPad("lily_pad", 3),
+  kelp("kelp", 3),
+  seagrass("seagrass", 3),
+  seaPickle("sea_pickle", 3),
+  smallDripleaf("small_dripleaf", 3),
+  bigDripleaf("big_dripleaf", 3),
+  mossBlock("moss_block", 3),
+  paleMossBlock("pale_moss_block", 3),
+  mossCarpet("moss_carpet", 3),
+  paleMossCarpet("pale_moss_carpet", 3),
+  paleHangingMoss("pale_hanging_moss", 3),
+  hangingRoots("hanging_roots", 3),
+  crimsonRoots("crimson_roots", 3),
+  warpedRoots("warped_roots", 3),
+  netherSprouts("nether_sprouts", 3),
+  shortGrass("short_grass", 3),
+  tallGrass("tall_grass", 3),
+  fern("fern", 3),
+  largeFern("large_fern", 3),
+  shortDryGrass("short_dry_grass", 3),
+  tallDryGrass("tall_dry_grass", 3),
+  deadBush("dead_bush", 3),
+  leafLitter("leaf_litter", 3),
+  tubeCoral("tube_coral", 3),
+  tubeCoralFan("tube_coral_fan", 3),
+  tubeCoralBlock("tube_coral_block", 3),
+  brainCoral("brain_coral", 3),
+  brainCoralFan("brain_coral_fan", 3),
+  brainCoralBlock("brain_coral_block", 3),
+  bubbleCoral("bubble_coral", 3),
+  bubbleCoralFan("bubble_coral_fan", 3),
+  bubbleCoralBlock("bubble_coral_block", 3),
+  fireCoral("fire_coral", 3),
+  fireCoralFan("fire_coral_fan", 3),
+  fireCoralBlock("fire_coral_block", 3),
+  hornCoral("horn_coral", 3),
+  hornCoralFan("horn_coral_fan", 3),
+  hornCoralBlock("horn_coral_block", 3),
+  layeredShelfMushroom("layered_shelf_mushroom", 3),
+  fiberBamboo("fiber_bamboo", 3),
+  shroomlightFungus("shroomlight_fungus", 3),
+  tidalLanternAlgae("tidal_lantern_algae", 3),
+  bellChorus("bell_chorus", 5),
+  autumnCarpetBush("autumn_carpet_bush", 4);
 
   private static final Ic2CropType[] values = values();
   private final String owner;
   private final String name;
   private final Block cropBlock;
   private final int maxAge;
+
+  public static java.util.EnumSet<Ic2CropType> gardenTypes() {
+    return java.util.EnumSet.range(shelfMushroom, autumnCarpetBush);
+  }
+
+  Ic2CropType(String cropName, int maxAge) {
+    this(cropName, null, maxAge);
+  }
 
   Ic2CropType(String cropName, Block cropBlock, int maxAge) {
     this.name = cropName;
@@ -142,7 +204,7 @@ public enum Ic2CropType implements StringRepresentable, ICropType {
 
   @Override
   public Block getCropBlock() {
-    return this.cropBlock;
+    return ordinal() >= shelfMushroom.ordinal() ? Ic2Blocks.GARDEN_CROPS.get(this) : this.cropBlock;
   }
 
   @Override

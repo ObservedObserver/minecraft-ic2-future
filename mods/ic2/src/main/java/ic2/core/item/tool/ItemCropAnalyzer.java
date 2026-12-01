@@ -43,10 +43,10 @@ public class ItemCropAnalyzer extends BaseElectricItem implements IHandHeldInven
     BlockPos pos = context.getClickedPos();
     Player player = context.getPlayer();
 
-    if (!world.isClientSide() && player != null && !player.isCrouching()) {
+    if (!world.isClientSide() && player != null) {
       BlockEntity te = world.getBlockEntity(pos);
       if (te instanceof TileEntityCrop crop) {
-        if (crop.getCrop() == null) {
+        if (!player.isShiftKeyDown() && crop.getCrop() == null && !crop.isCrossingBase()) {
           return InteractionResult.PASS;
         }
 
@@ -54,6 +54,14 @@ public class ItemCropAnalyzer extends BaseElectricItem implements IHandHeldInven
             StackUtil.get(player, context.getHand()),
             HandHeldCropAnalyzer.energyForLevel(2),
             player)) {
+          if (player.isShiftKeyDown()) {
+            CropFieldNotes.showJournal(player);
+            return InteractionResult.SUCCESS;
+          }
+          if (crop.getCrop() == null) {
+            CropFieldNotes.scanCenter(player, crop);
+            return InteractionResult.SUCCESS;
+          }
           CropCard plant = crop.getCrop();
           player.sendSystemMessage(
               Component.translatable(
@@ -76,6 +84,7 @@ public class ItemCropAnalyzer extends BaseElectricItem implements IHandHeldInven
                   "ic2.crop_analyzer.crop.growth_points",
                   crop.getGrowthPoints(),
                   plant.getGrowthDuration(crop)));
+          CropFieldNotes.scanPlant(player, crop);
           return InteractionResult.SUCCESS;
         }
       }

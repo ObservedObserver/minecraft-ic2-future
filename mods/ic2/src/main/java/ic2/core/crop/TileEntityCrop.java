@@ -39,6 +39,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -78,6 +80,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
   private byte scanLevel;
   private CompoundTag customData = new CompoundTag();
   private boolean crossingBase;
+  private boolean bredByRecipe;
 
   public TileEntityCrop(BlockPos pos, BlockState state) {
     super(Ic2BlockEntities.get(BuiltInRegistries.BLOCK.getKey(state.getBlock())), pos, state);
@@ -94,6 +97,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
   protected void loadAdditional(
       CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
     super.loadAdditional(nbt, registries);
+    bredByRecipe = nbt.getBooleanOr("bredByRecipe", false);
     if (nbt.contains("cropOwner") && nbt.contains("cropId")) {
       this.crop =
           Crops.instance.getCropCard(
@@ -124,6 +128,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     super.saveAdditional(nbt, registries);
     nbt.putBoolean("crossingBase", this.getStoredCrossingBase());
     if (this.crop != null) {
+      if (bredByRecipe) nbt.putBoolean("bredByRecipe", true);
       nbt.putString("cropOwner", this.crop.getOwner());
       nbt.putString("cropId", this.crop.getId());
       nbt.putByte("statGrowth", this.statGrowth);
@@ -232,7 +237,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     }
 
     if (this.crop == null
-        && (!this.isCrossingBase() || !this.attemptCrossing())
+        && (!this.isCrossingBase() || !this.attemptCrossing(IC2.random))
         && (!this.isCrossingBase() || !this.attemptSpreading())) {
       if (IC2.random.nextInt(100) != 0 || this.getStorageWeedEX() > 0) {
         if (this.getStorageWeedEX() > 0 && IC2.random.nextInt(10) == 0) {
@@ -450,8 +455,20 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
   }
 
   public boolean rightClick(Player player, InteractionHand hand) {
-    ItemStack heldItem = StackUtil.get(player, hand);
     boolean creative = player.getAbilities().instabuild;
+    // useWithoutItem supplies MAIN_HAND, even when only the off hand holds a tool.
+    if (this.getBlockType().getCropType() == Ic2CropType.autumnCarpetBush && this.getCurrentAge() == 3) {
+      InteractionHand toolHand = hand == InteractionHand.MAIN_HAND && player.getMainHandItem().isEmpty()
+          ? InteractionHand.OFF_HAND : hand;
+      ItemStack shears = player.getItemInHand(toolHand);
+      if (shears.is(Items.SHEARS)) {
+        this.performHarvest(true).forEach(stack -> StackUtil.dropAsEntity(this.level, this.worldPosition, stack));
+        if (!creative) shears.hurtAndBreak(1, player,
+            toolHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+        return true;
+      }
+    }
+    ItemStack heldItem = StackUtil.get(player, hand);
     if (!StackUtil.isEmpty(heldItem)) {
       if (this.crop == null
           && !this.isCrossingBase()
@@ -538,7 +555,12 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
   }
 
   public boolean tryPlantIn(CropCard crop, int size, int statGr, int statGa, int statRe, int scan) {
-    if (crop == null || crop == Ic2Crops.weed || this.isCrossingBase()) {
+    return tryPlantIn(crop, size, statGr, statGa, statRe, scan, false);
+  }
+
+  public boolean tryPlantIn(CropCard crop, int size, int statGr, int statGa, int statRe, int scan,
+      boolean bredSeed) {
+    if (crop == null || !crop.hasSeedBag() || crop == Ic2Crops.weed || this.isCrossingBase()) {
       return false;
     }
 
@@ -547,6 +569,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     }
 
     TileEntityCrop tileEntityCrop = this.transformCropBlock(crop, size);
+    tileEntityCrop.bredByRecipe = bredSeed && crop == Ic2Crops.cropFloweringAzalea;
     tileEntityCrop.setStatGain(statGa);
     tileEntityCrop.setStatGrowth(statGr);
     tileEntityCrop.setStatResistance(statRe);
@@ -848,6 +871,12 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
       return false;
     }
 
+    if (this.getBlockType().getCropType() == Ic2CropType.leafLitter) {
+      this.reset();
+      if (!world.isClientSide()) StackUtil.dropAsEntity(world, this.worldPosition, new ItemStack(Items.LEAF_LITTER));
+      return true;
+    }
+
     boolean bonus = this.crop.canBeHarvested(this);
     float firstchance = this.crop.dropSeedChance(this);
     firstchance = (float) (firstchance * Math.pow(1.1, this.statResistance));
@@ -904,7 +933,16 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
 
   @Override
   public List<ItemStack> performHarvest() {
-    if (this.crop != null && this.crop.canBeHarvested(this)) {
+    return this.performHarvest(false);
+  }
+
+  private List<ItemStack> performHarvest(boolean earlyShear) {
+    if (this.crop != null && (earlyShear || this.crop.canBeHarvested(this))) {
+      if (this.getBlockType().getCropType() == Ic2CropType.leafLitter) {
+        this.setCurrentAge(this.crop.getAgeAfterHarvest(this));
+        this.dirty = true;
+        return List.of(new ItemStack(Items.LEAF_LITTER));
+      }
       double chance = this.crop.dropGainChance();
       chance *= Math.pow(1.03, this.getStatGain());
       if (debug) {
@@ -931,12 +969,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
                   ix -> {
                     ItemStack[] drops = this.crop.getGains(this);
                     return Arrays.stream(drops)
-                        .map(
-                            drop ->
-                                !StackUtil.isEmpty(drop)
-                                        && IC2.random.nextInt(100) <= this.getStatGain()
-                                    ? StackUtil.incSize(drop)
-                                    : drop);
+                        .map(this::applyHarvestBonus);
                   })
               .flatMap(Function.identity())
               .collect(Collectors.toList());
@@ -946,6 +979,16 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     } else {
       return null;
     }
+  }
+
+  private ItemStack applyHarvestBonus(ItemStack drop) {
+    if (StackUtil.isEmpty(drop)) return drop;
+    int bonus = 0;
+    int rolls = this.crop.getGainBonusRolls(drop);
+    for (int roll = 0; roll < rolls; roll++) {
+      if (IC2.random.nextInt(100) <= this.getStatGain()) bonus++;
+    }
+    return bonus == 0 ? drop : StackUtil.incSize(drop, bonus);
   }
 
   @Override
@@ -964,6 +1007,7 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
   }
 
   public void resetData() {
+    bredByRecipe = false;
     this.customData = new CompoundTag();
     this.statGain = 0;
     this.statResistance = 0;
@@ -1032,7 +1076,8 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
 
   @Override
   public ItemStack generateSeeds(CropCard crop, int growth, int gain, int resistance, int scan) {
-    return ItemCropSeed.generateItemStackFromValues(crop, growth, gain, resistance, scan);
+    return ItemCropSeed.generateItemStackFromValues(
+        crop, growth, gain, resistance, scan, bredByRecipe && this.crop == crop);
   }
 
   public TileEntityCrop transformCropBlock(CropCard crop, int age) {
@@ -1045,13 +1090,15 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
       BlockState newState = cropBlock.defaultBlockState();
       if (!newState.is(Ic2Blocks.CROP_STICK)) {
         if (age > cropBlock.getCropMaxAge()) age = cropBlock.getCropMaxAge();
-        newState = newState.setValue(cropBlock.getAgeProperty(), age);
+        newState = GardenCrop.withTidalLight(this.level, this.worldPosition,
+            newState.setValue(cropBlock.getAgeProperty(), age));
       }
 
       this.level.setBlockAndUpdate(this.worldPosition, newState);
       TileEntityCrop tileEntityCrop =
           (TileEntityCrop) this.level.getBlockEntity(this.worldPosition);
       if (tileEntityCrop != null) {
+        tileEntityCrop.bredByRecipe = false;
         tileEntityCrop.crop = crop;
         tileEntityCrop.crossingBase = crossingBase;
         tileEntityCrop.dirty = true;
@@ -1119,7 +1166,8 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     }
 
     this.level.setBlockAndUpdate(
-        this.worldPosition, this.getBlockState().setValue(block.getAgeProperty(), age));
+        this.worldPosition, GardenCrop.withTidalLight(this.level, this.worldPosition,
+            this.getBlockState().setValue(block.getAgeProperty(), age)));
   }
 
   @Override
@@ -1129,98 +1177,43 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
 
   @Override
   protected ItemStack getPickBlock() {
+    if (this.getBlockType().getCropType() == Ic2CropType.leafLitter) return new ItemStack(Items.LEAF_LITTER);
     return this.crop == null
         ? new ItemStack(Ic2Items.CROP_STICK)
         : this.generateSeeds(
             this.crop, this.statGrowth, this.statGain, this.statResistance, this.scanLevel);
   }
 
-  // $VF: Could not resugar all assert statements!
-  // Please report this to the Vineflower issue tracker, at
-  // https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the
-  // rights to distribute it!)
-  private boolean attemptCrossing() {
-    if (IC2.random.nextInt(3) != 0) {
-      return false;
+  @Override
+  protected void onLoaded() {
+    super.onLoaded();
+    if (this.level != null && !this.level.isClientSide()
+        && this.getBlockState().hasProperty(Ic2TileEntityBlock.ALGAE_LIGHT)) {
+      this.level.scheduleTick(this.worldPosition, this.getBlockState().getBlock(), 1);
     }
+  }
 
+  public boolean wasBredByRecipe() {
+    return bredByRecipe;
+  }
+
+  boolean attemptCrossing(RandomSource random) {
+    if (random.nextInt(3) != 0) return false;
+    List<TileEntityCrop> planted = new ArrayList<>(4);
     List<TileEntityCrop> neighbours = new ArrayList<>(4);
-    this.checkCrossingAvailability(this.worldPosition.north(), neighbours);
-    this.checkCrossingAvailability(this.worldPosition.south(), neighbours);
-    this.checkCrossingAvailability(this.worldPosition.east(), neighbours);
-    this.checkCrossingAvailability(this.worldPosition.west(), neighbours);
-    if (debug) {
-      System.out.print("Attempted cross with " + neighbours.size() + " plants: ");
-      neighbours.stream()
-          .map(neighbor -> neighbor.getCrop().getUnlocalizedName() + " ")
-          .forEach(System.out::print);
-      System.out.println();
-    }
-
-    if (neighbours.size() < 2) {
-      return false;
-    }
-
-    CropCard[] crops = Crops.instance.getCrops().toArray(new CropCard[0]);
-    if (crops.length == 0) {
-      return false;
-    }
-
-    int[] ratios = new int[crops.length];
-    int total = 0;
-
-    for (int i = 0; i < ratios.length; i++) {
-      CropCard crop = crops[i];
-      if (crop.canGrow(this)) {
-        for (TileEntityCrop te : neighbours) {
-          total += this.calculateRatioFor(crop, te.getCrop());
-        }
-      }
-
-      ratios[i] = total;
-    }
-
-    if (debugChance) {
-      int lastChance = 0;
-
-      for (int i = 0; i < crops.length; i++) {
-        int currentChance = ratios[i];
-        System.out.printf(
-            "%s: %.1f%% %d%n%n",
-            crops[i].getUnlocalizedName(), (currentChance - lastChance) * 100.0 / total, ratios[i]);
-        lastChance = currentChance;
+    for (Direction direction : Util.HORIZONTAL_DIRS) {
+      BlockPos pos = worldPosition.relative(direction);
+      if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof TileEntityCrop plant)
+          || plant.crop == null || ("ic2".equals(plant.crop.getOwner())
+              && "leaf_litter".equals(plant.crop.getId()))) continue;
+      planted.add(plant);
+      if (plant.crop.canCross(plant) && plant.crop.canGrow(this) && plant.admittedForBreeding(random)) {
+        neighbours.add(plant);
       }
     }
+    CropBreeding.Offspring offspring = CropBreeding.choose(this, planted, neighbours, random);
+    if (offspring == null) return false;
 
-    int search = IC2.random.nextInt(total);
-    if (debug) {
-      System.out.printf("rnd: %d / %d%n", search, total);
-    }
-
-    int min = 0;
-    int max = ratios.length - 1;
-
-    while (min < max) {
-      int cur = (min + max) / 2;
-      int value = ratios[cur];
-      if (debug) {
-        System.out.printf("min: %d, max: %d, cur: %d, value: %d%n", min, max, cur, value);
-      }
-
-      if (search < value) {
-        max = cur;
-      } else {
-        min = cur + 1;
-      }
-    }
-
-    if (debug) {
-      System.out.printf("result: %s (%d %d)%n", crops[min].getUnlocalizedName(), min, max);
-    }
-
-    assert min == max;
-    assert ratios[min] > search;
-    assert min == 0 || ratios[min - 1] <= search;
     this.statGrowth = 0;
     this.statResistance = 0;
     this.statGain = 0;
@@ -1235,14 +1228,15 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     this.statGrowth = (byte) (this.statGrowth / count);
     this.statResistance = (byte) (this.statResistance / count);
     this.statGain = (byte) (this.statGain / count);
-    this.statGrowth = (byte) (this.statGrowth + (IC2.random.nextInt(1 + 2 * count) - count));
-    this.statGain = (byte) (this.statGain + (IC2.random.nextInt(1 + 2 * count) - count));
+    this.statGrowth = (byte) (this.statGrowth + (random.nextInt(1 + 2 * count) - count));
+    this.statGain = (byte) (this.statGain + (random.nextInt(1 + 2 * count) - count));
     this.statResistance =
-        (byte) (this.statResistance + (IC2.random.nextInt(1 + 2 * count) - count));
+        (byte) (this.statResistance + (random.nextInt(1 + 2 * count) - count));
     this.statGrowth = (byte) Util.limit(this.statGrowth, 0, 31);
     this.statGain = (byte) Util.limit(this.statGain, 0, 31);
     this.statResistance = (byte) Util.limit(this.statResistance, 0, 31);
-    TileEntityCrop tileEntityCrop = this.transformCropBlock(crops[min], 0);
+    TileEntityCrop tileEntityCrop = this.transformCropBlock(offspring.card(), 0);
+    tileEntityCrop.bredByRecipe = offspring.recipe();
     tileEntityCrop.setCurrentAge(0);
     tileEntityCrop.setStatResistance(this.statResistance);
     tileEntityCrop.setStatGain(this.statGain);
@@ -1255,8 +1249,8 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     List<TileEntityCrop> neighbours = new ArrayList<>(4);
 
     for (Direction direction : Util.HORIZONTAL_DIRS) {
-      if (this.getLevel().getBlockEntity(this.worldPosition.relative(direction))
-          instanceof TileEntityCrop sideCrop) {
+      BlockPos pos = this.worldPosition.relative(direction);
+      if (this.level.hasChunkAt(pos) && this.level.getBlockEntity(pos) instanceof TileEntityCrop sideCrop) {
         neighbours.add(sideCrop);
       }
     }
@@ -1272,24 +1266,12 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     }
 
     if (neighborCrop.canGrow(this) && neighborCrop.canCross(sideCrop)) {
-      int base = 4;
-      if (sideCrop.statGrowth >= 16) {
-        base++;
-      }
-
-      if (sideCrop.statGrowth >= 30) {
-        base++;
-      }
-
-      if (sideCrop.statResistance >= 28) {
-        base += 27 - sideCrop.statResistance;
-      }
-
-      if (base < IC2.random.nextInt(16)) {
+      if (!sideCrop.admittedForBreeding(IC2.random)) {
         return false;
       }
 
       TileEntityCrop tileEntityCrop = this.transformCropBlock(sideCrop.crop, 0);
+      tileEntityCrop.bredByRecipe = sideCrop.bredByRecipe;
       tileEntityCrop.setStatGrowth(sideCrop.statGrowth);
       tileEntityCrop.setStatResistance(sideCrop.statResistance);
       tileEntityCrop.setStatGain(sideCrop.statGain);
@@ -1300,89 +1282,12 @@ public class TileEntityCrop extends Ic2TileEntity implements ICropTile {
     }
   }
 
-  private int calculateRatioFor(CropCard newCrop, CropCard oldCrop) {
-    if (newCrop == oldCrop) {
-      return 500;
-    }
-
-    int value = 0;
-    int[] propOld = oldCrop.getProperties().getAllProperties();
-    int[] propNew = newCrop.getProperties().getAllProperties();
-    assert propOld.length == propNew.length;
-
-    for (int i = 0; i < 5; i++) {
-      int delta = Math.abs(propOld[i] - propNew[i]);
-      value += -delta + 2;
-    }
-
-    for (String attributeNew : newCrop.getAttributes()) {
-      for (String attributeOld : oldCrop.getAttributes()) {
-        if (attributeNew.equalsIgnoreCase(attributeOld)) {
-          value += 5;
-        }
-      }
-    }
-
-    int diff = newCrop.getProperties().tier() - oldCrop.getProperties().tier();
-    if (diff > 1) {
-      value -= 2 * diff;
-    }
-
-    if (diff < -3) {
-      value -= -diff;
-    }
-
-    return Math.max(value, 0);
-  }
-
-  private void checkCrossingAvailability(BlockPos pos, List<TileEntityCrop> crops) {
-    if (this.getLevel().getBlockEntity(pos) instanceof TileEntityCrop sideCrop) {
-      CropCard neighborCrop = sideCrop.getCrop();
-      if (neighborCrop != null) {
-        if (neighborCrop.canGrow(this) && neighborCrop.canCross(sideCrop)) {
-          int base = 4;
-          if (sideCrop.statGrowth >= 16) {
-            base++;
-          }
-
-          if (sideCrop.statGrowth >= 30) {
-            base++;
-          }
-
-          if (sideCrop.statResistance >= 28) {
-            base += 27 - sideCrop.statResistance;
-          }
-
-          if (base >= IC2.random.nextInt(16)) {
-            crops.add(sideCrop);
-          }
-        }
-      }
-    }
-  }
-
-  private void checkSpreadingAvailability(BlockPos pos, TileEntityCrop crop) {
-    if (this.getLevel().getBlockEntity(pos) instanceof TileEntityCrop sideCrop) {
-      CropCard neighborCrop = sideCrop.getCrop();
-      if (neighborCrop != null) {
-        if (neighborCrop.canGrow(this) && neighborCrop.canCross(sideCrop)) {
-          int base = 4;
-          if (sideCrop.statGrowth >= 16) {
-            base++;
-          }
-
-          if (sideCrop.statGrowth >= 30) {
-            base++;
-          }
-
-          if (sideCrop.statResistance >= 28) {
-            base += 27 - sideCrop.statResistance;
-          }
-
-          IC2.random.nextInt(16);
-        }
-      }
-    }
+  private boolean admittedForBreeding(RandomSource random) {
+    int base = 4;
+    if (statGrowth >= 16) base++;
+    if (statGrowth >= 30) base++;
+    if (statResistance >= 28) base += 27 - statResistance;
+    return base >= random.nextInt(16);
   }
 
   @Override

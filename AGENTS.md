@@ -1,5 +1,9 @@
 # Agent 开发与维护约定
 
+## 2026-12-01 IC2 local41 作物架杂交
+
+纯旧田用 1.12.2 Experimental 的 52 张卡做候选，定向配方检查当轮入选亲本及空架中心的环境。水渠在耕地层，培养床在架下第二格。修改后复跑旧田权重矩阵、菌岩原版随机刻、分析仪和交易袋种、64 格实收及旧世界升级。[迭代验收](docs/verification/crop-breeding-local41/README.md)
+
 ## 2026-12-01 IC2 local40 多电源共线
 
 计算线损时沿当前供电端到接收端的导线寻路。调整电网时保留空 MFSU 支线对照，验证 2048 EU 单包到达后仍为 2048，同时复测真正超压与同刻多包。[接线与回归](docs/verification/ev-network-local40/README.md)

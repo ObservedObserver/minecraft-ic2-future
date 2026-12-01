@@ -653,6 +653,9 @@ public class Ic2Crops extends Crops {
   }
 
   public static void registerCrops() {
+    for (Ic2CropType type : Ic2CropType.gardenTypes()) {
+      Crops.instance.registerCrop(new GardenCrop(type));
+    }
     Crops.instance.registerCrop(weed);
     Crops.instance.registerCrop(cropWheat);
     Crops.instance.registerCrop(cropPumpkin);
@@ -743,6 +746,12 @@ public class Ic2Crops extends Crops {
   }
 
   public static void registerBaseSeeds() {
+    for (Ic2CropType type : java.util.EnumSet.range(Ic2CropType.shelfMushroom, Ic2CropType.hornCoralBlock)) {
+      var item = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(type.getName()));
+      if (item == Items.AIR) throw new IllegalStateException("Missing garden specimen " + type.getName());
+      int stat = type == Ic2CropType.leafLitter ? 0 : 1;
+      Crops.instance.registerBaseSeed(new ItemStack(item), Ic2CropType.getCropCard(type), 0, stat, stat, stat);
+    }
     Crops.instance.registerBaseSeed(new ItemStack(Items.WHEAT_SEEDS), cropWheat, 0, 1, 1, 1);
     Crops.instance.registerBaseSeed(new ItemStack(Items.PUMPKIN_SEEDS), cropPumpkin, 0, 1, 1, 1);
     Crops.instance.registerBaseSeed(new ItemStack(Items.MELON_SEEDS), cropMelon, 0, 1, 1, 1);

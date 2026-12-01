@@ -62,6 +62,7 @@ public final class Ic2TileEntityBlock extends Block
       EnumProperty.create("facing", Direction.class, java.util.List.copyOf(Util.horizontalFacings));
   public static final Property<Direction> verticalFacingProperty =
       EnumProperty.create("facing", Direction.class, java.util.List.copyOf(Util.verticalFacings));
+  public static final IntegerProperty ALGAE_LIGHT = IntegerProperty.create("light", 0, 15);
   public static final BooleanProperty CROSSING_BASE = BooleanProperty.create("crossing_base");
   public static final EnumProperty<ic2.core.block.wireless.WirelessTier> WIRELESS_CORE = EnumProperty.create("core", ic2.core.block.wireless.WirelessTier.class);
   public static final EnumProperty<ic2.core.block.wireless.TileEntityWirelessPower.Mode> WIRELESS_MODE = EnumProperty.create("mode", ic2.core.block.wireless.TileEntityWirelessPower.Mode.class);
@@ -255,10 +256,30 @@ public final class Ic2TileEntityBlock extends Block
         builder.add(CROSSING_BASE);
       } else {
         builder.add(this.getAgeProperty(data.maxAge));
+        if (data.cropType == Ic2CropType.tidalLanternAlgae) builder.add(ALGAE_LIGHT);
       }
     }
   }
 
+  @Override
+  public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
+    if (this.cropType == Ic2CropType.fireflyBush && state.getValue(this.getAgeProperty()) == this.cropMaxAge) {
+      Blocks.FIREFLY_BUSH.animateTick(Blocks.FIREFLY_BUSH.defaultBlockState(), world, pos, random);
+    }
+  }
+
+  @Override
+  protected void tick(BlockState state, net.minecraft.server.level.ServerLevel world, BlockPos pos,
+      net.minecraft.util.RandomSource random) {
+    if (state.hasProperty(ALGAE_LIGHT)) {
+      BlockState updated = ic2.core.crop.GardenCrop.withTidalLight(world, pos, state);
+      if (updated != state) world.setBlockAndUpdate(pos, updated);
+    } else {
+      super.tick(state, world, pos, random);
+    }
+  }
+
+  @Override
   public BlockState getStateForPlacement(BlockPlaceContext ctx) {
     BlockState ret = super.getStateForPlacement(ctx);
     if (ret == null) {

@@ -2,6 +2,8 @@
 
 核对日期为 2026-12-01。范围是整合包锁定的 Minecraft Java 26.3 原版，含玩家会视为园艺标本的菌类、水草和地衣。珊瑚另列。下表的“实物入架”指玩家拿一个物品在普通空架上开始栽培；“拟支持”是策划目标。
 
+本页记录立项时的缺口。local41 已补齐下列 33＋15 个实物入口，完整客户端逐项验证了右键种植与扣料。[交付验收](../../verification/crop-breeding-local41/README.md)
+
 ## 已经能种什么
 
 当前源码登记了 **54 个不同的原版种植物品**，另有 3 个显式 IC2 物品登记。作物卡总数 86（含杂草），其中部分品种来自杂交。生产 JAR 的 `ic2/api/crops/`、`ic2/core/crop/` 两个目录共 49 个类文件，在 local18、local38 和 11 月 28 日交付的 local39 间逐字节相同。[当前注册](../../../mods/ic2/src/main/java/ic2/core/crop/Ic2Crops.java) · [local39 整包校验](../../verification/batch-crafter-local39/README.md)
@@ -27,7 +29,7 @@
 | 水边和水生（6） | `lily_pad`、`kelp`、`seagrass`、`sea_pickle`、`small_dripleaf`、`big_dripleaf` | 用水渠供水，各收本体。大小垂滴叶分别留种。高海草、海带茎、大型垂滴叶茎共用对应植株入口。 |
 | 苔藓（5） | `moss_block`、`pale_moss_block`、`moss_carpet`、`pale_moss_carpet`、`pale_hanging_moss` | 两种块及两种地毯各可作为对应颜色的输入；种块收块，种地毯收地毯。垂挂形态独立入架和收获。保持物品身份，避免一张地毯免费转整块。 |
 | 根系（4） | `hanging_roots`、`crimson_roots`、`warped_roots`、`nether_sprouts` | 以实物分种，各返自身，保留红蓝菌索区别。 |
-| 草、蕨与地表装饰（8） | `short_grass`、`tall_grass`、`fern`、`large_fern`、`short_dry_grass`、`tall_dry_grass`、`dead_bush`、`leaf_litter` | 前六种分别栽培、维持高矮形态。枯灌木以实物做旱景培育，收本体。落叶作为树场可采的地被，拟用杨树架的园艺配方产出，实物可直接铺景；无需给一层落叶设置遗传属性。 |
+| 草、蕨与地表装饰（8） | `short_grass`、`tall_grass`、`fern`、`large_fern`、`short_dry_grass`、`tall_dry_grass`、`dead_bush`、`leaf_litter` | 前六种分别栽培、维持高矮形态。枯灌木以实物做旱景培育，收本体。落叶也给实物入口：一份铺在空架作集叶床，相邻有成熟杨树作物时每个生长周期可收落叶 1 份。落叶也可由杨树谱系的秋毯灌丛晚收取得。集叶床不占杂交名单。 |
 
 ### 水族与物品形态
 
